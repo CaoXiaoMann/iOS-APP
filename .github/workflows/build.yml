@@ -35,8 +35,7 @@ jobs:
           mv HeiliaoClean.app Payload/
           cd Payload
           zip -q -r -X ../HeiliaoClean.ipa HeiliaoClean.app
-          cd ..
-          zip -q -r -X HeiliaoClean.app.zip HeiliaoClean.app
+          zip -q -r -X ../HeiliaoClean.app.zip HeiliaoClean.app
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
