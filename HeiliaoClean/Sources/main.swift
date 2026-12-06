@@ -79,7 +79,6 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
 
         webView = WKWebView(frame: .zero, configuration: cfg)
         webView.navigationDelegate = self
-        webView.isInspectable = true
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         view = webView
     }
