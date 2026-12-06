@@ -151,4 +151,4 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 
 UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv,
-                  NSStringFromClass(AppDelegate.self), nil)
+                  nil, NSStringFromClass(AppDelegate.self))
