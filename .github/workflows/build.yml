@@ -20,12 +20,12 @@ jobs:
             -O \
             -framework UIKit -framework WebKit \
             HeiliaoClean/Sources/main.swift \
-            -o HeiliaoClean
+            -o HeiliaoCleanApp
 
       - name: Assemble .app
         run: |
           mkdir -p HeiliaoClean.app
-          cp HeiliaoClean HeiliaoClean.app/HeiliaoClean
+          cp HeiliaoCleanApp HeiliaoClean.app/HeiliaoClean
           cp HeiliaoClean/Info.plist HeiliaoClean.app/Info.plist
           cp HeiliaoClean/AppIcon.png HeiliaoClean.app/AppIcon.png
 
