@@ -63,15 +63,6 @@ let AD_BLOCK_CSS = """
 """
 
 // ============================================================
-// WKWebView 配置：UA 伪装 + 允许跨源
-// ============================================================
-final class AdWebView: WKWebView {
-    override func load(request: URLRequest) {
-        super.load(request)
-    }
-}
-
-// ============================================================
 // 主控制器
 // ============================================================
 final class WebViewController: UIViewController, WKNavigationDelegate {
@@ -112,21 +103,22 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         webView.evaluateJavaScript(AD_BLOCK_CSS + AD_BLOCK_JS) { _, _ in }
     }
 
-    // 拦截广告图片请求（Surge 之外的第二道防线）
+    // 拦截广告图片 + 外部链接（合并，避免重复声明冲突）
     func webView(_ webView: WKWebView,
                  decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        if let url = navigationAction.request.url, url.absoluteString.contains("pic.vojggi.cn/upload_01/") {
-            decisionHandler(.cancel)   // 广告图直接拦
-            return
+        if let url = navigationAction.request.url {
+            // 广告图直接拦（Surge 之外的第二道防线）
+            if url.absoluteString.contains("pic.vojggi.cn/upload_01/") {
+                decisionHandler(.cancel)
+                return
+            }
+            // 只允许本站域名，外部链接一律拦
+            if let host = url.host, !host.contains("heiliao.com") {
+                decisionHandler(.cancel)
+                return
+            }
         }
-        decisionHandler(.allow)
-    }
-
-    // 外部链接一律在本站内打开
-    func webView(_ webView: WKWebView,
-                 decidePolicyFor navigationAction: WKNavigationAction,
-                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         decisionHandler(.allow)
     }
 }
