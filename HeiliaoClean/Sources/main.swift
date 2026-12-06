@@ -148,11 +148,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         window = win
         return true
     }
-    func application(_ application: UIApplication,
-                     configurationForConnecting connecting: UISceneSession,
-                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
-        UISceneConfiguration(name: "Default", sessionRole: connecting.role)
-    }
 }
 
 UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv,
