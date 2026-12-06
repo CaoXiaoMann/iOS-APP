@@ -1,0 +1,62 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode SDK
+        run: |
+          xcode-select -p
+          echo "SDK: $(xcrun --sdk iphoneos --show-sdk-path)"
+
+      - name: Compile iOS binary (no Xcode project needed)
+        run: |
+          xcrun swiftc \
+            -target arm64-apple-ios15.0 \
+            -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" \
+            -O \
+            -framework UIKit -framework WebKit \
+            HeiliaoClean/Sources/main.swift \
+            -o HeiliaoClean
+
+      - name: Assemble .app bundle
+        run: |
+          mkdir -p HeiliaoClean.app
+          cp HeiliaoClean HeiliaoClean.app/HeiliaoClean
+          cp HeiliaoClean/Info.plist HeiliaoClean.app/Info.plist
+          cp HeiliaoClean/AppIcon.png HeiliaoClean.app/AppIcon.png
+          ls -la HeiliaoClean.app/
+
+      - name: Package IPA (unsigned, for Sideloadly)
+        run: |
+          mkdir -p Payload
+          mv HeiliaoClean.app Payload/
+          cd Payload
+          zip -q -r -X ../HeiliaoClean.ipa HeiliaoClean.app
+          cd ..
+          zip -q -r -X HeiliaoClean.app.zip HeiliaoClean.app
+          ls -la *.ipa *.zip
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HeiliaoClean-IPA
+          path: |
+            HeiliaoClean.ipa
+            HeiliaoClean.app.zip
+          if-no-files-found: error
+
+      - name: Sanity check
+        run: |
+          echo "=== IPA 内容 ==="
+          unzip -l HeiliaoClean.ipa
+          echo "=== 二进制文件类型 ==="
+          file Payload/HeiliaoClean.app/HeiliaoClean
