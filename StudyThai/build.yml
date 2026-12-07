@@ -1,0 +1,57 @@
+name: Build StudyThai IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile iOS binary (WebView shell, no Xcode project)
+        run: |
+          xcrun --sdk iphoneos swiftc \
+            -target arm64-apple-ios16.0 \
+            -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" \
+            -O \
+            -swift-version 5 \
+            -framework UIKit -framework WebKit \
+            StudyThai/Sources/main.swift \
+            -o StudyThaiBinary
+
+      - name: Assemble .app bundle
+        run: |
+          mkdir -p StudyThai.app
+          cp StudyThaiBinary StudyThai.app/StudyThai
+          cp StudyThai/Info.plist StudyThai.app/Info.plist
+          cp StudyThai/AppIcon.png StudyThai.app/AppIcon.png
+          cp StudyThai/Resources/index.html StudyThai.app/index.html
+          ls -la StudyThai.app/
+
+      - name: Package IPA (unsigned, for self-signing)
+        run: |
+          mkdir -p Payload
+          cp -r StudyThai.app Payload/
+          zip -q -r -X StudyThai.ipa Payload
+          (cd Payload && zip -q -r -X ../StudyThai.app.zip StudyThai.app)
+          ls -la *.ipa *.zip
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudyThai-IPA
+          path: |
+            StudyThai.ipa
+            StudyThai.app.zip
+          if-no-files-found: error
+
+      - name: Sanity check
+        run: |
+          echo "=== IPA 内容 ==="
+          unzip -l StudyThai.ipa
+          echo "=== 二进制文件类型 ==="
+          file Payload/StudyThai.app/StudyThai
