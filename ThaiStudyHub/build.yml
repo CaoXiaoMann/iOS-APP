@@ -19,7 +19,7 @@ jobs:
 
       - name: Compile iOS binary (SwiftUI multi-file, no Xcode project)
         run: |
-          xcrun swiftc \
+          xcrun --sdk iphoneos swiftc \
             -target arm64-apple-ios16.0 \
             -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" \
             -O \
@@ -31,12 +31,12 @@ jobs:
             -framework AudioToolbox \
             -framework Combine \
             ThaiStudyHub/Sources/*.swift \
-            -o ThaiStudyHub
+            -o ThaiStudyHubBinary
 
       - name: Assemble .app bundle
         run: |
           mkdir -p ThaiStudyHub.app
-          cp ThaiStudyHub ThaiStudyHub.app/ThaiStudyHub
+          cp ThaiStudyHubBinary ThaiStudyHub.app/ThaiStudyHub
           cp ThaiStudyHub/Info.plist ThaiStudyHub.app/Info.plist
           cp ThaiStudyHub/AppIcon.png ThaiStudyHub.app/AppIcon.png
           cp ThaiStudyHub/Resources/* ThaiStudyHub.app/
@@ -49,7 +49,7 @@ jobs:
           cd Payload
           zip -q -r -X ../ThaiStudyHub.ipa ThaiStudyHub.app
           cd ..
-          zip -q -r -X ThaiStudyHub.app.zip ThaiStudyHub.app
+          (cd Payload && zip -q -r -X ../ThaiStudyHub.app.zip ThaiStudyHub.app)
           ls -la *.ipa *.zip
 
       - name: Upload IPA
