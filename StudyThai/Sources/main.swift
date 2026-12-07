@@ -14,9 +14,6 @@ final class StudyViewController: UIViewController, WKNavigationDelegate {
 
         let cfg = WKWebViewConfiguration()
         cfg.defaultWebpagePreferences.allowsContentJavaScript = true
-        if #available(iOS 13.0, *) {
-            cfg.defaultWebpagePreferences.allowsInlineMediaPlayback = true
-        }
 
         webView = WKWebView(frame: view.bounds, configuration: cfg)
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -32,7 +29,7 @@ final class StudyViewController: UIViewController, WKNavigationDelegate {
         if let url = Bundle.main.url(forResource: "index", withExtension: "html") {
             // 允许读取包目录（自包含页面，无外部子资源）
             webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
-        } else if let path = Bundle.main.path(forResource: "index", withExtension: "html"),
+        } else if let path = Bundle.main.path(forResource: "index", ofType: "html"),
                   let html = try? String(contentsOfFile: path, encoding: .utf8) {
             webView.loadHTMLString(html, baseURL: nil)
         }
