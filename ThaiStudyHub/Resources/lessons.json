@@ -1,0 +1,858 @@
+{
+  "dayTitle": "第 1 天 · 吃与喝 (กิน)",
+  "words": [
+    {
+      "id": "w1",
+      "thai": "กิน",
+      "phonetic": "kin",
+      "phonicsTag": "核心动词",
+      "feynmanTip": "中辅音 ก + 短元音。口语里“喝水、喝咖啡”也直接用 กิน，比书面语 ดื่ม 更像泰国人。",
+      "audioFile": "word_01",
+      "senses": [
+        {
+          "id": "w1_s1",
+          "meaning": "吃；喝（日常口语高频）",
+          "examples": [
+            {
+              "id": "ex_1",
+              "chinese": "吃什么呀？",
+              "audioFile": "day1_f01",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "吃",
+                  "isTarget": true,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t2",
+                  "thai": "อะไร",
+                  "phonetic": "à-rai",
+                  "meaning": "什么",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t3",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            },
+            {
+              "id": "ex_6",
+              "chinese": "喝水。",
+              "audioFile": "day1_f06",
+              "tokens": [
+                {
+                  "id": "t4",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "喝（口语）",
+                  "isTarget": true,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t5",
+                  "thai": "น้ำ",
+                  "phonetic": "nám",
+                  "meaning": "水",
+                  "isTarget": false,
+                  "audioFile": "word_06"
+                },
+                {
+                  "id": "t6",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "thai": "ข้าว",
+      "phonetic": "khâao",
+      "phonicsTag": "清尾音 -ว",
+      "feynmanTip": "结尾 ว 发 -o/-w 滑音，配降调。泰国人见面问“กินข้าวหรือยัง”就是打招呼“吃了吗”。",
+      "audioFile": "word_02",
+      "senses": [
+        {
+          "id": "w2_s1",
+          "meaning": "饭；米饭",
+          "examples": [
+            {
+              "id": "ex_2",
+              "chinese": "吃饭了吗？",
+              "audioFile": "day1_f02",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "吃",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t2",
+                  "thai": "ข้าว",
+                  "phonetic": "khâao",
+                  "meaning": "饭",
+                  "isTarget": true,
+                  "audioFile": "word_02"
+                },
+                {
+                  "id": "t3",
+                  "thai": "หรือยัง",
+                  "phonetic": "rǔe yang",
+                  "meaning": "了吗（口语常缩成 รึยัง）",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t4",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "thai": "หมูกระทะ",
+      "phonetic": "mǔu-krà-thá",
+      "phonicsTag": "前引字 ห นำ",
+      "feynmanTip": "หมู 里的 ห 像隐形声调遥控器，自己不发音，把 ม 拉成高辅音规则读升调 mǔu。",
+      "audioFile": "word_03",
+      "senses": [
+        {
+          "id": "w3_s1",
+          "meaning": "泰式铜盘烤肉",
+          "examples": [
+            {
+              "id": "ex_3",
+              "chinese": "去吃泰式烤肉吧！",
+              "audioFile": "day1_f03",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "ไป",
+                  "phonetic": "pai",
+                  "meaning": "去",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t2",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "吃",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t3",
+                  "thai": "หมูกระทะ",
+                  "phonetic": "mǔu-krà-thá",
+                  "meaning": "泰式烤肉",
+                  "isTarget": true,
+                  "audioFile": "word_03"
+                },
+                {
+                  "id": "t4",
+                  "thai": "กัน",
+                  "phonetic": "kan",
+                  "meaning": "一起 / ……吧",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "thai": "หม้อไฟ",
+      "phonetic": "môr-fai",
+      "phonicsTag": "前引字 ห นำ",
+      "feynmanTip": "หม้อ 同样是 ห นำ 前引字；如果去吃日式涮锅，泰国人常直接说 กินชาบู。",
+      "audioFile": "word_04",
+      "senses": [
+        {
+          "id": "w4_s1",
+          "meaning": "火锅",
+          "examples": [
+            {
+              "id": "ex_4",
+              "chinese": "吃火锅。",
+              "audioFile": "day1_f04",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "吃",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t2",
+                  "thai": "หม้อไฟ",
+                  "phonetic": "môr-fai",
+                  "meaning": "火锅",
+                  "isTarget": true,
+                  "audioFile": "word_04"
+                },
+                {
+                  "id": "t3",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "thai": "กาแฟเย็น",
+      "phonetic": "kaa-fae yen",
+      "phonicsTag": "清尾音 -น",
+      "feynmanTip": "เย็น 结尾 น 发清晰的前鼻音 -n，单独用时表示“凉的/冷的”或“傍晚”。",
+      "audioFile": "word_05",
+      "senses": [
+        {
+          "id": "w5_s1",
+          "meaning": "冰咖啡",
+          "examples": [
+            {
+              "id": "ex_5",
+              "chinese": "我喝冰咖啡。",
+              "audioFile": "day1_f05",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "ผม",
+                  "phonetic": "phǒm",
+                  "meaning": "我（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t2",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "喝（口语）",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t3",
+                  "thai": "กาแฟเย็น",
+                  "phonetic": "kaa-fae yen",
+                  "meaning": "冰咖啡",
+                  "isTarget": true,
+                  "audioFile": "word_05"
+                },
+                {
+                  "id": "t4",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "thai": "น้ำ",
+      "phonetic": "nám",
+      "phonicsTag": "高频名词",
+      "feynmanTip": "短元音配高调 nám，口语点水直接说 ขอ น้ำ หน่อย ครับ 或 กินน้ำ。",
+      "audioFile": "word_06",
+      "senses": [
+        {
+          "id": "w6_s1",
+          "meaning": "水；液体",
+          "examples": [
+            {
+              "id": "ex_6b",
+              "chinese": "喝水。",
+              "audioFile": "day1_f06",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "喝（口语）",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t2",
+                  "thai": "น้ำ",
+                  "phonetic": "nám",
+                  "meaning": "水",
+                  "isTarget": true,
+                  "audioFile": "word_06"
+                },
+                {
+                  "id": "t3",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "thai": "ปลา",
+      "phonetic": "plaa",
+      "phonicsTag": "复合辅音 ปล-",
+      "feynmanTip": "ป 和 ล 是真复合辅音，一口气滑过去连读成 pl-，中间不能夹带元音。",
+      "audioFile": "word_07",
+      "senses": [
+        {
+          "id": "w7_s1",
+          "meaning": "鱼",
+          "examples": [
+            {
+              "id": "ex_7",
+              "chinese": "吃鱼。",
+              "audioFile": "day1_f07",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "吃",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t2",
+                  "thai": "ปลา",
+                  "phonetic": "plaa",
+                  "meaning": "鱼",
+                  "isTarget": true,
+                  "audioFile": "word_07"
+                },
+                {
+                  "id": "t3",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "thai": "ผลไม้",
+      "phonetic": "phǒn-lá-mái",
+      "phonicsTag": "清尾音 ล→น",
+      "feynmanTip": "ผล 里的 ล 在词尾充当 -n 清尾音，所以读 phǒn 而不是 phǒl。",
+      "audioFile": "word_08",
+      "senses": [
+        {
+          "id": "w8_s1",
+          "meaning": "水果",
+          "examples": [
+            {
+              "id": "ex_8",
+              "chinese": "吃水果。",
+              "audioFile": "day1_f08",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "吃",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t2",
+                  "thai": "ผลไม้",
+                  "phonetic": "phǒn-lá-mái",
+                  "meaning": "水果",
+                  "isTarget": true,
+                  "audioFile": "word_08"
+                },
+                {
+                  "id": "t3",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "thai": "ขนม",
+      "phonetic": "khà-nǒm",
+      "phonicsTag": "双音节前引字",
+      "feynmanTip": "前半 ข 轻带短 à，后半 นม 受高辅音 ข 影响按高辅音规则读升调 nǒm + 闭口 -m。",
+      "audioFile": "word_09",
+      "senses": [
+        {
+          "id": "w9_s1",
+          "meaning": "甜点；零食；小吃",
+          "examples": [
+            {
+              "id": "ex_10",
+              "chinese": "吃甜点吗？— 要，很喜欢。",
+              "audioFile": "day1_f10",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "吃",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t2",
+                  "thai": "ขนม",
+                  "phonetic": "khà-nǒm",
+                  "meaning": "甜点",
+                  "isTarget": true,
+                  "audioFile": "word_09"
+                },
+                {
+                  "id": "t3",
+                  "thai": "ไหม",
+                  "phonetic": "mǎi",
+                  "meaning": "吗",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t4",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t5",
+                  "thai": "เอา",
+                  "phonetic": "ao",
+                  "meaning": "要",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t6",
+                  "thai": "ชอบ",
+                  "phonetic": "chôrp",
+                  "meaning": "喜欢",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t7",
+                  "thai": "มาก",
+                  "phonetic": "mâak",
+                  "meaning": "非常",
+                  "isTarget": false,
+                  "audioFile": "word_12"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "thai": "เผ็ด",
+      "phonetic": "phèt",
+      "phonicsTag": "浊尾音 -ด",
+      "feynmanTip": "结尾 ด 不是发“得”，而是舌尖顶住上颚把气流瞬间刹停，短促不吐气。",
+      "audioFile": "word_10",
+      "senses": [
+        {
+          "id": "w10_s1",
+          "meaning": "辣",
+          "examples": [
+            {
+              "id": "ex_9",
+              "chinese": "能吃辣吗？— 我不太吃辣。",
+              "audioFile": "day1_f09",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "กิน",
+                  "phonetic": "kin",
+                  "meaning": "吃",
+                  "isTarget": false,
+                  "audioFile": "word_01"
+                },
+                {
+                  "id": "t2",
+                  "thai": "เผ็ด",
+                  "phonetic": "phèt",
+                  "meaning": "辣",
+                  "isTarget": true,
+                  "audioFile": "word_10"
+                },
+                {
+                  "id": "t3",
+                  "thai": "ได้ไหม",
+                  "phonetic": "dâi-mǎi",
+                  "meaning": "可以吗",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t4",
+                  "thai": "ผม",
+                  "phonetic": "phǒm",
+                  "meaning": "我（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t5",
+                  "thai": "ไม่ค่อย",
+                  "phonetic": "mâi-khôi",
+                  "meaning": "不太",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t6",
+                  "thai": "เผ็ด",
+                  "phonetic": "phèt",
+                  "meaning": "辣",
+                  "isTarget": true,
+                  "audioFile": "word_10"
+                },
+                {
+                  "id": "t7",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "thai": "อร่อย",
+      "phonetic": "à-ròi",
+      "phonicsTag": "前引字 อ นำ",
+      "feynmanTip": "前半 อ 轻读 à，后半 ร่อย 按中辅音 อ 规则读低降调 ròi，结尾 ย 发 -i 滑音。",
+      "audioFile": "word_11",
+      "senses": [
+        {
+          "id": "w11_s1",
+          "meaning": "好吃；美味",
+          "examples": [
+            {
+              "id": "ex_11",
+              "chinese": "很好吃！",
+              "audioFile": "word_11",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "อร่อย",
+                  "phonetic": "à-ròi",
+                  "meaning": "好吃",
+                  "isTarget": true,
+                  "audioFile": "word_11"
+                },
+                {
+                  "id": "t2",
+                  "thai": "มาก",
+                  "phonetic": "mâak",
+                  "meaning": "非常",
+                  "isTarget": false,
+                  "audioFile": "word_12"
+                },
+                {
+                  "id": "t3",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "thai": "มาก",
+      "phonetic": "mâak",
+      "phonicsTag": "浊尾音 -ก",
+      "feynmanTip": "结尾 ก 舌根抬起闭口刹停（不发“克”），长元音配降调 mâak。",
+      "audioFile": "word_12",
+      "senses": [
+        {
+          "id": "w12_s1",
+          "meaning": "很；非常；多",
+          "examples": [
+            {
+              "id": "ex_12",
+              "chinese": "非常喜欢。",
+              "audioFile": "word_12",
+              "tokens": [
+                {
+                  "id": "t1",
+                  "thai": "ชอบ",
+                  "phonetic": "chôrp",
+                  "meaning": "喜欢",
+                  "isTarget": false,
+                  "audioFile": ""
+                },
+                {
+                  "id": "t2",
+                  "thai": "มาก",
+                  "phonetic": "mâak",
+                  "meaning": "非常",
+                  "isTarget": true,
+                  "audioFile": "word_12"
+                },
+                {
+                  "id": "t3",
+                  "thai": "ครับ",
+                  "phonetic": "khráp",
+                  "meaning": "礼貌尾词（男）",
+                  "isTarget": false,
+                  "audioFile": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "planDays": [
+    {
+      "day": 1,
+      "week": 1,
+      "title": "吃与喝（กิน）",
+      "focus": "清/浊尾音初刷 + 男生 ผม/ครับ"
+    },
+    {
+      "day": 2,
+      "week": 1,
+      "title": "去（ไป）",
+      "focus": "ไปทำงาน / ไปสวน 等地道地点"
+    },
+    {
+      "day": 3,
+      "week": 1,
+      "title": "看与读（ดู / อ่าน）",
+      "focus": "区分画面 ดู 与文字 อ่าน"
+    },
+    {
+      "day": 4,
+      "week": 1,
+      "title": "买与拿要（ซื้อ / เอา）",
+      "focus": "点餐购物高频 เอา/ไม่เอา"
+    },
+    {
+      "day": 5,
+      "week": 1,
+      "title": "做与用（ทำ / ใช้）",
+      "focus": "ทำงาน / ทำอาหาร / ใช้ยังไง"
+    },
+    {
+      "day": 6,
+      "week": 1,
+      "title": "等与找（รอ / หา）",
+      "focus": "รอแป๊บนึง 等口语常用句"
+    },
+    {
+      "day": 7,
+      "week": 1,
+      "title": "第 1 周混合总复测",
+      "focus": "尾音 -ง/-น/-ม/-ย/-ว 与 -ก/-ด/-บ 费曼复盘"
+    },
+    {
+      "day": 8,
+      "week": 2,
+      "title": "想（อยาก + 动词）",
+      "focus": "อยากกิน / อยากไป + 复合辅音词"
+    },
+    {
+      "day": 9,
+      "week": 2,
+      "title": "喜欢与不太喜欢（ชอบ / ไม่ค่อยชอบ）",
+      "focus": "带入真实语气词 นะ/มาก"
+    },
+    {
+      "day": 10,
+      "week": 2,
+      "title": "有与没有（มี / ไม่มี）",
+      "focus": "มีไหม / ไม่มีครับ 高频问答"
+    },
+    {
+      "day": 11,
+      "week": 2,
+      "title": "在……（อยู่ที่）",
+      "focus": "位置表达 + 近音词 ใกล้/ไกล 对比"
+    },
+    {
+      "day": 12,
+      "week": 2,
+      "title": "会与可以（เป็น / ได้）",
+      "focus": "区分能力 เป็น 与许可/结果 ได้"
+    },
+    {
+      "day": 13,
+      "week": 2,
+      "title": "礼貌请求（ขอ……หน่อย）",
+      "focus": "ขอ……หน่อยครับ 万能请求句"
+    },
+    {
+      "day": 14,
+      "week": 2,
+      "title": "第 2 周混合总复测",
+      "focus": "ร/ล/ว 真复合与 ทร 假复合费曼复盘"
+    },
+    {
+      "day": 15,
+      "week": 3,
+      "title": "点餐微调",
+      "focus": "ไม่ใส่…… / เผ็ดน้อย / หวานน้อย + 前引字"
+    },
+    {
+      "day": 16,
+      "week": 3,
+      "title": "问价与砍价",
+      "focus": "เท่าไหร่ / ลดได้ไหม / แพงไป"
+    },
+    {
+      "day": 17,
+      "week": 3,
+      "title": "打车与指路",
+      "focus": "เลี้ยวซ้าย-ขวา / จอดตรงนี้ครับ"
+    },
+    {
+      "day": 18,
+      "week": 3,
+      "title": "提问与确认",
+      "focus": "……ไหม / ……หรือยัง（口语缩略 รึยัง）"
+    },
+    {
+      "day": 19,
+      "week": 3,
+      "title": "地道评价与感受",
+      "focus": "อร่อย / สนุก / เหนื่อย / ร้อนมาก"
+    },
+    {
+      "day": 20,
+      "week": 3,
+      "title": "真实口语词与语气词",
+      "focus": "เดี๋ยว / ไว้ / นะ / เลย 像母语者一样接话"
+    },
+    {
+      "day": 21,
+      "week": 3,
+      "title": "第 3 周混合总复测",
+      "focus": "ห นำ / อ นำ / 双音节前引字费曼复盘"
+    },
+    {
+      "day": 22,
+      "week": 4,
+      "title": "时间词搭配",
+      "focus": "วันนี้ / พรุ่งนี้ / เมื่อวาน 放句首或句尾"
+    },
+    {
+      "day": 23,
+      "week": 4,
+      "title": "正在与已经",
+      "focus": "กำลัง……อยู่ 与 ……แล้ว"
+    },
+    {
+      "day": 24,
+      "week": 4,
+      "title": "否定升级",
+      "focus": "ไม่……เลย（一点也不）/ ไม่ได้……（没做）"
+    },
+    {
+      "day": 25,
+      "week": 4,
+      "title": "和与给（กับ / ให้）",
+      "focus": "กับเพื่อน / ให้ผม + 语序纠偏"
+    },
+    {
+      "day": 26,
+      "week": 4,
+      "title": "因果与转折",
+      "focus": "เพราะ…… / ก็เลย…… / แต่…… 连句"
+    },
+    {
+      "day": 27,
+      "week": 4,
+      "title": "无空格纯泰文盲读挑战",
+      "focus": "去掉全部注音，断句读出四大难点词"
+    },
+    {
+      "day": 28,
+      "week": 4,
+      "title": "全月高频口语实战总检阅",
+      "focus": "综合微对话 + 费曼总结"
+    }
+  ]
+}
