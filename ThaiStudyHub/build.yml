@@ -46,9 +46,7 @@ jobs:
         run: |
           mkdir -p Payload
           mv ThaiStudyHub.app Payload/
-          cd Payload
-          zip -q -r -X ../ThaiStudyHub.ipa ThaiStudyHub.app
-          cd ..
+          zip -q -r -X ThaiStudyHub.ipa Payload
           (cd Payload && zip -q -r -X ../ThaiStudyHub.app.zip ThaiStudyHub.app)
           ls -la *.ipa *.zip
 
