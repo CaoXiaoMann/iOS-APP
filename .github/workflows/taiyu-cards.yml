@@ -13,6 +13,10 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Toolchain versions (Liquid Glass needs iOS 26 SDK)
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
       - name: Compile iOS binary (WebView shell, no Xcode project)
         run: |
           xcrun --sdk iphoneos swiftc \
