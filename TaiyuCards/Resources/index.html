@@ -9620,7 +9620,41 @@
            不动页面（进新题/展开不无故跳版）。下滚上限为卡顶贴吸顶页头下
            8px（§169 页头含唯一键盘切换钮常驻），卡+键盘实在超一屏时
            保词面与键盘主体，用户可继续手动滚。高度全实测不写死。 */
+        /* §179 展开态设置优先（用户真机：点了虚拟键盘，展开会被遮挡）：
+           展开+键盘总高超一屏时二者只能保一头——展开是用户明确要看/选
+           设置，任何自动滚动（切虚拟/系统键盘、进新题、选词源模式、
+           规则收起）都不许把折叠条+三行设置滚到吸顶页头下；对齐折叠条
+           到页头下 8px，设置三行完整露出，键盘在卡下可继续手动滚。
+           收起（手动折叠条/§177 点词面）后才恢复键盘优先滚卡+键盘同屏。
+           系统键盘在场时可见底按 visualViewport 算，设置不躲键盘后。 */
+        function scrollTopControlsIntoView() {
+          requestAnimationFrame(function () {
+            var bar = $("tpCompactBar"), controls = $("tpTopControls");
+            if (!bar || !controls || topCollapsedManual) return;
+            var head = document.querySelector("#typingScreen .tp-head");
+            var headBottom = head ? head.getBoundingClientRect().bottom : 0;
+            var target = headBottom + 8;
+            var barRect = bar.getBoundingClientRect();
+            var ctrlRect = controls.getBoundingClientRect();
+            var vv = window.visualViewport;
+            var visBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+            var tab = $("tabbar");
+            if (tab && getComputedStyle(tab).display !== "none") {
+              visBottom = Math.min(visBottom, tab.getBoundingClientRect().top);
+            }
+            /* 折叠条被页头盖住，或设置底超出可见区且还能上滚对齐时才滚；
+               已完整露出不动页面（展开不无故跳版） */
+            var dy = 0;
+            if (barRect.top < target - 1) dy = barRect.top - target;
+            else if (ctrlRect.bottom > visBottom && barRect.top > target + 1) {
+              dy = Math.min(ctrlRect.bottom - visBottom, barRect.top - target);
+            }
+            var scroller = bar.closest(".page-inner");
+            if (Math.abs(dy) > 1 && scroller) scroller.scrollBy(0, dy);
+          });
+        }
         function scrollCardIntoView() {
+          if (!topCollapsedManual) { scrollTopControlsIntoView(); return; } /* §179 展开态不滚键盘遮设置 */
           requestAnimationFrame(function () {
             var card = document.querySelector("#typingScreen .tp-card");
             if (!card) return;
@@ -9731,7 +9765,7 @@
               startRound(true); /* 用户主动开轮，播首题；折叠状态手动不变 */
             });
           });
-          $("tpStatsStrip").addEventListener("click", function () { chartExpanded = !chartExpanded; renderStatsStrip(); }); /* §178 展开看统计不自动滚，同手动展开口径 */
+          $("tpStatsStrip").addEventListener("click", function () { chartExpanded = !chartExpanded; renderStatsStrip(); if (chartExpanded) scrollTopControlsIntoView(); }); /* §179 统计展开后设置区变高，对齐保不被键盘/tab 遮 */
           function toggleKb() {
             /* v8 #5：切换锁 + dock 位置固定。切站内先 blur 并清掉旧的
                visualViewport 内联 bottom，面板一次到位贴底，不先出现在
@@ -9753,6 +9787,8 @@
               switchingKb = false; kbSwitchTimer = null;
               $("tpInputDock").style.bottom = "";
               renderTypingTopToggle();
+              /* §179 系统键盘动画结束后再校准：展开态设置不躲键盘后/页头下 */
+              if (!topCollapsedManual) scrollTopControlsIntoView();
             }, 350);
           }
           $("tpKbSwitchBtn").addEventListener("click", toggleKb);
@@ -9776,10 +9812,12 @@
           $("tpCompactExpand").addEventListener("click", function () {
             topCollapsedManual = !topCollapsedManual;
             renderTypingTopToggle();
-            /* §178 手动展开不自动滚（展开是为看/选设置，滚走设置反而不便；
-               键盘流式在卡下不遮卡，选完进新题/点词收起时再自适应滚回同屏）。
-               手动收起回打字态则滚保键盘不被 tab 遮。 */
-            if (topCollapsedManual && useBuiltinKb) scrollCardIntoView();
+            /* §179 手动展开对齐设置（取代 §178 不自动滚：虚拟键盘在场且
+               页面已滚到键盘时，展开三行会被吸顶页头盖住/躲系统键盘后；
+               对齐折叠条到页头下，设置完整露出，键盘不抢）。手动收起回
+               打字态则滚保卡+虚拟键盘不被 tab 遮。 */
+            if (!topCollapsedManual) scrollTopControlsIntoView();
+            else if (useBuiltinKb) scrollCardIntoView();
           });
           /* IME 组合输入（v6）：组合中 input 跳过防双重判错；结束时非泰语判错一次+提示，泰语逐字喂入 */
           $("tpSysInput").addEventListener("compositionstart", function () { isComposing = true; });
