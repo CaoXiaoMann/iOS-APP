@@ -1,0 +1,51 @@
+name: Build TaiyuCards IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'TaiyuCards/**'
+      - '.github/workflows/taiyu-cards.yml'
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile iOS binary (WebView shell, no Xcode project)
+        run: |
+          xcrun --sdk iphoneos swiftc \
+            -target arm64-apple-ios16.0 \
+            -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" \
+            -O -swift-version 5 \
+            -framework UIKit -framework WebKit \
+            TaiyuCards/Sources/main.swift \
+            -o TaiyuCardsBinary
+      - name: Assemble .app bundle
+        run: |
+          mkdir -p TaiyuCards.app
+          cp TaiyuCardsBinary TaiyuCards.app/TaiyuCards
+          cp TaiyuCards/Info.plist TaiyuCards.app/Info.plist
+          cp TaiyuCards/AppIcon.png TaiyuCards.app/AppIcon.png
+          cp -R TaiyuCards/Resources/* TaiyuCards.app/
+          ls -la TaiyuCards.app/
+      - name: Package IPA (unsigned, for self-signing)
+        run: |
+          mkdir -p Payload
+          cp -r TaiyuCards.app Payload/
+          zip -q -r -X TaiyuCards.ipa Payload
+          (cd Payload && zip -q -r -X ../TaiyuCards.app.zip TaiyuCards.app)
+          ls -la *.ipa *.zip
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: TaiyuCards-IPA
+          path: |
+            TaiyuCards.ipa
+            TaiyuCards.app.zip
+          if-no-files-found: error
+      - name: Sanity check
+        run: |
+          unzip -l TaiyuCards.ipa | head -40
+          file Payload/TaiyuCards.app/TaiyuCards
