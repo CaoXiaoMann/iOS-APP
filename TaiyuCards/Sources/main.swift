@@ -73,60 +73,72 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
       if (window.__taiyuAppTabGlass) return;
       window.__taiyuAppTabGlass = true;
       const style = document.createElement('style');
+      // 玻璃 v2（丝滑+配色）：只保留 Tab 栏一层 backdrop-filter，选中胶囊不再叠加模糊
+      // （双层模糊是 WKWebView 滑动掉帧主因）；胶囊只动 transform，不动 width/height。
+      // 配色改暖杏玻璃 + 深橙字，替代高饱和橙渐变 + 白字。
       style.textContent = `
         .tabbar {
           isolation: isolate;
           touch-action: none;
-          background: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,250,240,.28) 48%, rgba(255,255,255,.42)) !important;
-          -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.06) !important;
-          backdrop-filter: blur(24px) saturate(185%) brightness(1.06) !important;
-          border: 1px solid rgba(255,255,255,.68) !important;
-          box-shadow: 0 14px 36px rgba(73,43,8,.18), 0 2px 10px rgba(73,43,8,.10),
-            inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(255,255,255,.28),
-            inset 1px 0 0 rgba(255,255,255,.42), inset -1px 0 0 rgba(255,255,255,.42) !important;
+          -webkit-tap-highlight-color: transparent;
+          background: linear-gradient(160deg, rgba(255,254,250,.68), rgba(255,248,238,.52) 55%, rgba(255,253,248,.60)) !important;
+          -webkit-backdrop-filter: blur(18px) saturate(150%) brightness(1.03) !important;
+          backdrop-filter: blur(18px) saturate(150%) brightness(1.03) !important;
+          border: 1px solid rgba(255,255,255,.66) !important;
+          box-shadow: 0 10px 30px rgba(92,58,20,.14), 0 2px 8px rgba(92,58,20,.08),
+            inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.22) !important;
         }
         .tabbar::before {
           content: ""; position: absolute; z-index: 0; pointer-events: none;
-          left: 12px; right: 12px; top: 2px; height: 45%; border-radius: 999px;
-          background: linear-gradient(180deg, rgba(255,255,255,.52), rgba(255,255,255,0));
-          filter: blur(.2px);
+          left: 14px; right: 14px; top: 2px; height: 42%; border-radius: 999px;
+          background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0));
         }
         .app-tab-glass-indicator {
           position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none;
-          border-radius: 999px; opacity: 0; will-change: transform, width;
-          background: linear-gradient(145deg, rgba(255,176,102,.92), rgba(249,115,22,.88) 52%, rgba(234,88,12,.92));
-          border: 1px solid rgba(255,255,255,.62);
-          box-shadow: 0 7px 20px rgba(234,88,12,.34), inset 0 1px 0 rgba(255,255,255,.78),
-            inset 0 -8px 16px rgba(154,52,18,.18), inset 1px 0 0 rgba(255,255,255,.36);
-          -webkit-backdrop-filter: blur(10px) saturate(160%);
-          backdrop-filter: blur(10px) saturate(160%);
-          transition: transform .48s cubic-bezier(.22,1.36,.36,1), width .36s cubic-bezier(.22,1,.36,1), opacity .18s ease;
+          border-radius: 999px; opacity: 0;
+          will-change: transform;
+          background: linear-gradient(160deg, rgba(255,243,227,.97), rgba(255,226,199,.95) 55%, rgba(255,213,176,.94));
+          border: 1px solid rgba(255,255,255,.82);
+          box-shadow: 0 6px 18px rgba(194,101,42,.20), 0 1px 4px rgba(194,101,42,.12),
+            inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 12px rgba(232,140,70,.14);
+          transition: transform .45s cubic-bezier(.32,.72,0,1), opacity .15s ease, box-shadow .25s ease;
         }
         .app-tab-glass-indicator::before {
-          content: ""; position: absolute; left: 9px; right: 9px; top: 2px; height: 42%;
-          border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,0));
+          content: ""; position: absolute; left: 10px; right: 10px; top: 2px; height: 40%;
+          border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0));
         }
-        .app-tab-glass-indicator.is-dragging { transition: opacity .12s ease; }
+        .app-tab-glass-indicator.is-dragging {
+          transition: opacity .12s ease, box-shadow .25s ease;
+          box-shadow: 0 10px 26px rgba(194,101,42,.28), 0 2px 6px rgba(194,101,42,.16),
+            inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 12px rgba(232,140,70,.14);
+        }
+        .app-tab-glass-indicator.no-anim { transition: none !important; }
         .tabbar .tab-btn {
           z-index: 1; background: transparent !important;
-          transition: color .24s ease, transform .24s cubic-bezier(.22,1,.36,1), text-shadow .24s ease;
+          transition: color .22s ease;
         }
-        .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview {
-          color: #fff !important; text-shadow: 0 1px 5px rgba(124,45,18,.28);
-        }
-        .tabbar .tab-btn:active { transform: scale(.96); }
+        .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #B45309 !important; }
         .tabbar .tab-btn.on .tab-badge {
-          background: rgba(255,255,255,.94) !important; color: #ea580c !important;
-          border-color: rgba(255,255,255,.72) !important;
+          background: #E8762D !important; color: #fff !important;
+          border-color: rgba(255,255,255,.85) !important;
         }
         @media (prefers-color-scheme: dark) {
           .tabbar {
-            background: linear-gradient(135deg, rgba(74,66,56,.58), rgba(35,32,25,.42) 52%, rgba(86,74,60,.48)) !important;
-            border-color: rgba(255,255,255,.24) !important;
-            box-shadow: 0 14px 36px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.34),
-              inset 0 -1px 0 rgba(255,255,255,.10) !important;
+            background: linear-gradient(160deg, rgba(52,46,38,.62), rgba(32,29,24,.52) 55%, rgba(46,41,33,.58)) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+            backdrop-filter: blur(18px) saturate(140%) !important;
+            border-color: rgba(255,255,255,.18) !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.26),
+              inset 0 -1px 0 rgba(255,255,255,.06) !important;
           }
-          .tabbar::before { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); }
+          .tabbar::before { background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)); }
+          .app-tab-glass-indicator {
+            background: linear-gradient(160deg, rgba(255,205,160,.30), rgba(244,164,110,.24) 55%, rgba(232,140,70,.22));
+            border-color: rgba(255,214,178,.38);
+            box-shadow: 0 6px 18px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.32);
+          }
+          .app-tab-glass-indicator::before { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); }
+          .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #FFC79A !important; }
         }
         @media (prefers-reduced-motion: reduce) {
           .app-tab-glass-indicator, .tabbar .tab-btn { transition: none !important; }
@@ -141,67 +153,110 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         const buttons = Array.from(bar.querySelectorAll('.tab-btn'));
         if (!buttons.length) return false;
         const indicator = document.createElement('div');
-        indicator.className = 'app-tab-glass-indicator';
+        indicator.className = 'app-tab-glass-indicator no-anim';
         indicator.setAttribute('aria-hidden', 'true');
         bar.prepend(indicator);
 
-        let currentX = 0, currentY = 5, dragging = false, moved = false;
-        let startX = 0, startIndicatorX = 0, activePointer = null, suppressClickUntil = 0;
+        // 几何只在布局变化/按下时量一次并缓存，拖动全程只写 transform（零布局读取）
+        let geom = [], barW = 0, curX = 0, curY = 5, lastSel = null, lastPreview = null;
+        let dragging = false, moved = false, activePointer = null, suppressClickUntil = 0;
+        let startX = 0, startIndX = 0, pendingX = null, rafId = 0;
+        let velX = 0, lastMoveX = 0, lastMoveT = 0;
 
-        const render = (x, scale = 1) => {
-          currentX = x;
-          indicator.style.transform = `translate3d(${x}px, ${currentY}px, 0) scale(${scale})`;
+        const render = x => {
+          curX = x;
+          indicator.style.transform = `translate3d(${x}px, ${curY}px, 0)`;
         };
-        const place = (btn, scale = 1) => {
-          if (!btn || !btn.offsetWidth) { indicator.style.opacity = '0'; return; }
-          indicator.style.width = btn.offsetWidth + 'px';
-          indicator.style.height = btn.offsetHeight + 'px';
-          currentY = btn.offsetTop;
+        const measure = () => {
+          geom = buttons.map(b => ({ btn: b, x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight }));
+          barW = bar.offsetWidth;
+          const g = geom[0];
+          if (g && g.w) { indicator.style.width = g.w + 'px'; indicator.style.height = g.h + 'px'; curY = g.y; }
+        };
+        const selectedIdx = () => Math.max(0, buttons.findIndex(b => b.classList.contains('on')));
+        const place = animate => {
+          if (!bar.offsetWidth) { indicator.style.opacity = '0'; return; }
+          if (!geom.length || bar.offsetWidth !== barW) measure();
+          const g = geom[selectedIdx()];
+          if (!g || !g.w) { indicator.style.opacity = '0'; return; }
+          curY = g.y;
           indicator.style.opacity = '1';
-          render(btn.offsetLeft, scale);
+          if (!animate) indicator.classList.add('no-anim');
+          render(g.x);
+          if (!animate) requestAnimationFrame(() => indicator.classList.remove('no-anim'));
+          lastSel = buttons[selectedIdx()];
         };
-        const selected = () => bar.querySelector('.tab-btn.on') || buttons[0];
-        const sync = () => { if (!dragging) requestAnimationFrame(() => place(selected())); };
-        const nearest = centerX => buttons.reduce((best, btn) => {
-          const c = btn.offsetLeft + btn.offsetWidth / 2;
-          return Math.abs(c - centerX) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - centerX) ? btn : best;
-        }, buttons[0]);
-        const preview = btn => buttons.forEach(b => b.classList.toggle('app-tab-preview', b === btn && !b.classList.contains('on')));
+        const sync = () => {
+          if (dragging) return;
+          const sel = buttons[selectedIdx()];
+          if (sel === lastSel && bar.offsetWidth === barW && indicator.style.opacity === '1') return;
+          requestAnimationFrame(() => place(true));
+        };
+        const nearestIdx = centerX => {
+          let best = 0, bestD = Infinity;
+          geom.forEach((g, i) => { const d = Math.abs(g.x + g.w / 2 - centerX); if (d < bestD) { bestD = d; best = i; } });
+          return best;
+        };
+        const preview = idx => {
+          if (idx === lastPreview) return;
+          lastPreview = idx;
+          buttons.forEach((b, i) => b.classList.toggle('app-tab-preview', i === idx && !b.classList.contains('on')));
+        };
+        // 抓住正在滑动的胶囊时，从它当前实际位置接管，不跳回起点
+        const currentTransformX = () => {
+          const m = new DOMMatrixReadOnly(getComputedStyle(indicator).transform);
+          return Number.isFinite(m.e) ? m.e : curX;
+        };
 
         bar.addEventListener('pointerdown', e => {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
+          measure();
           activePointer = e.pointerId; dragging = true; moved = false;
-          startX = e.clientX; startIndicatorX = selected().offsetLeft;
+          startX = e.clientX; lastMoveX = e.clientX; lastMoveT = e.timeStamp; velX = 0;
+          startIndX = currentTransformX();
           indicator.classList.add('is-dragging');
+          render(startIndX);
           try { bar.setPointerCapture(e.pointerId); } catch (_) {}
         });
         bar.addEventListener('pointermove', e => {
           if (!dragging || e.pointerId !== activePointer) return;
           const dx = e.clientX - startX;
-          if (Math.abs(dx) > 7) moved = true;
-          if (!moved) return;
+          if (!moved && Math.abs(dx) <= 6) return;
+          moved = true;
           e.preventDefault();
-          const first = buttons[0], last = buttons[buttons.length - 1];
-          const x = Math.max(first.offsetLeft, Math.min(last.offsetLeft, startIndicatorX + dx));
-          indicator.style.width = selected().offsetWidth + 'px';
-          indicator.style.height = selected().offsetHeight + 'px';
-          currentY = selected().offsetTop;
-          indicator.style.opacity = '1';
-          render(x, 1.055);
-          preview(nearest(x + indicator.offsetWidth / 2));
+          const dt = Math.max(1, e.timeStamp - lastMoveT);
+          velX = velX * 0.7 + ((e.clientX - lastMoveX) / dt) * 0.3;
+          lastMoveX = e.clientX; lastMoveT = e.timeStamp;
+          const min = geom[0].x, max = geom[geom.length - 1].x;
+          let x = startIndX + dx;
+          if (x < min) x = min + (x - min) * 0.35;       // 两端橡皮筋
+          else if (x > max) x = max + (x - max) * 0.35;
+          pendingX = x;
+          if (!rafId) rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            if (pendingX === null) return;
+            render(pendingX);
+            preview(nearestIdx(pendingX + geom[0].w / 2));
+            pendingX = null;
+          });
         });
         const finish = e => {
           if (!dragging || e.pointerId !== activePointer) return;
           dragging = false; activePointer = null;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          if (pendingX !== null) { render(pendingX); pendingX = null; }
           indicator.classList.remove('is-dragging');
           preview(null);
           if (moved) {
             suppressClickUntil = Date.now() + 450;
-            const target = nearest(currentX + indicator.offsetWidth / 2);
-            if (target !== selected()) target.click();
-            requestAnimationFrame(() => place(selected()));
+            let idx = nearestIdx(curX + geom[0].w / 2);
+            if (Math.abs(velX) > 0.45)  // 快速甩动按方向进一格
+              idx = Math.max(0, Math.min(buttons.length - 1, idx + (velX > 0 ? 1 : -1)));
+            void indicator.offsetWidth;  // 让 transition 先恢复，再滑向目标
+            if (buttons[idx] !== buttons[selectedIdx()]) buttons[idx].click();
+            place(true);
           } else {
-            sync();
+            place(true);
           }
           moved = false;
         };
@@ -213,12 +268,13 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           }
         }, true);
 
+        // 只在选中项真的变化时同步（预览 class 变化不触发，避免观察器自激）
         new MutationObserver(sync).observe(bar, { subtree: true, attributes: true, attributeFilter: ['class'] });
         new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
         if (window.ResizeObserver) new ResizeObserver(sync).observe(bar);
-        window.addEventListener('resize', sync, { passive: true });
-        window.addEventListener('orientationchange', () => setTimeout(sync, 80), { passive: true });
-        sync(); setTimeout(sync, 120); setTimeout(sync, 500);
+        window.addEventListener('orientationchange', () => setTimeout(() => { measure(); place(false); }, 80), { passive: true });
+        measure(); place(false);
+        setTimeout(() => { measure(); place(false); }, 150);
         return true;
       };
       if (!setup()) {
