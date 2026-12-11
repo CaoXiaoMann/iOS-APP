@@ -7,6 +7,12 @@ import WebKit
 
 final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
     private let remoteBase = "https://taiyu-cards.pages.dev"
+    // 在途音频转发任务表（2026-12-11 闪退修复）：快速连跳时 WebKit 会 stop
+    // 上一条任务；若网络回来后再回调已停止任务，WebKit 抛
+    // NSInternalInconsistencyException（already been stopped）致闪退。
+    // start 登记、stop 注销并 cancel，异步回来先查表、还在才回调。
+    // start/stop 与 completion（已 dispatch 到 main）都在主线程，表无需加锁。
+    private var pending: [ObjectIdentifier: URLSessionDataTask] = [:]
 
     private func mime(_ path: String) -> String {
         switch (path as NSString).pathExtension.lowercased() {
@@ -34,8 +40,12 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
             guard let remote = URL(string: remoteBase + path) else {
                 task.didFailWithError(URLError(.badURL)); return
             }
-            URLSession.shared.dataTask(with: remote) { data, response, error in
+            let id = ObjectIdentifier(task as AnyObject)
+            let dataTask = URLSession.shared.dataTask(with: remote) { [weak self] data, response, error in
                 DispatchQueue.main.async {
+                    // 已被 stop 注销的任务绝不再回调（否则 WebKit 抛异常闪退）；
+                    // 回调前先注销，防重复 finish。
+                    guard let self, self.pending.removeValue(forKey: id) != nil else { return }
                     if let error = error { task.didFailWithError(error); return }
                     guard let data = data else { task.didFailWithError(URLError(.cannotLoadFromNetwork)); return }
                     let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
@@ -43,7 +53,9 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
                     task.didReceive(resp); task.didReceive(data); task.didFinish()
                     _ = response
                 }
-            }.resume()
+            }
+            pending[id] = dataTask
+            dataTask.resume()
             return
         }
 
@@ -60,7 +72,10 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
         task.didReceive(resp); task.didReceive(data); task.didFinish()
     }
 
-    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {
+        let id = ObjectIdentifier(task as AnyObject)
+        pending.removeValue(forKey: id)?.cancel()
+    }
 }
 
 // 原生系统级玻璃 Tab（2026-12-11 用户定：不要手绘，要苹果商店那种原生的）：
