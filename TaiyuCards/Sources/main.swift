@@ -73,47 +73,39 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
       if (window.__taiyuAppTabGlass) return;
       window.__taiyuAppTabGlass = true;
       const style = document.createElement('style');
-      // 玻璃 v2（丝滑+配色）：只保留 Tab 栏一层 backdrop-filter，选中胶囊不再叠加模糊
-      // （双层模糊是 WKWebView 滑动掉帧主因）；胶囊只动 transform，不动 width/height。
-      // 配色参考 Instagram 玻璃 Tab：透明磨砂白胶囊 + 选中浅灰块 + 黑字，黑白灰单色，不带蓝/橙。
+      // 玻璃 v3（纯透明+120Hz）：Tab 栏无色透明，只剩一层轻 blur(12)，
+      // 去掉 saturate/brightness/渐变高光层（每帧重绘主因）；选中胶囊纯透明，
+      // 只靠描边+内高光区分。拖动同步写 transform 不等 rAF，按下不量布局，
+      // 阈值 2px，动画 .32s。App 侧 Info.plist 开 CADisableMinimumFrameDurationOnPhone 解锁 120。
       style.textContent = `
         .tabbar {
           isolation: isolate;
           touch-action: none;
           -webkit-tap-highlight-color: transparent;
-          background: linear-gradient(160deg, rgba(255,255,255,.58), rgba(245,245,245,.42) 55%, rgba(255,255,255,.52)) !important;
-          -webkit-backdrop-filter: blur(20px) saturate(140%) brightness(1.05) !important;
-          backdrop-filter: blur(20px) saturate(140%) brightness(1.05) !important;
-          border: 1px solid rgba(255,255,255,.55) !important;
-          box-shadow: 0 10px 30px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06),
-            inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.22) !important;
+          background: rgba(255,255,255,.06) !important;
+          -webkit-backdrop-filter: blur(12px) !important;
+          backdrop-filter: blur(12px) !important;
+          border: 1px solid rgba(255,255,255,.45) !important;
+          box-shadow: 0 8px 24px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.7) !important;
+          transform: translateZ(0);
         }
-        .tabbar::before {
-          content: ""; position: absolute; z-index: 0; pointer-events: none;
-          left: 14px; right: 14px; top: 2px; height: 42%; border-radius: 999px;
-          background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0));
-        }
+        .tabbar::before { content: none !important; }
         .app-tab-glass-indicator {
           position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none;
           border-radius: 999px; opacity: 0;
           will-change: transform;
-          background: linear-gradient(160deg, rgba(0,0,0,.08), rgba(0,0,0,.12) 55%, rgba(0,0,0,.10));
-          border: 1px solid rgba(255,255,255,.72);
-          box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(0,0,0,.04);
-          transition: transform .45s cubic-bezier(.32,.72,0,1), opacity .15s ease, box-shadow .25s ease;
+          background: rgba(255,255,255,.14);
+          border: 1px solid rgba(255,255,255,.85);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.08);
+          backface-visibility: hidden;
+          transition: transform .32s cubic-bezier(.32,.72,0,1), opacity .12s ease;
         }
-        .app-tab-glass-indicator::before {
-          content: ""; position: absolute; left: 10px; right: 10px; top: 2px; height: 40%;
-          border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0));
-        }
-        .app-tab-glass-indicator.is-dragging {
-          transition: opacity .12s ease, box-shadow .25s ease;
-          box-shadow: 0 8px 22px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.05);
-        }
+        .app-tab-glass-indicator::before { content: none; }
+        .app-tab-glass-indicator.is-dragging { transition: opacity .12s ease; }
         .app-tab-glass-indicator.no-anim { transition: none !important; }
         .tabbar .tab-btn {
           z-index: 1; background: transparent !important;
-          transition: color .22s ease;
+          transition: color .15s ease;
         }
         .tabbar .tab-btn { color: #262626 !important; }
         .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #000 !important; }
@@ -123,20 +115,17 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         }
         @media (prefers-color-scheme: dark) {
           .tabbar {
-            background: linear-gradient(160deg, rgba(38,38,38,.52), rgba(24,24,24,.44) 55%, rgba(34,34,34,.50)) !important;
-            -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
-            backdrop-filter: blur(20px) saturate(130%) !important;
-            border-color: rgba(255,255,255,.18) !important;
-            box-shadow: 0 10px 30px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.26),
-              inset 0 -1px 0 rgba(255,255,255,.06) !important;
+            background: rgba(0,0,0,.08) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            backdrop-filter: blur(12px) !important;
+            border-color: rgba(255,255,255,.22) !important;
+            box-shadow: 0 8px 24px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.30) !important;
           }
-          .tabbar::before { background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)); }
           .app-tab-glass-indicator {
-            background: linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.15) 55%, rgba(255,255,255,.17));
-            border-color: rgba(255,255,255,.22);
-            box-shadow: 0 6px 18px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.32);
+            background: rgba(255,255,255,.10);
+            border-color: rgba(255,255,255,.35);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 10px rgba(0,0,0,.25);
           }
-          .app-tab-glass-indicator::before { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); }
           .tabbar .tab-btn { color: rgba(255,255,255,.72) !important; }
           .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #fff !important; }
         }
@@ -161,7 +150,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         let geom = [], barW = 0, curX = 0, curY = 5, lastSel = null, lastPreview = null;
         let dragging = false, moved = false, activePointer = null, suppressClickUntil = 0;
         let startX = 0, startIndX = 0, pendingX = null, rafId = 0;
-        let velX = 0, lastMoveX = 0, lastMoveT = 0;
+        let velX = 0, lastMoveX = 0, lastMoveT = 0, animating = false;
 
         const render = x => {
           curX = x;
@@ -182,6 +171,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           curY = g.y;
           indicator.style.opacity = '1';
           if (!animate) indicator.classList.add('no-anim');
+          animating = !!animate && Math.abs(g.x - curX) > 0.5;
           render(g.x);
           if (!animate) requestAnimationFrame(() => indicator.classList.remove('no-anim'));
           lastSel = buttons[selectedIdx()];
@@ -210,10 +200,10 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
 
         bar.addEventListener('pointerdown', e => {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
-          measure();
+          if (!geom.length || bar.offsetWidth !== barW) measure();
           activePointer = e.pointerId; dragging = true; moved = false;
           startX = e.clientX; lastMoveX = e.clientX; lastMoveT = e.timeStamp; velX = 0;
-          startIndX = currentTransformX();
+          startIndX = animating ? currentTransformX() : curX;
           indicator.classList.add('is-dragging');
           render(startIndX);
           try { bar.setPointerCapture(e.pointerId); } catch (_) {}
@@ -221,7 +211,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         bar.addEventListener('pointermove', e => {
           if (!dragging || e.pointerId !== activePointer) return;
           const dx = e.clientX - startX;
-          if (!moved && Math.abs(dx) <= 6) return;
+          if (!moved && Math.abs(dx) <= 2) return;
           moved = true;
           e.preventDefault();
           const dt = Math.max(1, e.timeStamp - lastMoveT);
@@ -231,14 +221,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           let x = startIndX + dx;
           if (x < min) x = min + (x - min) * 0.35;       // 两端橡皮筋
           else if (x > max) x = max + (x - max) * 0.35;
-          pendingX = x;
-          if (!rafId) rafId = requestAnimationFrame(() => {
-            rafId = 0;
-            if (pendingX === null) return;
-            render(pendingX);
-            preview(nearestIdx(pendingX + geom[0].w / 2));
-            pendingX = null;
-          });
+          render(x);  // 同步写 transform，跟手零延迟；120Hz 下 pointermove 本身即高频
+          preview(nearestIdx(x + geom[0].w / 2));
         });
         const finish = e => {
           if (!dragging || e.pointerId !== activePointer) return;
@@ -260,6 +244,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           }
           moved = false;
         };
+        indicator.addEventListener('transitionend', e => { if (e.propertyName === 'transform') animating = false; });
         bar.addEventListener('pointerup', finish);
         bar.addEventListener('pointercancel', finish);
         bar.addEventListener('click', e => {
