@@ -7,3 +7,5 @@
 - 自定义 scheme `taiyu://app/` 伺服包内文件。
 - 构建：`.github/workflows/taiyu-cards.yml`，产物 artifact `TaiyuCards-IPA`（TaiyuCards.ipa + TaiyuCards.app.zip）。
 - 更新：把新版 index.html/assets 覆盖 `Resources/` 后推送即自动打包。
+
+- App 专属效果（1.0.2）：底部 Tab 玻璃胶囊、选中块弹性滑动，支持按住拖动跨 Tab 松手切换；由 iOS 壳注入，不改网站代码。
