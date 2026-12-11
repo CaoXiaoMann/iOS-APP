@@ -83,7 +83,7 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
 // 给 Liquid Glass 悬浮胶囊 Tab（折射/高光/选中滑动全是系统材质与动画，
 // 120Hz 由系统渲染），旧系统则是系统毛玻璃 Tab。网页自带 .tabbar 由注入
 // 脚本隐藏，双向同步：点原生 Tab -> 点网页对应按钮换视图；网页内部换视图
-// -> 回报原生选中项/显隐/单词本角标。单个 WKWebView 在四个宿主间搬家，
+// -> 回报原生选中项/显隐/单词本角标。单个 WKWebView 在五个宿主间搬家，
 // 学习状态不丢。网站源码与正式站零改动。
 final class TabHostViewController: UIViewController {
     override func loadView() {
@@ -97,7 +97,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
                                   WKNavigationDelegate, WKScriptMessageHandler {
     private var webView: WKWebView!
     private var hosts: [TabHostViewController] = []
-    private let tabKeys = ["learn", "search", "typing", "book"]
+    private let tabKeys = ["learn", "search", "typing", "book", "settings"]
 
     // 注入脚本：隐藏网页 Tab 栏，把网页当前 Tab/显隐/角标回报原生。
     // 显隐口径与网站 CSS 一致（这些 view-* 显示 Tab，背词卡/完成/反馈隐藏）。
@@ -110,7 +110,8 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
       document.head.appendChild(style);
       const VISIBLE = ['view-start','view-search','view-book','view-detail',
         'view-reviewlist','view-wordstart','view-sentstart','view-typing',
-        'view-scenes','view-scene','view-dialogue','view-tones'];
+        'view-scenes','view-scene','view-dialogue','view-tones',
+        'view-settings','view-typingsettings'];
       let last = '';
       const report = () => {
         const bar = document.getElementById('tabbar');
@@ -166,6 +167,11 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         webView = WKWebView(frame: .zero, configuration: cfg)
         webView.navigationDelegate = self
         webView.scrollView.contentInsetAdjustmentBehavior = .never
+        // 禁双击/捏合放大（2026-12-11 用户定，App 同网站）：锁缩放比并关捏合手势
+        webView.scrollView.minimumZoomScale = 1
+        webView.scrollView.maximumZoomScale = 1
+        webView.scrollView.bouncesZoom = false
+        webView.scrollView.pinchGestureRecognizer?.isEnabled = false
         webView.allowsBackForwardNavigationGestures = true
         webView.translatesAutoresizingMaskIntoConstraints = false
 
@@ -175,6 +181,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
             ("查词", "magnifyingglass"),
             ("练字", "pencil.line"),
             ("单词本", "bookmark"),
+            ("设置", "gearshape"),
         ]
         hosts = defs.enumerated().map { i, d in
             let host = TabHostViewController()
@@ -222,7 +229,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         if let visible = body["visible"] as? Bool {
             tabBar.isHidden = !visible
         }
-        if let badge = body["badge"] as? Int, hosts.count == 4 {
+        if let badge = body["badge"] as? Int, hosts.count > 3 {
             hosts[3].tabBarItem.badgeValue = badge > 0 ? "\(badge)" : nil
         }
         if let tab = body["tab"] as? String,

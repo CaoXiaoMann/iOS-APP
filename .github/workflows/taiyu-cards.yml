@@ -26,9 +26,18 @@ jobs:
             -framework UIKit -framework WebKit \
             TaiyuCards/Sources/main.swift \
             -o TaiyuCardsBinary
+      - name: Compile asset catalog (App icon light/dark)
+        run: |
+          xcrun actool TaiyuCards/Assets.xcassets \
+            --compile TaiyuCards.app \
+            --platform iphoneos \
+            --minimum-deployment-target 16.0 \
+            --app-icon AppIcon \
+            --output-partial-info-plist /tmp/actool-partial.plist
+          ls -la TaiyuCards.app/
+          cat /tmp/actool-partial.plist || true
       - name: Assemble .app bundle
         run: |
-          mkdir -p TaiyuCards.app
           cp TaiyuCardsBinary TaiyuCards.app/TaiyuCards
           cp TaiyuCards/Info.plist TaiyuCards.app/Info.plist
           cp TaiyuCards/AppIcon.png TaiyuCards.app/AppIcon.png
