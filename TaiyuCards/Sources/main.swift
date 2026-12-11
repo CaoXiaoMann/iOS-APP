@@ -75,16 +75,16 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
       const style = document.createElement('style');
       // 玻璃 v2（丝滑+配色）：只保留 Tab 栏一层 backdrop-filter，选中胶囊不再叠加模糊
       // （双层模糊是 WKWebView 滑动掉帧主因）；胶囊只动 transform，不动 width/height。
-      // 配色参考 Facebook 浅蓝玻璃：浅蓝胶囊 + FB 蓝字，替代高饱和橙渐变 + 白字。
+      // 配色参考 Facebook 透明浅蓝玻璃：半透明浅蓝胶囊 + FB 蓝字，替代高饱和橙渐变 + 白字。
       style.textContent = `
         .tabbar {
           isolation: isolate;
           touch-action: none;
           -webkit-tap-highlight-color: transparent;
-          background: linear-gradient(160deg, rgba(255,255,255,.70), rgba(240,247,255,.54) 55%, rgba(255,255,255,.62)) !important;
-          -webkit-backdrop-filter: blur(18px) saturate(150%) brightness(1.03) !important;
-          backdrop-filter: blur(18px) saturate(150%) brightness(1.03) !important;
-          border: 1px solid rgba(255,255,255,.66) !important;
+          background: linear-gradient(160deg, rgba(255,255,255,.46), rgba(232,243,255,.34) 55%, rgba(255,255,255,.42)) !important;
+          -webkit-backdrop-filter: blur(20px) saturate(165%) brightness(1.04) !important;
+          backdrop-filter: blur(20px) saturate(165%) brightness(1.04) !important;
+          border: 1px solid rgba(255,255,255,.55) !important;
           box-shadow: 0 10px 30px rgba(24,80,160,.14), 0 2px 8px rgba(24,80,160,.08),
             inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.22) !important;
         }
@@ -97,9 +97,9 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none;
           border-radius: 999px; opacity: 0;
           will-change: transform;
-          background: linear-gradient(160deg, rgba(240,248,255,.97), rgba(219,237,255,.95) 55%, rgba(199,227,255,.94));
-          border: 1px solid rgba(255,255,255,.82);
-          box-shadow: 0 6px 18px rgba(24,119,242,.20), 0 1px 4px rgba(24,119,242,.12),
+          background: linear-gradient(160deg, rgba(226,242,255,.62), rgba(199,227,255,.48) 55%, rgba(175,216,255,.44));
+          border: 1px solid rgba(255,255,255,.72);
+          box-shadow: 0 6px 18px rgba(24,119,242,.16), 0 1px 4px rgba(24,119,242,.10),
             inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 12px rgba(90,160,245,.16);
           transition: transform .45s cubic-bezier(.32,.72,0,1), opacity .15s ease, box-shadow .25s ease;
         }
@@ -124,7 +124,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         }
         @media (prefers-color-scheme: dark) {
           .tabbar {
-            background: linear-gradient(160deg, rgba(36,48,66,.62), rgba(24,32,44,.52) 55%, rgba(32,44,62,.58)) !important;
+            background: linear-gradient(160deg, rgba(36,48,66,.44), rgba(24,32,44,.36) 55%, rgba(32,44,62,.42)) !important;
             -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
             backdrop-filter: blur(18px) saturate(140%) !important;
             border-color: rgba(255,255,255,.18) !important;
@@ -133,7 +133,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           }
           .tabbar::before { background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)); }
           .app-tab-glass-indicator {
-            background: linear-gradient(160deg, rgba(140,197,255,.32), rgba(90,160,245,.26) 55%, rgba(45,125,230,.24));
+            background: linear-gradient(160deg, rgba(140,197,255,.26), rgba(90,160,245,.20) 55%, rgba(45,125,230,.18));
             border-color: rgba(160,210,255,.40);
             box-shadow: 0 6px 18px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.32);
           }
