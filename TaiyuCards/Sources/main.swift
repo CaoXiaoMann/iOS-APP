@@ -75,17 +75,17 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
       const style = document.createElement('style');
       // 玻璃 v2（丝滑+配色）：只保留 Tab 栏一层 backdrop-filter，选中胶囊不再叠加模糊
       // （双层模糊是 WKWebView 滑动掉帧主因）；胶囊只动 transform，不动 width/height。
-      // 配色改暖杏玻璃 + 深橙字，替代高饱和橙渐变 + 白字。
+      // 配色参考 Facebook 浅蓝玻璃：浅蓝胶囊 + FB 蓝字，替代高饱和橙渐变 + 白字。
       style.textContent = `
         .tabbar {
           isolation: isolate;
           touch-action: none;
           -webkit-tap-highlight-color: transparent;
-          background: linear-gradient(160deg, rgba(255,254,250,.68), rgba(255,248,238,.52) 55%, rgba(255,253,248,.60)) !important;
+          background: linear-gradient(160deg, rgba(255,255,255,.70), rgba(240,247,255,.54) 55%, rgba(255,255,255,.62)) !important;
           -webkit-backdrop-filter: blur(18px) saturate(150%) brightness(1.03) !important;
           backdrop-filter: blur(18px) saturate(150%) brightness(1.03) !important;
           border: 1px solid rgba(255,255,255,.66) !important;
-          box-shadow: 0 10px 30px rgba(92,58,20,.14), 0 2px 8px rgba(92,58,20,.08),
+          box-shadow: 0 10px 30px rgba(24,80,160,.14), 0 2px 8px rgba(24,80,160,.08),
             inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.22) !important;
         }
         .tabbar::before {
@@ -97,10 +97,10 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none;
           border-radius: 999px; opacity: 0;
           will-change: transform;
-          background: linear-gradient(160deg, rgba(255,243,227,.97), rgba(255,226,199,.95) 55%, rgba(255,213,176,.94));
+          background: linear-gradient(160deg, rgba(240,248,255,.97), rgba(219,237,255,.95) 55%, rgba(199,227,255,.94));
           border: 1px solid rgba(255,255,255,.82);
-          box-shadow: 0 6px 18px rgba(194,101,42,.20), 0 1px 4px rgba(194,101,42,.12),
-            inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 12px rgba(232,140,70,.14);
+          box-shadow: 0 6px 18px rgba(24,119,242,.20), 0 1px 4px rgba(24,119,242,.12),
+            inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 12px rgba(90,160,245,.16);
           transition: transform .45s cubic-bezier(.32,.72,0,1), opacity .15s ease, box-shadow .25s ease;
         }
         .app-tab-glass-indicator::before {
@@ -109,22 +109,22 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         }
         .app-tab-glass-indicator.is-dragging {
           transition: opacity .12s ease, box-shadow .25s ease;
-          box-shadow: 0 10px 26px rgba(194,101,42,.28), 0 2px 6px rgba(194,101,42,.16),
-            inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 12px rgba(232,140,70,.14);
+          box-shadow: 0 10px 26px rgba(24,119,242,.28), 0 2px 6px rgba(24,119,242,.16),
+            inset 0 1px 0 rgba(255,255,255,.95), inset 0 -6px 12px rgba(90,160,245,.16);
         }
         .app-tab-glass-indicator.no-anim { transition: none !important; }
         .tabbar .tab-btn {
           z-index: 1; background: transparent !important;
           transition: color .22s ease;
         }
-        .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #B45309 !important; }
+        .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #0866FF !important; }
         .tabbar .tab-btn.on .tab-badge {
-          background: #E8762D !important; color: #fff !important;
+          background: #1877F2 !important; color: #fff !important;
           border-color: rgba(255,255,255,.85) !important;
         }
         @media (prefers-color-scheme: dark) {
           .tabbar {
-            background: linear-gradient(160deg, rgba(52,46,38,.62), rgba(32,29,24,.52) 55%, rgba(46,41,33,.58)) !important;
+            background: linear-gradient(160deg, rgba(36,48,66,.62), rgba(24,32,44,.52) 55%, rgba(32,44,62,.58)) !important;
             -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
             backdrop-filter: blur(18px) saturate(140%) !important;
             border-color: rgba(255,255,255,.18) !important;
@@ -133,12 +133,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           }
           .tabbar::before { background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)); }
           .app-tab-glass-indicator {
-            background: linear-gradient(160deg, rgba(255,205,160,.30), rgba(244,164,110,.24) 55%, rgba(232,140,70,.22));
-            border-color: rgba(255,214,178,.38);
+            background: linear-gradient(160deg, rgba(140,197,255,.32), rgba(90,160,245,.26) 55%, rgba(45,125,230,.24));
+            border-color: rgba(160,210,255,.40);
             box-shadow: 0 6px 18px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.32);
           }
           .app-tab-glass-indicator::before { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); }
-          .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #FFC79A !important; }
+          .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #8EC5FF !important; }
         }
         @media (prefers-reduced-motion: reduce) {
           .app-tab-glass-indicator, .tabbar .tab-btn { transition: none !important; }
