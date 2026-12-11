@@ -73,7 +73,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
       if (window.__taiyuAppTabGlass) return;
       window.__taiyuAppTabGlass = true;
       const style = document.createElement('style');
-      // 玻璃 v3（纯透明+120Hz）：Tab 栏无色透明，只剩一层轻 blur(12)，
+      // 玻璃 v3.1（纯透明+120Hz，修 translateZ 覆盖居中致 Tab 右偏溢出）：Tab 栏无色透明，只剩一层轻 blur(12)，
       // 去掉 saturate/brightness/渐变高光层（每帧重绘主因）；选中胶囊纯透明，
       // 只靠描边+内高光区分。拖动同步写 transform 不等 rAF，按下不量布局，
       // 阈值 2px，动画 .32s。App 侧 Info.plist 开 CADisableMinimumFrameDurationOnPhone 解锁 120。
@@ -87,7 +87,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
           backdrop-filter: blur(12px) !important;
           border: 1px solid rgba(255,255,255,.45) !important;
           box-shadow: 0 8px 24px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.7) !important;
-          transform: translateZ(0);
+          transform: translateX(-50%) translateZ(0) !important; /* 保留网站 left:50% 居中，勿覆盖 */
         }
         .tabbar::before { content: none !important; }
         .app-tab-glass-indicator {
