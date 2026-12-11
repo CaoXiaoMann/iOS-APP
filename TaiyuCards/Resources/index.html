@@ -1655,7 +1655,7 @@
           <button class="clear-data-link" id="backupBtn" type="button">导入导出</button>
           <button class="clear-data-link" id="clearDataBtn" type="button" aria-label="清除本机学习数据">清除数据</button>
         </div>
-        <div class="copyright-note">个人自用的泰语学习小站，收录生活常用词与情景短句，数据只存本机，不上传、不注册。</div>
+        <div class="copyright-note">个人自用的泰语学习小站，收录生活常用词与情景短句，学习数据只存本机、不注册；查词时会把查询词发送给翻译与发音服务。</div>
         <div class="presence-note" id="presenceNote" hidden>当前在线 <strong id="presenceCount">–</strong> 人</div>
       </div>
     </section>
@@ -3019,7 +3019,7 @@
       updateTotalText();
 
       function esc(s) {
-        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
       function srcTag(w) { var m = wordBookMask(w); if (m & 4) return "生活词卡"; return m === 3 ? "A2·基础" : (m & 1 ? "A2" : "基础"); }
 
@@ -8520,6 +8520,7 @@
         var f = backupFileInput.files && backupFileInput.files[0];
         backupFileInput.value = "";
         if (!f) return;
+        if (f.size > 5 * 1024 * 1024) { showToast("备份文件超过 5MB，未导入"); return; }
         var rd = new FileReader();
         rd.onload = function () {
           var backup = null;
