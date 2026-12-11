@@ -63,220 +63,86 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 }
 
-final class WebViewController: UIViewController, WKNavigationDelegate {
+// 原生系统级玻璃 Tab（2026-12-11 用户定：不要手绘，要苹果商店那种原生的）：
+// 用标准 UITabBarController，不设任何自定义 appearance——iOS 26 上系统自动
+// 给 Liquid Glass 悬浮胶囊 Tab（折射/高光/选中滑动全是系统材质与动画，
+// 120Hz 由系统渲染），旧系统则是系统毛玻璃 Tab。网页自带 .tabbar 由注入
+// 脚本隐藏，双向同步：点原生 Tab -> 点网页对应按钮换视图；网页内部换视图
+// -> 回报原生选中项/显隐/单词本角标。单个 WKWebView 在四个宿主间搬家，
+// 学习状态不丢。网站源码与正式站零改动。
+final class TabHostViewController: UIViewController {
+    override func loadView() {
+        let v = UIView()
+        v.backgroundColor = UIColor(red: 0.984, green: 0.973, blue: 0.945, alpha: 1)
+        view = v
+    }
+}
+
+final class RootTabBarController: UITabBarController, UITabBarControllerDelegate,
+                                  WKNavigationDelegate, WKScriptMessageHandler {
     private var webView: WKWebView!
+    private var hosts: [TabHostViewController] = []
+    private let tabKeys = ["learn", "search", "typing", "book"]
 
-    // App 专属底部 Tab 玻璃滑动效果：只由 iOS 壳注入，不改网站 index.html。
-    // 选中胶囊弹性滑动；手指按住可拖过各 Tab，松手切换到最近一项。
-    private static let tabGlassScript = #"""
+    // 注入脚本：隐藏网页 Tab 栏，把网页当前 Tab/显隐/角标回报原生。
+    // 显隐口径与网站 CSS 一致（这些 view-* 显示 Tab，背词卡/完成/反馈隐藏）。
+    private static let bridgeScript = #"""
     (() => {
-      if (window.__taiyuAppTabGlass) return;
-      window.__taiyuAppTabGlass = true;
+      if (window.__taiyuNativeTab) return;
+      window.__taiyuNativeTab = true;
       const style = document.createElement('style');
-      // 玻璃 v3.1（纯透明+120Hz，修 translateZ 覆盖居中致 Tab 右偏溢出）：Tab 栏无色透明，只剩一层轻 blur(12)，
-      // 去掉 saturate/brightness/渐变高光层（每帧重绘主因）；选中胶囊纯透明，
-      // 只靠描边+内高光区分。拖动同步写 transform 不等 rAF，按下不量布局，
-      // 阈值 2px，动画 .32s。App 侧 Info.plist 开 CADisableMinimumFrameDurationOnPhone 解锁 120。
-      style.textContent = `
-        .tabbar {
-          isolation: isolate;
-          touch-action: none;
-          -webkit-tap-highlight-color: transparent;
-          background: rgba(255,255,255,.06) !important;
-          -webkit-backdrop-filter: blur(12px) !important;
-          backdrop-filter: blur(12px) !important;
-          border: 1px solid rgba(255,255,255,.45) !important;
-          box-shadow: 0 8px 24px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.7) !important;
-          transform: translateX(-50%) translateZ(0) !important; /* 保留网站 left:50% 居中，勿覆盖 */
-        }
-        .tabbar::before { content: none !important; }
-        .app-tab-glass-indicator {
-          position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none;
-          border-radius: 999px; opacity: 0;
-          will-change: transform;
-          background: rgba(255,255,255,.14);
-          border: 1px solid rgba(255,255,255,.85);
-          box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.08);
-          backface-visibility: hidden;
-          transition: transform .32s cubic-bezier(.32,.72,0,1), opacity .12s ease;
-        }
-        .app-tab-glass-indicator::before { content: none; }
-        .app-tab-glass-indicator.is-dragging { transition: opacity .12s ease; }
-        .app-tab-glass-indicator.no-anim { transition: none !important; }
-        .tabbar .tab-btn {
-          z-index: 1; background: transparent !important;
-          transition: color .15s ease;
-        }
-        .tabbar .tab-btn { color: #262626 !important; }
-        .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #000 !important; }
-        .tabbar .tab-btn.on .tab-badge {
-          background: #FF3040 !important; color: #fff !important;
-          border-color: rgba(255,255,255,.85) !important;
-        }
-        @media (prefers-color-scheme: dark) {
-          .tabbar {
-            background: rgba(0,0,0,.08) !important;
-            -webkit-backdrop-filter: blur(12px) !important;
-            backdrop-filter: blur(12px) !important;
-            border-color: rgba(255,255,255,.22) !important;
-            box-shadow: 0 8px 24px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.30) !important;
-          }
-          .app-tab-glass-indicator {
-            background: rgba(255,255,255,.10);
-            border-color: rgba(255,255,255,.35);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 10px rgba(0,0,0,.25);
-          }
-          .tabbar .tab-btn { color: rgba(255,255,255,.72) !important; }
-          .tabbar .tab-btn.on, .tabbar .tab-btn.app-tab-preview { color: #fff !important; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .app-tab-glass-indicator, .tabbar .tab-btn { transition: none !important; }
-        }
-      `;
+      style.textContent = '.tabbar { display: none !important; }';
       document.head.appendChild(style);
-
-      const setup = () => {
+      const VISIBLE = ['view-start','view-search','view-book','view-detail',
+        'view-reviewlist','view-wordstart','view-sentstart','view-typing',
+        'view-scenes','view-scene','view-dialogue','view-tones'];
+      let last = '';
+      const report = () => {
+        const bar = document.getElementById('tabbar');
+        if (!bar || !window.webkit || !window.webkit.messageHandlers.taiyuTab) return;
+        const on = bar.querySelector('.tab-btn.on');
+        const badgeEl = document.getElementById('tabBookBadge');
+        const badge = (badgeEl && !badgeEl.hidden) ? (parseInt(badgeEl.textContent, 10) || 0) : 0;
+        const msg = {
+          tab: on ? on.getAttribute('data-tab') : null,
+          visible: VISIBLE.some(c => document.body.classList.contains(c)),
+          badge: badge
+        };
+        const key = JSON.stringify(msg);
+        if (key === last) return;
+        last = key;
+        window.webkit.messageHandlers.taiyuTab.postMessage(msg);
+      };
+      const start = () => {
         const bar = document.getElementById('tabbar');
         if (!bar) return false;
-        if (bar.querySelector('.app-tab-glass-indicator')) return true;
-        const buttons = Array.from(bar.querySelectorAll('.tab-btn'));
-        if (!buttons.length) return false;
-        const indicator = document.createElement('div');
-        indicator.className = 'app-tab-glass-indicator no-anim';
-        indicator.setAttribute('aria-hidden', 'true');
-        bar.prepend(indicator);
-
-        // 几何只在布局变化/按下时量一次并缓存，拖动全程只写 transform（零布局读取）
-        let geom = [], barW = 0, curX = 0, curY = 5, lastSel = null, lastPreview = null;
-        let dragging = false, moved = false, activePointer = null, suppressClickUntil = 0;
-        let startX = 0, startIndX = 0, pendingX = null, rafId = 0;
-        let velX = 0, lastMoveX = 0, lastMoveT = 0, animating = false;
-
-        const render = x => {
-          curX = x;
-          indicator.style.transform = `translate3d(${x}px, ${curY}px, 0)`;
-        };
-        const measure = () => {
-          geom = buttons.map(b => ({ btn: b, x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight }));
-          barW = bar.offsetWidth;
-          const g = geom[0];
-          if (g && g.w) { indicator.style.width = g.w + 'px'; indicator.style.height = g.h + 'px'; curY = g.y; }
-        };
-        const selectedIdx = () => Math.max(0, buttons.findIndex(b => b.classList.contains('on')));
-        const place = animate => {
-          if (!bar.offsetWidth) { indicator.style.opacity = '0'; return; }
-          if (!geom.length || bar.offsetWidth !== barW) measure();
-          const g = geom[selectedIdx()];
-          if (!g || !g.w) { indicator.style.opacity = '0'; return; }
-          curY = g.y;
-          indicator.style.opacity = '1';
-          if (!animate) indicator.classList.add('no-anim');
-          animating = !!animate && Math.abs(g.x - curX) > 0.5;
-          render(g.x);
-          if (!animate) requestAnimationFrame(() => indicator.classList.remove('no-anim'));
-          lastSel = buttons[selectedIdx()];
-        };
-        const sync = () => {
-          if (dragging) return;
-          const sel = buttons[selectedIdx()];
-          if (sel === lastSel && bar.offsetWidth === barW && indicator.style.opacity === '1') return;
-          requestAnimationFrame(() => place(true));
-        };
-        const nearestIdx = centerX => {
-          let best = 0, bestD = Infinity;
-          geom.forEach((g, i) => { const d = Math.abs(g.x + g.w / 2 - centerX); if (d < bestD) { bestD = d; best = i; } });
-          return best;
-        };
-        const preview = idx => {
-          if (idx === lastPreview) return;
-          lastPreview = idx;
-          buttons.forEach((b, i) => b.classList.toggle('app-tab-preview', i === idx && !b.classList.contains('on')));
-        };
-        // 抓住正在滑动的胶囊时，从它当前实际位置接管，不跳回起点
-        const currentTransformX = () => {
-          const m = new DOMMatrixReadOnly(getComputedStyle(indicator).transform);
-          return Number.isFinite(m.e) ? m.e : curX;
-        };
-
-        bar.addEventListener('pointerdown', e => {
-          if (e.pointerType === 'mouse' && e.button !== 0) return;
-          if (!geom.length || bar.offsetWidth !== barW) measure();
-          activePointer = e.pointerId; dragging = true; moved = false;
-          startX = e.clientX; lastMoveX = e.clientX; lastMoveT = e.timeStamp; velX = 0;
-          startIndX = animating ? currentTransformX() : curX;
-          indicator.classList.add('is-dragging');
-          render(startIndX);
-          try { bar.setPointerCapture(e.pointerId); } catch (_) {}
-        });
-        bar.addEventListener('pointermove', e => {
-          if (!dragging || e.pointerId !== activePointer) return;
-          const dx = e.clientX - startX;
-          if (!moved && Math.abs(dx) <= 2) return;
-          moved = true;
-          e.preventDefault();
-          const dt = Math.max(1, e.timeStamp - lastMoveT);
-          velX = velX * 0.7 + ((e.clientX - lastMoveX) / dt) * 0.3;
-          lastMoveX = e.clientX; lastMoveT = e.timeStamp;
-          const min = geom[0].x, max = geom[geom.length - 1].x;
-          let x = startIndX + dx;
-          if (x < min) x = min + (x - min) * 0.35;       // 两端橡皮筋
-          else if (x > max) x = max + (x - max) * 0.35;
-          render(x);  // 同步写 transform，跟手零延迟；120Hz 下 pointermove 本身即高频
-          preview(nearestIdx(x + geom[0].w / 2));
-        });
-        const finish = e => {
-          if (!dragging || e.pointerId !== activePointer) return;
-          dragging = false; activePointer = null;
-          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-          if (pendingX !== null) { render(pendingX); pendingX = null; }
-          indicator.classList.remove('is-dragging');
-          preview(null);
-          if (moved) {
-            suppressClickUntil = Date.now() + 450;
-            let idx = nearestIdx(curX + geom[0].w / 2);
-            if (Math.abs(velX) > 0.45)  // 快速甩动按方向进一格
-              idx = Math.max(0, Math.min(buttons.length - 1, idx + (velX > 0 ? 1 : -1)));
-            void indicator.offsetWidth;  // 让 transition 先恢复，再滑向目标
-            if (buttons[idx] !== buttons[selectedIdx()]) buttons[idx].click();
-            place(true);
-          } else {
-            place(true);
-          }
-          moved = false;
-        };
-        indicator.addEventListener('transitionend', e => { if (e.propertyName === 'transform') animating = false; });
-        bar.addEventListener('pointerup', finish);
-        bar.addEventListener('pointercancel', finish);
-        bar.addEventListener('click', e => {
-          if (Date.now() < suppressClickUntil && e.isTrusted) {
-            e.preventDefault(); e.stopPropagation();
-          }
-        }, true);
-
-        // 只在选中项真的变化时同步（预览 class 变化不触发，避免观察器自激）
-        new MutationObserver(sync).observe(bar, { subtree: true, attributes: true, attributeFilter: ['class'] });
-        new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-        if (window.ResizeObserver) new ResizeObserver(sync).observe(bar);
-        window.addEventListener('orientationchange', () => setTimeout(() => { measure(); place(false); }, 80), { passive: true });
-        measure(); place(false);
-        setTimeout(() => { measure(); place(false); }, 150);
+        new MutationObserver(report).observe(document.body,
+          { attributes: true, attributeFilter: ['class'] });
+        new MutationObserver(report).observe(bar,
+          { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'],
+            childList: true, characterData: true });
+        report();
         return true;
       };
-      if (!setup()) {
-        const timer = setInterval(() => { if (setup()) clearInterval(timer); }, 100);
+      if (!start()) {
+        const timer = setInterval(() => { if (start()) clearInterval(timer); }, 100);
         setTimeout(() => clearInterval(timer), 10000);
       }
     })();
     """#
 
-    override func loadView() {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        delegate = self
+
         let cfg = WKWebViewConfiguration()
         cfg.setURLSchemeHandler(LocalSchemeHandler(), forURLScheme: "taiyu")
         let prefs = WKWebpagePreferences()
         prefs.allowsContentJavaScript = true
         cfg.defaultWebpagePreferences = prefs
+        cfg.userContentController.add(self, name: "taiyuTab")
         cfg.userContentController.addUserScript(WKUserScript(
-            source: Self.tabGlassScript,
+            source: Self.bridgeScript,
             injectionTime: .atDocumentEnd,
             forMainFrameOnly: true
         ))
@@ -286,23 +152,69 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         webView.navigationDelegate = self
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.allowsBackForwardNavigationGestures = true
-        // 顶部避开状态栏/灵动岛：WebView 顶边钉安全区，底部仍贴屏底
-        let container = UIView()
-        container.backgroundColor = UIColor(red: 0.984, green: 0.973, blue: 0.945, alpha: 1)
         webView.translatesAutoresizingMaskIntoConstraints = false
-        container.addSubview(webView)
-        NSLayoutConstraint.activate([
-            webView.topAnchor.constraint(equalTo: container.safeAreaLayoutGuide.topAnchor),
-            webView.leadingAnchor.constraint(equalTo: container.safeAreaLayoutGuide.leadingAnchor),
-            webView.trailingAnchor.constraint(equalTo: container.safeAreaLayoutGuide.trailingAnchor),
-            webView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-        ])
-        view = container
+
+        // 系统 Tab：SF Symbols + 标题，不碰 appearance/tint，材质全交系统
+        let defs: [(String, String)] = [
+            ("学习", "book"),
+            ("查词", "magnifyingglass"),
+            ("练字", "pencil.line"),
+            ("单词本", "bookmark"),
+        ]
+        hosts = defs.enumerated().map { i, d in
+            let host = TabHostViewController()
+            host.tabBarItem = UITabBarItem(title: d.0,
+                                           image: UIImage(systemName: d.1),
+                                           tag: i)
+            return host
+        }
+        viewControllers = hosts
+        selectedIndex = 0
+        attachWebView(to: hosts[0])
+        webView.load(URLRequest(url: URL(string: "taiyu://app/index.html")!))
     }
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        webView.load(URLRequest(url: URL(string: "taiyu://app/index.html")!))
+    // 单个 WebView 搬到当前宿主：顶边钉安全区（避状态栏/灵动岛），
+    // 底边贴屏底，内容从原生玻璃 Tab 底下透出来（网页已预留底部让位）
+    private func attachWebView(to host: TabHostViewController) {
+        if webView.superview === host.view { return }
+        webView.removeFromSuperview()
+        host.view.addSubview(webView)
+        NSLayoutConstraint.activate([
+            webView.topAnchor.constraint(equalTo: host.view.safeAreaLayoutGuide.topAnchor),
+            webView.leadingAnchor.constraint(equalTo: host.view.safeAreaLayoutGuide.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: host.view.safeAreaLayoutGuide.trailingAnchor),
+            webView.bottomAnchor.constraint(equalTo: host.view.bottomAnchor),
+        ])
+    }
+
+    // 点原生 Tab（含重复点当前项，与网页 Tab 行为一致）-> 点网页按钮换视图
+    func tabBarController(_ tabBarController: UITabBarController,
+                          didSelect viewController: UIViewController) {
+        guard let idx = hosts.firstIndex(where: { $0 === viewController }) else { return }
+        attachWebView(to: hosts[idx])
+        let key = tabKeys[idx]
+        webView.evaluateJavaScript(
+            "document.querySelector('.tab-btn[data-tab=\"\(key)\"]')?.click()",
+            completionHandler: nil)
+    }
+
+    // 网页内部换视图 -> 同步原生选中项、显隐与单词本角标
+    func userContentController(_ userContentController: WKUserContentController,
+                               didReceive message: WKScriptMessage) {
+        guard message.name == "taiyuTab",
+              let body = message.body as? [String: Any] else { return }
+        if let visible = body["visible"] as? Bool {
+            tabBar.isHidden = !visible
+        }
+        if let badge = body["badge"] as? Int, hosts.count == 4 {
+            hosts[3].tabBarItem.badgeValue = badge > 0 ? "\(badge)" : nil
+        }
+        if let tab = body["tab"] as? String,
+           let idx = tabKeys.firstIndex(of: tab), idx != selectedIndex {
+            selectedIndex = idx
+            attachWebView(to: hosts[idx])
+        }
     }
 
     // 外链（查词翻译/反馈/TTS）放行 https，其余 scheme 拦截
@@ -321,7 +233,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let win = UIWindow(frame: UIScreen.main.bounds)
-        win.rootViewController = WebViewController()
+        win.rootViewController = RootTabBarController()
         win.backgroundColor = UIColor(red: 0.984, green: 0.973, blue: 0.945, alpha: 1)
         win.makeKeyAndVisible()
         window = win
