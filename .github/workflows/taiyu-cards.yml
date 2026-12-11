@@ -28,6 +28,7 @@ jobs:
             -o TaiyuCardsBinary
       - name: Compile asset catalog (App icon light/dark)
         run: |
+          mkdir -p TaiyuCards.app
           xcrun actool TaiyuCards/Assets.xcassets \
             --compile TaiyuCards.app \
             --platform iphoneos \
