@@ -897,8 +897,10 @@
          默认与 .btn-known 同款浅色未标记态，.is-known 才深绿（由 .btn-known.is-known 通则提供），
          再点撤销（setKnown 删标记与日期、计数回退、句子回牌堆）。此处不再给 sent-known 单独上色。 */
       .wrow .tag.sent-tag { background: var(--green); color: #fff; }
-      /* 在线人数（本地体验版，正式站域名下不启动、不显示） */
-      .presence-note { margin-top: 8px; text-align: center; font-size: 11.5px; color: var(--muted); }
+      /* 在线人数（2026-12-11 用户定正式上线，页脚显示） */
+      .presence-note { margin-top: 8px; text-align: center; font-size: 12.5px; color: var(--muted); }
+      .presence-note::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; }
+      .presence-note strong { color: var(--ink); font-variant-numeric: tabular-nums; }
       .round-counter { font-size: 12.5px; color: var(--green-text); font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
       /* ---------- 已记住标记 ---------- */
@@ -1126,10 +1128,6 @@
       body.view-dialogue .toast, body.view-tones .toast {
         bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
-      @media (prefers-color-scheme: dark) {
-        .tabbar { background: rgba(35, 32, 25, .72); border-color: rgba(255, 255, 255, .10); }
-      }
-
       /* ---------- 首页双入口 ---------- */
       .home-h1 { font-size: 24px; font-weight: 700; margin: 0; }
       .home-sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
@@ -1150,11 +1148,6 @@
       html.standalone .home-head {
         position: sticky; top: 0; z-index: 30; background: var(--bg);
         margin: -16px -16px -8px; padding: 16px 16px 8px;
-      }
-      .home-search {
-        display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
-        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-        padding: 13px 16px; color: var(--muted); font-size: 15px; box-shadow: var(--shadow);
       }
       .entry-card { text-align: left; }
       .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -1182,14 +1175,6 @@
          实测 320 宽时首格 ≈84px 装 11px×7 字 ≈ 77px，其余格 4 字绰绰有余 */
       .rec-cell:first-child { flex: 1.6; }
       .rec-cell span { font-size: clamp(11px, 2.8vw, 12px); color: var(--muted); white-space: nowrap; }
-      .home-entries { display: flex; gap: 10px; }
-      .home-entry {
-        flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-        padding: 14px 6px; text-align: center; box-shadow: var(--shadow);
-        font-size: 14px; color: var(--ink);
-      }
-      .home-entry .ic { font-size: 21px; display: block; margin-bottom: 5px; }
-      .home-entry small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
 
       /* ---------- 场景选择 ---------- */
       .scene-note { color: var(--muted); font-size: 13.5px; margin: 2px 0 14px; }
@@ -1386,6 +1371,38 @@
         font-variant-numeric: tabular-nums;
       }
       .tab-btn.on .tab-badge { background: #fff; color: var(--green); border-color: var(--green); }
+      /* §187 夜间 tab 适配：深色毛玻璃底。必须排在 .tabbar 基础规则之后，
+         此前同款规则写在双入口区（基础规则之前）被同特异性后写覆盖，
+         夜间整条 tab 仍是浅色底（2026-12-11 用户真机截图） */
+      @media (prefers-color-scheme: dark) {
+        .tabbar {
+          background: rgba(35, 32, 25, .72); border-color: rgba(255, 255, 255, .10);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+        }
+      }
+      /* §188 tab 下面内容隐藏（2026-12-11 用户定）：悬浮胶囊两侧与下方
+         透出滚动内容（卡片在 tab 下露头）。tabbar 后垫一整幅页面底色，
+         自 tab 顶边铺到屏底，内容滚到 tab 区即被遮住；垫层不拦点击，
+         tab 几何不变（练字滚动计算不受影响），白天/夜间随 --bg。 */
+      .tabbar { background: transparent; border-color: transparent; box-shadow: none; }
+      .tabbar::after {
+        content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        border-radius: 999px; background: rgba(255, 253, 248, .72);
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        border: 1px solid rgba(38, 32, 25, .09); box-shadow: 0 8px 24px rgba(40, 25, 0, .12);
+      }
+      @media (prefers-color-scheme: dark) {
+        .tabbar::after {
+          background: rgba(35, 32, 25, .72); border-color: rgba(255, 255, 255, .10);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+        }
+      }
+      .tabbar::before {
+        content: ""; position: absolute; z-index: -2; pointer-events: none;
+        left: 50%; transform: translateX(-50%); width: 100vw;
+        top: 0; bottom: calc(-12px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: var(--bg);
+      }
       body.view-start .start-inner,
       body.view-search .page-inner, body.view-book .page-inner, body.view-detail .page-inner,
       body.view-reviewlist .page-inner,
@@ -1542,7 +1559,12 @@
       .tp-hl-box.cur { background: rgba(232,118,45,.22); }
       .tp-hl-box.err { background: rgba(220,38,38,.32); }
       @keyframes tp-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-      .tp-silent-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+      /* §182 静音符提示放大成胶囊（2026-12-11 用户真机：12px 灰字太小，
+         裸 ์ 组合符几乎看不见，且贴词面下行被下伸笔画压住重叠）：
+         14.5px/600 浅橙胶囊居中，◌ 占位圈托住 ์ 放大显示，
+         上下留白与词面、翻译行拉开，不再重叠 */
+      .tp-silent-note { display: flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; max-width: 100%; margin: 10px auto 6px; padding: 7px 16px; border-radius: 999px; background: var(--green-soft); border: 1px solid var(--panel-line); color: var(--green-text); font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: center; }
+      .tp-silent-mark { font-family: "Sarabun", sans-serif; font-size: 24px; font-weight: 700; line-height: 1; }
       .tp-progress { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 1px; font-variant-numeric: tabular-nums; }
       /* 错误/完成条在 dock 顶部（键盘上方），不被站内/系统键盘遮挡（v5 必改①） */
       .tp-status { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; margin-top: 4px; }
@@ -1606,7 +1628,6 @@
           <h1 class="home-h1">泰语单词卡</h1>
           <div class="home-sub">背单词 + 背句子 + 情景泰语</div>
         </div>
-        <button class="home-search" id="homeSearchBtn" type="button">🔍 <span>搜索泰语 / 罗马音 / 中文</span></button>
         <div class="entry-zone">
           <div class="stile-grid">
             <button class="stile" id="tileWordBtn" type="button"><span class="ic">📚</span><span class="nm">背单词</span><span class="ct">共 <b id="tileWordTotal">0</b> 词 · 已记住 <b id="tileWordKnown">0</b></span></button>
@@ -1644,10 +1665,6 @@
             <span class="rec-sent-cell"><b id="recSentToday">0</b><span>今日句子</span></span>
             <span class="rec-sent-cell"><b id="recSentWeek">0</b><span>本周句子</span></span>
           </div>
-        </div>
-        <div class="home-entries">
-          <button class="home-entry" id="homeBookBtn" type="button"><span class="ic">📒</span>单词本<small id="homeBookCount">还没存词</small></button>
-          <button class="home-entry" id="homeTonesBtn" type="button"><span class="ic">🎵</span>声调规则<small>三步判断法</small></button>
         </div>
         <div class="foot-links">
           <button class="clear-data-link" id="siteFeedbackBtn" type="button">意见反馈</button>
@@ -1804,13 +1821,13 @@
               <button class="tp-pill slow" id="tpBtnSlow" type="button">🐢 慢速</button>
               <button class="tp-pill hint tp-hidden" id="tpBtnHint" type="button">💡 提示</button>
               <button class="tp-pill ghost tp-hidden" id="tpBtnDictZh" type="button">👀 看释义</button>
-              <button class="btn-copy-txt tp-copy-btn" id="tpBtnCopy" type="button" aria-label="复制泰文单词">⧉ 复制</button>
               <button class="tp-pill slow" id="tpBtnRule" type="button" aria-expanded="false">🎵 规则</button>
+              <button class="btn-copy-txt tp-copy-btn" id="tpBtnCopy" type="button" aria-label="复制泰文单词">⧉ 复制</button>
             </div>
             <div class="tp-stage-wrap" id="tpStageWrap">
               <div class="tp-stage" id="tpStage"></div>
             </div>
-            <div class="tp-silent-note tp-hidden" id="tpSilentNote">์ 上面的字母不发音，照样打</div>
+            <div class="tp-silent-note tp-hidden" id="tpSilentNote"><span class="tp-silent-mark">◌์</span><span>上面的字母不发音，照样打</span></div>
             <div class="tp-zh-row"><span class="tp-zh" id="tpZhTitle"></span><span class="tp-rom" id="tpRomSub"></span></div>
             <div class="tp-progress" id="tpCharProgress">本词已打 0 / 0</div>
             <div class="tp-status" id="tpStatusSlot"></div>
@@ -2887,8 +2904,6 @@
         if (pctEl) pctEl.textContent = "总进度 " + (total ? Math.round(n / total * 100) : 0) + "%";
         var bnEl = document.getElementById("startBookName");
         if (bnEl) { var tbn = bnEl.querySelector(".tb-name"); if (tbn) tbn.textContent = bookDef().name; }
-        var hbEl = document.getElementById("homeBookCount");
-        if (hbEl) hbEl.textContent = bookList.length ? ("已存 " + bookList.length + " 词") : "还没存词";
         syncRoundChips();
         syncGenderChips();
         syncBookChips();
@@ -8212,9 +8227,6 @@
       document.getElementById("sceneBackBtn").addEventListener("click", showScenes);
       document.getElementById("dlgBackBtn").addEventListener("click", function () { openScene(curScene || "10"); });
       document.getElementById("tonesBackBtn").addEventListener("click", showStart);
-      document.getElementById("homeBookBtn").addEventListener("click", showBook);
-      document.getElementById("homeTonesBtn").addEventListener("click", function () { stopAudioSafe(); setBodyView("view-tones"); });
-      document.getElementById("homeSearchBtn").addEventListener("click", showSearch);
       document.addEventListener("click", function (e) {
         var sc = e.target.closest("[data-scene]");
         if (sc) { openScene(sc.getAttribute("data-scene")); return; }
@@ -8571,14 +8583,12 @@
         });
       });
 
-      /* ---------- 在线人数（本地体验版，2026-12-09 用户定：正式站不上） ----------
+      /* ---------- 在线人数（2026-12-11 用户定正式上线，推翻 §45 正式站不上） ----------
          每 30 秒向 taiyu-feedback Worker 的 /presence 发心跳（匿名会话 id、
          只存 sessionStorage、不带任何学习数据），回包带当前在线数显示在页脚。
-         失败静默。域名闸门：taiyu-cards.pages.dev 下不启动、不显示——前端只随
-         本地源码/空间页体验，绝不在正式站生效。Worker 侧选型 Durable Object
-         单例（PresenceRoom，SQLite），2 分钟无心跳掉线，见 DEV.md §45。 */
+         失败静默。Worker 侧 Durable Object 单例（PresenceRoom，SQLite），
+         2 分钟无心跳掉线，见 DEV.md §45/§183。切回前台立即补一拍。 */
       (function () {
-        if (location.hostname === "taiyu-cards.pages.dev") return;
         var note = document.getElementById("presenceNote");
         var el = document.getElementById("presenceCount");
         if (!note || !el) return;
@@ -8601,6 +8611,7 @@
         }
         beat();
         setInterval(function () { if (!document.hidden) beat(); }, 30000);
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) beat(); });
       })();
 
       /* ---------- 练字（打字练习，2026-12-10 并入主站；外部 v4 交付适配） ----------
@@ -9360,6 +9371,10 @@
               '<div class="tp-done-actions">' +
               '<button class="tp-redo-btn" id="tpBtnRedo" type="button">↻ 再打一遍</button></div>';
             /* 下一个只留底部导航行（打完跳过钮变下一个），完成区不重复放（2026-12-11 用户真机） */
+            /* §186 再打一遍点按不抢焦点，系统键盘不闪收（同上一个/下一个） */
+            $("tpBtnRedo").addEventListener("pointerdown", function (e) {
+              if (document.activeElement === $("tpSysInput")) e.preventDefault();
+            });
             $("tpBtnRedo").addEventListener("click", redoCurrentItem);
           } else if (isErrState) {
             slot.innerHTML = '<div class="tp-err-banner">打错了，再试一次</div>';
@@ -9368,7 +9383,9 @@
         }
         function renderKeyboard() {
           var panel = $("tpKbPanel");
-          if (pos >= activeList.length || !useBuiltinKb) { syncKeyboardVisibility(); return; }
+          /* §186 打完（pos 到底）站内键盘不收起：照常渲染、无目标高亮，
+             按键点击由 handleInputChar/handleBackspace 的到底守卫忽略 */
+          if (!useBuiltinKb || !activeList.length) { syncKeyboardVisibility(); return; }
           panel.classList.remove("tp-hidden");
           var targetCh = activeList[pos] ? activeList[pos].ch : "";
           var inShift = KEDMANEE.shift.some(function (r) { return r.indexOf(targetCh) >= 0; });
@@ -9458,8 +9475,11 @@
             roundStats.done += 1;
             if (isPerfect) roundStats.clean += 1;
           }
-          $("tpSysInput").blur();
+          /* §186 打完字键盘不收起（2026-12-11 用户定）：系统键盘保持聚焦、
+             站内键盘保持显示，点「下一个/再打一遍」直接继续，不用重点词面。
+             本轮完成页（nextItem 汇总分支）才收系统键盘 */
           syncKeyboardVisibility();
+          renderKeyboard(); /* 站内键盘清目标高亮、保持显示 */
           renderTypingTopToggle(); /* 同步折叠条摘要（累计数）；手动折叠状态不变 */
           playItemAudio(item, false, null);
         }
@@ -9606,6 +9626,8 @@
         function nextItem() {
           audioArmed = true;
           if (qIdx + 1 >= queue.length) {
+            /* §186 本轮打完进汇总页才收系统键盘（单题打完不收） */
+            $("tpSysInput").blur();
             var sec = Math.max(1, Math.round((Date.now() - roundStats.startTime) / 1000));
             $("tpPracticeView").classList.add("tp-hidden");
             $("tpSummaryView").classList.remove("tp-hidden");
@@ -9700,9 +9722,9 @@
           btn.setAttribute("aria-label", topCollapsedManual ? "展开练字设置" : "收起练字设置");
         }
         function syncKeyboardVisibility() {
-          var done = pos >= activeList.length;
+          /* §186 打完不隐藏站内键盘；仅系统优先或空队列时隐藏 */
           var kbLabel = useBuiltinKb ? "⌨️ 站内键盘" : "⌨️ 系统优先"; $("tpKbSwitchBtn").textContent = kbLabel;
-          $("tpKbPanel").classList.toggle("tp-hidden", !useBuiltinKb || done);
+          $("tpKbPanel").classList.toggle("tp-hidden", !useBuiltinKb || !activeList.length);
         }
         function switchToBuiltinKb() {
           useBuiltinKb = true; /* 切到站内即显示键盘；不清错误状态 */
@@ -9858,6 +9880,12 @@
             if (e.key === "Backspace") handleBackspace();
           });
           $("tpRoundSelect").addEventListener("change", function (e) { startRound(e); }); /* 折叠手动不变 */
+          /* §184 打字中点发音/慢速不抢焦点：同复制/规则/上一个/跳过口径，
+             系统键盘在场时 pointerdown preventDefault，隐藏框不失焦、
+             键盘不收起，打完继续打不用重点词面；click 照常发音。
+             键盘不在场不干预（keepSysKbFocus 只在隐藏框聚焦时拦） */
+          $("tpBtnPlay").addEventListener("pointerdown", keepSysKbFocus);
+          $("tpBtnSlow").addEventListener("pointerdown", keepSysKbFocus);
           $("tpBtnPlay").addEventListener("click", function () { armTypingAudio(false); playItemAudio(queue[qIdx], false, this); });
           $("tpBtnSlow").addEventListener("click", function () { armTypingAudio(false); playItemAudio(queue[qIdx], true, this); });
           /* 复制当前题泰文词本身（与背词卡同口径，toast「已复制」）；
@@ -9944,9 +9972,10 @@
               if (useBuiltinKb) scrollCardIntoView();
             }
           },
-          /* 反馈表单返回练字时恢复系统键盘焦点（站内键盘/已打完不聚焦） */
+          /* 反馈表单返回练字时恢复系统键盘焦点（站内键盘不聚焦；
+             §186 已打完也恢复，键盘口径与打完不收起一致） */
           refocusSys: function () {
-            if (!useBuiltinKb && pos < activeList.length) focusSysInput();
+            if (!useBuiltinKb && activeList.length) focusSysInput();
           },
           /* 探针/调试入口 */
           _state: function () {
