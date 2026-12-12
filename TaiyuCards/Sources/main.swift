@@ -476,11 +476,22 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
 
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
+    private func configureAudioSession() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers, .duckOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+    }
+
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // 确保拨动静音键时单词/例句发音仍可正常播放，同时轻压背景音不打断用户音乐
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
-        try? AVAudioSession.sharedInstance().setActive(true)
+        // 确保拨动静音键时单词/例句发音仍可正常播放；必须带 .mixWithOthers 才不会抢占灵动岛/锁屏媒体控制
+        configureAudioSession()
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.configureAudioSession()
+        }
         ContentUpdateManager.shared.applyPendingVersionAtLaunch()
         let win = UIWindow(frame: UIScreen.main.bounds)
         win.rootViewController = RootTabBarController()
