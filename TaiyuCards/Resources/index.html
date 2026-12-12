@@ -9374,7 +9374,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         return url;
       }
       function configurePlaybackAudio() {
-        try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {}
+        try {
+          if (location.protocol !== "taiyu:" && navigator.audioSession && navigator.audioSession.type !== "ambient") {
+            navigator.audioSession.type = "ambient";
+          }
+        } catch (e) {}
         try {
           if (navigator.mediaSession) {
             navigator.mediaSession.metadata = null;
@@ -13378,6 +13382,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-11', date: '2026-12-13', time: '07:03', items: ['彻底关闭灵动岛：浏览器发音改 ambient 不注册播放条，App 内不覆盖原生音频会话'] },
           { version: '20261213-10', date: '2026-12-13', time: '06:53', items: ['ปริญญา 读法按实际发音修正为 bprìn-yaa，ปริญญาตรี/โท/เอก 同步'] },
           { version: '20261213-9', date: '2026-12-13', time: '06:47', items: ['论文检查 62 个错词修复：พระสงฆ์、มหาวิทยาลัย、ศาสนา、สิ่งแวดล้อม等切分与声调更准', '梵巴借词共享辅音连读与复合词子词拆解补全，อิสระ推导与罗马音一致'] },
           { version: '20261213-8', date: '2026-12-13', time: '06:41', items: ['发音切分再优化：พัฒนา、วิทยาศาสตร์、กรณี等漏中间音节的词拆解补全', 'เสนอ、แสดง、เสมอ、เฉลิม等领读词与เกียรติ、นิพนธ์等不规则词切分更准'] },
