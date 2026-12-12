@@ -4376,7 +4376,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <script src="assets/data.js?v=20261212b"></script>
     <!-- exdict/exseg 懒加载（2026-12-10 性能单）：首屏关键路径少约 150KB(br)，
          idle 时后台拉、进牌堆/详情时催；未到时例句整句渲染、到达后局部重渲 -->
-    <script src="assets/engine.js?v=20261213b"></script>
+    <script src="assets/engine.js?v=20261213e"></script>
     <script src="assets/groups.js?v=20261210c"></script>
     <script>
       var WORDS = window.WORD_DATA || [];
@@ -13378,6 +13378,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-10', date: '2026-12-13', time: '06:53', items: ['ปริญญา 读法按实际发音修正为 bprìn-yaa，ปริญญาตรี/โท/เอก 同步'] },
+          { version: '20261213-9', date: '2026-12-13', time: '06:47', items: ['论文检查 62 个错词修复：พระสงฆ์、มหาวิทยาลัย、ศาสนา、สิ่งแวดล้อม等切分与声调更准', '梵巴借词共享辅音连读与复合词子词拆解补全，อิสระ推导与罗马音一致'] },
+          { version: '20261213-8', date: '2026-12-13', time: '06:41', items: ['发音切分再优化：พัฒนา、วิทยาศาสตร์、กรณี等漏中间音节的词拆解补全', 'เสนอ、แสดง、เสมอ、เฉลิม等领读词与เกียรติ、นิพนธ์等不规则词切分更准'] },
           { version: '20261213-7', date: '2026-12-13', time: '23:48', items: ['更新日志标题改用日期加具体时间'] },
           { version: '20261213-6', date: '2026-12-13', time: '23:45', items: ['发音不再触发灵动岛与锁屏播放条：全部播放入口改走解码播放'] },
           { version: '20261213-5', date: '2026-12-13', time: '23:40', items: ['更新日志标题改用日期格式，同日多次更新加序号区分'] },
