@@ -4585,7 +4585,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       function ensureSylAudio() {
         if (sylAudioState !== 0) return;
         sylAudioState = 1;
-        fetch("assets/audio/syl/manifest.json?v=20261211-syl3")
+        /* App 内 taiyu:// 相对 fetch 无 CORS 许可，清单改走正式站 https
+           （2026-12-13 灵动岛全覆盖修复，与 audioFetchUrl 同口径） */
+        fetch((location.protocol === "taiyu:" ? "https://taiyu-cards.pages.dev/" : "") +
+          "assets/audio/syl/manifest.json?v=20261211-syl3")
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (m) {
             SYL_AUDIO = {};
@@ -9349,16 +9352,39 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       /* 发音：词库词走站内静态音频包（assets/audio/，谷歌音源预录，国内不连谷歌也可播）；
          联网查到的词与单词本自定义词（开集）仍走谷歌翻译 TTS 实时调用；
          静态文件加载失败自动回退谷歌 TTS，再失败才弹失败提示。系统语音读错泰语声调，已弃用 */
-      var audio = new Audio();
-      audio.preload = "none";
-      /* 静音模式发音 + 禁止灵动岛（2026-12-13 外部包摘改）：
-         audioSession 改 playback，静音键开启仍出声（原 ambient 会被系统静音）；
-         主链路走 Web Audio API（AudioContext 解码播放），iOS 不识别为媒体播放器，
-         不触发灵动岛/锁屏控件；fetch 解码失败（跨域等）才回退 HTMLAudioElement。
-         MediaSession metadata 保持 null、playbackState none。 */
+      /* 静音模式发音 + 禁止灵动岛（2026-12-13 全覆盖修复）：
+         根因：App 在 taiyu:// 自定义 scheme 下，相对路径 assets/audio/* 的
+         fetch 拿不到 CORS 许可（scheme handler 响应无 ACAO），Web Audio 解码
+         链路在 App 内实际从未跑通，每次都回退 HTMLAudioElement 播放——媒体
+         元素正是 iOS 注册 Now Playing / 灵动岛 / 锁屏播放条的入口，单词、
+         例句、情景、练字、查词、音节喇叭、自动播放全部中招。
+         修法三件套，缺一不可：
+         ① App 内静态音频 fetch 改走正式站 https 绝对地址（带 ACAO:*），
+            解码链路真跑通；网站同源相对路径不变。
+         ② 全站彻底删除 HTMLAudioElement 播放与预加载，无任何媒体元素
+            回退；解码失败只换音源重试或提示，绝不降级媒体元素。
+         ③ audioSession=playback 保静音键出声；MediaSession metadata
+            恒 null、playbackState none、远程控制 handler 恒 null；
+            播完空闲 1.2 秒挂起 AudioContext 释放音频会话。 */
+      function audioFetchUrl(url) {
+        if (typeof url === "string" && location.protocol === "taiyu:" &&
+            url.indexOf("assets/") === 0) {
+          return "https://taiyu-cards.pages.dev/" + url;
+        }
+        return url;
+      }
       function configurePlaybackAudio() {
         try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {}
-        try { if (navigator.mediaSession) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = "none"; } } catch (e) {}
+        try {
+          if (navigator.mediaSession) {
+            navigator.mediaSession.metadata = null;
+            navigator.mediaSession.playbackState = "none";
+            ["play", "pause", "stop", "seekbackward", "seekforward", "seekto",
+             "previoustrack", "nexttrack"].forEach(function (a) {
+              try { navigator.mediaSession.setActionHandler(a, null); } catch (e) {}
+            });
+          }
+        } catch (e) {}
       }
       configurePlaybackAudio();
       var audioCtx = null;
@@ -9383,6 +9409,18 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           waBufMem.delete(first);
         }
       }
+      var waPending = 0;
+      var waIdleTimer = null;
+      function scheduleCtxIdleSuspend() {
+        if (waIdleTimer) clearTimeout(waIdleTimer);
+        waIdleTimer = setTimeout(function () {
+          waIdleTimer = null;
+          if (!activeWaSource && waPending === 0 && audioCtx &&
+              audioCtx.state === "running" && audioCtx.suspend) {
+            audioCtx.suspend().catch(function () {});
+          }
+        }, 1200);
+      }
       function stopWebAudio() {
         if (activeWaTimer) { clearTimeout(activeWaTimer); activeWaTimer = null; }
         if (activeWaSource) {
@@ -9390,6 +9428,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           activeWaSource = null;
           try { s.onended = null; s.stop(); s.disconnect(); } catch (e) {}
         }
+        scheduleCtxIdleSuspend();
       }
       function waDecodeUrl(url) {
         var ctx = getAudioCtx();
@@ -9401,7 +9440,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           return Promise.resolve(hit);
         }
         if (waDecodeInflight.has(url)) return waDecodeInflight.get(url);
-        var srcUrl = ttsMem.get(url) || url;
+        var srcUrl = ttsMem.get(url) || audioFetchUrl(url);
         var p = fetch(srcUrl).then(function (r) {
           if (!r.ok) throw new Error("http " + r.status);
           return r.arrayBuffer();
@@ -9424,9 +9463,18 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var ctx = getAudioCtx();
         if (!ctx) { onFail(); return; }
         configurePlaybackAudio();
+        if (waIdleTimer) { clearTimeout(waIdleTimer); waIdleTimer = null; }
+        waPending++;
+        var pendingDone = false;
+        var donePending = function () {
+          if (pendingDone) return;
+          pendingDone = true;
+          waPending = Math.max(0, waPending - 1);
+        };
         var resumeP = (ctx.state === "suspended" && ctx.resume) ? ctx.resume().catch(function () {}) : Promise.resolve();
         Promise.all([resumeP, waDecodeUrl(url)]).then(function (vals) {
-          if (isStale()) return;
+          donePending();
+          if (isStale()) { scheduleCtxIdleSuspend(); return; }
           var buf = vals[1];
           if (!buf) { onFail(); return; }
           try {
@@ -9442,6 +9490,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               ended = true;
               if (activeWaTimer) { clearTimeout(activeWaTimer); activeWaTimer = null; }
               if (activeWaSource === src) activeWaSource = null;
+              scheduleCtxIdleSuspend();
               if (!isStale()) onEnd();
             };
             src.onended = finish;
@@ -9451,6 +9500,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             src.start(0);
           } catch (e) {
             if (activeWaSource) activeWaSource = null;
+            scheduleCtxIdleSuspend();
             onFail();
           }
         });
@@ -9483,7 +9533,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           for (var k of ttsMem.keys()) {
             if (k === url) continue;
             var old = ttsMem.get(k);
-            if (typeof audio !== "undefined" && audio && audio.src === old) continue;
             ttsMem.delete(k);
             try { URL.revokeObjectURL(old); } catch (e) {}
             evicted = true;
@@ -9499,13 +9548,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         ttsMem.set(url, bu); /* 命中刷新 LRU 顺序 */
         return bu;
       }
-      function ttsUrl(text, slow) {
-        return "https://translate.google.com/translate_tts?ie=UTF-8&tl=th-TH&client=tw-ob&q=" +
-          encodeURIComponent(text) + (slow ? "&ttsspeed=0.5" : "");
-      }
       /* 联网发音中转（与纠错同一个 Worker）：服务端取谷歌音色 MP3 返回，国内可直连。
-         联网词/自定义词发音优先走中转，慢速靠 playbackRate 0.65（不再拼谷歌 ttsspeed）；
-         中转失败才回退直连谷歌 TTS。词库内词的静态音频逻辑完全不走这里 */
+         联网词/自定义词发音走中转，慢速靠 playbackRate 0.65；谷歌直连无 CORS
+         不能解码、已下线（2026-12-13 灵动岛修复）。词库内静态音频不走这里 */
       var TTS_RELAY_URL = "https://taiyu-feedback.wangdelei1997.workers.dev/tts";
       function relayTtsUrl(text) {
         return TTS_RELAY_URL + "?q=" + encodeURIComponent(text);
@@ -9523,7 +9568,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           })
           .then(function (blob) {
             if (blob) return blob;
-            return fetch(url).then(function (r) {
+            return fetch(audioFetchUrl(url)).then(function (r) {
               if (!r.ok) throw new Error("tts http " + r.status);
               return r.blob();
             }).then(function (b) {
@@ -9550,7 +9595,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         ttsInflight.set(url, p);
         return p;
       }
-      /* 静默预抓（按 URL）：失败不报错不重试；fetch 拿不到时用 Audio 预加载暖浏览器 HTTP 缓存兜底。
+      /* 静默预抓（按 URL）：失败不报错不重试；只走 fetch 缓存，绝不建媒体元素预加载。
          静态音频文件与谷歌 TTS 直链共用同一套缓存（键 = URL），预抓什么由调用方按词源决定 */
       /* 预抓节流（2026-12-10 性能单）：队列并发上限 2，去重；
          连翻时不与自动播抢带宽，用户点播走 ttsFetch 直连不受队列限制。
@@ -9564,11 +9609,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           var url = prefetchQueue.shift();
           if (ttsMem.has(url) || ttsInflight.has(url)) continue;
           prefetchActive++;
-          ttsFetch(url).then(function (bu) {
-            if (!bu) {
-              try { var a = new Audio(); a.preload = "auto"; a.src = url; } catch (e) {}
-            }
-          }).then(function () {
+          ttsFetch(url).then(function () {
             prefetchActive--;
             pumpPrefetch();
           });
@@ -9671,15 +9712,12 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (activePlayBtn) activePlayBtn.classList.add("is-playing");
       }
       function stopAudio() {
-        /* 不调 audio.load()（§111）：紧接着 playAudio/playTTS 同 tick 设新 src+play 时，
-           Safari 会把这次 play 以 AbortError 打断 → 静态失败误入回退链 → 中转异步
-           play 脱离手势再被拒，用户听不到声、喇叭长时间灰（สุข/สัญ 真机实证）。
-           pause + 摘 src 已足够停声，设新 src 自会重新加载。
-           §219 同步递增 playToken / autoPlayToken，旧条异步回调不延迟补播、不重叠。 */
+        /* §219 同步递增 playToken / autoPlayToken，旧条异步回调不延迟补播、不重叠。
+           全站只有 Web Audio 一条播放链（2026-12-13 灵动岛全覆盖修复），
+           stopWebAudio 停当前 buffer source 即停声。 */
         ++playToken;
         ++autoPlayToken;
         stopWebAudio();
-        try { audio.pause(); audio.removeAttribute("src"); } catch (e) {}
         setActivePlayBtn(null);
         document.querySelectorAll(".btn-speak.loading, .row-spk.loading, .syl-spk.loading, .tp-pill.loading, .dlg-pl.loading").forEach(function (b) { b.classList.remove("loading"); });
       }
@@ -9688,7 +9726,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
            再加超时保险，任一路径漏清都不会永久灰。token 校验防误清新播放的态。 */
         if (!btn) return;
         var done = function () { if (token === playToken) btn.classList.remove("loading"); };
-        audio.addEventListener("playing", done, { once: true });
         setTimeout(done, 6000);
       }
       function playTTS(text, slow, btn) {
@@ -9698,9 +9735,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         setActivePlayBtn(btn || null);
         armLoadingClear(btn, token);
         var rate = slow ? 0.65 : 1;
-        /* 播放链：中转（谷歌音色、国内可达）→ 直连谷歌 TTS → 失败提示；
-           慢速全程 playbackRate 0.65，两个 URL 都不带 ttsspeed */
-        var urls = [relayTtsUrl(text), ttsUrl(text, false)];
+        /* 播放链：中转（谷歌音色、国内可达、带 CORS 可解码）重试一次 → 失败提示。
+           谷歌直连无 CORS 头、fetch 解码必失败，旧版靠媒体元素播它正是灵动岛
+           入口（2026-12-13 全覆盖修复），故直连下线；慢速 playbackRate 0.65 */
+        var urls = [relayTtsUrl(text), relayTtsUrl(text)];
         if (btn) btn.classList.add("loading");
         var clearLoading = function () {
           if (btn) btn.classList.remove("loading");
@@ -9714,29 +9752,24 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           if (token !== playToken) return;
           if (ui >= urls.length) { fail(); return; }
           var url = urls[ui];
-          function startFallback(src) {
-            if (token !== playToken) return;
-            configurePlaybackAudio();
-            audio.onended = clearLoading;
-            audio.onerror = function () { if (token === playToken) attempt(ui + 1); };
-            audio.src = src;
-            audio.playbackRate = rate;
-            var p = audio.play();
-            if (p && p.catch) {
-              p.catch(function () { if (token === playToken) attempt(ui + 1); });
-            }
-          }
-          function startWa(targetUrl) {
+          function startWa(targetUrl, blobTried) {
             waPlayUrl(targetUrl, rate, function () { return token !== playToken; },
               function () { if (btn) btn.classList.remove("loading"); },
               clearLoading,
               function () {
                 if (token !== playToken) return;
-                if (ttsMem.has(targetUrl)) { startFallback(ttsMem.get(targetUrl)); return; }
-                ttsFetch(targetUrl).then(function (bu) { startFallback(bu || targetUrl); });
+                if (!blobTried) {
+                  /* 直取解码失败时经两层缓存拿 Blob 再解码一次，仍只走 Web Audio */
+                  ttsFetch(url).then(function (bu) {
+                    if (token !== playToken) return;
+                    if (bu) startWa(bu, true); else attempt(ui + 1);
+                  });
+                  return;
+                }
+                attempt(ui + 1);
               });
           }
-          startWa(url);
+          startWa(url, false);
         }
         attempt(0);
       }
@@ -9777,19 +9810,24 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               i++;
               playItem();
             };
-            waPlayUrl(raw, spec.rate || 1, function () { return token !== playToken; },
-              function () { if (btn) btn.classList.remove("loading"); },
-              nextItem,
-              function () {
-                if (token !== playToken) return;
-                audio.onended = nextItem;
-                audio.onerror = function () { if (token === playToken) trySrc(); };
-                audio.src = ttsMem.get(raw) || raw;
-                audio.playbackRate = spec.rate || 1;
-                var p = audio.play();
-                if (p && p.catch) p.catch(function () { if (token === playToken) trySrc(); });
-                if (!ttsMem.has(raw)) ttsFetch(raw); /* 顺手回填缓存，下次同文件直取 Blob */
-              });
+            var blobTried = false;
+            (function playWa(target) {
+              waPlayUrl(target, spec.rate || 1, function () { return token !== playToken; },
+                function () { if (btn) btn.classList.remove("loading"); },
+                nextItem,
+                function () {
+                  if (token !== playToken) return;
+                  if (!blobTried) {
+                    blobTried = true;
+                    ttsFetch(raw).then(function (bu) {
+                      if (token !== playToken) return;
+                      if (bu) playWa(bu); else trySrc();
+                    });
+                    return;
+                  }
+                  trySrc();
+                });
+            })(raw);
           }
           trySrc();
         }
@@ -9883,14 +9921,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       });
 
       /* 自动发音：卡片显示时自动播当前词的单词发音（常速，只播单词不播例句）。
-         库内词播静态 w 文件、失败再回退谷歌直链；单词本自定义词直接走谷歌直链。
-         上一版的问题：缓存未命中时只等 ttsFetch 的 Blob，fetch 一失败（无 CORS/断网）
-         就静默放弃、永远不出声；且 play() 在 promise 回调里脱离点按手势，
-         iOS/webview 会拦。手动发音没事是因为 playTTS 有直链兜底。
-         现在的策略与手动一致：命中内存缓存直接播 Blob；未命中立刻在当前手势里
-         拿 TTS 直链同步开播（流式，不等 fetch），被拦下时再等 Blob 就绪补播，
-         Blob 也拿不到就用直链再试一次。token + lastManualPlayAt 防旧词迟到出声、
-         防盖掉用户刚手动点的发音；失败一律静默，不弹错。 */
+         库内词播静态 w 文件、失败回退中转 TTS；自定义词直接走中转。
+         全程 Web Audio 解码播放（2026-12-13 灵动岛全覆盖修复），无媒体元素；
+         token + lastManualPlayAt 防旧词迟到出声、防盖掉手动发音；失败静默。 */
       var autoPlayToken = 0;
       var lastManualPlayAt = 0;
       function autoPlayWord() {
@@ -9899,8 +9932,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (!inCardView()) return;
         var token = ++autoPlayToken;
         var scheduledAt = Date.now();
-        /* 库内词：静态 w 文件 → 谷歌直链（原逻辑不动）；自定义/联网词：中转 → 谷歌直链；
-           句子卡：整句静态文件（aw/ae）优先 */
+        /* 库内词：静态 w 文件 → 中转 TTS；自定义/联网词：中转；句子卡：整句静态优先 */
         var url;
         if (typeof idx === "string") {
           var ssp = sentAudioSpec(w);
@@ -9910,7 +9942,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             : (w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 2)
               ? wordAudioSrc(w._li, WORDS[w._li]) : relayTtsUrl(w.t);
         }
-        var gurl = ttsUrl(w.t, false);
+        var gurl = relayTtsUrl(w.t);
         var autoBtn = card ? card.querySelector('[data-speak="word"][data-rate="1"], [data-speak="sent"][data-rate="1"]') : null;
         function stale() {
           return token !== autoPlayToken || lastManualPlayAt > scheduledAt || !inCardView();
@@ -9923,19 +9955,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             waPlayUrl(src, 1, stale, null,
               function () { if (token === autoPlayToken) setActivePlayBtn(null); resolve(); },
               function () {
+                if (token === autoPlayToken) setActivePlayBtn(null);
                 if (stale()) { resolve(); return; }
-                try {
-                  audio.onended = function () { if (token === autoPlayToken) setActivePlayBtn(null); resolve(); };
-                  audio.onerror = function (err) { if (token === autoPlayToken) setActivePlayBtn(null); reject(err || new Error("audio err")); };
-                  audio.src = src;
-                  audio.playbackRate = 1;
-                  var p = audio.play();
-                  if (p && p.then) p.then(function () {}, function (err) {
-                    if (token === autoPlayToken) setActivePlayBtn(null);
-                    reject(err);
-                  });
-                  else resolve();
-                } catch (e) { if (token === autoPlayToken) setActivePlayBtn(null); reject(e); }
+                reject(new Error("audio err"));
               });
           });
         }
@@ -9955,43 +9977,31 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             });
           };
           if (url !== gurl) {
-            /* 静态文件没播起来：先在手势内直连谷歌试一次，再走 Blob 兜底 */
+            /* 静态文件没播起来：走中转 TTS，再走 Blob 兜底（全程 Web Audio） */
             var p2 = attempt(gurl);
             if (p2) p2.catch(retryBlob); else retryBlob();
           } else retryBlob();
         });
       }
 
-      /* 音频解锁：iOS/WKWebView 要求共享 audio 元素先在用户手势里成功播过一次，
-         之后程序触发的 play() 才放行。第一次点按时先播一小段静音把元素解锁，
-         解锁成功后不再打扰；元素正在播真实发音时说明已解锁，直接标记跳过。 */
+      /* 音频解锁：第一次点按在手势里 resume AudioContext 并播一帧静音缓冲，
+         之后程序触发的自动发音才放行。只走 Web Audio，绝不用媒体元素解锁
+         （2026-12-13 灵动岛全覆盖修复）；解锁后空闲挂起释放会话。 */
       var audioUnlocked = false;
       function tryUnlockAudio() {
         if (audioUnlocked) return;
         configurePlaybackAudio();
         var ctx = getAudioCtx();
-        if (ctx) {
-          try {
-            if (ctx.state === "suspended" && ctx.resume) ctx.resume().catch(function () {});
-            var buf = ctx.createBuffer(1, 1, 22050);
-            var s = ctx.createBufferSource();
-            s.buffer = buf;
-            s.connect(ctx.destination);
-            s.start(0);
-            audioUnlocked = true;
-            return;
-          } catch (e) {}
-        }
+        if (!ctx) return;
         try {
-          if (!audio.paused && !audio.ended) { audioUnlocked = true; return; }
-          audio.src = "assets/silence.wav";
-          var p = audio.play();
-          if (p && p.then) {
-            p.then(function () {
-              audioUnlocked = true;
-              try { if ((audio.currentSrc || "").indexOf("silence.wav") >= 0) audio.pause(); } catch (e) {}
-            }, function () {});
-          } else { audioUnlocked = true; }
+          if (ctx.state === "suspended" && ctx.resume) ctx.resume().catch(function () {});
+          var buf = ctx.createBuffer(1, 1, 22050);
+          var s = ctx.createBufferSource();
+          s.buffer = buf;
+          s.connect(ctx.destination);
+          s.start(0);
+          audioUnlocked = true;
+          scheduleCtxIdleSuspend();
         } catch (e) {}
       }
       document.addEventListener("pointerdown", tryUnlockAudio, true);
@@ -13368,22 +13378,25 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
-          { version: '20261213-4', date: '2026-12-13', items: ['发音播放结束判定加兜底，按钮状态不再卡住'] },
-          { version: '20261213-3', date: '2026-12-13', items: ['发音切分再优化：ศึกษาธิการ、วัตถุประสงค์等学术词切分更准', 'สรุป、จริยธรรม、พิจารณา等高频词拆解补全'] },
-          { version: '20261213-2', date: '2026-12-13', items: ['静音模式下点击发音也能正常出声', '发音不再触发灵动岛与锁屏播放条'] },
-          { version: '20261213-1', date: '2026-12-13', items: ['发音切分再优化：นวัตกรรม、วิศวกรรม、ผลิต、พลัง等梵巴借词与复合词切分更准', 'ทร读ซ复合词补全：อินทรีย์、ทรัพยากร等'] },
-          { version: '20261212-21', date: '2026-12-12', items: ['单词本「已记住」标签移到释义后，改柔翠绿小胶囊', '修复抽屉滑块监听泄漏与备份导入异常防护'] },
-          { version: '20261212-20', date: '2026-12-12', items: ['累计已记住打通单词与句子，记住句子进度环立刻有反馈'] },
-          { version: '20261212-19', date: '2026-12-12', items: ['练字顶部双分段控件改胶囊轨道与悬浮白丸，与底部导航风格统一', '练字键盘收起后顶部保持收起，手动展开或退出重进才恢复'] },
-          { version: '20261212-18', date: '2026-12-12', items: ['练字点上一个/下一个/跳过切题键盘保持原样，系统键盘与虚拟键盘都不收起，本轮打完进汇总页才收'] },
-          { version: '20261212-17', date: '2026-12-12', items: ['再次进入练字默认不显示键盘、顶部展开，点词面调出键盘后顶部收起', '查词今日已查只显示个数，不提限额，查满 50 个才提醒', '删除查词页多余提示句', '单词本长句长词换行，不再超出屏幕'] },
-          { version: '20261212-16', date: '2026-12-12', items: ['练字页「反馈」改名为「纠错」，绑当前题打开纠错分类'] },
-          { version: '20261212-15', date: '2026-12-12', items: ['练字删除静音符提示条，词面与中文释义间距拉开'] },
-          { version: '20261212-14', date: '2026-12-12', items: ['练字虚拟键盘开始打字时顶部设置区自动折叠腾空间，收键盘或切题后恢复'] },
-          { version: '20261212-13', date: '2026-12-12', items: ['练字点下一个/发音/慢速时手机自带键盘可靠收起，点词面才重新调起'] },
-          { version: '20261212-12', date: '2026-12-12', items: ['练字点下一个/跳过/上一个切题先收起键盘，点词面重新调起'] },
-          { version: '20261212-11', date: '2026-12-12', items: ['修复重复符号 ๆ 逐词发音只读一遍：นานๆ/เน้นๆ 等读两遍', '练字斜杠多形词条拆成单个词出题（ศูนย์/หนึ่ง/สอง 分开练）', 'ซื้อตั๋วที่ตู้ได้เลย 例句逐词发音重新配音'] },
-          { version: '20261212-10', date: '2026-12-12', items: ['练字点发音/慢速先收起键盘再播放，点词面重新调起', '修复音节 chip 点击不显示成分面板与发音推导（全站）', '全量音频核对：修复 เปิด 单词坏音频，其余读音与现行一致不用重配'] },
+          { version: '20261213-7', date: '2026-12-13', time: '23:48', items: ['更新日志标题改用日期加具体时间'] },
+          { version: '20261213-6', date: '2026-12-13', time: '23:45', items: ['发音不再触发灵动岛与锁屏播放条：全部播放入口改走解码播放'] },
+          { version: '20261213-5', date: '2026-12-13', time: '23:40', items: ['更新日志标题改用日期格式，同日多次更新加序号区分'] },
+          { version: '20261213-4', date: '2026-12-13', time: '23:33', items: ['发音播放结束判定加兜底，按钮状态不再卡住'] },
+          { version: '20261213-3', date: '2026-12-13', time: '23:29', items: ['发音切分再优化：ศึกษาธิการ、วัตถุประสงค์等学术词切分更准', 'สรุป、จริยธรรม、พิจารณา等高频词拆解补全'] },
+          { version: '20261213-2', date: '2026-12-13', time: '23:25', items: ['静音模式下点击发音也能正常出声', '发音不再触发灵动岛与锁屏播放条'] },
+          { version: '20261213-1', date: '2026-12-13', time: '23:20', items: ['发音切分再优化：นวัตกรรม、วิศวกรรม、ผลิต、พลัง等梵巴借词与复合词切分更准', 'ทร读ซ复合词补全：อินทรีย์、ทรัพยากร等'] },
+          { version: '20261212-21', date: '2026-12-12', time: '23:05', items: ['单词本「已记住」标签移到释义后，改柔翠绿小胶囊', '修复抽屉滑块监听泄漏与备份导入异常防护'] },
+          { version: '20261212-20', date: '2026-12-12', time: '22:59', items: ['累计已记住打通单词与句子，记住句子进度环立刻有反馈'] },
+          { version: '20261212-19', date: '2026-12-12', time: '22:45', items: ['练字顶部双分段控件改胶囊轨道与悬浮白丸，与底部导航风格统一', '练字键盘收起后顶部保持收起，手动展开或退出重进才恢复'] },
+          { version: '20261212-18', date: '2026-12-12', time: '22:36', items: ['练字点上一个/下一个/跳过切题键盘保持原样，系统键盘与虚拟键盘都不收起，本轮打完进汇总页才收'] },
+          { version: '20261212-17', date: '2026-12-12', time: '22:26', items: ['再次进入练字默认不显示键盘、顶部展开，点词面调出键盘后顶部收起', '查词今日已查只显示个数，不提限额，查满 50 个才提醒', '删除查词页多余提示句', '单词本长句长词换行，不再超出屏幕'] },
+          { version: '20261212-16', date: '2026-12-12', time: '21:42', items: ['练字页「反馈」改名为「纠错」，绑当前题打开纠错分类'] },
+          { version: '20261212-15', date: '2026-12-12', time: '21:15', items: ['练字删除静音符提示条，词面与中文释义间距拉开'] },
+          { version: '20261212-14', date: '2026-12-12', time: '21:08', items: ['练字虚拟键盘开始打字时顶部设置区自动折叠腾空间，收键盘或切题后恢复'] },
+          { version: '20261212-13', date: '2026-12-12', time: '21:04', items: ['练字点下一个/发音/慢速时手机自带键盘可靠收起，点词面才重新调起'] },
+          { version: '20261212-12', date: '2026-12-12', time: '20:41', items: ['练字点下一个/跳过/上一个切题先收起键盘，点词面重新调起'] },
+          { version: '20261212-11', date: '2026-12-12', time: '20:07', items: ['修复重复符号 ๆ 逐词发音只读一遍：นานๆ/เน้นๆ 等读两遍', '练字斜杠多形词条拆成单个词出题（ศูนย์/หนึ่ง/สอง 分开练）', 'ซื้อตั๋วที่ตู้ได้เลย 例句逐词发音重新配音'] },
+          { version: '20261212-10', date: '2026-12-12', time: '19:41', items: ['练字点发音/慢速先收起键盘再播放，点词面重新调起', '修复音节 chip 点击不显示成分面板与发音推导（全站）', '全量音频核对：修复 เปิด 单词坏音频，其余读音与现行一致不用重配'] },
           { version: '20261212-9', date: '2026-12-12', items: ['首页累计概览卡优化：圆头进度环、完成变绿、双胶囊均分', '查词每日限额：每天最多查询 50 个去重词，次日 0 点重置', '发音切分逻辑再优化：บัตร/ทวี/โดยตรง 等切分更准，借词也能解析'] },
           { version: '20261212-8', date: '2026-12-12', items: ['首页累计概览卡改环形主视觉：百分比大环、句子与练字双小格'] },
           { version: '20261212-7', date: '2026-12-12', items: ['首页四磁贴恢复原来高度，间距重新分配'] },
@@ -13402,7 +13415,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           box.innerHTML = list.map(function (e) {
             var isNew = currentVersion && e.version && verCmp(e.version, currentVersion) > 0;
             var items = (e.items || []).map(function (t) { return '<li>' + String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</li>'; }).join('');
-            return '<div class="upd-log-item"><div class="upd-log-head"><span class="upd-log-ver">' + e.version + '</span><span class="upd-log-date">' + (e.date || '') + '</span>' + (isNew ? '<span class="upd-log-new">新版</span>' : '') + '</div><ul>' + items + '</ul></div>';
+            var when = (e.date || '') + (e.time ? ' ' + e.time : '');
+            return '<div class="upd-log-item"><div class="upd-log-head"><span class="upd-log-ver">' + when + '</span>' + (isNew ? '<span class="upd-log-new">新版</span>' : '') + '</div><ul>' + items + '</ul></div>';
           }).join('');
         }
         renderChangelog(EMBEDDED_CHANGELOG, null);
