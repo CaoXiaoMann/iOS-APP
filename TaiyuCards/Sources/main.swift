@@ -45,9 +45,7 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
 
         // 音频不打包，转发正式站
         if path.hasPrefix("/assets/audio/") {
-            // 保留 query（重录音频 ?v= 版本参数）；响应带 ACAO，网页 fetch
-            // 解码链路在 taiyu:// 下才拿得到许可，不回退媒体元素（灵动岛根因）
-            let query = url.query.map { "?" + $0 } ?? ""
+            let query = url.query.map { "?\($0)" } ?? ""
             guard let remote = URL(string: remoteBase + path + query) else {
                 task.didFailWithError(URLError(.badURL)); return
             }
@@ -66,8 +64,7 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
                     }
                     let ct = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type") ?? "audio/mpeg"
                     let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
-                        headerFields: ["Content-Type": ct, "Content-Length": "\(data.count)",
-                                       "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS"])!
+                        headerFields: ["Content-Type": ct, "Content-Length": "\(data.count)", "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS"])!
                     task.didReceive(resp); task.didReceive(data); task.didFinish()
                 }
             }
@@ -86,8 +83,7 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
             return
         }
         let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
-            headerFields: ["Content-Type": mime(path), "Content-Length": "\(data.count)",
-                           "Access-Control-Allow-Origin": "*"])!
+            headerFields: ["Content-Type": mime(path), "Content-Length": "\(data.count)", "Access-Control-Allow-Origin": "*"])!
         task.didReceive(resp); task.didReceive(data); task.didFinish()
     }
 
@@ -483,28 +479,22 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     private func configureAudioSession() {
-        // 只定类别不常驻激活：.playback 保静音键出声、.mixWithOthers 不抢
-        // 其他 App；不 setActive(true) 常驻、不 duckOthers。短发音不是媒体
-        // 播放，NowPlaying 信息恒清、远程命令恒关，不占灵动岛/锁屏播放条。
-        // 真正触发灵动岛的是网页媒体元素，已在网页侧全覆盖删除（热更新
-        // 20261213-6）；本改动需打包才生效。
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
-        // 主动激活锁定会话：WKWebView 首次 AudioContext 与中断/路由切换后
-        // 仍按 .playback 处理，静音键下出声；.mixWithOthers 不抢媒体焦点。
         try? session.setActive(true)
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
-        let remote = MPRemoteCommandCenter.shared()
-        [remote.playCommand, remote.pauseCommand, remote.stopCommand,
-         remote.togglePlayPauseCommand, remote.nextTrackCommand,
-         remote.previousTrackCommand, remote.seekForwardCommand,
-         remote.seekBackwardCommand, remote.changePlaybackPositionCommand]
-            .forEach { $0.isEnabled = false }
+        let rc = MPRemoteCommandCenter.shared()
+        rc.playCommand.isEnabled = false
+        rc.pauseCommand.isEnabled = false
+        rc.togglePlayPauseCommand.isEnabled = false
+        rc.nextTrackCommand.isEnabled = false
+        rc.previousTrackCommand.isEnabled = false
     }
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // 静音键下发音仍出声且不抢灵动岛/锁屏媒体控制（见 configureAudioSession）
+        // 确保拨动静音键时单词/例句发音仍可正常播放；必须带 .mixWithOthers + setActive(true)
+        // 锁定原生音频会话，既绕过静音开关又不会抢占灵动岛/锁屏媒体控制
         configureAudioSession()
         let nc = NotificationCenter.default
         nc.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
@@ -543,7 +533,7 @@ import Network
 
 final class ContentUpdateManager {
     static let shared = ContentUpdateManager()
-    static let bundleContentVersion = "20261212-1"
+    static let bundleContentVersion = "20261213-12"
 
     enum UpdateStatus {
         case upToDate
