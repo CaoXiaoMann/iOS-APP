@@ -9429,6 +9429,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         }, 1200);
       }
       function stopWebAudio() {
+        if (typeof stopNativeAudioBridge === "function") stopNativeAudioBridge();
         if (activeWaTimer) { clearTimeout(activeWaTimer); activeWaTimer = null; }
         if (activeWaSource) {
           var s = activeWaSource;
@@ -9466,7 +9467,60 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         waDecodeInflight.set(url, p);
         return p;
       }
+      
+      var __nativeAudioSeq = 0;
+      var __nativeAudioCallbacks = new Map();
+      function hasNativeAudioBridge() {
+        return !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudio);
+      }
+      window.__taiyuNativeAudioEvent = function (ev) {
+        if (!ev || typeof ev.id !== "number") return;
+        var cb = __nativeAudioCallbacks.get(ev.id);
+        if (!cb) return;
+        if (ev.type === "start") {
+          if (window.__taiyuAudioDiag) window.__taiyuAudioDiag.log("NATIVE_START", "id=" + ev.id, cb.url);
+          if (!cb.isStale() && cb.onStart) cb.onStart();
+        } else if (ev.type === "end") {
+          __nativeAudioCallbacks.delete(ev.id);
+          if (window.__taiyuAudioDiag) window.__taiyuAudioDiag.log("NATIVE_END", "id=" + ev.id, cb.url);
+          if (!cb.isStale() && cb.onEnd) cb.onEnd();
+        } else {
+          __nativeAudioCallbacks.delete(ev.id);
+          if (window.__taiyuAudioDiag) window.__taiyuAudioDiag.log("NATIVE_FAIL", "id=" + ev.id, cb.url);
+          if (!cb.isStale() && cb.onFail) cb.onFail();
+        }
+      };
+      function nativePlayUrl(url, rate, isStale, onStart, onEnd, onFail) {
+        if (String(url).indexOf("blob:") === 0) { onFail(); return; }
+        var id = ++__nativeAudioSeq;
+        __nativeAudioCallbacks.set(id, { url: url, isStale: isStale, onStart: onStart, onEnd: onEnd, onFail: onFail });
+        try {
+          window.webkit.messageHandlers.taiyuAudio.postMessage({
+            action: "play",
+            id: id,
+            url: String(url),
+            rate: rate || 1
+          });
+        } catch (e) {
+          __nativeAudioCallbacks.delete(id);
+          onFail();
+        }
+      }
+      function stopNativeAudioBridge() {
+        __nativeAudioCallbacks.clear();
+        try {
+          if (hasNativeAudioBridge()) {
+            window.webkit.messageHandlers.taiyuAudio.postMessage({ action: "stop" });
+          }
+        } catch (e) {}
+      }
+
+
       function waPlayUrl(url, rate, isStale, onStart, onEnd, onFail) {
+        if (hasNativeAudioBridge() && String(url).indexOf("blob:") !== 0) {
+          nativePlayUrl(url, rate, isStale, onStart, onEnd, onFail);
+          return;
+        }
         var ctx = getAudioCtx();
         if (!ctx) { onFail(); return; }
         configurePlaybackAudio();
@@ -13390,6 +13444,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-14', date: '2026-12-13', time: '07:35', items: ['App 内发音改走原生音频通道，静音模式也能出声且不调用灵动岛（需新版 App）'] },
           { version: '20261213-13', date: '2026-12-13', time: '07:25', items: ['新增音频与灵动岛诊断日志（设置页），方便定位播放触发灵动岛的原因'] },
           { version: '20261213-12', date: '2026-12-13', time: '07:20', items: ['切后台或锁屏自动停播，喇叭按钮不再卡亮', '联网发音失败不再重复请求'] },
           { version: '20261213-11', date: '2026-12-13', time: '07:03', items: ['彻底关闭灵动岛：浏览器发音改 ambient 不注册播放条，App 内不覆盖原生音频会话'] },
@@ -13604,7 +13659,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             };
           }
         } catch (e) {}
-        push("BOOT", "ver=20261213-13-diag bridge=" + (!!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag)) + " ua=" + navigator.userAgent.slice(0, 90));
+        push("BOOT", "ver=20261213-14-diag bridge=" + (!!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag)) + " ua=" + navigator.userAgent.slice(0, 90));
         askNative("boot");
 
         var modal = document.getElementById("audioDiagModal");
