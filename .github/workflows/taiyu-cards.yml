@@ -23,7 +23,7 @@ jobs:
             -target arm64-apple-ios16.0 \
             -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" \
             -O -swift-version 5 \
-            -framework UIKit -framework WebKit \
+            -framework UIKit -framework WebKit -framework AVFoundation \
             TaiyuCards/Sources/main.swift \
             -o TaiyuCardsBinary
       - name: Compile asset catalog (App icon light/dark)
@@ -41,6 +41,7 @@ jobs:
         run: |
           cp TaiyuCardsBinary TaiyuCards.app/TaiyuCards
           cp TaiyuCards/Info.plist TaiyuCards.app/Info.plist
+          cp TaiyuCards/PrivacyInfo.xcprivacy TaiyuCards.app/PrivacyInfo.xcprivacy
           cp TaiyuCards/AppIcon.png TaiyuCards.app/AppIcon.png
           cp -R TaiyuCards/Resources/* TaiyuCards.app/
           ls -la TaiyuCards.app/

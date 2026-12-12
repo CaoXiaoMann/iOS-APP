@@ -3532,7 +3532,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       .sc-listen:not(.is-playing) { border-radius: 999px; padding: 0 14px; }
       .syl-spk:not(.is-playing) { background: var(--green-soft); color: var(--green-text); }
 
-      .tp-aux-row { display: flex; justify-content: flex-end; margin-top: 8px; }
       .tp-card.is-empty-queue .tp-audio-bar,
       .tp-card.is-empty-queue .tp-report-btn,
       .tp-card.is-empty-queue .tp-stage-wrap,
@@ -3541,7 +3540,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       .tp-card.is-empty-queue .tp-progress,
       .tp-card.is-empty-queue .tp-status,
       .tp-card.is-empty-queue .tp-nav-row,
-      .tp-card.is-empty-queue .tp-aux-row,
       .tp-card.is-empty-queue .tp-rule-zone { display: none !important; }
       .tp-empty-box { padding: 28px 12px; text-align: center; }
       .tp-empty-title { font-size: 17px; font-weight: 700; color: var(--ink); }
@@ -3552,16 +3550,33 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
 
 
       /* ---------- §217 2026-12-12 界面6点优化（外部包 §214 叠加，§215/216 保留） ---------- */
-      /* 1. 练字复制按钮：在 .tp-aux-row 内保持 ≥44px 热区 */
-      .tp-aux-row .tp-copy-btn {
-        min-height: 44px; padding: 0 14px; border-radius: 999px;
-        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      }
 
-      /* 3. 背单词 & 背句子卡片底部留白优化：短卡填满可用高度并将「记住了/单词本」贴近卡底，长卡/展开音节照常滚动 */
-      main > #card { flex: 1 1 auto; }
-      main > #card > .known-row { margin-top: auto; flex: none; }
-      main > #card > :nth-last-child(2) { margin-bottom: 12px; }
+      /* §219 背词背句 3 点（2026-12-12 外部包叠加，保留 §213-218 与情景敬语） */
+      /* 第 2 点：顶部栏左「首页」、右「共 X 个单词/句 · 已记住 Y」，这两页顶部索引入口已删 */
+      .topbar .toprow { justify-content: space-between; gap: 10px; }
+      .topbar .top-actions { flex: none; }
+      .topbar .total {
+        text-align: right; font-size: clamp(12px, 3.2vw, 13.5px);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      /* 第 3 点：操作区整体上移紧贴单词/句子下方（navbar 移入 main 紧随 #card），
+         取消 §217 卡底推底，消除大片空白；长卡/展开面板在 main 内滚动，
+         底部留位不被 5 Tab 遮挡 */
+      main.in {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      main > #card { flex: 0 0 auto; overflow: visible; }
+      main > #card > .known-row { margin-top: 12px; flex: none; }
+      main > .navbar {
+        flex: none; position: static;
+        background: transparent !important;
+        -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+        border-top: none !important; box-shadow: none !important;
+        padding: 12px 0 4px !important;
+      }
+      main > .navbar > .in { width: 100%; padding-left: 0; padding-right: 0; }
 
       /* 5. 设置页男女生卡礼貌词合并一行、窄屏紧凑不折行 */
       #settingsScreen .set-gender .gender-chip small {
@@ -3605,6 +3620,19 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         font-size: 15px;
         line-height: 1;
         position: relative;
+      }
+      .tp-kb-mark {
+        display: inline-block;
+        font-size: 19px;
+        line-height: 1;
+        pointer-events: none;
+      }
+      .tp-kb-mark.is-above { transform: translateY(4px); }
+      .tp-kb-mark.is-below { transform: translateY(-5px); }
+      @media (max-width: 360px) {
+        .tp-kb-mark { font-size: 17px; }
+        .tp-kb-mark.is-above { transform: translateY(3px); }
+        .tp-kb-mark.is-below { transform: translateY(-4px); }
       }
       .tp-kb-key.fn-edge { flex: 1.18; font-size: 14px; font-family: inherit; background: var(--glass-pill, var(--pill-bg)); }
       .tp-kb-key.fn-layer { flex: 1.45; font-size: 13px; font-weight: 700; font-family: inherit; background: var(--glass-pill, var(--pill-bg)); }
@@ -3913,9 +3941,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               <span class="tp-round-badge" id="tpRoundProgress">1 / 10</span>
               <button class="tp-nav-btn" id="tpBtnSkipItem" type="button">跳过 ›</button>
             </div>
-            <div class="tp-aux-row" id="tpAuxRow">
-              <button class="btn-copy-txt tp-copy-btn" id="tpBtnCopy" type="button" aria-label="复制泰文单词"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制</button>
-            </div>
             <div class="tp-empty-box tp-hidden" id="tpEmptyBox">
               <div class="tp-empty-title" id="tpEmptyTitle">当前词源暂无单词</div>
               <div class="tp-empty-sub" id="tpEmptySub">去查词或背词时把词加入单词本，或先切回词库继续练字。</div>
@@ -4067,29 +4092,27 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <header class="topbar">
       <div class="in">
         <div class="toprow">
-          <span class="total" id="totalText"></span>
           <span class="top-actions">
             <button class="btn-home" id="homeBtn" type="button">‹ 首页</button>
-            <button class="btn-index" id="indexBtn" type="button"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>词单索引</button>
           </span>
+          <span class="total" id="totalText"></span>
         </div>
       </div>
     </header>
 
     <main class="in">
       <article class="card" id="card" data-wordcard aria-live="polite"></article>
-    </main>
-
-    <nav class="navbar" aria-label="切换单词">
-      <div class="in">
-        <button class="btn-nav" id="prevBtn" type="button">‹ 上一个</button>
-        <div class="nav-mid">
-          <div class="counter" id="counter"></div>
+      <nav class="navbar" aria-label="切换单词">
+        <div class="in">
+          <button class="btn-nav" id="prevBtn" type="button">‹ 上一个</button>
+          <div class="nav-mid">
+            <div class="counter" id="counter"></div>
+          </div>
+          <button class="btn-nav" id="nextBtn" type="button">下一个 ›</button>
+          <div class="track"><div class="fill" id="trackFill"></div></div>
         </div>
-        <button class="btn-nav" id="nextBtn" type="button">下一个 ›</button>
-        <div class="track"><div class="fill" id="trackFill"></div></div>
-      </div>
-    </nav>
+      </nav>
+    </main>
 
     <nav class="tabbar" id="tabbar" aria-label="主导航">
       <button class="tab-btn" type="button" data-tab="learn">
@@ -4142,10 +4165,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       </aside>
     </template>
 
-    <script src="assets/data.js?v=20261211e"></script>
+    <script src="assets/data.js?v=20261212b"></script>
     <!-- exdict/exseg 懒加载（2026-12-10 性能单）：首屏关键路径少约 150KB(br)，
          idle 时后台拉、进牌堆/详情时催；未到时例句整句渲染、到达后局部重渲 -->
-    <script src="assets/engine.js?v=20261212a"></script>
+    <script src="assets/engine.js?v=20261212c"></script>
     <script src="assets/groups.js?v=20261210c"></script>
     <script>
       var WORDS = window.WORD_DATA || [];
@@ -4177,7 +4200,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          处理：自动带时间戳重载一次自愈（script 已带 ?v= 版本参数，
          重载后取到的必然是与页面同版的数据）；sessionStorage 标记防死循环，
          重载后仍不一致就不再重载，靠下方词池兜底保证不死页。 */
-      var EXPECTED_DATA_VERSION = "20261211-core750p";
+      var EXPECTED_DATA_VERSION = "20261212-core750r";
       if (window.WORD_DATA_VERSION !== EXPECTED_DATA_VERSION) {
         try {
           if (!sessionStorage.getItem("thai-cards-dv-heal")) {
@@ -4279,7 +4302,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          版本纪律同 data.js/groups.js：script 带 ?v= 期望版本，加载后核对
          HEAD_SVG_VERSION，不一致（缓存混杂）就带时间戳重拉一次，再失败则
          放弃——词头保持 span 文本版，不死页、不循环。 */
-      var EXPECTED_HEADS_SVG_VERSION = "20261210-headsvg16";
+      var EXPECTED_HEADS_SVG_VERSION = "20261212-headsvg17";
       /* 按书拆包（2026-12-10 性能单）：全量 16MB 只下当前书包
          headsvg-core750.js（622 词，gzip 约 0.75MB）idle 拉；其余条目
          headsvg-scene.js（2798 词）进情景/查词详情时按需拉。两包合并式
@@ -4961,7 +4984,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         }
         var total = currentMode === "book" ? bookList.length : poolCount();
         var n = currentMode === "book" ? knownSet.size : poolKnownCount();
-        el.textContent = "共 " + total + " 词 · 已记住 " + n + (currentMode === "review" ? " · 复习已记住" : (currentMode === "book" ? " · 背单词本" : ""));
+        el.textContent = "共 " + total + " 个单词 · 已记住 " + n + (currentMode === "review" ? " · 复习已记住" : (currentMode === "book" ? " · 背单词本" : ""));
       }
       function updateStartScreen() {
         var total = poolCount(), n = poolKnownCount(), left = total - n;
@@ -9329,7 +9352,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 不调 audio.load()（§111）：紧接着 playAudio/playTTS 同 tick 设新 src+play 时，
            Safari 会把这次 play 以 AbortError 打断 → 静态失败误入回退链 → 中转异步
            play 脱离手势再被拒，用户听不到声、喇叭长时间灰（สุข/สัญ 真机实证）。
-           pause + 摘 src 已足够停声，设新 src 自会重新加载。 */
+           pause + 摘 src 已足够停声，设新 src 自会重新加载。
+           §219 同步递增 playToken / autoPlayToken，旧条异步回调不延迟补播、不重叠。 */
+        ++playToken;
+        ++autoPlayToken;
         try { audio.pause(); audio.removeAttribute("src"); } catch (e) {}
         setActivePlayBtn(null);
         document.querySelectorAll(".btn-speak.loading, .row-spk.loading, .syl-spk.loading, .tp-pill.loading, .dlg-pl.loading").forEach(function (b) { b.classList.remove("loading"); });
@@ -9960,7 +9986,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           if (s.parentNode) s.parentNode.removeChild(s);
         }, 300);
       }
-      document.getElementById("indexBtn").addEventListener("click", openDrawer);
+      var indexBtnEl = document.getElementById("indexBtn"); if (indexBtnEl) indexBtnEl.addEventListener("click", openDrawer);
 
       /* ---------- 查词页（查统一词源池：库内词 + 单词本自定义词；点结果进详情页，不进牌堆） ---------- */
       var dictInput = document.getElementById("dictInput");
@@ -11954,7 +11980,14 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               btn.type = "button";
               if (typeof spec === "string") {
                 var ch = spec;
-                btn.textContent = (COMBINING[ch] && ch !== "ำ") ? ("◌" + ch) : ch;
+                if (COMBINING[ch] && ch !== "ำ") {
+                  var mk = document.createElement("span");
+                  mk.className = "tp-kb-mark " + (BELOW_MARKS[ch] ? "is-below" : "is-above");
+                  mk.textContent = "\u00A0" + ch;
+                  btn.appendChild(mk);
+                } else {
+                  btn.textContent = ch;
+                }
                 btn.setAttribute("aria-label", ch);
                 btn.className = ch === targetCh ? (isErrState ? "tp-kb-key target-err" : "tp-kb-key target") : "tp-kb-key";
                 btn.addEventListener("click", function () { handleInputChar(ch); });
@@ -12458,20 +12491,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           $("tpBtnSlow").addEventListener("pointerdown", keepSysKbFocus);
           $("tpBtnPlay").addEventListener("click", function () { armTypingAudio(false); playItemAudio(queue[qIdx], false, this); });
           $("tpBtnSlow").addEventListener("click", function () { armTypingAudio(false); playItemAudio(queue[qIdx], true, this); });
-          /* 复制当前题泰文词本身（与背词卡同口径，toast「已复制」）；
-             pointerdown 阻止抢焦点，系统键盘不因复制收起；卡片点击已排除
-             button，点复制不误调键盘、点词面照常调键盘 */
-          $("tpBtnCopy").addEventListener("pointerdown", function (e) { e.preventDefault(); });
-          $("tpBtnCopy").addEventListener("click", function () {
-            var item = queue[qIdx];
-            if (!item || !item.word) return;
-            var text = item.word;
-            var tpCopyEl = this;
-            function done() { tpCopyEl.classList.add("is-lit"); setTimeout(function () { tpCopyEl.classList.remove("is-lit"); }, 700); showToast("已复制"); }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
-            } else { fallbackCopy(text, done); }
-          });
           $("tpEmptyGoBookBtn").addEventListener("click", function () { if (typeof showSearch === "function") showSearch(); });
           $("tpEmptyToVocabBtn").addEventListener("click", function () {
             currentSource = "vocab";

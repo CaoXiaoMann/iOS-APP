@@ -1,3 +1,4 @@
+import AVFoundation
 import UIKit
 import WebKit
 
@@ -13,6 +14,12 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
     // start 登记、stop 注销并 cancel，异步回来先查表、还在才回调。
     // start/stop 与 completion（已 dispatch 到 main）都在主线程，表无需加锁。
     private var pending: [ObjectIdentifier: URLSessionDataTask] = [:]
+    private let audioSession: URLSession = {
+        let cfg = URLSessionConfiguration.default
+        cfg.timeoutIntervalForRequest = 15
+        cfg.timeoutIntervalForResource = 30
+        return URLSession(configuration: cfg)
+    }()
 
     private func mime(_ path: String) -> String {
         switch (path as NSString).pathExtension.lowercased() {
@@ -41,17 +48,22 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
                 task.didFailWithError(URLError(.badURL)); return
             }
             let id = ObjectIdentifier(task as AnyObject)
-            let dataTask = URLSession.shared.dataTask(with: remote) { [weak self] data, response, error in
+            let dataTask = audioSession.dataTask(with: remote) { [weak self] data, response, error in
                 DispatchQueue.main.async {
                     // 已被 stop 注销的任务绝不再回调（否则 WebKit 抛异常闪退）；
                     // 回调前先注销，防重复 finish。
                     guard let self, self.pending.removeValue(forKey: id) != nil else { return }
                     if let error = error { task.didFailWithError(error); return }
-                    guard let data = data else { task.didFailWithError(URLError(.cannotLoadFromNetwork)); return }
+                    if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+                        task.didFailWithError(URLError(.resourceUnavailable)); return
+                    }
+                    guard let data = data, !data.isEmpty else {
+                        task.didFailWithError(URLError(.cannotLoadFromNetwork)); return
+                    }
+                    let ct = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type") ?? "audio/mpeg"
                     let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
-                        headerFields: ["Content-Type": "audio/mpeg", "Content-Length": "\(data.count)"])!
+                        headerFields: ["Content-Type": ct, "Content-Length": "\(data.count)"])!
                     task.didReceive(resp); task.didReceive(data); task.didFinish()
-                    _ = response
                 }
             }
             pending[id] = dataTask
@@ -94,20 +106,58 @@ final class TabHostViewController: UIViewController {
 }
 
 final class RootTabBarController: UITabBarController, UITabBarControllerDelegate,
-                                  WKNavigationDelegate, WKScriptMessageHandler {
+                                  WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private var webView: WKWebView!
     private var hosts: [TabHostViewController] = []
     private let tabKeys = ["learn", "search", "typing", "book", "settings"]
+    private let lightImpact = UIImpactFeedbackGenerator(style: .light)
+    private let selectionFeedback = UISelectionFeedbackGenerator()
 
-    // 注入脚本：隐藏网页 Tab 栏，把网页当前 Tab/显隐/角标回报原生。
-    // 显隐口径与网站 CSS 一致（这些 view-* 显示 Tab，背词卡/完成/反馈隐藏）。
+    // 注入脚本：隐藏网页 Tab 栏与“添加到主屏幕”入口，消除网页长按选字/菜单质感，
+    // 接入原生触感反馈与 iOS 分享面板导出，并把当前 Tab/显隐/角标回报原生。
     private static let bridgeScript = #"""
     (() => {
       if (window.__taiyuNativeTab) return;
       window.__taiyuNativeTab = true;
       const style = document.createElement('style');
-      style.textContent = '.tabbar { display: none !important; }';
+      style.textContent = `
+        .tabbar, #addHomeBtn { display: none !important; }
+        * { -webkit-touch-callout: none !important; -webkit-tap-highlight-color: transparent !important; }
+        body, button, a, label, .card, .home-tile, .sub-tile, .set-tile,
+        .tp-key, .chip, .topbar, .navbar, .drawer, .book-sheet, .clear-card {
+          -webkit-user-select: none !important; user-select: none !important;
+        }
+        input, textarea, [contenteditable="true"] {
+          -webkit-user-select: text !important; user-select: text !important;
+          -webkit-touch-callout: default !important;
+        }
+      `;
       document.head.appendChild(style);
+      document.addEventListener('contextmenu', e => {
+        const tag = e.target && e.target.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('pointerdown', e => {
+        if (!window.webkit || !window.webkit.messageHandlers.taiyuHaptic) return;
+        const el = e.target && e.target.closest && e.target.closest(
+          '.tp-key, .btn-known, .btn-book, .btn-next, .btn-prev, .btn-speak, .home-tile, .sub-tile, .set-tile, .chip, .tp-pill, .btn-start-primary'
+        );
+        if (!el) return;
+        const kind = el.classList.contains('tp-key') || el.classList.contains('chip') ? 'selection' : 'light';
+        window.webkit.messageHandlers.taiyuHaptic.postMessage(kind);
+      }, { passive: true });
+      document.addEventListener('click', e => {
+        const a = e.target && e.target.closest && e.target.closest('a[download]');
+        if (!a || !a.href || !a.href.startsWith('blob:')) return;
+        if (!window.webkit || !window.webkit.messageHandlers.taiyuShare) return;
+        e.preventDefault();
+        fetch(a.href).then(r => r.text()).then(content => {
+          window.webkit.messageHandlers.taiyuShare.postMessage({
+            filename: a.getAttribute('download') || 'taiyu-backup.json',
+            content: content
+          });
+        }).catch(() => {});
+      }, true);
       const VISIBLE = ['view-start','view-search','view-book','view-detail',
         'view-reviewlist','view-wordstart','view-sentstart','view-typing',
         'view-scenes','view-scene','view-dialogue','view-tones',
@@ -187,6 +237,8 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
     override func viewDidLoad() {
         super.viewDidLoad()
         delegate = self
+        lightImpact.prepare()
+        selectionFeedback.prepare()
 
         let cfg = WKWebViewConfiguration()
         cfg.setURLSchemeHandler(LocalSchemeHandler(), forURLScheme: "taiyu")
@@ -194,6 +246,8 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         prefs.allowsContentJavaScript = true
         cfg.defaultWebpagePreferences = prefs
         cfg.userContentController.add(self, name: "taiyuTab")
+        cfg.userContentController.add(self, name: "taiyuHaptic")
+        cfg.userContentController.add(self, name: "taiyuShare")
         cfg.userContentController.addUserScript(WKUserScript(
             source: Self.bridgeScript,
             injectionTime: .atDocumentEnd,
@@ -203,7 +257,13 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         cfg.mediaTypesRequiringUserActionForPlayback = []
         webView = WKWebView(frame: .zero, configuration: cfg)
         webView.navigationDelegate = self
+        webView.uiDelegate = self
+        webView.isOpaque = false
+        webView.allowsLinkPreview = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.scrollView.showsHorizontalScrollIndicator = false
+        webView.scrollView.showsVerticalScrollIndicator = false
+        webView.scrollView.alwaysBounceHorizontal = false
         // 禁双击/捏合放大（2026-12-11 用户定，App 同网站）：锁缩放比并关捏合手势
         webView.scrollView.minimumZoomScale = 1
         webView.scrollView.maximumZoomScale = 1
@@ -255,6 +315,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
     func tabBarController(_ tabBarController: UITabBarController,
                           didSelect viewController: UIViewController) {
         guard let idx = hosts.firstIndex(where: { $0 === viewController }) else { return }
+        selectionFeedback.selectionChanged()
         attachWebView(to: hosts[idx])
         let key = tabKeys[idx]
         webView.evaluateJavaScript(
@@ -265,6 +326,30 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
     // 网页内部换视图 -> 同步原生选中项、显隐与单词本角标
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) {
+        if message.name == "taiyuHaptic", let kind = message.body as? String {
+            if kind == "selection" {
+                selectionFeedback.selectionChanged()
+            } else {
+                lightImpact.impactOccurred()
+            }
+            return
+        }
+        if message.name == "taiyuShare", let dict = message.body as? [String: Any],
+           let filename = dict["filename"] as? String,
+           let content = dict["content"] as? String {
+            let safeName = (filename as NSString).lastPathComponent
+            let tmpURL = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
+            do {
+                try content.write(to: tmpURL, atomically: true, encoding: .utf8)
+                let av = UIActivityViewController(activityItems: [tmpURL], applicationActivities: nil)
+                if let pop = av.popoverPresentationController {
+                    pop.sourceView = view
+                    pop.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+                }
+                present(av, animated: true)
+            } catch {}
+            return
+        }
         guard message.name == "taiyuTab",
               let body = message.body as? [String: Any] else { return }
         if let visible = body["visible"] as? Bool {
@@ -299,11 +384,41 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         }
     }
 
-    // 外链（查词翻译/反馈/TTS）放行 https，其余 scheme 拦截
+    // 后台内存回收导致 WebContent 进程被杀时自动重载，避免回前台白屏
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        webView.reload()
+    }
+
+    // 处理 target="_blank" / window.open 外链，交系统 Safari 打开
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if navigationAction.targetFrame == nil, let url = navigationAction.request.url,
+           let scheme = url.scheme?.lowercased(), scheme == "https" {
+            UIApplication.shared.open(url)
+        }
+        return nil
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        let ac = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        ac.addAction(UIAlertAction(title: "好", style: .default) { _ in completionHandler() })
+        present(ac, animated: true)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let ac = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        ac.addAction(UIAlertAction(title: "取消", style: .cancel) { _ in completionHandler(false) })
+        ac.addAction(UIAlertAction(title: "确定", style: .default) { _ in completionHandler(true) })
+        present(ac, animated: true)
+    }
+
+    // 仅放行 taiyu / https / about / data / blob，拦截非预期 scheme（含明文 http）
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        if let scheme = navigationAction.request.url?.scheme,
-           scheme != "taiyu" && scheme != "https" && scheme != "http" && scheme != "about" && scheme != "data" && scheme != "blob" {
+        if let scheme = navigationAction.request.url?.scheme?.lowercased(),
+           scheme != "taiyu" && scheme != "https" && scheme != "about" && scheme != "data" && scheme != "blob" {
             decisionHandler(.cancel); return
         }
         decisionHandler(.allow)
@@ -314,6 +429,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        // 确保拨动静音键时单词/例句发音仍可正常播放，同时轻压背景音不打断用户音乐
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
         let win = UIWindow(frame: UIScreen.main.bounds)
         win.rootViewController = RootTabBarController()
         win.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? .black : UIColor(red: 0.980, green: 0.973, blue: 0.957, alpha: 1) }
