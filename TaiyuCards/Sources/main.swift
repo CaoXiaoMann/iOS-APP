@@ -67,7 +67,7 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
                     let ct = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type") ?? "audio/mpeg"
                     let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
                         headerFields: ["Content-Type": ct, "Content-Length": "\(data.count)",
-                                       "Access-Control-Allow-Origin": "*"])!
+                                       "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS"])!
                     task.didReceive(resp); task.didReceive(data); task.didFinish()
                 }
             }
@@ -488,7 +488,11 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         // 播放，NowPlaying 信息恒清、远程命令恒关，不占灵动岛/锁屏播放条。
         // 真正触发灵动岛的是网页媒体元素，已在网页侧全覆盖删除（热更新
         // 20261213-6）；本改动需打包才生效。
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        // 主动激活锁定会话：WKWebView 首次 AudioContext 与中断/路由切换后
+        // 仍按 .playback 处理，静音键下出声；.mixWithOthers 不抢媒体焦点。
+        try? session.setActive(true)
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
         let remote = MPRemoteCommandCenter.shared()
         [remote.playCommand, remote.pauseCommand, remote.stopCommand,
@@ -502,11 +506,16 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // 静音键下发音仍出声且不抢灵动岛/锁屏媒体控制（见 configureAudioSession）
         configureAudioSession()
-        NotificationCenter.default.addObserver(
-            forName: UIApplication.didBecomeActiveNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
+        let nc = NotificationCenter.default
+        nc.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.configureAudioSession()
+        }
+        nc.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: raw) == .ended else { return }
+            self?.configureAudioSession()
+        }
+        nc.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] _ in
             self?.configureAudioSession()
         }
         ContentUpdateManager.shared.applyPendingVersionAtLaunch()
