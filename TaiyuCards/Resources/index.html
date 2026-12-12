@@ -9725,6 +9725,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         setActivePlayBtn(null);
         document.querySelectorAll(".btn-speak.loading, .row-spk.loading, .syl-spk.loading, .tp-pill.loading, .dlg-pl.loading").forEach(function (b) { b.classList.remove("loading"); });
       }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stopAudio();
+      });
       function armLoadingClear(btn, token) {
         /* 喇叭灰态兜底清除（§111）：ended/error 之外，playing 一到即恢复点亮；
            再加超时保险，任一路径漏清都不会永久灰。token 校验防误清新播放的态。 */
@@ -9742,7 +9745,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 播放链：中转（谷歌音色、国内可达、带 CORS 可解码）重试一次 → 失败提示。
            谷歌直连无 CORS 头、fetch 解码必失败，旧版靠媒体元素播它正是灵动岛
            入口（2026-12-13 全覆盖修复），故直连下线；慢速 playbackRate 0.65 */
-        var urls = [relayTtsUrl(text), relayTtsUrl(text)];
+        var urls = [relayTtsUrl(text)];
         if (btn) btn.classList.add("loading");
         var clearLoading = function () {
           if (btn) btn.classList.remove("loading");
@@ -13382,6 +13385,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-12', date: '2026-12-13', time: '07:20', items: ['切后台或锁屏自动停播，喇叭按钮不再卡亮', '联网发音失败不再重复请求'] },
           { version: '20261213-11', date: '2026-12-13', time: '07:03', items: ['彻底关闭灵动岛：浏览器发音改 ambient 不注册播放条，App 内不覆盖原生音频会话'] },
           { version: '20261213-10', date: '2026-12-13', time: '06:53', items: ['ปริญญา 读法按实际发音修正为 bprìn-yaa，ปริญญาตรี/โท/เอก 同步'] },
           { version: '20261213-9', date: '2026-12-13', time: '06:47', items: ['论文检查 62 个错词修复：พระสงฆ์、มหาวิทยาลัย、ศาสนา、สิ่งแวดล้อม等切分与声调更准', '梵巴借词共享辅音连读与复合词子词拆解补全，อิสระ推导与罗马音一致'] },
