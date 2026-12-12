@@ -3275,6 +3275,271 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         .tp-audio-bar, .tp-nav-row, .card-actions { gap: 6px; }
         .tp-pill, .tp-nav-btn { padding-left: 9px; padding-right: 9px; font-size: 13.5px; }
       }
+
+      /* ---------- §213 浅色继续学习改词书行同款（2026-12-12 用户定） ----------
+         同深色 §210 后续：玻璃卡面 + 橙字，与下方「泰语常用词汇750」
+         切换词书行同款，不再亮橙渐变白字；高度/圆角/文案/位置不变，
+         其它主按钮不动。变量随主题走，深色两路规则同值、结果不变；
+         降低透明度时 --glass-card 已回实底。 */
+      .home-continue, html[data-theme="light"] .home-continue {
+        background: var(--glass-card); border-color: var(--glass-card-edge);
+        box-shadow: var(--glass-card-shadow); color: var(--green-text);
+      }
+      .home-continue:active, html[data-theme="light"] .home-continue:active {
+        background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 52%), var(--green-soft);
+      }
+
+      /* ---------- §214 发音等主按钮 / 完成态 / Toast 不点亮（2026-12-12 用户定） ----------
+         同 §213 口径扩到全站：亮橙实心/渐变主按钮组（开始/继续、背词/背句/
+         例句发音实心钮、练字发音胶囊、练字下一轮、知道了、导出备份、对话
+         播放圆钮）浅深两色一律玻璃卡面 + 橙色粗字，与继续学习/词书行一致，
+         按下浅橙高光；慢速/规则/提示/看释义/复制/反馈等浅橙次按钮原样，
+         复制按下也不再亮橙。完成态（✓已记住/✓已在单词本/末卡完成✓）去深绿
+         实心白字，改玻璃卡面 + 完成绿字 + 淡绿描边，按下浅绿高光，未标记
+         浅橙态不动；已记住/句小标签去亮橙实心，改玻璃面 + 橙字。Toast 小
+         提示去亮橙渐变，改玻璃卡面 + 橙字（深色不再黑字）。禁用态保持中灰
+         （本节末尾重申，压过主钮规则）。高度/圆角/文案/位置/接线/出现时长
+         不动；选中 chip、进度条、危险确认红钮不在本节范围。变量随主题走，
+         深色只需重申字色压过旧 #111113 规则（两路同口径）。 */
+      .btn-start-primary, .btn-speak.solid,
+      .tp-pill:not(.slow):not(.hint):not(.ghost),
+      .tp-next-btn, .a2hs-close, .backup-choice.primary, .dlg-pl {
+        background: var(--glass-card); border-color: var(--glass-card-edge);
+        box-shadow: var(--glass-card-shadow); color: var(--green-text);
+      }
+      /* 原本无边框的主钮补 1px 玻璃边，与词书行同款（border-box，高度不变） */
+      .tp-pill:not(.slow):not(.hint):not(.ghost),
+      .tp-next-btn, .a2hs-close, .dlg-pl {
+        border: 1px solid var(--glass-card-edge);
+      }
+      .btn-start-primary:active, .btn-speak.solid:active,
+      .tp-pill:not(.slow):not(.hint):not(.ghost):active,
+      .tp-next-btn:active, .a2hs-close:active,
+      .backup-choice.primary:active, .dlg-pl:active,
+      .btn-copy-txt:active {
+        background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 52%), var(--green-soft);
+        border-color: var(--glass-card-edge); color: var(--green-text);
+      }
+      .btn-known.is-known, .btn-book.is-in, .btn-nav.on {
+        background: var(--glass-card);
+        border-color: rgba(11,122,85,.45);
+        border-color: color-mix(in srgb, var(--done) 45%, transparent);
+        box-shadow: var(--glass-card-shadow); color: var(--done);
+      }
+      .btn-known.is-known:active, .btn-book.is-in:active, .btn-nav.on:active {
+        background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 52%), rgba(11,122,85,.14);
+        color: var(--done);
+      }
+      .wrow .tag.known-tag, .wrow .tag.sent-tag {
+        background: var(--glass-card); color: var(--green-text);
+        box-shadow: var(--glass-inset);
+      }
+      .toast {
+        background: var(--glass-card); border-color: var(--glass-card-edge);
+        box-shadow: var(--glass-card-shadow), 0 10px 26px rgba(38,32,25,.18);
+        color: var(--green-text);
+      }
+      /* 深色字色重申：压过旧亮橙底黑字规则，玻璃面橙字两路一致 */
+      html[data-theme="dark"] .btn-start-primary,
+      html[data-theme="dark"] .btn-speak.solid,
+      html[data-theme="dark"] .tp-pill:not(.slow):not(.hint):not(.ghost),
+      html[data-theme="dark"] .tp-next-btn,
+      html[data-theme="dark"] .a2hs-close,
+      html[data-theme="dark"] .backup-choice.primary,
+      html[data-theme="dark"] .dlg-pl,
+      html[data-theme="dark"] .wrow .tag.known-tag,
+      html[data-theme="dark"] .wrow .tag.sent-tag,
+      html[data-theme="dark"] .toast { color: var(--green-text); }
+      html[data-theme="dark"] .btn-start-primary:active,
+      html[data-theme="dark"] .btn-speak.solid:active,
+      html[data-theme="dark"] .tp-pill:not(.slow):not(.hint):not(.ghost):active,
+      html[data-theme="dark"] .tp-next-btn:active,
+      html[data-theme="dark"] .a2hs-close:active,
+      html[data-theme="dark"] .backup-choice.primary:active,
+      html[data-theme="dark"] .dlg-pl:active,
+      html[data-theme="dark"] .btn-copy-txt:active {
+        background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 52%), var(--green-soft);
+        color: var(--green-text);
+      }
+      html[data-theme="dark"] .btn-known.is-known:active,
+      html[data-theme="dark"] .btn-book.is-in:active,
+      html[data-theme="dark"] .btn-nav.on:active {
+        background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 52%), rgba(13,130,96,.22);
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .btn-start-primary,
+        html:not([data-theme="light"]) .btn-speak.solid,
+        html:not([data-theme="light"]) .tp-pill:not(.slow):not(.hint):not(.ghost),
+        html:not([data-theme="light"]) .tp-next-btn,
+        html:not([data-theme="light"]) .a2hs-close,
+        html:not([data-theme="light"]) .backup-choice.primary,
+        html:not([data-theme="light"]) .dlg-pl,
+        html:not([data-theme="light"]) .wrow .tag.known-tag,
+        html:not([data-theme="light"]) .wrow .tag.sent-tag,
+        html:not([data-theme="light"]) .toast { color: var(--green-text); }
+        html:not([data-theme="light"]) .btn-start-primary:active,
+        html:not([data-theme="light"]) .btn-speak.solid:active,
+        html:not([data-theme="light"]) .tp-pill:not(.slow):not(.hint):not(.ghost):active,
+        html:not([data-theme="light"]) .tp-next-btn:active,
+        html:not([data-theme="light"]) .a2hs-close:active,
+        html:not([data-theme="light"]) .backup-choice.primary:active,
+        html:not([data-theme="light"]) .dlg-pl:active,
+        html:not([data-theme="light"]) .btn-copy-txt:active {
+          background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 52%), var(--green-soft);
+          color: var(--green-text);
+        }
+        html:not([data-theme="light"]) .btn-known.is-known:active,
+        html:not([data-theme="light"]) .btn-book.is-in:active,
+        html:not([data-theme="light"]) .btn-nav.on:active {
+          background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 52%), rgba(13,130,96,.22);
+        }
+      }
+      /* 禁用态保持中灰：置于本节末尾，压过主钮/按下规则（含反馈提交钮） */
+      .btn-start-primary:disabled,
+      .tp-pill:not(.slow):not(.hint):not(.ghost):disabled {
+        background: var(--pill-bg); border-color: transparent;
+        color: var(--muted); box-shadow: none;
+      }
+      .tp-pill:not(.slow):not(.hint):not(.ghost):disabled { border-color: var(--line); }
+      html[data-theme="dark"] .btn-start-primary:disabled {
+        background: rgba(120,120,128,.18); border-color: transparent;
+        color: rgba(235,235,245,.34); opacity: 1;
+        box-shadow: inset 0 1px .5px rgba(255,255,255,.14);
+      }
+      html[data-theme="dark"] .tp-pill:not(.slow):not(.hint):not(.ghost):disabled { color: var(--muted); }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .btn-start-primary:disabled {
+          background: rgba(120,120,128,.18); border-color: transparent;
+          color: rgba(235,235,245,.34); opacity: 1;
+          box-shadow: inset 0 1px .5px rgba(255,255,255,.14);
+        }
+        html:not([data-theme="light"]) .tp-pill:not(.slow):not(.hint):not(.ghost):disabled { color: var(--muted); }
+      }
+      /* §215 点亮态/复制移位/练字空态（2026-12-12 外部包合并，保留 §213/214） */
+      .btn-speak.is-playing,
+      .tp-pill.is-playing,
+      .tp-pill.is-lit,
+      .sc-listen.is-playing,
+      .sc-play.is-playing,
+      .dlg-pl.is-playing,
+      .row-spk.is-playing,
+      .syl-spk.is-playing,
+      .exs-spk.is-playing,
+      .btn-copy-txt.is-lit,
+      .tp-copy-btn.is-lit {
+        background: var(--glass-tint) !important;
+        border-color: rgba(255,255,255,.4) !important;
+        color: #fff !important;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(232,118,45,.32) !important;
+        opacity: 1 !important;
+      }
+      .sc-listen.is-playing { padding: 0 12px !important; border-radius: 999px; }
+      html[data-theme="dark"] .btn-speak.is-playing,
+      html[data-theme="dark"] .tp-pill.is-playing,
+      html[data-theme="dark"] .tp-pill.is-lit,
+      html[data-theme="dark"] .sc-listen.is-playing,
+      html[data-theme="dark"] .sc-play.is-playing,
+      html[data-theme="dark"] .dlg-pl.is-playing,
+      html[data-theme="dark"] .row-spk.is-playing,
+      html[data-theme="dark"] .syl-spk.is-playing,
+      html[data-theme="dark"] .exs-spk.is-playing,
+      html[data-theme="dark"] .btn-copy-txt.is-lit,
+      html[data-theme="dark"] .tp-copy-btn.is-lit {
+        color: #111113 !important;
+      }
+      /* 播放缓冲时保持点亮，不再灰掉 */
+      .btn-speak.is-playing.loading,
+      .tp-pill.is-playing.loading,
+      .row-spk.is-playing.loading,
+      .syl-spk.is-playing.loading,
+      .dlg-pl.is-playing.loading {
+        opacity: 1;
+        animation: none;
+      }
+      /* §216 发音钮不点亮时与慢速同款（2026-12-12 用户定）：
+         §214 把发音钮（背词/例句/整句 .btn-speak.solid、练字 #tpBtnPlay）
+         做成玻璃卡面，与并排的慢速浅橙底不一致。未播放时一律套慢速的
+         浅橙底（--green-soft，慢速同改此底、两颗恒同款） + 细边框 + 橙字 + 同款阴影（各自对齐身旁那颗慢速：
+         背词/例句对 .btn-speak.line、练字对 .tp-pill.slow），按下也不另
+         变色；点了播放才由 §215 .is-playing 点亮，播完摘掉即回此态。
+         浅深两色变量随主题走，与慢速恒一致；禁用态不套、保持中灰。 */
+      .btn-speak.solid:not(.is-playing):not(:disabled),
+      .btn-speak.solid:not(.is-playing):not(:disabled):active,
+      .btn-speak.line:not(.is-playing),
+      html[data-theme="dark"] .btn-speak.solid:not(.is-playing):not(:disabled),
+      html[data-theme="dark"] .btn-speak.solid:not(.is-playing):not(:disabled):active {
+        background: var(--green-soft);
+        border: 1.5px solid var(--panel-line);
+        color: var(--green-text);
+        box-shadow: var(--glass-inset), 0 4px 12px rgba(232,118,45,.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .btn-speak.solid:not(.is-playing):not(:disabled),
+        html:not([data-theme="light"]) .btn-speak.solid:not(.is-playing):not(:disabled):active {
+          background: var(--green-soft);
+          border: 1.5px solid var(--panel-line);
+          color: var(--green-text);
+          box-shadow: var(--glass-inset), 0 4px 12px rgba(232,118,45,.10);
+        }
+      }
+      #tpBtnPlay:not(.is-playing):not(:disabled),
+      #tpBtnPlay:not(.is-playing):not(:disabled):active,
+      .tp-pill.slow:not(.is-playing):not(.is-lit) {
+        background: var(--green-soft);
+        border: 1px solid var(--panel-line);
+        color: var(--green-text);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 4px 12px rgba(232,118,45,.12);
+      }
+      /* §216 续（同日扩围）：其余发音类按钮不点亮时同慢速——情景「听例句」
+         .sc-listen、情景播放圆钮 .sc-play、对话播放圆钮 .dlg-pl（§214 玻璃
+         卡面在此收回）、成分行/查词行喇叭 .row-spk、例句点词条喇叭
+         .exs-spk，一律慢速同款浅橙底 + 细边框 + 橙字 + 同款阴影，尺寸/
+         圆角/位置不动（听例句补胶囊内边距成钮形）；音节 chip 内喇叭区
+         .syl-spk 只换浅橙底 + 橙字、保留分隔线不撑 chip。播放中仍 §215
+         单亮，播完熄回此态；开始/继续等非发音主按钮、完成态、Toast 不动。 */
+      .sc-listen:not(.is-playing),
+      .sc-play:not(.is-playing),
+      .dlg-pl:not(.is-playing),
+      .dlg-pl:not(.is-playing):active,
+      html[data-theme="dark"] .dlg-pl:not(.is-playing),
+      html[data-theme="dark"] .dlg-pl:not(.is-playing):active,
+      .row-spk:not(.is-playing),
+      .exs-spk:not(.is-playing) {
+        background: var(--green-soft);
+        border: 1px solid var(--panel-line);
+        color: var(--green-text);
+        box-shadow: var(--glass-inset), 0 4px 12px rgba(232,118,45,.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .dlg-pl:not(.is-playing),
+        html:not([data-theme="light"]) .dlg-pl:not(.is-playing):active {
+          background: var(--green-soft);
+          border: 1px solid var(--panel-line);
+          color: var(--green-text);
+          box-shadow: var(--glass-inset), 0 4px 12px rgba(232,118,45,.10);
+        }
+      }
+      .sc-listen:not(.is-playing) { border-radius: 999px; padding: 0 14px; }
+      .syl-spk:not(.is-playing) { background: var(--green-soft); color: var(--green-text); }
+
+      .tp-aux-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+      .tp-card.is-empty-queue .tp-audio-bar,
+      .tp-card.is-empty-queue .tp-report-btn,
+      .tp-card.is-empty-queue .tp-stage-wrap,
+      .tp-card.is-empty-queue .tp-silent-note,
+      .tp-card.is-empty-queue .tp-zh-row,
+      .tp-card.is-empty-queue .tp-progress,
+      .tp-card.is-empty-queue .tp-status,
+      .tp-card.is-empty-queue .tp-nav-row,
+      .tp-card.is-empty-queue .tp-aux-row,
+      .tp-card.is-empty-queue .tp-rule-zone { display: none !important; }
+      .tp-empty-box { padding: 28px 12px; text-align: center; }
+      .tp-empty-title { font-size: 17px; font-weight: 700; color: var(--ink); }
+      .tp-empty-sub { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+      .tp-empty-acts { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+      .tp-empty-acts .btn-start-secondary { width: auto; min-width: 120px; padding: 8px 16px; font-size: 14px; }
+
+
     </style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
          手机 <560px 不触发；列宽 >=560 clamp(430,86vw,600)、竖向半折、桌面 hover -->
@@ -3546,7 +3811,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               <button class="tp-pill hint tp-hidden" id="tpBtnHint" type="button"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1-1 2.1h-5c0-1.1-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/><path d="M9.5 19.5h5M10.5 22h3"/></svg>提示</button>
               <button class="tp-pill ghost tp-hidden" id="tpBtnDictZh" type="button"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>看释义</button>
               <button class="tp-pill slow" id="tpBtnRule" type="button" aria-expanded="false"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>规则</button>
-              <button class="btn-copy-txt tp-copy-btn" id="tpBtnCopy" type="button" aria-label="复制泰文单词"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制</button>
             </div>
             <div class="tp-stage-wrap" id="tpStageWrap">
               <div class="tp-stage" id="tpStage"></div>
@@ -3559,6 +3823,17 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               <button class="tp-nav-btn" id="tpBtnPrevItem" type="button">‹ 上一个</button>
               <span class="tp-round-badge" id="tpRoundProgress">1 / 10</span>
               <button class="tp-nav-btn" id="tpBtnSkipItem" type="button">跳过 ›</button>
+            </div>
+            <div class="tp-aux-row" id="tpAuxRow">
+              <button class="btn-copy-txt tp-copy-btn" id="tpBtnCopy" type="button" aria-label="复制泰文单词"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制</button>
+            </div>
+            <div class="tp-empty-box tp-hidden" id="tpEmptyBox">
+              <div class="tp-empty-title" id="tpEmptyTitle">当前词源暂无单词</div>
+              <div class="tp-empty-sub" id="tpEmptySub">去查词或背词时把词加入单词本，或先切回词库继续练字。</div>
+              <div class="tp-empty-acts">
+                <button class="btn-start-secondary" id="tpEmptyGoBookBtn" type="button">去查词加词</button>
+                <button class="btn-start-secondary" id="tpEmptyToVocabBtn" type="button">切回单词词库</button>
+              </div>
             </div>
             <div class="tp-rule-zone" id="tpRuleZone" data-wordcard hidden></div>
           </div>
@@ -4675,7 +4950,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
       /* 视图切换：同一时刻只挂一个 view-* 类（无类 = 背词卡片视图） */
       var VIEW_CLASSES = ["view-start", "view-done", "view-search", "view-book", "view-detail", "view-feedback", "view-scenes", "view-scene", "view-dialogue", "view-tones", "view-reviewlist", "view-wordstart", "view-sentstart", "view-typing", "view-settings", "view-typingsettings"];
-      function setBodyView(cls) {
+      function setBodyView(cls) { if (typeof stopAudioSafe === "function") stopAudioSafe();
         VIEW_CLASSES.forEach(function (c) { document.body.classList.toggle(c, c === cls); });
         syncTabs();
       }
@@ -4749,6 +5024,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         renderDoneList();
         setBodyView("view-done");
       }
+
       /* 完成页三项计数：本轮新记住按「本轮开始前未记住、现在已记住且日期为今天」现算，
          小结页里勾选/取消后同口径刷新（与卡片 ✓记住了 走同一 setKnown 账） */
       function refreshDoneStats() {
@@ -4805,6 +5081,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (kb) {
           var ki = refOf(kb, "data-dknown");
           setKnown(ki, !isKnown(ki));
+          showToast(isKnown(ki) ? "✓ 已记住" : "已取消记住");
           updateStartScreen();
           refreshDoneStats();
           renderDoneList();
@@ -7952,7 +8229,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           kb.setAttribute("aria-pressed", k ? "true" : "false");
           kb.textContent = k ? "✓ 已记住" : "✓ 记住了";
         }
-        showToast(isKnown(cur) ? "✓ 已标记记住" : "已取消标记");
+        showToast(isKnown(cur) ? "✓ 已记住" : "已取消记住");
       }
       /* 记住了/单词本两个按钮的状态原地同步（详情页与卡片页共用，不整页重渲染、不重置音节选中） */
       function syncActionBtns(container, wi) {
@@ -8010,7 +8287,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         setKnown(wi, !isKnown(wi));
         updateStartScreen();
         syncActionBtns(detailEl, wi);
-        showToast(isKnown(wi) ? "✓ 已标记记住" : "已取消标记");
+        showToast(isKnown(wi) ? "✓ 已记住" : "已取消记住");
       }
       buildShuffle();
       if (order && order.length) idx = order[0];
@@ -8450,7 +8727,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         strip.hidden = false;
         /* 点词即发音：常速念这个词（与小条喇叭同一通道）；playAudio/playTTS 都会记
            lastManualPlayAt，不会被卡片自动发音盖掉 */
-        playTokenAudio(tk, null);
+        playTokenAudio(tk, strip.querySelector(".exs-spk") || null);
       });
       /* 详细解析展开/收起（面板重渲染时自动回到收起状态） */
       document.addEventListener("click", function (e) {
@@ -8510,7 +8787,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         }
         el.addEventListener("touchstart", function (e) {
           if (e.touches.length > 1) { sx = null; return; }
-          sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; fired = false;
+          var tx = e.changedTouches[0].clientX;
+          if (tx <= 28) { sx = null; return; } /* 左边缘留给 iOS 滑动返回手势，不与切卡冲突 */
+          sx = tx; sy = e.changedTouches[0].clientY; fired = false;
         }, { passive: true });
         el.addEventListener("touchmove", tryFire, { passive: true });
         el.addEventListener("touchend", function (e) {
@@ -8522,6 +8801,141 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
       bindSwipe(card, function (dir) { step(dir, dir); });
       bindSwipe(detailEl, function (dir) { detailStep(dir); });
+
+      /* ---------- §216 iOS 左滑返回 + history 接入模块（2026-12-12 开发文档） ---------- */
+      (function initIosBackNav() {
+        var EDGE_W = 28;
+        var TAB_VIEWS = ["view-start", "view-search", "view-typing", "view-book", "view-settings"];
+        var isHandlingPop = false;
+        var currentNavView = "view-start";
+
+        function currentViewName() {
+          for (var i = 0; i < VIEW_CLASSES.length; i++) {
+            if (document.body.classList.contains(VIEW_CLASSES[i])) return VIEW_CLASSES[i];
+          }
+          return "card";
+        }
+
+        function closeTopModalIfAny() {
+          if (typeof bookSheet !== "undefined" && bookSheet && bookSheet.classList.contains("show")) { closeBookSheet(); return true; }
+          if (typeof drawerEl !== "undefined" && drawerEl && drawerEl.classList.contains("open")) { closeDrawer(); return true; }
+          var openLb = document.querySelector(".fb-lightbox.show");
+          if (openLb) { openLb.classList.remove("show"); return true; }
+          if (typeof themeCard !== "undefined" && themeCard && themeCard.classList.contains("show")) { closeAppearance(); return true; }
+          var clearC = document.querySelector(".clear-card.show");
+          if (clearC) { if (typeof closeClearDialog === "function") closeClearDialog(); else clearC.classList.remove("show"); return true; }
+          var dlgC = document.querySelector(".dialog-card.show");
+          if (dlgC) { if (typeof closeDialog === "function") closeDialog(); else dlgC.classList.remove("show"); return true; }
+          return false;
+        }
+
+        function performUnifiedBack() {
+          if (closeTopModalIfAny()) return true;
+          var v = currentViewName();
+          if (v === "view-start") return false;
+          if (v === "view-typing") {
+            var inp = document.getElementById("tpSysInput");
+            if (inp) inp.blur();
+            showStart();
+            return true;
+          }
+          if (v === "view-search" || v === "view-book" || v === "view-settings" || v === "view-done") {
+            showStart();
+            return true;
+          }
+          var btnMap = {
+            "view-detail": "detailBackBtn",
+            "view-wordstart": "wordStartBackBtn",
+            "view-sentstart": "sentStartBackBtn",
+            "view-reviewlist": "reviewListBackBtn",
+            "view-typingsettings": "typingSettingsBackBtn",
+            "view-feedback": "feedbackBackBtn",
+            "view-scenes": "scenesBackBtn",
+            "view-scene": "sceneBackBtn",
+            "view-dialogue": "dlgBackBtn",
+            "view-tones": "tonesBackBtn",
+            "card": "homeBtn"
+          };
+          var bid = btnMap[v];
+          var btn = bid ? document.getElementById(bid) : null;
+          if (btn) { btn.click(); return true; }
+          return false;
+        }
+
+        /* 包装 setBodyView：接入 history.pushState / replaceState，URL 保持干净 */
+        try {
+          if (window.history && history.replaceState) {
+            history.replaceState({ taiyuView: "view-start" }, "", location.href);
+          }
+        } catch (e) {}
+
+        var origSetBodyView = setBodyView;
+        setBodyView = function (cls) {
+          var prevView = currentViewName();
+          origSetBodyView(cls);
+          var nextView = cls || "card";
+          if (isHandlingPop) { currentNavView = nextView; return; }
+          try {
+            if (!window.history || !history.pushState) { currentNavView = nextView; return; }
+            if (nextView === "view-start") {
+              history.replaceState({ taiyuView: "view-start" }, "", location.href);
+            } else if (TAB_VIEWS.indexOf(nextView) >= 0) {
+              if (prevView === "view-start") history.pushState({ taiyuView: nextView }, "", location.href);
+              else if (nextView !== prevView) history.replaceState({ taiyuView: nextView }, "", location.href);
+            } else if (nextView !== prevView) {
+              history.pushState({ taiyuView: nextView }, "", location.href);
+            }
+          } catch (e) {}
+          currentNavView = nextView;
+        };
+
+        window.addEventListener("popstate", function () {
+          if (closeTopModalIfAny()) {
+            try { history.pushState({ taiyuView: currentViewName() }, "", location.href); } catch (e) {}
+            return;
+          }
+          var v = currentViewName();
+          if (v === "view-start") {
+            try { history.replaceState({ taiyuView: "view-start" }, "", location.href); } catch (e) {}
+            return;
+          }
+          isHandlingPop = true;
+          try {
+            performUnifiedBack();
+            if (currentViewName() === "view-start") {
+              try { history.replaceState({ taiyuView: "view-start" }, "", location.href); } catch (e) {}
+            }
+          } finally {
+            isHandlingPop = false;
+          }
+        });
+
+        /* 左边缘手势兜底（standalone 与 WKWebView）：左缘 <=28px 起手，右滑 >72px、纵移 <60px 触发 */
+        var sx = null, sy = 0;
+        document.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) { sx = null; return; }
+          var t = e.touches[0];
+          if (t.clientX > EDGE_W) { sx = null; return; }
+          sx = t.clientX; sy = t.clientY;
+        }, { passive: true });
+        document.addEventListener("touchmove", function (e) {
+          if (sx === null) return;
+          if (e.touches.length !== 1) { sx = null; return; }
+          var t = e.touches[0];
+          var dx = t.clientX - sx;
+          var dy = Math.abs(t.clientY - sy);
+          if (dy >= 60 || dx < -10) { sx = null; return; }
+          if (dx > 72 && dx > dy * 1.15) {
+            sx = null;
+            swipeSuppressUntil = Date.now() + 350;
+            performUnifiedBack();
+          }
+        }, { passive: true });
+        document.addEventListener("touchend", function () { sx = null; }, { passive: true });
+        document.addEventListener("touchcancel", function () { sx = null; }, { passive: true });
+      })();
+
+
 
       /* 发音：词库词走站内静态音频包（assets/audio/，谷歌音源预录，国内不连谷歌也可播）；
          联网查到的词与单词本自定义词（开集）仍走谷歌翻译 TTS 实时调用；
@@ -8731,13 +9145,23 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           prefetchWordAt(order[(p + 1) % n]);
         }
       }
+      var activePlayBtn = null;
+      function setActivePlayBtn(btn) {
+        if (activePlayBtn && activePlayBtn !== btn) activePlayBtn.classList.remove("is-playing");
+        document.querySelectorAll(".is-playing").forEach(function (b) {
+          if (b !== btn) b.classList.remove("is-playing");
+        });
+        activePlayBtn = btn || null;
+        if (activePlayBtn) activePlayBtn.classList.add("is-playing");
+      }
       function stopAudio() {
         /* 不调 audio.load()（§111）：紧接着 playAudio/playTTS 同 tick 设新 src+play 时，
            Safari 会把这次 play 以 AbortError 打断 → 静态失败误入回退链 → 中转异步
            play 脱离手势再被拒，用户听不到声、喇叭长时间灰（สุข/สัญ 真机实证）。
            pause + 摘 src 已足够停声，设新 src 自会重新加载。 */
         try { audio.pause(); audio.removeAttribute("src"); } catch (e) {}
-        document.querySelectorAll(".btn-speak.loading, .row-spk.loading, .syl-spk.loading").forEach(function (b) { b.classList.remove("loading"); });
+        setActivePlayBtn(null);
+        document.querySelectorAll(".btn-speak.loading, .row-spk.loading, .syl-spk.loading, .tp-pill.loading, .dlg-pl.loading").forEach(function (b) { b.classList.remove("loading"); });
       }
       function armLoadingClear(btn, token) {
         /* 喇叭灰态兜底清除（§111）：ended/error 之外，playing 一到即恢复点亮；
@@ -8751,13 +9175,17 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         lastManualPlayAt = Date.now();
         stopAudio();
         var token = ++playToken;
+        setActivePlayBtn(btn || null);
         armLoadingClear(btn, token);
         var rate = slow ? 0.65 : 1;
         /* 播放链：中转（谷歌音色、国内可达）→ 直连谷歌 TTS → 失败提示；
            慢速全程 playbackRate 0.65，两个 URL 都不带 ttsspeed */
         var urls = [relayTtsUrl(text), ttsUrl(text, false)];
         if (btn) btn.classList.add("loading");
-        var clearLoading = function () { if (btn) btn.classList.remove("loading"); };
+        var clearLoading = function () {
+          if (btn) btn.classList.remove("loading");
+          if (token === playToken) setActivePlayBtn(null);
+        };
         function fail() {
           clearLoading();
           showToast("发音没加载出来，检查一下网络再点一次");
@@ -8797,9 +9225,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         stopAudio();
         var token = ++playToken;
         var btn = spec.btn || null;
+        setActivePlayBtn(btn);
         armLoadingClear(btn, token);
         if (btn) btn.classList.add("loading");
-        var clearLoading = function () { if (btn) btn.classList.remove("loading"); };
+        var clearLoading = function () {
+          if (btn) btn.classList.remove("loading");
+          if (token === playToken) setActivePlayBtn(null);
+        };
         var i = 0;
         function playItem() {
           if (token !== playToken) return;
@@ -8935,19 +9367,27 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               ? wordAudioSrc(w._li, WORDS[w._li]) : relayTtsUrl(w.t);
         }
         var gurl = ttsUrl(w.t, false);
+        var autoBtn = card ? card.querySelector('[data-speak="word"][data-rate="1"], [data-speak="sent"][data-rate="1"]') : null;
         function stale() {
           return token !== autoPlayToken || lastManualPlayAt > scheduledAt || !inCardView();
         }
         function attempt(src) {
           if (stale()) return null;
           try {
-            audio.onended = null;
-            audio.onerror = null;
+            setActivePlayBtn(autoBtn);
+            audio.onended = function () { if (token === autoPlayToken) setActivePlayBtn(null); };
+            audio.onerror = function () { if (token === autoPlayToken) setActivePlayBtn(null); };
             audio.src = src;
             audio.playbackRate = 1;
             var p = audio.play();
-            return (p && p.catch) ? p : Promise.resolve();
-          } catch (e) { return Promise.reject(e); }
+            if (p && p.catch) {
+              return p.catch(function (err) {
+                if (token === autoPlayToken) setActivePlayBtn(null);
+                throw err;
+              });
+            }
+            return Promise.resolve();
+          } catch (e) { setActivePlayBtn(null); return Promise.reject(e); }
         }
         if (ttsMem.has(url)) {
           var mp = attempt(ttsMem.get(url));
@@ -9002,7 +9442,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var w = cEl && cEl._custom ? cEl._custom : getWord(cEl ? cEl._wi : idx);
         if (!w) return;
         var text = w.t;
-        function done() { showToast("已复制"); }
+        function done() { btn.classList.add("is-lit"); setTimeout(function () { btn.classList.remove("is-lit"); }, 700); showToast("已复制"); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
         } else { fallbackCopy(text, done); }
@@ -10104,7 +10544,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var pl = e.target.closest("[data-sc-play]");
         if (pl) {
           var pi = parseInt(pl.getAttribute("data-sc-play"), 10), pw = WORDS[pi];
-          if (pw) playAudio({ items: [{ src: wordAudioSrc(pi, pw), alts: [] }], rate: 1, gtext: pw.t, gslow: false, btn: pl });
+          if (pw) playAudio({ items: [{ src: wordAudioSrc(pi, pw), alts: [] }], rate: 1, gtext: pw.t, gslow: false, btn: pl.querySelector(".sc-play") || pl });
           return;
         }
         var exb = e.target.closest("[data-sc-ex]");
@@ -10770,8 +11210,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           var n = Number($("tpRoundSelect").value) || 10;
           $("tpSummaryView").classList.add("tp-hidden");
           $("tpPracticeView").classList.remove("tp-hidden");
+          var tpCardEl = document.querySelector("#tpPracticeView .tp-card");
           if (!items.length) {
             queue = [];
+            if (tpCardEl) tpCardEl.classList.add("is-empty-queue");
+            $("tpEmptyBox").classList.remove("tp-hidden");
+            $("tpEmptyTitle").textContent = currentSource === "notebook" ? "单词本还是空的" : "当前词源暂无可练词条";
+            $("tpEmptySub").textContent = currentSource === "notebook" ? "去查词或背词时把词加入单词本，或先切回单词词库练字。" : "请切换其他词源继续练字。";
             $("tpRoundProgress").textContent = "0 / 0";
             $("tpZhTitle").textContent = "当前词源为空";
             $("tpRomSub").textContent = "";
@@ -10782,6 +11227,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             syncKeyboardVisibility();
             return;
           }
+          if (tpCardEl) tpCardEl.classList.remove("is-empty-queue");
+          $("tpEmptyBox").classList.add("tp-hidden");
           shuffleInPlace(items);
           var count = Math.min(n, items.length);
           queue = items.slice(0, count).map(function (x) { var c = Object.assign({}, x); c._tpCounted = false; return c; });
@@ -11468,13 +11915,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           renderStage(); renderStatusSlot(); renderKeyboard();
           renderTypingTopToggle();
           if (useBuiltinKb) scrollCardIntoView(); else focusSysInput();
-          if (currentMode === "dictation") playItemAudio(queue[qIdx], false, null);
+          if (currentMode === "dictation") playItemAudio(queue[qIdx], false, $("tpBtnPlay"));
         }
         function closeTpRule() {
           ruleOpen = false;
           var zone = $("tpRuleZone"), btn = $("tpBtnRule");
           if (zone) { zone.hidden = true; zone.innerHTML = ""; zone._open = false; zone._sel = -1; zone._panelSyl = -1; }
-          if (btn) btn.setAttribute("aria-expanded", "false");
+          if (btn) { btn.setAttribute("aria-expanded", "false"); btn.classList.remove("is-lit"); }
         }
         /* 发音规则入口：当前词成分面板原地展开（复用背词卡 chips+面板+推导，
            chip 切换走既有 [data-wordcard] 委托 selectSyl），不跳页、不动
@@ -11510,7 +11957,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             zone.hidden = false;
           }
           ruleOpen = true;
-          $("tpBtnRule").setAttribute("aria-expanded", "true");
+          $("tpBtnRule").setAttribute("aria-expanded", "true"); $("tpBtnRule").classList.add("is-lit");
           /* 规则在卡片底部展开会被底部 tab 遮：展开后滚动定位到面板末端，
              scroll-margin-bottom 留 tab 高度（page-inner 已有 96px 底部留白可滚） */
           requestAnimationFrame(function () {
@@ -11801,10 +12248,17 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             var item = queue[qIdx];
             if (!item || !item.word) return;
             var text = item.word;
-            function done() { showToast("已复制"); }
+            var tpCopyEl = this;
+            function done() { tpCopyEl.classList.add("is-lit"); setTimeout(function () { tpCopyEl.classList.remove("is-lit"); }, 700); showToast("已复制"); }
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
             } else { fallbackCopy(text, done); }
+          });
+          $("tpEmptyGoBookBtn").addEventListener("click", function () { if (typeof showSearch === "function") showSearch(); });
+          $("tpEmptyToVocabBtn").addEventListener("click", function () {
+            currentSource = "vocab";
+            lsSet(LS_SRC_KEY, "vocab");
+            startRound(true);
           });
           /* 反馈（2026-12-11 用户定）：同主页意见反馈——无分类、一个输入框
              直接写、内部归「其他」；提交带当前题与词源/模式方便定位。

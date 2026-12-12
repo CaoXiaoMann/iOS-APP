@@ -209,7 +209,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         webView.scrollView.maximumZoomScale = 1
         webView.scrollView.bouncesZoom = false
         webView.scrollView.pinchGestureRecognizer?.isEnabled = false
-        webView.allowsBackForwardNavigationGestures = true
+        webView.allowsBackForwardNavigationGestures = false
         webView.translatesAutoresizingMaskIntoConstraints = false
 
         // 系统 Tab：标题 + 图标，不碰 appearance/tint，材质全交系统。
