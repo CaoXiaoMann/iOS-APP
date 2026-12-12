@@ -3919,7 +3919,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           <button class="set-tile" id="importBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/></svg></span><span class="nm">导入</span><span class="ct">选择同格式 JSON 合并</span></button>
         </div>
         <button class="set-tile set-wide" id="siteFeedbackBtn" type="button"><span class="nm">意见反馈</span><span class="arw">›</span></button>
-        <button class="set-tile set-wide" id="audioDiagBtn" type="button"><span class="nm">音频与灵动岛诊断日志</span><span class="ct" id="audioDiagEntrySub">点击查看 / 复制打点</span><span class="arw">›</span></button>
+        <button class="set-tile set-wide" id="audioDiagBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="nm">诊断日志</span><span class="ct" id="audioDiagEntrySub">未启用</span><span class="arw">›</span></button>
         <button class="set-tile set-wide" id="contentUpdateBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></span><span class="nm">内容更新</span><span class="ct upd-entry-status" data-update-entry-status>已是最新</span><span class="arw">›</span></button>
         <button class="set-tile set-wide set-clear" id="clearDataBtn" type="button" aria-label="清除本机学习数据"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></span><span class="nm">清除数据</span><span class="ct">不可恢复 ›</span></button>
         <div class="set-note">本站是个人自用的泰语学习小站，收录生活常用词与情景短句。所有学习数据只保存在你的设备上，不上传、不注册。查词时会把查询内容发送给翻译与发音服务。</div>
@@ -13444,6 +13444,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-18', date: '2026-12-13', time: '07:40', items: ['设置页「诊断日志」加上图标，与内容更新、清除数据对齐'] },
+          { version: '20261213-17', date: '2026-12-13', time: '07:38', items: ['诊断日志默认关闭、零后台开销，需要排查时在面板里打开抓日志'] },
+          { version: '20261213-16', date: '2026-12-13', time: '07:36', items: ['诊断日志入口保留，名称改为「诊断日志」'] },
+          { version: '20261213-15', date: '2026-12-13', time: '07:36', items: ['隐藏音频与灵动岛诊断日志，停止抓日志，设置页恢复原布局'] },
           { version: '20261213-14', date: '2026-12-13', time: '07:35', items: ['App 内发音改走原生音频通道，静音模式也能出声且不调用灵动岛（需新版 App）'] },
           { version: '20261213-13', date: '2026-12-13', time: '07:25', items: ['新增音频与灵动岛诊断日志（设置页），方便定位播放触发灵动岛的原因'] },
           { version: '20261213-12', date: '2026-12-13', time: '07:20', items: ['切后台或锁屏自动停播，喇叭按钮不再卡亮', '联网发音失败不再重复请求'] },
@@ -13539,7 +13543,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         box-shadow: 0 12px 36px rgba(0,0,0,.28);
       }
       #audioDiagPre {
-        flex: 1; min-height: 220px; max-height: 52vh; overflow: auto; margin: 0;
+        flex: 1; min-height: 200px; max-height: 50vh; overflow: auto; margin: 0;
         padding: 10px; border-radius: 10px; background: rgba(0,0,0,.06);
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
         line-height: 1.45; white-space: pre-wrap; word-break: break-all;
@@ -13552,18 +13556,21 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13px; font-weight: 700;
       }
       .diag-btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+      .diag-tip { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
     </style>
     <button id="audioDiagFab" type="button">音频日志</button>
-    <div id="audioDiagModal" role="dialog" aria-modal="true" aria-label="音频与灵动岛诊断日志">
+    <div id="audioDiagModal" role="dialog" aria-modal="true" aria-label="诊断日志">
       <div id="audioDiagSheet">
         <div class="diag-row" style="justify-content:space-between">
-          <strong style="font-size:16px">音频与灵动岛诊断日志</strong>
+          <strong style="font-size:16px">诊断日志</strong>
           <button class="diag-btn" id="audioDiagClose" type="button">关闭</button>
         </div>
+        <div class="diag-tip">默认关闭、零后台开销；需要排查发音或灵动岛问题时再打开。</div>
         <div class="diag-row">
-          <button class="diag-btn primary" id="audioDiagCopy" type="button">复制全部日志</button>
-          <button class="diag-btn" id="audioDiagRefresh" type="button">采集当前状态</button>
+          <button class="diag-btn primary" id="audioDiagEnableToggle" type="button">抓日志：关</button>
           <button class="diag-btn" id="audioDiagFloatToggle" type="button">悬浮球：关</button>
+          <button class="diag-btn" id="audioDiagRefresh" type="button">采集当前状态</button>
+          <button class="diag-btn" id="audioDiagCopy" type="button">复制日志</button>
           <button class="diag-btn" id="audioDiagClear" type="button">清空</button>
         </div>
         <pre id="audioDiagPre"></pre>
@@ -13572,10 +13579,18 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <script>
       (function () {
         var MAX_LOGS = 150;
+        var ENABLE_KEY = "taiyu_diag_enabled_v1";
         var STORE_KEY = "taiyu_audio_diag_logs_v1";
         var FLOAT_KEY = "taiyu_audio_diag_float_v1";
+        var hooksInstalled = false;
         var logs = [];
-        try { logs = JSON.parse(sessionStorage.getItem(STORE_KEY) || "[]") || []; } catch (e) {}
+
+        function isEnabled() {
+          try { return localStorage.getItem(ENABLE_KEY) === "1"; } catch (e) { return false; }
+        }
+        function isFloatOn() {
+          try { return isEnabled() && localStorage.getItem(FLOAT_KEY) === "1"; } catch (e) { return false; }
+        }
         function nowStr() {
           var d = new Date();
           return d.toTimeString().slice(0, 8) + "." + String(d.getMilliseconds()).padStart(3, "0");
@@ -13604,7 +13619,15 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             ctx: window.__taiyuAudioCtxState ? window.__taiyuAudioCtxState() : "unknown"
           };
         }
-        function push(tag, detail) {
+        function renderLogs() {
+          var pre = document.getElementById("audioDiagPre");
+          var modal = document.getElementById("audioDiagModal");
+          if (!pre || !modal || !modal.classList.contains("open")) return;
+          pre.textContent = logs.length ? logs.join("\n") : (isEnabled() ? "已启用抓日志，等待触发音频事件…" : "当前未启用抓日志。点上方「抓日志：关」即可开始采集。");
+          pre.scrollTop = pre.scrollHeight;
+        }
+        function push(tag, detail, force) {
+          if (!force && !isEnabled()) return;
           var env = envSnapshot();
           var line = "[" + nowStr() + "] " + tag + " | proto=" + env.proto +
             " as=" + env.as + " ms=" + env.ms + " meta=" + env.meta + " ctx=" + env.ctx +
@@ -13612,89 +13635,120 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           logs.push(line);
           if (logs.length > MAX_LOGS) logs.splice(0, logs.length - MAX_LOGS);
           try { sessionStorage.setItem(STORE_KEY, JSON.stringify(logs)); } catch (e) {}
-          var pre = document.getElementById("audioDiagPre");
-          if (pre && document.getElementById("audioDiagModal").classList.contains("open")) {
-            pre.textContent = logs.join("\n");
-            pre.scrollTop = pre.scrollHeight;
-          }
+          renderLogs();
         }
-        function askNative(evt) {
+        function askNative(evt, force) {
+          if (!force && !isEnabled()) return;
           try {
             var h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag;
             if (h) h.postMessage({ event: evt || "probe" });
           } catch (e) {}
         }
+        function installMediaHooks() {
+          if (hooksInstalled) return;
+          hooksInstalled = true;
+          try {
+            if (window.HTMLMediaElement && HTMLMediaElement.prototype && HTMLMediaElement.prototype.play) {
+              var origPlay = HTMLMediaElement.prototype.play;
+              HTMLMediaElement.prototype.play = function () {
+                if (isEnabled()) push("ALERT:HTMLMediaElement.play", "tag=" + this.tagName + " src=" + shortUrl(this.currentSrc || this.src));
+                return origPlay.apply(this, arguments);
+              };
+            }
+            if (window.Audio) {
+              var OrigAudio = window.Audio;
+              window.Audio = function (src) {
+                if (isEnabled()) push("ALERT:new_Audio", "src=" + shortUrl(src));
+                return new OrigAudio(src);
+              };
+              window.Audio.prototype = OrigAudio.prototype;
+            }
+            if (window.speechSynthesis && window.speechSynthesis.speak) {
+              var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+              window.speechSynthesis.speak = function (utt) {
+                if (isEnabled()) push("ALERT:speechSynthesis", "text=" + (utt && utt.text ? String(utt.text).slice(0, 20) : ""));
+                return origSpeak(utt);
+              };
+            }
+          } catch (e) {}
+        }
+        function bootDiagIfEnabled() {
+          if (!isEnabled()) return;
+          try { logs = JSON.parse(sessionStorage.getItem(STORE_KEY) || "[]") || []; } catch (e) { logs = []; }
+          installMediaHooks();
+          var hasAudioBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudio);
+          var hasDiagBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag);
+          push("BOOT", "ver=20261213-18-diag audioBridge=" + hasAudioBridge + " diagBridge=" + hasDiagBridge + " ua=" + navigator.userAgent.slice(0, 90));
+          askNative("boot");
+        }
+
         window.__taiyuNativeAudioDiag = function (info) {
-          try { push("NATIVE", JSON.stringify(info)); } catch (e) {}
+          try { push("NATIVE", JSON.stringify(info), true); } catch (e) {}
         };
         window.__taiyuAudioDiag = {
+          isEnabled: isEnabled,
           log: function (tag, detail, url) {
+            if (!isEnabled()) return;
             push(tag, (detail ? detail + " " : "") + (url ? "url=" + shortUrl(url) : ""));
           },
-          probeNative: askNative,
+          probeNative: function (evt) { askNative(evt, false); },
           dump: function () { return logs.join("\n"); }
         };
-        /* Hook HTMLMediaElement.play / window.Audio / speechSynthesis 以捕获任何隐蔽的媒体调用 */
-        try {
-          if (window.HTMLMediaElement && HTMLMediaElement.prototype && HTMLMediaElement.prototype.play) {
-            var origPlay = HTMLMediaElement.prototype.play;
-            HTMLMediaElement.prototype.play = function () {
-              push("ALERT:HTMLMediaElement.play", "tag=" + this.tagName + " src=" + shortUrl(this.currentSrc || this.src));
-              return origPlay.apply(this, arguments);
-            };
-          }
-          if (window.Audio) {
-            var OrigAudio = window.Audio;
-            window.Audio = function (src) {
-              push("ALERT:new_Audio", "src=" + shortUrl(src));
-              return new OrigAudio(src);
-            };
-            window.Audio.prototype = OrigAudio.prototype;
-          }
-          if (window.speechSynthesis && window.speechSynthesis.speak) {
-            var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
-            window.speechSynthesis.speak = function (utt) {
-              push("ALERT:speechSynthesis", "text=" + (utt && utt.text ? String(utt.text).slice(0, 20) : ""));
-              return origSpeak(utt);
-            };
-          }
-        } catch (e) {}
-        push("BOOT", "ver=20261213-14-diag bridge=" + (!!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag)) + " ua=" + navigator.userAgent.slice(0, 90));
-        askNative("boot");
+
+        bootDiagIfEnabled();
 
         var modal = document.getElementById("audioDiagModal");
-        var pre = document.getElementById("audioDiagPre");
         var fab = document.getElementById("audioDiagFab");
+        var enableBtn = document.getElementById("audioDiagEnableToggle");
         var floatBtn = document.getElementById("audioDiagFloatToggle");
-        function syncFloat() {
-          var on = localStorage.getItem(FLOAT_KEY) === "1";
-          fab.style.display = on ? "inline-flex" : "none";
-          floatBtn.textContent = "悬浮球：" + (on ? "开" : "关");
+        var entrySub = document.getElementById("audioDiagEntrySub");
+
+        function syncUiState() {
+          var on = isEnabled();
+          var fOn = isFloatOn();
+          enableBtn.textContent = "抓日志：" + (on ? "开" : "关");
+          enableBtn.classList.toggle("primary", !on);
+          floatBtn.textContent = "悬浮球：" + (fOn ? "开" : "关");
+          floatBtn.disabled = !on;
+          floatBtn.style.opacity = on ? "1" : ".45";
+          fab.style.display = fOn ? "inline-flex" : "none";
+          if (entrySub) entrySub.textContent = on ? "已启用 · 点击查看" : "未启用";
         }
         function openModal() {
-          askNative("openModal");
-          pre.textContent = logs.join("\n");
+          syncUiState();
           modal.classList.add("open");
-          setTimeout(function () { pre.scrollTop = pre.scrollHeight; }, 40);
+          renderLogs();
         }
-        syncFloat();
+        syncUiState();
         document.getElementById("audioDiagBtn")?.addEventListener("click", openModal);
         fab.addEventListener("click", openModal);
         document.getElementById("audioDiagClose").addEventListener("click", function () { modal.classList.remove("open"); });
         modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+        enableBtn.addEventListener("click", function () {
+          var next = !isEnabled();
+          try { localStorage.setItem(ENABLE_KEY, next ? "1" : "0"); } catch (e) {}
+          if (next) {
+            bootDiagIfEnabled();
+          } else {
+            try { localStorage.setItem(FLOAT_KEY, "0"); } catch (e) {}
+          }
+          syncUiState();
+          renderLogs();
+        });
+        floatBtn.addEventListener("click", function () {
+          if (!isEnabled()) return;
+          var next = !(localStorage.getItem(FLOAT_KEY) === "1");
+          try { localStorage.setItem(FLOAT_KEY, next ? "1" : "0"); } catch (e) {}
+          syncUiState();
+        });
         document.getElementById("audioDiagRefresh").addEventListener("click", function () {
-          push("MANUAL_PROBE", "");
-          askNative("manual");
+          push("MANUAL_PROBE", "", true);
+          askNative("manual", true);
         });
         document.getElementById("audioDiagClear").addEventListener("click", function () {
           logs = [];
           try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
-          pre.textContent = "";
-        });
-        floatBtn.addEventListener("click", function () {
-          var on = localStorage.getItem(FLOAT_KEY) === "1";
-          localStorage.setItem(FLOAT_KEY, on ? "0" : "1");
-          syncFloat();
+          renderLogs();
         });
         document.getElementById("audioDiagCopy").addEventListener("click", function () {
           var txt = logs.join("\n");
@@ -13706,6 +13760,5 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         });
       })();
     </script>
-
   </body>
 </html>
