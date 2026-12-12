@@ -252,6 +252,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         cfg.userContentController.add(self, name: "taiyuHaptic")
         cfg.userContentController.add(self, name: "taiyuShare")
         cfg.userContentController.add(self, name: "taiyuUpdate")
+        cfg.userContentController.add(self, name: "taiyuAudioDiag")
         cfg.userContentController.addUserScript(WKUserScript(
             source: Self.bridgeScript,
             injectionTime: .atDocumentEnd,
@@ -362,6 +363,47 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
                 }
                 present(av, animated: true)
             } catch {}
+            return
+        }
+        if message.name == "taiyuAudioDiag" {
+            let body = message.body as? [String: Any]
+            let event = body?["event"] as? String ?? "ping"
+            let s = AVAudioSession.sharedInstance()
+            let opts = s.categoryOptions
+            var optNames: [String] = []
+            if opts.contains(.mixWithOthers) { optNames.append("mixWithOthers") }
+            if opts.contains(.duckOthers) { optNames.append("duckOthers") }
+            if opts.contains(.allowBluetooth) { optNames.append("allowBluetooth") }
+            if opts.contains(.allowBluetoothA2DP) { optNames.append("allowBluetoothA2DP") }
+            if opts.contains(.defaultToSpeaker) { optNames.append("defaultToSpeaker") }
+            let np = MPNowPlayingInfoCenter.default().nowPlayingInfo
+            let rc = MPRemoteCommandCenter.shared()
+            var rcOn: [String] = []
+            if rc.playCommand.isEnabled { rcOn.append("play") }
+            if rc.pauseCommand.isEnabled { rcOn.append("pause") }
+            if rc.togglePlayPauseCommand.isEnabled { rcOn.append("toggle") }
+            if rc.nextTrackCommand.isEnabled { rcOn.append("next") }
+            if rc.previousTrackCommand.isEnabled { rcOn.append("prev") }
+            let payload: [String: Any] = [
+                "event": event,
+                "category": s.category.rawValue,
+                "mode": s.mode.rawValue,
+                "optionsRaw": opts.rawValue,
+                "options": optNames,
+                "isOtherAudioPlaying": s.isOtherAudioPlaying,
+                "secondaryShouldBeSilenced": s.secondaryAudioShouldBeSilencedHint,
+                "nowPlayingIsNil": np == nil,
+                "nowPlayingKeys": np.map { Array($0.keys) } ?? [],
+                "remoteEnabled": rcOn,
+                "bundleVer": ContentUpdateManager.bundleContentVersion,
+                "currentVer": ContentUpdateManager.shared.currentVersion
+            ]
+            if let data = try? JSONSerialization.data(withJSONObject: payload),
+               let json = String(data: data, encoding: .utf8) {
+                self.webView.evaluateJavaScript(
+                    "window.__taiyuNativeAudioDiag && window.__taiyuNativeAudioDiag(\(json))",
+                    completionHandler: nil)
+            }
             return
         }
         if message.name == "taiyuUpdate", let dict = message.body as? [String: Any],
@@ -533,7 +575,7 @@ import Network
 
 final class ContentUpdateManager {
     static let shared = ContentUpdateManager()
-    static let bundleContentVersion = "20261213-12"
+    static let bundleContentVersion = "20261213-13"
 
     enum UpdateStatus {
         case upToDate
