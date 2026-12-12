@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FBF8F1" />
-    <script>try{var _th=localStorage.getItem("thai-cards-theme-v1");if(_th==="light"||_th==="dark")document.documentElement.setAttribute("data-theme",_th);}catch(e){}</script>
+    <meta name="theme-color" content="#FAF8F4" />
+    <script>try{var _th=localStorage.getItem("thai-cards-theme-v1");if(_th==="light"||_th==="dark")document.documentElement.setAttribute("data-theme",_th);var _dk=_th==="dark"||(_th!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var _chrome=_dk?"#000000":"#FAF8F4";var _cs=document.querySelector('meta[name="color-scheme"]');if(_cs)_cs.setAttribute("content",_th==="light"?"light":(_th==="dark"?"dark":"light dark"));var _tm=document.querySelector('meta[name="theme-color"]');if(_tm)_tm.setAttribute("content",_chrome);document.documentElement.style.backgroundColor=_chrome;if(_th==="light"||_th==="dark")document.documentElement.style.colorScheme=_th;}catch(e){}</script>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/png" href="assets/logo-light.png?v=20261212newlogo2" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/png" href="assets/logo-dark.png?v=20261212newlogo2" media="(prefers-color-scheme: dark)" />
@@ -3125,6 +3125,124 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           box-shadow: none;
         }
       }
+
+      /* ---------- §212 顶部衔接与按钮细节（2026-12-12 用户新 zip 01+05） ----------
+         图标/底部 Tab 原样；首页/设置空间排版、男女玻璃滑动、单词本去查词
+         降亮与禁用中灰、索引筛选滑动胶囊+选中玻璃条均为 §210 已做，保留。
+         本节只补：标题栏无双线+滚动 0.5px 线、背单词纠错上移复制左侧
+         （底部 1:1 双主按钮）、练字反馈等高胶囊+分段深色底座/滑块、
+         索引抽屉防透脏材质。浅色色调、文案、教学五色不动。 */
+      :root { --hdr-line: rgba(38,32,25,.12); }
+      html[data-theme="dark"] { --hdr-line: rgba(255,255,255,.14); }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) { --hdr-line: rgba(255,255,255,.14); }
+      }
+      .page-head, .tp-head, .home-head, .topbar,
+      html.standalone .home-head,
+      html[data-theme="dark"] .page-head, html[data-theme="dark"] .tp-head,
+      html[data-theme="dark"] .home-head, html[data-theme="dark"] .topbar,
+      html[data-theme="light"] .page-head, html[data-theme="light"] .tp-head,
+      html[data-theme="light"] .home-head, html[data-theme="light"] .topbar {
+        border-top: none; border-bottom: none;
+        box-shadow: inset 0 -0.5px 0 transparent;
+        transition: box-shadow .22s ease;
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .page-head, html:not([data-theme="light"]) .tp-head,
+        html:not([data-theme="light"]) .home-head, html:not([data-theme="light"]) .topbar {
+          border-top: none; border-bottom: none;
+          box-shadow: inset 0 -0.5px 0 transparent;
+        }
+      }
+      .page-head.is-scrolled, .tp-head.is-scrolled, .home-head.is-scrolled, .topbar.is-scrolled,
+      html.standalone .home-head.is-scrolled,
+      html[data-theme="dark"] .page-head.is-scrolled, html[data-theme="dark"] .tp-head.is-scrolled,
+      html[data-theme="dark"] .home-head.is-scrolled, html[data-theme="dark"] .topbar.is-scrolled,
+      html[data-theme="light"] .page-head.is-scrolled, html[data-theme="light"] .tp-head.is-scrolled,
+      html[data-theme="light"] .home-head.is-scrolled, html[data-theme="light"] .topbar.is-scrolled {
+        box-shadow: inset 0 -0.5px 0 var(--hdr-line);
+        -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .page-head.is-scrolled, html:not([data-theme="light"]) .tp-head.is-scrolled,
+        html:not([data-theme="light"]) .home-head.is-scrolled, html:not([data-theme="light"]) .topbar.is-scrolled {
+          box-shadow: inset 0 -0.5px 0 var(--hdr-line);
+          -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .page-head, .tp-head, .home-head, .topbar { transition: none; }
+      }
+      /* 背单词卡右上：纠错在复制左侧，等高同圆角玻璃小胶囊；
+         释义让位收缩折行，胶囊组不换行不溢出 */
+      .head-sub .flashcard-aux-row {
+        order: 4; flex: none; margin-left: auto;
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .head-sub:has(> .flashcard-aux-row) .head-meaning { flex: 1 1 0; }
+      .flashcard-aux-row .btn-report, .flashcard-aux-row .btn-copy-txt {
+        height: 32px; min-height: 32px; padding: 0 12px; border-radius: 999px;
+        font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .flashcard-aux-row .btn-copy-txt { margin-left: 0; }
+      .known-row--duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      /* 练字：发音/慢速/规则/复制/反馈横排等高胶囊 34px/999px */
+      .tp-audio-bar { padding-right: 64px; }
+      .tp-audio-bar .tp-pill, .tp-audio-bar .tp-copy-btn, .tp-report-btn {
+        height: 34px; min-height: 34px; padding: 0 13px; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      /* 练字两条分段深色：底座 .06+.08 边，滑块 .14+高光，去灰黄边 */
+      html[data-theme="dark"] .tp-seg-bar, html[data-theme="dark"] .tp-mode-tabs {
+        background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.35);
+      }
+      html[data-theme="dark"] .tp-seg-bar .glass-slider, html[data-theme="dark"] .tp-mode-tabs .glass-slider {
+        background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.18);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 6px 18px rgba(0,0,0,.32);
+      }
+      html[data-theme="dark"] .tp-seg-bar:not(.has-slider) .tp-seg-btn.active,
+      html[data-theme="dark"] .tp-mode-tabs:not(.has-slider) .tp-mode-tab.active {
+        background: rgba(255,255,255,.14);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.24);
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .tp-seg-bar, html:not([data-theme="light"]) .tp-mode-tabs {
+          background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+          box-shadow: inset 0 1px 3px rgba(0,0,0,.35);
+        }
+        html:not([data-theme="light"]) .tp-seg-bar .glass-slider, html:not([data-theme="light"]) .tp-mode-tabs .glass-slider {
+          background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.18);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 6px 18px rgba(0,0,0,.32);
+        }
+        html:not([data-theme="light"]) .tp-seg-bar:not(.has-slider) .tp-seg-btn.active,
+        html:not([data-theme="light"]) .tp-mode-tabs:not(.has-slider) .tp-mode-tab.active {
+          background: rgba(255,255,255,.14);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.24);
+        }
+      }
+      /* 词单索引抽屉防透脏：浅 .78 / 深 .74，blur36 saturate185，28px 圆角 */
+      .drawer, html[data-theme="light"] .drawer {
+        border-radius: 28px 0 0 28px;
+        background: rgba(252,250,246,.78);
+        -webkit-backdrop-filter: blur(36px) saturate(185%); backdrop-filter: blur(36px) saturate(185%);
+      }
+      html[data-theme="dark"] .drawer {
+        background: rgba(28,28,32,.74);
+        -webkit-backdrop-filter: blur(36px) saturate(185%); backdrop-filter: blur(36px) saturate(185%);
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .drawer {
+          background: rgba(28,28,32,.74);
+          -webkit-backdrop-filter: blur(36px) saturate(185%); backdrop-filter: blur(36px) saturate(185%);
+        }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        html[data-theme="dark"] .drawer { background: #1C1C1E; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      }
+      @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .drawer { background: #1C1C1E; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      }
     </style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
          手机 <560px 不触发；列宽 >=560 clamp(430,86vw,600)、竖向半折、桌面 hover -->
@@ -3550,14 +3668,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     </section>
     <header class="topbar">
       <div class="in">
-        <div class="search-wrap">
-          <div class="search-box">
-            <span class="mag" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
-            <input id="searchInput" type="search" placeholder="搜泰文、罗马音或中文…" autocomplete="off" aria-label="搜索单词" />
-            <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-          </div>
-          <div class="search-results" id="searchResults" role="listbox"></div>
-        </div>
         <div class="toprow">
           <span class="total" id="totalText"></span>
           <span class="top-actions">
@@ -3862,9 +3972,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       var detailEl = document.getElementById("detailCard");
       var counter = document.getElementById("counter");
       var trackFill = document.getElementById("trackFill");
-      var searchInput = document.getElementById("searchInput");
-      var searchClear = document.getElementById("searchClear");
-      var searchResults = document.getElementById("searchResults");
       var drawer = null, scrim = null, drawerList = null;
 
       /* ---------- 已记住标记（localStorage 持久化，不可用时退回内存态） ---------- */
@@ -6269,7 +6376,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          区别只在容器与外部状态——详情页不带牌堆导航、不计今日记住、不动牌堆。
          音节成分没有展开/收起标题行：chip 行与面板默认都藏着，点词头展开只出 chip 行（默认未选），
          点 chip 才出该音节面板并同步点亮词头对应段，收起只能点词头（2026-12-09 新口径）。 */
-      function wordCardHTML(w, wi, knownSide) {
+      function wordCardHTML(w, wi, knownSide, reportTop) {
         var html = "";
         resolveBreakdown(w); /* 先过统一入口：在线/自定义词在此算出成分并回填 w.b，下方渲染与库内词完全同路 */
         var fs = headFontSize(w);
@@ -6281,7 +6388,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           '<div class="head-sub">' +
           (w.r ? '<span class="head-roman">[' + esc(headRoman(w)) + ']</span>' : '') +
           '<span class="head-meaning">' + meaningHTML(w.z) + '</span>' +
+          (reportTop ? '<span class="flashcard-aux-row"><button class="btn-report" type="button" data-report>纠错</button>' : '') +
           '<button class="btn-copy-txt" type="button" data-copy aria-label="复制泰文单词">' + ownIc("copy") + '复制</button>' +
+          (reportTop ? '</span>' : '') +
           '</div>' +
           (w.custom && w.src ? '<div class="online-src-line">来源：' + esc(w.src) + ' · 在线翻译</div>' : '') +
           '</div>';
@@ -6319,9 +6428,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var inB = w.custom ? inBookCustom(w.t) : inBook(wi);
         var knownBtn = w.custom ? '' : '<button class="btn-known' + (isKnown(wi) ? ' is-known' : '') + '" type="button" data-known aria-pressed="' + (isKnown(wi) ? 'true' : 'false') + '">' + (isKnown(wi) ? '✓ 已记住' : '✓ 记住了') + '</button>';
         var bookBtn = '<button class="btn-book' + (inB ? ' is-in' : '') + '" type="button" data-book aria-pressed="' + (inB ? 'true' : 'false') + '">' + (inB ? '✓ 已在单词本' : '＋ 加入单词本') + '</button>';
-        var reportBtn = '<button class="btn-report" type="button" data-report>纠错</button>';
-        /* 记住了位置（2026-12-11 用户定）：背单词/详情放最右，背单词本放最左 */
-        html += '<div class="known-row">' + (knownSide === "left" ? knownBtn + bookBtn + reportBtn : bookBtn + reportBtn + knownBtn) + '</div>';
+        var reportBtn = reportTop ? '' : '<button class="btn-report" type="button" data-report>纠错</button>';
+        /* 记住了位置（2026-12-11 用户定）：背单词/详情放最右，背单词本放最左；
+           §212 背单词页纠错上移复制左侧，底部加入单词本/记住了 1:1 双主按钮 */
+        html += '<div class="known-row' + (reportTop && knownBtn ? ' known-row--duo' : '') + '">' + (knownSide === "left" ? knownBtn + bookBtn + reportBtn : bookBtn + reportBtn + knownBtn) + '</div>';
         return html;
       }
 
@@ -6333,7 +6443,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 翻看不计数（2026-12-08 晚重构）：render 不再写 study-log，学习记录只认「记住了」 */
         CARD_GLOSS_FULL = false; /* 背词卡释义走 glossShort（详情页才全量） */
         var isSent = typeof idx === "string";
-        card.innerHTML = isSent ? sentenceCardHTML(w) : wordCardHTML(w, idx, currentMode === "book" ? "left" : "right");
+        card.innerHTML = isSent ? sentenceCardHTML(w) : wordCardHTML(w, idx, currentMode === "book" ? "left" : "right", currentMode !== "book");
         card._wi = idx;
         card._custom = isSent ? w : (w.custom ? w : null);
         card._sel = -1;
@@ -8759,9 +8869,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         } else if (cus) {
           playTokenAudio([decodeURIComponent(cus.getAttribute("data-rowspk-custom"))], cus);
         } else if (onl) {
-          var entry = onl.getAttribute("data-rowspk-online") === "top"
-            ? (topOnline.status === "ok" ? topOnline.entry : null)
-            : (onlineState.status === "ok" ? onlineState.entry : null);
+          var entry = onlineState.status === "ok" ? onlineState.entry : null;
           if (entry && entry.t) {
             var oli2 = libWordIndexOf(entry.t);
             if (oli2 >= 0 && libRank(WORDS[oli2]) < 2) playAudio({ items: [{ src: wordAudioSrc(oli2, WORDS[oli2]) }], rate: onl.getAttribute("data-rate") !== "1" ? 0.65 : 1, gtext: entry.t, gslow: onl.getAttribute("data-rate") !== "1", btn: onl });
@@ -8887,9 +8995,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           .replace(/[̀-ͯ]/g, "").replace(/[‑‐-]/g, "-").replace(/\s+/g, "");
       }
       var normRoman = WORDS.map(function (w) { return norm(w.r); });
-      var lastMatches = [];
 
-      /* 搜索匹配（顶栏搜索与查词页共用同一口径）：泰文/中文原文包含，或罗马音去声调符后包含 */
+      /* 搜索匹配（查词页口径）：泰文/中文原文包含，或罗马音去声调符后包含 */
       function findMatches(q, cap) {
         var nq = norm(q);
         var matches = [];
@@ -8904,7 +9011,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
 
       /* ---------- 统一词源池（库内词 + 单词本自定义词合成一个池，查词/索引/组牌堆都调它） ----------
-         自定义词不再是二等公民：顶栏搜索、查词页、词单索引都从池里取词，与库内词同列出现
+         自定义词不再是二等公民：查词页、词单索引都从池里取词，与库内词同列出现
          （带「单词本」标），点开走自定义词详情；组牌堆走 deckListForMode("book")，
          bookList 本身就是这个池的持久化形态（库内序号 + 自定义条目混合数组）。
          与库内同泰文的自定义词以库内为准，不重复出现。 */
@@ -8926,75 +9033,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         return '<button class="wrow' + (cur ? " cur" : "") + '" type="button" ' + attr + '="' + esc(encodeURIComponent(it.t)) + '">' +
           '<span class="wt">' + esc(it.t) + '</span>' +
           '<span class="wz">' + esc(glossShort(it.z || "")) + '</span>' + customSpkHtml(it.t) + '</button>';
-      }
-      function doSearch() {
-        var q = searchInput.value.trim();
-        searchClear.classList.toggle("show", q.length > 0);
-        if (!q) {
-          searchResults.classList.remove("show");
-          searchResults.innerHTML = "";
-          lastMatches = [];
-          resetTopOnline();
-          return;
-        }
-        lastMatches = findMatches(q, 300);
-        handleTopOnline(q); /* 泰文/中文输入同时发起联网查询，结果回来重渲下拉 */
-        renderTopResults();
-        searchResults.classList.add("show");
-      }
-      /* 顶栏搜索下拉（与查词页同口径）：联网结果优先排最上面，本地词库匹配排其后并带
-         「本地词库」小标题；联网还在查或已查到时不抢先显示「没找到」 */
-      function renderTopResults() {
-        var q = searchInput.value.trim();
-        var matches = lastMatches;
-        var cusMatches = poolDedupeCustom(poolCustomMatches(q, 10), matches);
-        var html = "";
-        if (topOnline.q === q && topOnline.status === "loading") {
-          html += '<div class="search-note">正在联网查询…</div>';
-        } else if (topOnline.q === q && topOnline.status === "ok" && topOnline.entry) {
-          var en = topOnline.entry;
-          html += '<button class="wrow" type="button" data-top-online>' +
-            '<span class="wt">' + esc(en.t) + '</span>' +
-            (en.r ? '<span class="wr">' + esc(en.r) + '</span>' : '') +
-            '<span class="tag">在线</span>' +
-            '<span class="wz">' + esc(en.z) + '</span>' + onlineSpkHtml("top") + '</button>' +
-            '<div class="online-src">来源：' + esc(en.src) + '</div>';
-        }
-        if (!matches.length && !cusMatches.length) {
-          if (!(topOnline.q === q && (topOnline.status === "loading" || topOnline.status === "ok"))) {
-            html += '<div class="empty-note">没找到这个词，换个写法试试。</div>';
-          }
-          searchResults.innerHTML = html;
-          return;
-        }
-        html += matches.length > 40 ? '<div class="search-note">共 ' + matches.length + ' 个结果，只显示前 40 个，输得再准一点。</div>' : "";
-        html += '<div class="dict-online-label">本地词库</div>';
-        html += matches.slice(0, 40).map(function (i) { return rowHtml(i); }).join("");
-        html += cusMatches.map(function (it) { return customSearchRowHtml(it, "data-goto-custom"); }).join("");
-        searchResults.innerHTML = html;
-      }
-      /* 顶栏搜索的联网状态（与查词页 onlineState 独立，各查各的；共用 runOnlineChain 同一条链与顺序） */
-      var topOnline = { status: "idle", q: "", entry: null };
-      var topOnlineToken = 0;
-      var topOnlineTimer = null;
-      function resetTopOnline() {
-        clearTimeout(topOnlineTimer);
-        topOnlineToken++;
-        topOnline = { status: "idle", q: "", entry: null };
-      }
-      function handleTopOnline(q) {
-        if (!hasThai(q) && !hasZh(q)) { resetTopOnline(); return; }
-        if (topOnline.q === q && topOnline.status !== "idle") return;
-        clearTimeout(topOnlineTimer);
-        topOnline = { status: "loading", q: q, entry: null };
-        topOnlineTimer = setTimeout(function () {
-          var token = ++topOnlineToken;
-          runOnlineChain(q, function (entry) {
-            if (token !== topOnlineToken) return;
-            topOnline = entry ? { status: "ok", q: q, entry: entry } : { status: "fail", q: q, entry: null };
-            if (searchInput.value.trim() === q) renderTopResults();
-          });
-        }, 550);
       }
       /* 列表行简化（2026-12-08 22:09 定、22:19 细化）：查词下拉与单词索引行完全一致，
          只留泰文 + 中文 + 行尾喇叭；序号是含旧书的数据序号、对用户无意义，一并去掉 */
@@ -9018,52 +9056,21 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           '<span class="wt">' + esc(w.t) + '</span>' +
           '<span class="wz">' + esc(glossShort(w.z)) + '</span>' + libSpkHtml(i) + '</button>';
       }
-      searchInput.addEventListener("input", doSearch);
-      searchInput.addEventListener("focus", function () { if (searchInput.value.trim()) doSearch(); });
-      searchInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" && lastMatches.length) {
-          goTo(lastMatches[0]);
-          searchResults.classList.remove("show");
-          searchInput.blur();
-        } else if (e.key === "Enter" && topOnline.status === "ok" && topOnline.entry) {
-          openOnlineDetail(topOnline.entry, "search");
-          searchResults.classList.remove("show");
-          searchInput.blur();
-        } else if (e.key === "Escape") {
-          searchResults.classList.remove("show");
-          searchInput.blur();
-        }
-      });
-      searchClear.addEventListener("click", function () {
-        searchInput.value = "";
-        doSearch();
-        searchInput.focus();
-      });
       document.addEventListener("click", function (e) {
-        if (!e.target.closest(".search-wrap")) searchResults.classList.remove("show");
         var g = e.target.closest("[data-goto]");
         if (g) {
           goTo(parseInt(g.getAttribute("data-goto"), 10));
-          searchResults.classList.remove("show");
           closeDrawer();
         }
         var gs = e.target.closest("[data-goto-sent]");
         if (gs) {
           goToSentence(gs.getAttribute("data-goto-sent"));
-          searchResults.classList.remove("show");
           closeDrawer();
         }
         var gc = e.target.closest("[data-goto-custom]");
         if (gc) {
           var cit = findCustomItem(decodeURIComponent(gc.getAttribute("data-goto-custom")));
           if (cit) openOnlineDetail(customToWord(cit), "card");
-          searchResults.classList.remove("show");
-          closeDrawer();
-        }
-        var to = e.target.closest("[data-top-online]");
-        if (to) {
-          if (topOnline.status === "ok" && topOnline.entry) openOnlineDetail(topOnline.entry, "search");
-          searchResults.classList.remove("show");
           closeDrawer();
         }
       });
@@ -9652,13 +9659,41 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         try { var v = localStorage.getItem(THEME_KEY); return (v === "light" || v === "dark") ? v : "system"; }
         catch (e) { return "system"; }
       }
+      /* 浏览器顶部状态区 + 底部地址栏区立即跟随：只改 theme-color 的 content
+         时 iOS Safari 不立即重采样（要切页才刷新），故手动浅色时 color-scheme
+         只写 light、手动深色只写 dark、跟随系统写 light dark，并替换重建
+         theme-color 节点触发重采样，同时同步 html/body 背景色。 */
+      function syncBrowserChrome(t, dark) {
+        var chrome = dark ? "#000000" : "#FAF8F4";
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (!cs) {
+          cs = document.createElement("meta");
+          cs.setAttribute("name", "color-scheme");
+          document.head.appendChild(cs);
+        }
+        cs.setAttribute("content", t === "light" ? "light" : (t === "dark" ? "dark" : "light dark"));
+        var old = document.querySelector('meta[name="theme-color"]');
+        var meta = document.createElement("meta");
+        meta.setAttribute("name", "theme-color");
+        meta.setAttribute("content", chrome);
+        if (old && old.parentNode) old.parentNode.replaceChild(meta, old);
+        else document.head.appendChild(meta);
+        var root = document.documentElement;
+        root.style.backgroundColor = chrome;
+        root.style.colorScheme = t === "system" ? "" : t;
+        if (document.body) document.body.style.backgroundColor = chrome;
+      }
       function applyTheme() {
         var t = themeSel();
         if (t === "system") document.documentElement.removeAttribute("data-theme");
         else document.documentElement.setAttribute("data-theme", t);
         var dark = t === "dark" || (t === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", dark ? "#000000" : "#FBF8F1");
+        syncBrowserChrome(t, dark);
+        /* 下一帧再重建一次：外观弹层关闭后的重绘时 Safari 再采样一遍，
+           顶/底两处都不用切到学习页才变色 */
+        if (window.requestAnimationFrame) requestAnimationFrame(function () {
+          if (themeSel() === t) syncBrowserChrome(t, dark);
+        });
         var sub = document.getElementById("appearanceSub");
         if (sub) sub.textContent = t === "light" ? "浅色" : (t === "dark" ? "深色" : "跟随系统");
       }
@@ -9699,6 +9734,18 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
       document.getElementById("appearanceBtn").addEventListener("click", openAppearance);
       applyTheme();
+
+      /* §212 标题栏滚动分割线：平时无上下线，滚动容器离开顶部才淡出
+         0.5px 底线（.is-scrolled）；顶部安全区与吸顶几何不动、不加遮罩 */
+      document.addEventListener("scroll", function (e) {
+        var t = e.target;
+        if (!t || !t.classList) return;
+        var head = null;
+        if (t.classList.contains("page-inner")) head = t.querySelector(".page-head, .tp-head");
+        else if (t.classList.contains("start-screen")) head = t.querySelector(".home-head");
+        else if (t.id === "card") head = document.querySelector(".topbar");
+        if (head) head.classList.toggle("is-scrolled", t.scrollTop > 4);
+      }, { capture: true, passive: true });
 
       /* ---------- 练字键盘与题量二级页（2026-12-11 用户定）：不跳打字页 ---------- */
       var TYPING_ROUND_KEY = "thai-cards-typing-round-v1";
