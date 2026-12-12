@@ -109,7 +109,78 @@ final class TabHostViewController: UIViewController {
 }
 
 final class RootTabBarController: UITabBarController, UITabBarControllerDelegate,
-                                  WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+                                  WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler,
+                                  AVAudioPlayerDelegate {
+    private var nativePlayer: AVAudioPlayer?
+    private var nativeAudioId: Int = 0
+    private var nativeAudioTask: URLSessionDataTask?
+    private var nativeAudioCache: [String: Data] = [:]
+    private lazy var nativeAudioSession: URLSession = {
+        let cfg = URLSessionConfiguration.default
+        cfg.timeoutIntervalForRequest = 15
+        cfg.timeoutIntervalForResource = 30
+        return URLSession(configuration: cfg)
+    }()
+
+    private func ensurePlaybackNoIslandSession() {
+        let s = AVAudioSession.sharedInstance()
+        try? s.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try? s.setActive(true)
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+    }
+
+    private func sendNativeAudioEvent(_ id: Int, _ type: String) {
+        DispatchQueue.main.async { [weak self] in
+            self?.webView?.evaluateJavaScript(
+                "window.__taiyuNativeAudioEvent && window.__taiyuNativeAudioEvent({id:\(id),type:\"\(type)\"})",
+                completionHandler: nil)
+        }
+    }
+
+    private func stopNativeAudio() {
+        nativeAudioTask?.cancel()
+        nativeAudioTask = nil
+        nativePlayer?.delegate = nil
+        nativePlayer?.stop()
+        nativePlayer = nil
+    }
+
+    private func startNativeAudio(id: Int, data: Data, rate: Float) {
+        ensurePlaybackNoIslandSession()
+        do {
+            let p = try AVAudioPlayer(data: data)
+            p.delegate = self
+            p.enableRate = true
+            p.rate = max(0.5, min(rate, 2.0))
+            p.prepareToPlay()
+            nativePlayer = p
+            if p.play() {
+                sendNativeAudioEvent(id, "start")
+            } else {
+                nativePlayer = nil
+                sendNativeAudioEvent(id, "fail")
+            }
+        } catch {
+            nativePlayer = nil
+            sendNativeAudioEvent(id, "fail")
+        }
+    }
+
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        if nativePlayer === player {
+            let id = nativeAudioId
+            nativePlayer = nil
+            sendNativeAudioEvent(id, flag ? "end" : "fail")
+        }
+    }
+
+    func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
+        if nativePlayer === player {
+            let id = nativeAudioId
+            nativePlayer = nil
+            sendNativeAudioEvent(id, "fail")
+        }
+    }
     private var webView: WKWebView!
     private var hosts: [TabHostViewController] = []
     private let tabKeys = ["learn", "search", "typing", "book", "settings"]
@@ -253,6 +324,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         cfg.userContentController.add(self, name: "taiyuShare")
         cfg.userContentController.add(self, name: "taiyuUpdate")
         cfg.userContentController.add(self, name: "taiyuAudioDiag")
+        cfg.userContentController.add(self, name: "taiyuAudio")
         cfg.userContentController.addUserScript(WKUserScript(
             source: Self.bridgeScript,
             injectionTime: .atDocumentEnd,
@@ -363,6 +435,47 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
                 }
                 present(av, animated: true)
             } catch {}
+            return
+        }
+        if message.name == "taiyuAudio" {
+            guard let body = message.body as? [String: Any],
+                  let action = body["action"] as? String else { return }
+            if action == "stop" {
+                nativeAudioId += 1
+                stopNativeAudio()
+                return
+            }
+            if action == "play", let id = body["id"] as? Int, let rawUrl = body["url"] as? String {
+                let rate = Float((body["rate"] as? NSNumber)?.doubleValue ?? 1.0)
+                nativeAudioId = id
+                stopNativeAudio()
+                let resolved = rawUrl.hasPrefix("assets/") ? ("https://taiyu-cards.pages.dev/" + rawUrl) : rawUrl
+                if let cached = nativeAudioCache[resolved] {
+                    startNativeAudio(id: id, data: cached, rate: rate)
+                    return
+                }
+                guard let url = URL(string: resolved) else {
+                    sendNativeAudioEvent(id, "fail"); return
+                }
+                let task = nativeAudioSession.dataTask(with: url) { [weak self] data, resp, err in
+                    DispatchQueue.main.async {
+                        guard let self, self.nativeAudioId == id else { return }
+                        self.nativeAudioTask = nil
+                        if err != nil { self.sendNativeAudioEvent(id, "fail"); return }
+                        if let http = resp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+                            self.sendNativeAudioEvent(id, "fail"); return
+                        }
+                        guard let data, !data.isEmpty else {
+                            self.sendNativeAudioEvent(id, "fail"); return
+                        }
+                        if self.nativeAudioCache.count > 60 { self.nativeAudioCache.removeAll() }
+                        self.nativeAudioCache[resolved] = data
+                        self.startNativeAudio(id: id, data: data, rate: rate)
+                    }
+                }
+                nativeAudioTask = task
+                task.resume()
+            }
             return
         }
         if message.name == "taiyuAudioDiag" {
@@ -575,7 +688,7 @@ import Network
 
 final class ContentUpdateManager {
     static let shared = ContentUpdateManager()
-    static let bundleContentVersion = "20261213-13"
+    static let bundleContentVersion = "20261213-14"
 
     enum UpdateStatus {
         case upToDate
