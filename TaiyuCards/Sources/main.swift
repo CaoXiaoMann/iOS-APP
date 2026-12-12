@@ -72,7 +72,8 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
         }
 
         let rel = String(path.dropFirst())
-        guard let fileURL = Bundle.main.url(forResource: rel, withExtension: nil),
+        // §224 内容联网更新：已下载当前版优先、包内兜底；音频转发分支在上不变。
+        guard let fileURL = TaiyuContentProvider().fileURL(forRelativePath: rel),
               let data = try? Data(contentsOf: fileURL) else {
             let resp = HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1",
                 headerFields: ["Content-Type": "text/plain"])!
@@ -248,6 +249,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         cfg.userContentController.add(self, name: "taiyuTab")
         cfg.userContentController.add(self, name: "taiyuHaptic")
         cfg.userContentController.add(self, name: "taiyuShare")
+        cfg.userContentController.add(self, name: "taiyuUpdate")
         cfg.userContentController.addUserScript(WKUserScript(
             source: Self.bridgeScript,
             injectionTime: .atDocumentEnd,
@@ -294,7 +296,14 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         viewControllers = hosts
         selectedIndex = 0
         attachWebView(to: hosts[0])
+        ContentUpdateManager.shared.onRollback = { [weak self] in
+            self?.webView.load(URLRequest(url: URL(string: "taiyu://app/index.html")!))
+        }
+        ContentUpdateManager.shared.armSelfTestWatchdog()
         webView.load(URLRequest(url: URL(string: "taiyu://app/index.html")!))
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+            ContentUpdateManager.shared.checkForUpdateInBackground()
+        }
     }
 
     // 单个 WebView 搬到当前宿主：顶边钉安全区（避状态栏/灵动岛），
@@ -348,6 +357,43 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
                 }
                 present(av, animated: true)
             } catch {}
+            return
+        }
+        if message.name == "taiyuUpdate", let dict = message.body as? [String: Any],
+           let action = dict["action"] as? String {
+            let mgr = ContentUpdateManager.shared
+            func send(_ stateName: String, _ progress: Double = 0) {
+                let payload = mgr.statusDictionary(stateName: stateName, progress: progress)
+                if let data = try? JSONSerialization.data(withJSONObject: payload),
+                   let json = String(data: data, encoding: .utf8) {
+                    self.webView.evaluateJavaScript(
+                        "window.__taiyuUpdateStatus && window.__taiyuUpdateStatus(\(json))",
+                        completionHandler: nil)
+                }
+            }
+            switch action {
+            case "status":
+                send(mgr.pendingVersion != nil ? "readyToApply" : "idle")
+            case "check":
+                mgr.checkForUpdateManually { status in
+                    switch status {
+                    case .upToDate: send("upToDate")
+                    case .downloading(let p): send("downloading", p)
+                    case .readyToApply: send("readyToApply")
+                    case .shellTooOld: send("shellTooOld")
+                    case .deferredCellular: send("deferredCellular")
+                    case .failed: send("failed")
+                    }
+                }
+            case "selftest":
+                mgr.reportSelfTest(
+                    dataVersion: dict["dataVersion"] as? String ?? "",
+                    wordPoolCount: dict["wordPoolCount"] as? Int ?? 0,
+                    engineReady: dict["engineReady"] as? Bool ?? false,
+                    fatalError: dict["fatalError"] as? Bool ?? true)
+            default:
+                break
+            }
             return
         }
         guard message.name == "taiyuTab",
@@ -432,6 +478,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         // 确保拨动静音键时单词/例句发音仍可正常播放，同时轻压背景音不打断用户音乐
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
+        ContentUpdateManager.shared.applyPendingVersionAtLaunch()
         let win = UIWindow(frame: UIScreen.main.bounds)
         win.rootViewController = RootTabBarController()
         win.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? .black : UIColor(red: 0.980, green: 0.973, blue: 0.957, alpha: 1) }
@@ -443,3 +490,416 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
 UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv,
                   nil, NSStringFromClass(AppDelegate.self))
+
+// MARK: - §224 App 内容联网更新（开发方模块审核修复后合入）
+// 壳与内容两层：内容（index/engine/data 等）联网更新，包内版永远兜底；
+// 不改 taiyu://app origin（学习记录不丢），不改音频转发，只从正式站
+// https 拉包并逐文件 SHA-256 校验，整版通过才切换、下次启动生效，
+// 失败回退上一版。修复交付骨架问题：staging 未移入 versions（pending
+// 永不生效）、无蜂窝策略、无大小上限、contentVersion 未校验、包内文件
+// 不参与增量复用、进度回调重复触发完成回调、自检无 watchdog。
+import CryptoKit
+import Network
+
+final class ContentUpdateManager {
+    static let shared = ContentUpdateManager()
+    static let bundleContentVersion = "20261212-1"
+
+    enum UpdateStatus {
+        case upToDate
+        case downloading(progress: Double)
+        case readyToApply(version: String)
+        case shellTooOld(requiredShell: String)
+        case deferredCellular
+        case failed(reason: String)
+    }
+
+    struct Manifest: Decodable {
+        let contentVersion: String
+        let dataVersion: String
+        let minShellVersion: String
+        let publishedAt: String
+        let files: [ManifestFile]
+    }
+    struct ManifestFile: Decodable {
+        let path: String
+        let size: Int64
+        let sha256: String
+    }
+
+    private let base = URL(string: "https://taiyu-cards.pages.dev/app-content/")!
+    private let manifestURL = URL(string: "https://taiyu-cards.pages.dev/app-content/manifest.json")!
+    private var shellVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
+    }
+    private let fm = FileManager.default
+    private let queue = DispatchQueue(label: "taiyu.content.update", qos: .utility)
+    private var taskRunning = false
+    private var statusHandler: ((UpdateStatus) -> Void)?
+    var onRollback: (() -> Void)?
+
+    private var root: URL {
+        fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("TaiyuContent", isDirectory: true)
+    }
+    private var versionsDir: URL { root.appendingPathComponent("versions", isDirectory: true) }
+    private var stagingDir: URL { root.appendingPathComponent("staging", isDirectory: true) }
+    private var stateURL: URL { root.appendingPathComponent("state.json") }
+    private var failuresURL: URL { root.appendingPathComponent("failed-versions.json") }
+
+    private struct State: Codable {
+        var currentVersion: String?
+        var previousVersion: String?
+        var pendingVersion: String?
+        var lastCheck: Date?
+        var candidateToVerify: String?
+    }
+    private var state = State()
+
+    private init() {
+        try? fm.createDirectory(at: versionsDir, withIntermediateDirectories: true)
+        try? fm.createDirectory(at: stagingDir, withIntermediateDirectories: true)
+        if let data = try? Data(contentsOf: stateURL),
+           let saved = try? JSONDecoder().decode(State.self, from: data) { state = saved }
+        // 新壳包内版比已下载版新时以包内版为准，避免旧下载版盖住新包。
+        if let cur = state.currentVersion,
+           compareContentVersions(Self.bundleContentVersion, cur) > 0 {
+            state.previousVersion = nil
+            state.currentVersion = nil
+            state.pendingVersion = nil
+            state.candidateToVerify = nil
+            persist()
+        }
+    }
+
+    var currentVersion: String { state.currentVersion ?? Self.bundleContentVersion }
+    var lastCheckDate: Date? { state.lastCheck }
+    var pendingVersion: String? { state.pendingVersion }
+    var candidateToVerify: String? { state.candidateToVerify }
+
+    func downloadedVersionDir(_ version: String) -> URL {
+        versionsDir.appendingPathComponent(version, isDirectory: true)
+    }
+
+    /// WKWebView 创建前调用：pending 整版已校验落盘才切换。
+    func applyPendingVersionAtLaunch() {
+        guard let pending = state.pendingVersion else { return }
+        let dir = downloadedVersionDir(pending)
+        let index = dir.appendingPathComponent("index.html")
+        guard isValidContentVersion(pending), fm.fileExists(atPath: index.path) else {
+            state.pendingVersion = nil; persist(); return
+        }
+        state.previousVersion = state.currentVersion
+        state.currentVersion = pending
+        state.pendingVersion = nil
+        state.candidateToVerify = pending
+        persist()
+    }
+
+    /// 新版页面初始化后自检；不通过回退上一版（无上一版回包内版）并标记失败不再自动重试。
+    func reportSelfTest(dataVersion: String, wordPoolCount: Int, engineReady: Bool, fatalError: Bool) {
+        guard let candidate = state.candidateToVerify else { return }
+        let metaURL = downloadedVersionDir(candidate).appendingPathComponent(".taiyu-version.json")
+        let expected = (try? Data(contentsOf: metaURL))
+            .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: String] }?["dataVersion"]
+        let passed = !fatalError && wordPoolCount > 0 && engineReady && expected == dataVersion
+        state.candidateToVerify = nil
+        if !passed {
+            state.currentVersion = state.previousVersion
+            state.previousVersion = nil
+            markFailed(candidate)
+            persist()
+            pruneVersions()
+            DispatchQueue.main.async { self.onRollback?() }
+            return
+        }
+        persist()
+        pruneVersions()
+    }
+
+    /// 自检 watchdog：新版启动后超时未上报视为失败回退。
+    func armSelfTestWatchdog(timeout: TimeInterval = 25) {
+        guard state.candidateToVerify != nil else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { [weak self] in
+            guard let self, self.state.candidateToVerify != nil else { return }
+            self.reportSelfTest(dataVersion: "", wordPoolCount: 0, engineReady: false, fatalError: true)
+        }
+    }
+
+    func checkForUpdateInBackground() {
+        if let last = state.lastCheck, Date().timeIntervalSince(last) < 6 * 3600 { return }
+        run(manual: false, handler: nil)
+    }
+
+    func checkForUpdateManually(handler: @escaping (UpdateStatus) -> Void) {
+        run(manual: true, handler: handler)
+    }
+
+    func statusDictionary(stateName: String, progress: Double = 0) -> [String: Any] {
+        var dict: [String: Any] = [
+            "state": stateName,
+            "currentVersion": currentVersion,
+            "progress": progress,
+        ]
+        if let pending = state.pendingVersion { dict["pendingVersion"] = pending }
+        if let last = state.lastCheck {
+            dict["lastCheck"] = ISO8601DateFormatter().string(from: last)
+        }
+        return dict
+    }
+
+    private func run(manual: Bool, handler: ((UpdateStatus) -> Void)?) {
+        queue.async {
+            guard !self.taskRunning else { handler?(.failed(reason: "更新任务正在进行")); return }
+            self.taskRunning = true
+            self.statusHandler = handler
+            defer { self.taskRunning = false; self.statusHandler = nil }
+            do {
+                let manifest = try self.fetchManifest()
+                try self.validate(manifest)
+                self.state.lastCheck = Date(); self.persist()
+                if self.compareVersions(self.shellVersion, manifest.minShellVersion) < 0 {
+                    self.emit(.shellTooOld(requiredShell: manifest.minShellVersion)); return
+                }
+                if manifest.contentVersion == self.state.pendingVersion {
+                    self.emit(.readyToApply(version: manifest.contentVersion)); return
+                }
+                if compareContentVersions(manifest.contentVersion, self.currentVersion) <= 0 {
+                    self.emit(.upToDate); return
+                }
+                if self.isFailed(manifest.contentVersion) {
+                    self.emit(.failed(reason: "该版本此前校验失败，已暂停自动重试")); return
+                }
+                // 先算需下载字节（可复用当前版/包内版同哈希文件），大包蜂窝下推迟。
+                let oldRoot = self.activeContentRoot()
+                var downloadBytes: Int64 = 0
+                for file in manifest.files where !self.reusable(file, in: oldRoot) {
+                    downloadBytes += file.size
+                }
+                if downloadBytes > 5 * 1024 * 1024, self.isExpensiveNetwork() {
+                    self.emit(.deferredCellular); return
+                }
+                let target = self.stagingDir.appendingPathComponent(manifest.contentVersion, isDirectory: true)
+                try? self.fm.removeItem(at: target)
+                try self.fm.createDirectory(at: target, withIntermediateDirectories: true)
+                let total = max(1, manifest.files.reduce(Int64(0)) { $0 + $1.size })
+                var completed: Int64 = 0
+                for file in manifest.files {
+                    let relative = try self.safeRelativePath(file.path)
+                    let destination = target.appendingPathComponent(relative)
+                    try self.fm.createDirectory(at: destination.deletingLastPathComponent(),
+                                                withIntermediateDirectories: true)
+                    if self.reusable(file, in: oldRoot), let oldRoot {
+                        try self.fm.copyItem(at: oldRoot.appendingPathComponent(relative), to: destination)
+                    } else {
+                        let url = self.base.appendingPathComponent(manifest.contentVersion)
+                            .appendingPathComponent(relative)
+                        guard url.host == "taiyu-cards.pages.dev", url.scheme == "https" else {
+                            throw UpdaterError.unsafeURL
+                        }
+                        let bytes = try self.fetch(url, maxBytes: 32 * 1024 * 1024, timeout: 60)
+                        guard Int64(bytes.count) == file.size,
+                              self.sha256(bytes) == file.sha256.lowercased() else {
+                            throw UpdaterError.hashMismatch(file.path)
+                        }
+                        try bytes.write(to: destination, options: .atomic)
+                    }
+                    completed += file.size
+                    self.emit(.downloading(progress: min(1, Double(completed) / Double(total))))
+                }
+                let metadata: [String: String] = [
+                    "contentVersion": manifest.contentVersion,
+                    "dataVersion": manifest.dataVersion,
+                ]
+                try JSONSerialization.data(withJSONObject: metadata, options: [.sortedKeys])
+                    .write(to: target.appendingPathComponent(".taiyu-version.json"), options: .atomic)
+                // 整版校验通过才从 staging 原子移入 versions 并记 pending。
+                let dest = self.downloadedVersionDir(manifest.contentVersion)
+                try? self.fm.removeItem(at: dest)
+                try self.fm.moveItem(at: target, to: dest)
+                self.state.pendingVersion = manifest.contentVersion
+                self.persist()
+                self.emit(.readyToApply(version: manifest.contentVersion))
+            } catch {
+                self.state.lastCheck = Date(); self.persist()
+                self.emit(.failed(reason: error.localizedDescription))
+            }
+        }
+    }
+
+    private enum UpdaterError: LocalizedError {
+        case invalidManifest, unsafeURL, hashMismatch(String), invalidPath(String), httpStatus(Int), tooLarge
+        var errorDescription: String? {
+            switch self {
+            case .invalidManifest: return "版本清单无效"
+            case .unsafeURL: return "更新地址不安全"
+            case .hashMismatch(let p): return "文件校验失败：\(p)"
+            case .invalidPath(let p): return "文件路径无效：\(p)"
+            case .httpStatus(let c): return "服务器返回 \(c)"
+            case .tooLarge: return "更新文件过大"
+            }
+        }
+    }
+
+    private func fetchManifest() throws -> Manifest {
+        let data = try fetch(manifestURL, maxBytes: 1024 * 1024, timeout: 25)
+        return try JSONDecoder().decode(Manifest.self, from: data)
+    }
+
+    private func fetch(_ url: URL, maxBytes: Int, timeout: TimeInterval) throws -> Data {
+        var request = URLRequest(url: url)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.timeoutInterval = timeout
+        let semaphore = DispatchSemaphore(value: 0)
+        var result: Data?; var status = 0; var failure: Error?
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            result = data
+            status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            failure = error
+            semaphore.signal()
+        }.resume()
+        semaphore.wait()
+        if let failure { throw failure }
+        guard (200...299).contains(status) else { throw UpdaterError.httpStatus(status) }
+        guard let result else { throw UpdaterError.invalidManifest }
+        guard result.count <= maxBytes else { throw UpdaterError.tooLarge }
+        return result
+    }
+
+    private func isExpensiveNetwork() -> Bool {
+        let monitor = NWPathMonitor()
+        let semaphore = DispatchSemaphore(value: 0)
+        var expensive = false
+        monitor.pathUpdateHandler = { path in
+            expensive = path.isExpensive || path.isConstrained
+            semaphore.signal()
+        }
+        monitor.start(queue: DispatchQueue(label: "taiyu.path"))
+        _ = semaphore.wait(timeout: .now() + 2)
+        monitor.cancel()
+        return expensive
+    }
+
+    private func reusable(_ file: ManifestFile, in root: URL?) -> Bool {
+        guard let root, let relative = try? safeRelativePath(file.path) else { return false }
+        let url = root.appendingPathComponent(relative)
+        guard let data = try? Data(contentsOf: url), Int64(data.count) == file.size else { return false }
+        return sha256(data) == file.sha256.lowercased()
+    }
+
+    private func validate(_ manifest: Manifest) throws {
+        guard isValidContentVersion(manifest.contentVersion),
+              manifest.dataVersion.range(of: "^[A-Za-z0-9._-]{1,64}$", options: .regularExpression) != nil,
+              manifest.minShellVersion.range(of: "^[0-9]+(\\.[0-9]+){0,2}$", options: .regularExpression) != nil,
+              !manifest.files.isEmpty, manifest.files.count <= 200 else {
+            throw UpdaterError.invalidManifest
+        }
+        var seen = Set<String>()
+        var total: Int64 = 0
+        for file in manifest.files {
+            _ = try safeRelativePath(file.path)
+            guard file.size >= 0, file.size <= 32 * 1024 * 1024,
+                  file.sha256.range(of: "^[0-9a-fA-F]{64}$", options: .regularExpression) != nil,
+                  seen.insert(file.path).inserted else { throw UpdaterError.invalidManifest }
+            total += file.size
+        }
+        guard total <= 64 * 1024 * 1024,
+              seen.contains("index.html"), seen.contains("assets/data.js") else {
+            throw UpdaterError.invalidManifest
+        }
+    }
+
+    func isValidContentVersion(_ v: String) -> Bool {
+        v.range(of: "^[0-9]{8}-[0-9]{1,4}$", options: .regularExpression) != nil
+    }
+
+    private func safeRelativePath(_ path: String) throws -> String {
+        guard !path.isEmpty, !path.hasPrefix("/"), !path.contains("\\"), !path.contains(":"),
+              !path.hasPrefix("assets/audio/") else { throw UpdaterError.invalidPath(path) }
+        let parts = path.split(separator: "/", omittingEmptySubsequences: false)
+        guard parts.allSatisfy({ !$0.isEmpty && $0 != ".." && $0 != "." }) else {
+            throw UpdaterError.invalidPath(path)
+        }
+        return path
+    }
+
+    private func sha256(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// 当前内容根：已下载当前版目录；无则包内 Resources（参与增量复用）。
+    func activeContentRoot() -> URL? {
+        if let cur = state.currentVersion {
+            let dir = downloadedVersionDir(cur)
+            if fm.fileExists(atPath: dir.appendingPathComponent("index.html").path) { return dir }
+        }
+        return Bundle.main.resourceURL
+    }
+
+    private func compareVersions(_ a: String, _ b: String) -> Int {
+        let aa = a.split(separator: ".").compactMap { Int($0) }
+        let bb = b.split(separator: ".").compactMap { Int($0) }
+        for i in 0..<max(aa.count, bb.count) {
+            let x = i < aa.count ? aa[i] : 0
+            let y = i < bb.count ? bb[i] : 0
+            if x != y { return x < y ? -1 : 1 }
+        }
+        return 0
+    }
+
+    private func failedVersions() -> Set<String> {
+        (try? JSONDecoder().decode(Set<String>.self, from: Data(contentsOf: failuresURL))) ?? []
+    }
+    private func isFailed(_ v: String) -> Bool { failedVersions().contains(v) }
+    private func markFailed(_ v: String) {
+        var values = failedVersions(); values.insert(v)
+        if let data = try? JSONEncoder().encode(values) {
+            try? data.write(to: failuresURL, options: .atomic)
+        }
+    }
+    private func persist() {
+        if let data = try? JSONEncoder().encode(state) {
+            try? data.write(to: stateURL, options: .atomic)
+        }
+    }
+    private func emit(_ status: UpdateStatus) {
+        let handler = statusHandler
+        DispatchQueue.main.async { handler?(status) }
+    }
+    private func pruneVersions() {
+        let keep = Set([state.currentVersion, state.previousVersion, state.pendingVersion].compactMap { $0 })
+        guard let dirs = try? fm.contentsOfDirectory(at: versionsDir, includingPropertiesForKeys: nil) else { return }
+        for dir in dirs where !keep.contains(dir.lastPathComponent) {
+            try? fm.removeItem(at: dir)
+        }
+    }
+}
+
+func compareContentVersions(_ a: String, _ b: String) -> Int {
+    func parts(_ v: String) -> [Int] { v.split(separator: "-").compactMap { Int($0) } }
+    let aa = parts(a), bb = parts(b)
+    for i in 0..<max(aa.count, bb.count) {
+        let x = i < aa.count ? aa[i] : 0
+        let y = i < bb.count ? bb[i] : 0
+        if x != y { return x < y ? -1 : 1 }
+    }
+    return 0
+}
+
+/// 内容文件解析：已下载当前版优先，缺文件回包内兜底；路径穿越防护。
+struct TaiyuContentProvider {
+    func fileURL(forRelativePath path: String) -> URL? {
+        let fm = FileManager.default
+        let parts = path.split(separator: "/", omittingEmptySubsequences: false)
+        guard !path.isEmpty, !path.hasPrefix("/"), !path.contains("\\"),
+              parts.allSatisfy({ !$0.isEmpty && $0 != ".." && $0 != "." }) else { return nil }
+        if let root = ContentUpdateManager.shared.activeContentRoot() {
+            let candidate = root.appendingPathComponent(path).standardizedFileURL
+            if candidate.path.hasPrefix(root.standardizedFileURL.path + "/"),
+               fm.fileExists(atPath: candidate.path) {
+                return candidate
+            }
+        }
+        return Bundle.main.resourceURL?.appendingPathComponent(path)
+    }
+}

@@ -3736,6 +3736,19 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           <button class="set-tile" id="importBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/></svg></span><span class="nm">导入</span><span class="ct">选择同格式 JSON 合并</span></button>
         </div>
         <button class="set-tile set-wide" id="siteFeedbackBtn" type="button"><span class="nm">意见反馈</span><span class="arw">›</span></button>
+        <div class="set-tile" data-taiyu-update-panel style="margin-top:10px;padding:14px 16px;background:var(--glass-card);border:1px solid var(--glass-card-edge);border-radius:20px;box-shadow:var(--glass-card-shadow, var(--shadow))">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="ic" style="width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--pill-bg);box-shadow:var(--glass-inset)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></span>
+            <span class="nm" style="margin-top:0;flex:1;text-align:left">内容更新</span>
+            <span class="ct" style="margin-top:0" data-current-version>网站最新版</span>
+          </div>
+          <div class="ct" data-update-status role="status" aria-live="polite" style="text-align:left;margin-top:10px">当前已是最新版本</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+            <button type="button" id="checkUpdateBtn" data-check-update style="flex:none;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;background:var(--panel-bg);color:var(--green-text);box-shadow:inset 0 0 0 1px var(--panel-line)">检查更新</button>
+            <span class="ct" style="margin-top:0;text-align:left">上次检查：<span data-last-check>尚未检查</span></span>
+          </div>
+          <div class="ct" style="text-align:left;margin-top:8px">学习数据保存在本地，不受更新影响。</div>
+        </div>
         <button class="set-tile set-wide set-clear" id="clearDataBtn" type="button" aria-label="清除本机学习数据"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></span><span class="nm">清除数据</span><span class="ct">不可恢复 ›</span></button>
         <div class="set-note">本站是个人自用的泰语学习小站，收录生活常用词与情景短句。所有学习数据只保存在你的设备上，不上传、不注册。查词时会把查询内容发送给翻译与发音服务。</div>
       </div>
@@ -8709,7 +8722,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (cl) cl.hidden = false; /* No.26：面板出现时发音解析标随之显示（面板上方紧邻） */
         if (panel) {
           panel.innerHTML = sylPanelHtml(w, i);
-          panel.hidden = false;
           panel.classList.remove("anim");
           void panel.offsetWidth;
           panel.classList.add("anim");
@@ -12721,6 +12733,65 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         window.addEventListener("pageshow", function (ev) {
           if (ev.persisted && etag) head(function (e) { if (e && e !== etag) location.reload(); });
         });
+      })();
+    </script>
+
+    <script>
+      /* §224 App 内容联网更新桥接：仅 App 内有 taiyuUpdate 原生桥时显示，
+         普通浏览器静默隐藏、零影响。页面初始化后上报自检供新版回退判定。 */
+      (function () {
+        var bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuUpdate;
+        var panel = document.querySelector('[data-taiyu-update-panel]');
+        if (panel) {
+          var versionEl = panel.querySelector('[data-current-version]');
+          var statusEl = panel.querySelector('[data-update-status]');
+          var checkButton = panel.querySelector('[data-check-update]');
+          var lastCheckEl = panel.querySelector('[data-last-check]');
+          window.__taiyuUpdateStatus = function (st) {
+            st = st || {};
+            if (versionEl) versionEl.textContent = st.currentVersion || '包内版';
+            if (lastCheckEl && st.lastCheck) {
+              var d = new Date(st.lastCheck);
+              lastCheckEl.textContent = isNaN(d) ? st.lastCheck
+                : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            }
+            if (!statusEl) return;
+            var msgs = {
+              upToDate: '当前已是最新版本',
+              readyToApply: '新版已下载，下次启动生效',
+              shellTooOld: '请更新 App 后再获取此内容',
+              failed: '检查失败，已保留旧版',
+              deferredCellular: '发现新版，更新较大，等 Wi-Fi 时自动下载'
+            };
+            statusEl.textContent = st.state === 'downloading'
+              ? '发现新版，下载中 ' + Math.round((st.progress || 0) * 100) + '%'
+              : (msgs[st.state] || ('当前内容版本 ' + (st.currentVersion || '包内版')));
+          };
+          if (checkButton) checkButton.addEventListener('click', function () {
+            if (!bridge) {
+              if (statusEl) statusEl.textContent = '当前已是最新版本';
+              if (lastCheckEl) { var n = new Date(); lastCheckEl.textContent = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+              return;
+            }
+            if (statusEl) statusEl.textContent = '正在检查更新…';
+            bridge.postMessage({ action: 'check' });
+          });
+          if (bridge) bridge.postMessage({ action: 'status' });
+        }
+        function selfTest() {
+          if (!bridge) return;
+          try {
+            bridge.postMessage({
+              action: 'selftest',
+              dataVersion: window.WORD_DATA_VERSION || '',
+              wordPoolCount: (window.WORD_DATA || []).length,
+              engineReady: !!(window.THAI_ENGINE && window.THAI_ENGINE.computeBreakdown),
+              fatalError: false
+            });
+          } catch (e) {}
+        }
+        if (document.readyState === 'complete') setTimeout(selfTest, 300);
+        else window.addEventListener('load', function () { setTimeout(selfTest, 300); });
       })();
     </script>
   </body>
