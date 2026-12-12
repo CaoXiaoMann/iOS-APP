@@ -280,7 +280,8 @@
       if (k < n && CONSONANTS.has(word[k]) && "ฃฅฉผฝหฮ".indexOf(word[k]) < 0) {
         /* ฤกษ์ 的 เรอ 是长元音：带清尾 ก（塞音尾）时按长元音死音节推声调（S6，全泰仅此一词）；
            尾音资格与 finals 同守卫（ห 等 7 字不作尾） */
-        var rueFinalLong = vlong || word === "ฤกษ์";
+        var isRueStopLong = word[j] === "ฤ" && !!STOP_FINAL_CLASS[word[k]] && word.slice(j).indexOf("ฤทธิ์") !== 0;
+        var rueFinalLong = vlong || isRueStopLong;
         out.push({ end: k + 1, initial: word[j], cls: "C", tone_mark: tone, vowel_long: rueFinalLong,
                    live: SONORANT_FINALS.has(word[k]), final: word[k], implicit_final: null,
                    silent_tail: false, onset_key: word[j] });
@@ -949,9 +950,10 @@
       while (1 + extra < n && "ๅา".indexOf(S[1 + extra]) >= 0) extra += 1;
       r.vowel_text = init + S.slice(1, 1 + extra);
       r.vowel_base = init; r.vowel_written = r.vowel_text; r.vowel_changed = false;
-      if (S === "ฤกษ์") {
-        /* ฤกษ์ 按文字版读 เริก：元音名义形作 เอิ（长），ก 作尾、ษ์ 静音（ spans 仍指 ฤ 本字） */
-        r.vowel_text = "เอิ"; r.vowel_base = "เอิ"; r.vowel_written = "เอิ";
+      if (S === "ฤกษ์" || (init === "ฤ" && info.final && STOP_FINAL_CLASS[info.final] && S.indexOf("ฤทธิ์") !== 0)) {
+        /* ฤ + 塞音尾（含 ฤกษ์ 及复合词 วันหยุดนักขัตฤกษ์）：冻结口径为长元音 เออ，低×长×清尾→3声 */
+        r.vowel_text = "เออ"; r.vowel_base = "เออ"; r.vowel_written = "เออ";
+        info.vowel_long = true;
         if (r.specials.indexOf("ฤกษ์=เริก") < 0) r.specials.push("ฤกษ์=เริก");
       }
       r.vowel_long = !!info.vowel_long; r.vowel_span = [0, 1 + extra];
@@ -1222,7 +1224,7 @@
       /* ฤ/ฦ 自成音节核：声母 r/l 固定，元音按 S6 位置规则（ฤๅ/ฦๅ 长音 ʉʉ；ฤกษ์ 的 əə 优先于长音标记） */
       onset = info.initial === "ฦ" ? "l" : "r";
       var prevCh = word && info.start > 0 ? word.charAt(info.start - 1) : "";
-      var rv0 = rueVowel(prevCh, word || "");
+      var rv0 = res.vowel_base === "เออ" ? "əə" : rueVowel(prevCh, word || "");
       vow = rv0;
       if (res.vowel_long && rv0 !== "əə") vow = "ʉʉ";
       else if (!res.vowel_long && rv0 === "ʉʉ") vow = "ʉ"; /* D3 收窄：规则长不成立时合成短 ʉ */
@@ -1397,6 +1399,12 @@
   }
 
   /* 内部全量分析：返回 { b, warnings, toneMismatches } 或 null */
+  function normalizeLongVowelIpa(v, rs) {
+    if (!v || !rs || !rs.vowel_long) return v;
+    if (rs.vowel_base === "อำ" || rs.vowel_base === "ไอ" || rs.vowel_base === "ใอ" || rs.vowel_base === "เอา") return v;
+    var map = { a: "aa", i: "ii", u: "uu", e: "ee", "ɛ": "ɛɛ", o: "oo", "ɔ": "ɔɔ", "ə": "əə", "ʉ": "ʉʉ" };
+    return map[v] || v;
+  }
   function analyzeWord(thai, roman) {
     var preRoman = roman ? splitRoman(roman) : [];
     var working = normalizeWorking(thai, preRoman);
@@ -1465,7 +1473,8 @@
 
       var finText = rs.final_text;
       var f6, f7;
-      if (!finText) { f6 = "无尾"; f7 = ""; }
+      if (rs.final_implicit && S.indexOf("ำ") >= 0) { f6 = "无尾（-ำ 含 /m/ 收尾）"; f7 = ""; }
+      else if (!finText) { f6 = "无尾"; f7 = ""; }
       else if (silentFin) {
         /* 罗马音段没写出 coda（อุโบสถ = bòo、โฮส = hoo 型，尾音块档3-②）：
            泰文侧尾音已知，按类属照常标清/浊尾 + 类属音，不再落「尾音 X」兜底行 */
@@ -1499,7 +1508,7 @@
         CLASS_CN[info.cls] + " " + rs.initial_text,
         "/" + ipaOnset + "/",
         (rs.vowel_long ? "长元音 " : "短元音 ") + rs.vowel_text,
-        "/" + vowelR + "/",
+        "/" + normalizeLongVowelIpa(vowelR, rs) + "/",
         f6, f7,
         "发第 " + TONE_NO[tone] + " 声 · " + TONE_ZH[tone] + (mark ? "（标 " + mark + "）" : "")
       ]);
