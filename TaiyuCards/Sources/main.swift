@@ -1,4 +1,5 @@
 import AVFoundation
+import MediaPlayer
 import UIKit
 import WebKit
 
@@ -44,7 +45,10 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
 
         // 音频不打包，转发正式站
         if path.hasPrefix("/assets/audio/") {
-            guard let remote = URL(string: remoteBase + path) else {
+            // 保留 query（重录音频 ?v= 版本参数）；响应带 ACAO，网页 fetch
+            // 解码链路在 taiyu:// 下才拿得到许可，不回退媒体元素（灵动岛根因）
+            let query = url.query.map { "?" + $0 } ?? ""
+            guard let remote = URL(string: remoteBase + path + query) else {
                 task.didFailWithError(URLError(.badURL)); return
             }
             let id = ObjectIdentifier(task as AnyObject)
@@ -62,7 +66,8 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
                     }
                     let ct = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type") ?? "audio/mpeg"
                     let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
-                        headerFields: ["Content-Type": ct, "Content-Length": "\(data.count)"])!
+                        headerFields: ["Content-Type": ct, "Content-Length": "\(data.count)",
+                                       "Access-Control-Allow-Origin": "*"])!
                     task.didReceive(resp); task.didReceive(data); task.didFinish()
                 }
             }
@@ -81,7 +86,8 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
             return
         }
         let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
-            headerFields: ["Content-Type": mime(path), "Content-Length": "\(data.count)"])!
+            headerFields: ["Content-Type": mime(path), "Content-Length": "\(data.count)",
+                           "Access-Control-Allow-Origin": "*"])!
         task.didReceive(resp); task.didReceive(data); task.didFinish()
     }
 
@@ -477,13 +483,24 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     private func configureAudioSession() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers, .duckOthers])
-        try? AVAudioSession.sharedInstance().setActive(true)
+        // 只定类别不常驻激活：.playback 保静音键出声、.mixWithOthers 不抢
+        // 其他 App；不 setActive(true) 常驻、不 duckOthers。短发音不是媒体
+        // 播放，NowPlaying 信息恒清、远程命令恒关，不占灵动岛/锁屏播放条。
+        // 真正触发灵动岛的是网页媒体元素，已在网页侧全覆盖删除（热更新
+        // 20261213-6）；本改动需打包才生效。
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        let remote = MPRemoteCommandCenter.shared()
+        [remote.playCommand, remote.pauseCommand, remote.stopCommand,
+         remote.togglePlayPauseCommand, remote.nextTrackCommand,
+         remote.previousTrackCommand, remote.seekForwardCommand,
+         remote.seekBackwardCommand, remote.changePlaybackPositionCommand]
+            .forEach { $0.isEnabled = false }
     }
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // 确保拨动静音键时单词/例句发音仍可正常播放；必须带 .mixWithOthers 才不会抢占灵动岛/锁屏媒体控制
+        // 静音键下发音仍出声且不抢灵动岛/锁屏媒体控制（见 configureAudioSession）
         configureAudioSession()
         NotificationCenter.default.addObserver(
             forName: UIApplication.didBecomeActiveNotification,
