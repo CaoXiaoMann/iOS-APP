@@ -2603,18 +2603,11 @@
       .set-clear .nm { color: var(--danger-text); }
       .set-clear .ct { color: var(--danger-text); opacity: .72; }
 
-      /* ---------- §206 首页钮换各自图标（2026-12-11 用户圈图定） ----------
-         查词/单词本/设置页头与背词卡顶栏的「‹ 首页」去掉文字，
-         换本页图标（与底部 tab 同款 SVG），圆形玻璃钮，点按仍回首页。 */
-      .btn-back-ic {
-        width: 44px; height: 44px; min-height: 44px; padding: 0;
-        border-radius: 50%; justify-content: center; flex: none;
-      }
-      .btn-back-ic svg {
-        width: 21px; height: 21px; display: block; fill: none;
-        stroke: currentColor; stroke-width: 1.9;
-        stroke-linecap: round; stroke-linejoin: round;
-      }
+      /* ---------- §211 首页钮图标回退（2026-12-12 用户圈图定） ----------
+         §206/§208 把查词/单词本/设置/练字页头与背词卡顶栏的
+         「‹ 首页」换成各自图标的圆形玻璃钮，现全部回退为原来的
+         「‹ 首页」胶囊文字钮（.btn-back / .btn-home 原样式），
+         点按回首页不变；其他玻璃/布局/高度/夜间改动不动。 */
 
       /* ---------- §207 设置页一屏装下 + 意见反馈居中（2026-12-11 用户圈图定） ----------
          真机在壳内视口比整屏矮一截，原高度要下滑才看得到页脚说明、顶部
@@ -3114,6 +3107,24 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         html:not([data-theme="light"]) .drawer { background: #1C1C1E; }
         html:not([data-theme="light"]) .tabbar::after { background: #1C1C1E; }
       }
+
+      /* ---------- §210 顶部两条线去掉（2026-12-12 用户圈图定） ----------
+         页头玻璃栏上下两道 inset 描边（--glass-inset 顶高光 + 底边
+         --glass-bar-edge）在深色下成两条通栏横线；顶部各栏一律去描边，
+         玻璃底与模糊保留（吸顶遮滚动内容不变），底部栏不动。
+         深色两路选择器同权重、置于样式表末尾压过前文。 */
+      .page-head, .tp-head, .home-head, .topbar,
+      html.standalone .home-head,
+      html[data-theme="dark"] .page-head, html[data-theme="dark"] .tp-head,
+      html[data-theme="dark"] .home-head, html[data-theme="dark"] .topbar {
+        box-shadow: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .page-head, html:not([data-theme="light"]) .tp-head,
+        html:not([data-theme="light"]) .home-head, html:not([data-theme="light"]) .topbar {
+          box-shadow: none;
+        }
+      }
     </style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
          手机 <560px 不触发；列宽 >=560 clamp(430,86vw,600)、竖向半折、桌面 hover -->
@@ -3173,7 +3184,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <section class="page-screen" id="settingsScreen" aria-label="设置">
       <div class="in page-inner">
         <div class="page-head">
-          <button class="btn-back btn-back-ic" id="settingsBackBtn" type="button" aria-label="回首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button class="btn-back" id="settingsBackBtn" type="button">‹ 首页</button>
           <span class="page-title">设置</span>
         </div>
         <div class="set-banner" aria-label="学习概览">
@@ -3321,7 +3332,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <section class="page-screen" id="searchScreen" aria-label="查词">
       <div class="in page-inner">
         <div class="page-head">
-          <button class="btn-back btn-back-ic" id="searchBackBtn" type="button" aria-label="回首页"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16L20.5 20.5"/></svg></button>
+          <button class="btn-back" id="searchBackBtn" type="button">‹ 首页</button>
           <span class="page-title">查词</span>
         </div>
         <div class="search-box">
@@ -3336,7 +3347,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <section class="page-screen" id="bookScreen" aria-label="单词本">
       <div class="in page-inner">
         <div class="page-head">
-          <button class="btn-back btn-back-ic" id="bookBackBtn" type="button" aria-label="回首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11V20L12 16.2 6.5 20z"/></svg></button>
+          <button class="btn-back" id="bookBackBtn" type="button">‹ 首页</button>
           <span class="page-title">单词本</span>
         </div>
         <div class="book-count" id="bookCount"></div>
@@ -3348,7 +3359,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       <div class="in page-inner">
         <div class="tp-head">
           <div class="tp-head-left">
-            <button class="btn-back btn-back-ic" id="typingBackBtn" type="button" aria-label="回首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-3.8L16.8 4.4a2 2 0 0 1 2.8 2.8L8.3 18.5l-3.8 1z"/><path d="M14.8 6.4l2.8 2.8"/><path d="M11.5 20.5H18"/></svg></button>
+            <button class="btn-back" id="typingBackBtn" type="button">‹ 首页</button>
             <span class="page-title">练字</span>
             <select class="tp-round-select" id="tpRoundSelect" aria-label="每轮题量">
               <option value="5">5题</option>
@@ -3550,7 +3561,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         <div class="toprow">
           <span class="total" id="totalText"></span>
           <span class="top-actions">
-            <button class="btn-home btn-back-ic" id="homeBtn" type="button" aria-label="回到起始界面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10 4.7 7.4 4.2 4 4.2v13.6c3.4 0 6 .5 8 2 2-1.5 4.6-2 8-2V4.2c-3.4 0-6 .5-8 2z"/><path d="M12 6.2v13.6"/></svg></button>
+            <button class="btn-home" id="homeBtn" type="button">‹ 首页</button>
             <button class="btn-index" id="indexBtn" type="button"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>词单索引</button>
           </span>
         </div>
@@ -9741,8 +9752,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       syncTypingSettings();
       document.getElementById("searchBackBtn").addEventListener("click", showStart);
       document.getElementById("bookBackBtn").addEventListener("click", showStart);
-      /* §208 练字页头图标（2026-12-11 用户定：像查词一样加练字 logo）：
-         与查词/单词本/设置同款圆形玻璃钮 + 本页 tab 图标，点按回首页 */
+      /* §211 练字页头「‹ 首页」文字钮（图标已回退），点按回首页 */
       document.getElementById("typingBackBtn").addEventListener("click", showStart);
       document.getElementById("detailBackBtn").addEventListener("click", function () {
         if (detailFrom === "book") showBook();
