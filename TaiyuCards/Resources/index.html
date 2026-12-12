@@ -3246,23 +3246,33 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           box-shadow: inset 0 1px 0 rgba(255,255,255,.24);
         }
       }
-      /* 词单索引抽屉防透脏：浅 .78 / 深 .74，blur36 saturate185，28px 圆角 */
-      .drawer, html[data-theme="light"] .drawer {
-        border-radius: 28px 0 0 28px;
-        background: rgba(252,250,246,.78);
-        -webkit-backdrop-filter: blur(36px) saturate(185%); backdrop-filter: blur(36px) saturate(185%);
+      /* §218 词单索引抽屉：与底部 .tabbar 完全同款通透液态玻璃（2026-12-12 新包，去遮罩二次模糊，直接透出底层轮廓；保留 §215/216 与情景敬语） */
+      .scrim.show {
+        background: rgba(38,32,25,.10);
+        -webkit-backdrop-filter: none; backdrop-filter: none;
       }
-      html[data-theme="dark"] .drawer {
-        background: rgba(28,28,32,.74);
-        -webkit-backdrop-filter: blur(36px) saturate(185%); backdrop-filter: blur(36px) saturate(185%);
+      html[data-theme="dark"] .scrim.show { background: rgba(0,0,0,.28); }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .scrim.show { background: rgba(0,0,0,.28); }
+      }
+      .drawer, html[data-theme="light"] .drawer, html[data-theme="dark"] .drawer {
+        border-radius: 28px 0 0 28px;
+        overflow: hidden;
+        background: var(--glass-face);
+        -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+        border-left: 1px solid var(--glass-edge);
+        box-shadow: var(--glass-shadow);
       }
       @media (prefers-color-scheme: dark) {
         html:not([data-theme="light"]) .drawer {
-          background: rgba(28,28,32,.74);
-          -webkit-backdrop-filter: blur(36px) saturate(185%); backdrop-filter: blur(36px) saturate(185%);
+          background: var(--glass-face);
+          -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+          border-left: 1px solid var(--glass-edge);
+          box-shadow: var(--glass-shadow);
         }
       }
       @media (prefers-reduced-transparency: reduce) {
+        .drawer, html[data-theme="light"] .drawer { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
         html[data-theme="dark"] .drawer { background: #1C1C1E; -webkit-backdrop-filter: none; backdrop-filter: none; }
       }
       @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
@@ -3540,6 +3550,85 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       .tp-empty-acts .btn-start-secondary { width: auto; min-width: 120px; padding: 8px 16px; font-size: 14px; }
 
 
+
+      /* ---------- §217 2026-12-12 界面6点优化（外部包 §214 叠加，§215/216 保留） ---------- */
+      /* 1. 练字复制按钮：在 .tp-aux-row 内保持 ≥44px 热区 */
+      .tp-aux-row .tp-copy-btn {
+        min-height: 44px; padding: 0 14px; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      }
+
+      /* 3. 背单词 & 背句子卡片底部留白优化：短卡填满可用高度并将「记住了/单词本」贴近卡底，长卡/展开音节照常滚动 */
+      main > #card { flex: 1 1 auto; }
+      main > #card > .known-row { margin-top: auto; flex: none; }
+      main > #card > :nth-last-child(2) { margin-bottom: 12px; }
+
+      /* 5. 设置页男女生卡礼貌词合并一行、窄屏紧凑不折行 */
+      #settingsScreen .set-gender .gender-chip small {
+        font-size: clamp(10px, 2.75vw, 12px); line-height: 1.3; white-space: nowrap;
+      }
+
+      /* 5b. 情景泰语礼貌词用法说明卡（浅/深/跟随系统统一） */
+      .scene-polite-tip {
+        margin: 0 0 14px; padding: 11px 14px; border-radius: 16px;
+        background: var(--glass-card, var(--card));
+        border: 1px solid var(--glass-card-edge, var(--line));
+        box-shadow: var(--glass-card-shadow, var(--shadow));
+        display: flex; flex-direction: column; gap: 5px;
+        font-size: 13px; line-height: 1.45; color: var(--muted);
+      }
+      .scene-polite-tip b { color: var(--ink); font-weight: 700; }
+      .scene-polite-tip .spt-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .scene-polite-tip .spt-tag {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 38px; padding: 1px 8px; border-radius: 999px;
+        background: var(--green-soft); color: var(--green-text);
+        font-family: "Sarabun", sans-serif; font-weight: 700; font-size: 13px;
+      }
+
+      /* 6. 虚拟键盘 iOS 泰语 3 层布局（去表情键、三层切换总高恒定 236px 行区） */
+      .tp-kb-rows {
+        height: 236px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .tp-kb-rows .tp-kb-row {
+        flex: 1 1 0;
+        min-height: 0;
+        margin-bottom: 0;
+        gap: 3px;
+      }
+      .tp-kb-rows .tp-kb-key {
+        min-height: 0;
+        height: 100%;
+        font-size: 15px;
+        line-height: 1;
+        position: relative;
+      }
+      .tp-kb-key.fn-edge { flex: 1.18; font-size: 14px; font-family: inherit; background: var(--glass-pill, var(--pill-bg)); }
+      .tp-kb-key.fn-layer { flex: 1.45; font-size: 13px; font-weight: 700; font-family: inherit; background: var(--glass-pill, var(--pill-bg)); }
+      .tp-kb-key.fn-space {
+        flex: 4.6; font-size: 13.5px; font-weight: 600; font-family: inherit;
+        gap: 6px;
+      }
+      .tp-kb-key.fn-space .tp-kb-space-sub {
+        font-family: "Sarabun", sans-serif; font-size: 13px; opacity: .68; font-weight: 700;
+      }
+      .tp-kb-key.fn-return { flex: 1.45; font-size: 15px; font-family: inherit; }
+      .tp-kb-key.is-disabled,
+      .tp-kb-key:disabled {
+        opacity: .42;
+        cursor: default;
+        pointer-events: none;
+        box-shadow: none;
+      }
+      @media (max-width: 360px) {
+        .tp-kb-rows .tp-kb-row { gap: 2px; }
+        .tp-kb-rows .tp-kb-key { font-size: 13.5px; border-radius: 6px; }
+        .tp-kb-key.fn-edge { flex: 1.12; font-size: 13px; }
+        .tp-kb-key.fn-layer, .tp-kb-key.fn-return { flex: 1.35; font-size: 12px; }
+      }
     </style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
          手机 <560px 不触发；列宽 >=560 clamp(430,86vw,600)、竖向半折、桌面 hover -->
@@ -3562,7 +3651,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             <div class="home-sub">生活常用词与情景短句</div>
           </div>
           <div class="home-head-side">
-            <div class="presence-note" id="presenceNote" hidden>当前在线 <strong id="presenceCount">–</strong> 人</div>
+            <div class="presence-note" id="presenceNote" hidden>在线人数 <strong id="presenceCount">–</strong> 人</div>
             <button class="home-gear" id="homeSettingsBtn" type="button" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
         </div>
@@ -3609,8 +3698,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           </div>
         </div>
         <div class="set-gender" role="group" aria-label="性别口径">
-          <button class="gender-chip" type="button" data-gender="m"><b>男生</b><small>例句用</small><small>ผม</small></button>
-          <button class="gender-chip" type="button" data-gender="f"><b>女生</b><small>例句用</small><small>ดิฉัน</small></button>
+          <button class="gender-chip" type="button" data-gender="m"><b>男生</b><small>例句用 ผม · 礼貌词 ครับ</small></button>
+          <button class="gender-chip" type="button" data-gender="f"><b>女生</b><small>例句用 ดิฉัน · 礼貌词 คะ</small></button>
         </div>
         <div class="set-grid">
           <button class="set-tile" id="setTypingBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h.01M17 14h.01M10 14h4"/></svg></span><span class="nm">练字键盘与题量</span><span class="ct" id="setTypingSub">系统键盘 · 练字每轮 10 题</span></button>
@@ -3906,6 +3995,12 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           <span class="page-title"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5h9A2.5 2.5 0 0 1 20 7v5.5a2.5 2.5 0 0 1-2.5 2.5H13l-3.6 3v-3H8.5A2.5 2.5 0 0 1 6 12.5V7a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M6 15.5H5.5A2.5 2.5 0 0 1 3 13V8.5"/></svg>情景泰语</span>
         </div>
         <div class="scene-note">选一个场景，里面的短句和说法都是这个场景里真会用到的。</div>
+        <div class="scene-polite-tip" aria-label="礼貌词用法说明">
+          <div class="spt-row"><b>女生两个都用，但使用场景不同：</b></div>
+          <div class="spt-row"><span class="spt-tag">ค่ะ</span><span>用于陈述句、肯定回答。</span></div>
+          <div class="spt-row"><span class="spt-tag">คะ</span><span>用于疑问句、提问。</span></div>
+          <div class="spt-row"><span class="spt-tag">男生</span><span>ครับ</span></div>
+        </div>
         <div class="scene-grid" id="sceneGrid"></div>
       </div>
     </section>
@@ -4050,7 +4145,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <script src="assets/data.js?v=20261211e"></script>
     <!-- exdict/exseg 懒加载（2026-12-10 性能单）：首屏关键路径少约 150KB(br)，
          idle 时后台拉、进牌堆/详情时催；未到时例句整句渲染、到达后局部重渲 -->
-    <script src="assets/engine.js?v=20261211d"></script>
+    <script src="assets/engine.js?v=20261212a"></script>
     <script src="assets/groups.js?v=20261210c"></script>
     <script>
       var WORDS = window.WORD_DATA || [];
@@ -6367,15 +6462,63 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (tk[0] === "ครับผม") { nt = "ค่ะดิฉัน"; nr = nr.replace(/^(?:kh)?ráp/, "kâ").replace(/(?:phom|phǒm|pǒm)$/, "dì-chǎn"); hit = true; }
         return hit ? [nt, nr, tk[2], tk[3]] : tk;
       }
+      /* 情景敬语（2026-12-12 用户定，只搞情景泰语 k=4，750 例句不动）：
+         情景例句句尾加礼貌语气词——男生 ครับ；女生陈述/肯定 ค่ะ、疑问 คะ。
+         疑问判定：中文译文以？结尾，或泰文以 ไหม/มั้ย/เหรอ/หรือเปล่า/รึเปล่า/ใช่ไหม 结尾。
+         教学敬语本身的条目（ครับ/ค่ะ/คะ/นะครับ/นะคะ/ประโยคไม่เต็ม）整句不加、不换。
+         原句尾已有敬语先剥掉再按性别/句式重加；句中异性敬语同步换（สวัสดีค่ะ→男生 ครับ）。
+         配音走新录 taiyu-audio.pages.dev/tc/{ae}__pm.mp3（男）/ __pf.mp3（女，主站 Pages 20000 文件上限，单独项目托管），见 sentenceFileSpec。 */
+      var SCENE_POLITE_EXEMPT = { "ครับ": 1, "ค่ะ": 1, "คะ": 1, "นะครับ": 1, "นะคะ": 1, "ประโยคไม่เต็ม": 1 };
+      function scenePoliteOn(w) { return !!(w && w.k === 4 && w.e && w.e[0] && !SCENE_POLITE_EXEMPT[w.t]); }
+      function sceneIsQuestion(w) {
+        var zh = String((w.e && w.e[2]) || "").replace(/\s+$/, "");
+        if (/[？?]$/.test(zh)) return true;
+        return /(ไหม|มั้ย|เหรอ|หรือเปล่า|รึเปล่า|ใช่ไหม)$/.test(String(w.e[0]).replace(/\s+$/, ""));
+      }
+      function sceneParticle(w) {
+        return genderSel === "f" ? (sceneIsQuestion(w) ? "คะ" : "ค่ะ") : "ครับ";
+      }
+      function sceneExampleText(w) {
+        if (!w || !w.e) return "";
+        var th = String(w.e[0]).replace(/^\s+|\s+$/g, "");
+        if (SCENE_POLITE_EXEMPT[w.t]) return th;
+        if (!scenePoliteOn(w)) return genderOn(w) ? genderThaiText(th) : th;
+        if (genderSel === "f") th = genderThaiText(th);
+        else th = th.replace(/ค่ะ/g, "ครับ").replace(/นะคะ/g, "นะครับ").replace(/คะ /g, "ครับ ");
+        th = th.replace(/(ครับ|ค่ะ|คะ)$/, "").replace(/\s+$/, "");
+        return th + sceneParticle(w);
+      }
       function genderSegView(w, seg) {
-        if (!seg || !seg.w || !genderOn(w)) return seg;
+        if (!seg || !seg.w) return seg;
+        if (w && w.k === 4 && SCENE_POLITE_EXEMPT[w.t]) return seg;
+        if (scenePoliteOn(w)) {
+          var toks = seg.w.map(function (tk) {
+            if (genderSel === "f") return genderTokenSwap(tk);
+            if (tk[0].indexOf("ค่ะ") >= 0 || tk[0] === "นะคะ") {
+              return [tk[0].replace(/ค่ะ/g, "ครับ").replace(/นะคะ/g, "นะครับ"),
+                      String(tk[1] || "").replace(/khâ/g, "khráp").replace(/ná-khá/g, "ná-khráp"), tk[2], tk[3]];
+            }
+            return tk;
+          });
+          /* 剥句尾已有敬语（整 token 或连写词尾），再按性别/句式加新敬语 token */
+          var last = toks[toks.length - 1];
+          if (last) {
+            var m = last[0].match(/^(.*?)(ครับ|ค่ะ|คะ)$/);
+            if (m && m[1]) toks[toks.length - 1] = [m[1], String(last[1] || "").replace(/[-\s]?(khráp|khâ|kâ|khá)$/, ""), last[2], last[3]];
+            else if (m) toks = toks.slice(0, -1);
+          }
+          var part = sceneParticle(w);
+          toks.push([part, part === "ครับ" ? "khráp" : (part === "คะ" ? "khá" : "khâ"), "礼貌语气词", -1]);
+          return { t: seg.t, w: toks };
+        }
+        if (!genderOn(w)) return seg;
         var changed = false;
-        var toks = seg.w.map(function (tk) {
+        var toks2 = seg.w.map(function (tk) {
           var out = genderTokenSwap(tk);
           if (out !== tk) changed = true;
           return out;
         });
-        return changed ? { t: seg.t, w: toks } : seg;
+        return changed ? { t: seg.t, w: toks2 } : seg;
       }
       function genderThaiText(s) {
         if (!s) return s;
@@ -6404,6 +6547,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       /* 例句发音文本：与屏幕显示同口径——女生时念替换后的句子（逐词档拼视图 token，C 档用文本层替换） */
       function sentenceSpeechText(w) {
         if (!w || !w.e) return w ? w.t : "";
+        if (w.k === 4) return sceneExampleText(w);
         if (!genderOn(w)) return w.e[0];
         var seg = segmentExample(w);
         if (seg && seg.w && seg.w.length) {
@@ -6579,7 +6723,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             '<div class="ex-zh">' + esc(w.e[2]) + '</div>' + glossHtml +
             '<div class="ex-strip" hidden></div></div>';
         }
-        var dispThai = genderOn(w) ? genderThaiText(w.e[0]) : w.e[0];
+        var dispThai = (w.k === 4) ? sceneExampleText(w) : (genderOn(w) ? genderThaiText(w.e[0]) : w.e[0]);
         /* C 档高亮走同一匹配器（No.72）：在去标点坐标系找 spans 再映射回原文，
            同义/斜杠/ๆ/数字/成分形在整句档同样点亮，不再只认词头原样首现 */
         var cleanJ = "", cleanMap = [];
@@ -7344,7 +7488,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var vm = /^(?:长|短)元音\s+(.+)$/.exec(s[4] || "");
         if (!vm) return null;
         var raw = vm[1].replace(/\s+/g, "");
-        var hasFinal = !!(s[6] && s[6] !== "无尾");
+        var isAmSyl = (s[0] || "").indexOf("ำ") >= 0 || (s[4] || "").indexOf("อำ") >= 0;
+        var hasFinal = !!(s[6] && s[6].indexOf("无尾") !== 0 && !isAmSyl);
         var ipa = s[5] || "";
         if (raw === "็") return ipa.indexOf("ɔ") >= 0 ? "-็อ" : "เ-็";
         if (hasFinal) {
@@ -7683,7 +7828,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             var leadSyl = (w.b[i - 1][0] || "").replace(/[่้๊๋]/g, "");
             var tmG = /第\s*(\d)\s*声/.exec(s[8] || "");
             return classNameFull(ownCls, init) + " " + init +
-              "（受 " + leadSyl + " 引导按" + cls + "类推" +
+              "（受 " + leadSyl + " 引导按" + cls + "辅音推" +
               (tmG ? "，读" + tmG[1] + "声" : "") + "）";
           }
           /* 假前引：前一音节是领字形状（裸轻音节、领字中/高），被领部分不是单音低
@@ -7743,16 +7888,24 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
                按该词已裁定的长/短在行内以（长）/（短）次要标注保留。
                เ-า/ไ-/ใ- 的推导仍按长元音活音节走、ฤ/ฤๅ 直接改标——都只动这一行文字 */
             var vamp = vdisp === "อำ" ? ("（" + ((s[4] || "").indexOf("长元音") === 0 ? "长" : "短") + "）") : "";
-            rows += sylRowHtml("元音", "特殊元音 " + vowelSymbolHtml(vform) + esc(vamp), s[5], "c-vowel", vowelSaySpec(s));
+            var vIpaSpec = s[5] || "";
+            if ((s[4] || "").indexOf("长元音") === 0 && vdisp !== "อำ" && vdisp !== "ไอ" && vdisp !== "ใอ" && vdisp !== "เอา") {
+              vIpaSpec = vIpaSpec.replace(/^\/([aiueɛoɔəʉ])\/$/, "/$1$1/");
+            }
+            rows += sylRowHtml("元音", "特殊元音 " + vowelSymbolHtml(vform) + esc(vamp), vIpaSpec, "c-vowel", vowelSaySpec(s));
           } else {
             /* 变形元音在行内注原形（vowelBaseNote，与变形判定同口径），未变形不注；
                隐含元音注「（隐藏）」（vowelImplicit）；โอะ 闭音节的「โ-ะ（隐藏）」
                已在符号形里，不叠加 */
             var vnote = vowelBaseNote(s);
             var vimp = vowelImplicit(s) && vform.indexOf("（隐藏）") < 0;
+            var vIpaReg = s[5] || "";
+            if ((s[4] || "").indexOf("长元音") === 0) {
+              vIpaReg = vIpaReg.replace(/^\/([aiueɛoɔəʉ])\/$/, "/$1$1/");
+            }
             rows += sylRowHtml("元音", esc(vlen) + vowelSymbolHtml(vform) +
               (vnote ? esc("（原形 " + vnote + "）") : "") +
-              (vimp ? "（隐藏）" : ""), s[5], "c-vowel", vowelSaySpec(s));
+              (vimp ? "（隐藏）" : ""), vIpaReg, "c-vowel", vowelSaySpec(s));
           }
         } else {
           rows += row("元音", s[4], s[5], "c-vowel", vowelSaySpec(s));
@@ -7762,7 +7915,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 静音符 ์（การันต์）：压在哪个字母上，哪个字母不发音——逐个在面板内注明
            （2026-12-09 晚用户指着 วอลเลย์บอล 的 เลย์บ 点名：ย 被 ์ 静音不能只字不提） */
         var silLetters = [], sTxt = s[0] || "";
-        for (var ki = 1; ki < sTxt.length; ki++) if (sTxt.charAt(ki) === "์") silLetters.push(sTxt.charAt(ki - 1));
+        for (var ki = 1; ki < sTxt.length; ki++) {
+          if (sTxt.charAt(ki) === "์") {
+            if (ki >= 2 && sTxt.slice(ki - 2, ki) === "ทร") silLetters.push("ทร์");
+            else if (ki >= 2 && sTxt.slice(ki - 2, ki) === "ตร") silLetters.push("ตร์");
+            else silLetters.push(sTxt.charAt(ki - 1));
+          }
+        }
         if (silLetters.length) {
           rows += '<div class="sil-note">静音符 ์（' +
             silLetters.map(function (c) { return esc(c); }).join("、") + ' 不发音）</div>';
@@ -7910,8 +8069,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var finLetter = "", finKind = "", open, vlen = null;
         if ((s[4] || "").indexOf("长元音") === 0) vlen = true;
         else if ((s[4] || "").indexOf("短元音") === 0) vlen = false;
-        if (s[6] === "无尾") {
-          open = vlen === null ? true : vlen;
+        if ((s[6] || "").indexOf("无尾") === 0 || (s[0] || "").indexOf("ำ") >= 0 || (s[4] || "").indexOf("อำ") >= 0) {
+          open = ((s[0] || "").indexOf("ำ") >= 0 || (s[4] || "").indexOf("อำ") >= 0) ? true : (vlen === null ? true : vlen);
         } else {
           var fm = /^(清尾|浊尾|尾音)\s+(.+)$/.exec(s[6] || "");
           if (!fm) return null;
@@ -7963,7 +8122,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 带 ์ 音节推导详细解析恒指明静音字母（2026-12-11 自检）：
            与面板静音符行同口径，不只在声调偏离时才提 */
         var silD = [], sTxtD = s[0] || "";
-        for (var kd = 1; kd < sTxtD.length; kd++) if (sTxtD.charAt(kd) === "์") silD.push(sTxtD.charAt(kd - 1));
+        for (var kd = 1; kd < sTxtD.length; kd++) {
+          if (sTxtD.charAt(kd) === "์") {
+            if (kd >= 2 && sTxtD.slice(kd - 2, kd) === "ทร") silD.push("ทร์");
+            else if (kd >= 2 && sTxtD.slice(kd - 2, kd) === "ตร") silD.push("ตร์");
+            else silD.push(sTxtD.charAt(kd - 1));
+          }
+        }
         if (silD.length) frags.push("静音符 ์（" + silD.join("、") + " 不发音）。");
         if (finLetter) frags.push("尾音 " + finLetter + " 为" + finKind + "，属" + sylType + "。");
         if (cls === "低" && (mark === "่" || mark === "้")) frags.push(clsToken + "辅音带符，顺切一位。");
@@ -9104,6 +9269,12 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           female = norm(sentenceSpeechText(w)) !== norm(w.e[0]);
         }
         if (w && w.ae) {
+          if (useGenderView && scenePoliteOn(w)) {
+            /* 6 条 ae 文件名与另一条撞名（原数据截断命名冲突），敬语版加 2 区分 */
+            var dup2 = { 3050: 1, 3314: 1, 3502: 1, 4437: 1, 4635: 1, 5157: 1 }[wi] ? "2" : "";
+            return { src: "https://taiyu-audio.pages.dev/tc/" + w.ae.replace(/\.mp3$/, (genderSel === "f" ? "__pf" : "__pm") + dup2 + ".mp3"),
+                     alts: ["assets/audio/tc/" + w.ae] };
+          }
           if (female) return { src: "assets/audio/tc/" + w.ae.replace(/\.mp3$/, "__f.mp3"),
                                alts: ["assets/audio/tc/" + w.ae] };
           return { src: "assets/audio/tc/" + w.ae, alts: [] };
@@ -10474,7 +10645,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 点击方案 A 分区：词头区（泰文+罗马音+释义，星标钮在内但处理器先判星标）进详情；
            例句区整块播例句（「听例句」文字保留作提示，钮本身不再单独挂 data，靠冒泡）；
            播放列整列播单词（钮靠冒泡，列上下空白同样播） */
-        var ex = (w.e && w.e[0]) ? '<div class="sc-ex" data-sc-ex="' + i + '"><div class="sc-et">' + esc(w.e[0]) + '</div>' +
+        var ex = (w.e && w.e[0]) ? '<div class="sc-ex" data-sc-ex="' + i + '"><div class="sc-et">' + esc(sceneExampleText(w)) + '</div>' +
           (w.e[2] ? '<div class="sc-ez">' + esc(w.e[2]) + '</div>' : '') +
           '<button class="sc-listen" type="button">' + ownIc("speaker") + '听例句</button></div>' : '';
         return '<div class="sc-item"><div class="sc-main"><div class="sc-head" data-sc-open="' + i + '">' +
@@ -10550,7 +10721,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var exb = e.target.closest("[data-sc-ex]");
         if (exb) {
           var ei = parseInt(exb.getAttribute("data-sc-ex"), 10), ew = WORDS[ei];
-          if (ew && ew.e) { var spec = sentenceFileSpec(ei, ew); playAudio({ items: [spec], rate: 1, gtext: ew.e[0], gslow: false, btn: exb }); }
+          if (ew && ew.e) { var spec = sentenceFileSpec(ei, ew, true); playAudio({ items: [spec], rate: 1, gtext: sceneExampleText(ew), gslow: false, btn: exb }); }
           return;
         }
         var st = e.target.closest("[data-sc-star]");
@@ -10958,18 +11129,26 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         };
         var BELOW_MARKS = { "ุ": 1, "ู": 1, "ฺ": 1 };
         var COMBINING = { "ั":1,"ิ":1,"ี":1,"ึ":1,"ื":1,"ุ":1,"ู":1,"็":1,"่":1,"้":1,"๊":1,"๋":1,"์":1,"ํ":1,"ฺ":1,"ำ":1 };
-        var KEDMANEE = {
-          normal: [
-            ["ๅ","/","-","ภ","ถ","ุ","ึ","ค","ต","จ","ข","ช"],
+        var THAI_IOS_KB = {
+          main: [
+            ["ๅ","/","_","ภ","ถ","ุ","ึ","ค","ต","จ","ข","ช"],
             ["ๆ","ไ","ำ","พ","ะ","ั","ี","ร","น","ย","บ","ล"],
-            ["ฟ","ห","ก","ด","เ","้","่","า","ส","ว","ง"],
-            ["ผ","ป","แ","อ","ิ","ื","ท","ม","ใ","ฝ"]
+            ["ฟ","ห","ก","ด","เ","้","่","า","ส","ว","ง","ฃ"],
+            [{type:"shift"},"ผ","ป","แ","อ","ิ","ื","ท","ม","ใ","ฝ",{type:"bksp"}],
+            [{type:"layer",to:"num",label:"123"},{type:"space",ch:" ",label:"空格",sub:"ก"},{type:"return",label:"↵"}]
           ],
           shift: [
             ["+","๑","๒","๓","๔","ู","฿","๕","๖","๗","๘","๙"],
             ["๐","\"","ฎ","ฑ","ธ","ํ","๊","ณ","ฯ","ญ","ฐ",","],
-            ["ฤ","ฆ","ฏ","โ","ฌ","็","๋","ษ","ศ","ซ","."],
-            ["(",")","ฉ","ฮ","ฺ","์","?","ฒ","ฬ","ฦ"]
+            ["ฤ","ฆ","ฏ","โ","ฌ","็","๋","ษ","ศ","ซ",".","ฅ"],
+            [{type:"shift"},"(",")","ฉ","ฮ","ฺ","์","?","ฒ","ฬ","ฦ",{type:"bksp"}],
+            [{type:"layer",to:"num",label:"123"},{type:"space",ch:" ",label:"空格",sub:"ก"},{type:"return",label:"↵"}]
+          ],
+          num: [
+            ["1","2","3","4","5","6","7","8","9","0"],
+            ["-","/",":",";","(",")","฿","&","@","\""],
+            [{type:"sym",label:"#+="},".",",","?","!","'",{type:"bksp"}],
+            [{type:"layer",to:"main",label:"กขค"},{type:"space",ch:" ",label:"空格",sub:"ก"},{type:"return",label:"↵"}]
           ]
         };
         var LS_TYPING_KEY = "thai-cards-typing-v1";
@@ -10985,7 +11164,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var currentMode = lsGet(LS_MODE_KEY) || "trace";
         if (["trace","look","dictation"].indexOf(currentMode) < 0) currentMode = "trace"; /* 旧存档例句模式回落照打 */
         var useBuiltinKb = lsGet(LS_KB_KEY) === "builtin";
-        var shiftOn = false, manualShiftLocked = false;
+        var kbLayer = "main", manualLayerLocked = false;
         var chartExpanded = false, dictShowZh = false;
         var queue = [], qIdx = 0, tokens = [], activeList = [];
         var pos = 0, errCount = 0, isErrState = false, hintUsed = false, revealFirst = false;
@@ -11254,7 +11433,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           var built = buildTypingSequence(targetText, w);
           tokens = built.clusters; activeList = built.active;
           pos = 0; errCount = 0; isErrState = false; hintUsed = false; revealFirst = false; countedCurrent = !!item._tpCounted;
-          manualShiftLocked = false; dictShowZh = false; startTime = Date.now();
+          manualLayerLocked = false; dictShowZh = false; startTime = Date.now();
           var btnHint = $("tpBtnHint");
           btnHint.disabled = false; btnHint.innerHTML = ownIc("bulb") + "提示";
           btnHint.classList.toggle("tp-hidden", currentMode === "trace");
@@ -11733,6 +11912,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           } else slot.innerHTML = "";
           updateTpNav();
         }
+        function findKbLayerForChar(ch) {
+          if (!ch) return "";
+          if (THAI_IOS_KB.main.some(function (r) { return r.indexOf(ch) >= 0; })) return "main";
+          if (THAI_IOS_KB.shift.some(function (r) { return r.indexOf(ch) >= 0; })) return "shift";
+          if (THAI_IOS_KB.num.some(function (r) { return r.indexOf(ch) >= 0; })) return "num";
+          return "";
+        }
         function renderKeyboard() {
           var panel = $("tpKbPanel");
           /* §186 打完（pos 到底）站内键盘不收起：照常渲染、无目标高亮，
@@ -11740,9 +11926,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           if (!useBuiltinKb || !activeList.length) { syncKeyboardVisibility(); return; }
           panel.classList.remove("tp-hidden");
           var targetCh = activeList[pos] ? activeList[pos].ch : "";
-          var inShift = KEDMANEE.shift.some(function (r) { return r.indexOf(targetCh) >= 0; });
-          if (!manualShiftLocked && targetCh) shiftOn = inShift;
-          var rows = shiftOn ? KEDMANEE.shift : KEDMANEE.normal;
+          var targetLayer = findKbLayerForChar(targetCh);
+          if (!manualLayerLocked && targetLayer) kbLayer = targetLayer;
+          var rows = THAI_IOS_KB[kbLayer] || THAI_IOS_KB.main;
           panel.innerHTML = "";
           var headRow = document.createElement("div");
           headRow.className = "tp-kb-head";
@@ -11758,30 +11944,62 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             syncKeyboardVisibility(); renderKeyboard();
           });
           headRow.appendChild(collapseBtn); panel.appendChild(headRow);
+          var rowsWrap = document.createElement("div");
+          rowsWrap.className = "tp-kb-rows";
           rows.forEach(function (row) {
             var rowDiv = document.createElement("div");
             rowDiv.className = "tp-kb-row";
-            row.forEach(function (ch) {
+            row.forEach(function (spec) {
               var btn = document.createElement("button");
-              btn.type = "button"; btn.textContent = ch;
-              btn.className = ch === targetCh ? (isErrState ? "tp-kb-key target-err" : "tp-kb-key target") : "tp-kb-key";
-              btn.addEventListener("click", function () { handleInputChar(ch); });
+              btn.type = "button";
+              if (typeof spec === "string") {
+                var ch = spec;
+                btn.textContent = (COMBINING[ch] && ch !== "ำ") ? ("◌" + ch) : ch;
+                btn.setAttribute("aria-label", ch);
+                btn.className = ch === targetCh ? (isErrState ? "tp-kb-key target-err" : "tp-kb-key target") : "tp-kb-key";
+                btn.addEventListener("click", function () { handleInputChar(ch); });
+              } else if (spec.type === "shift") {
+                btn.textContent = "⇧";
+                btn.setAttribute("aria-label", "切换上档");
+                var needShiftHint = (kbLayer === "main" && targetLayer === "shift") || (kbLayer === "shift" && targetLayer === "main");
+                btn.className = "tp-kb-key fn fn-edge" + (kbLayer === "shift" ? " active" : "") + (needShiftHint ? " hint-shift" : "");
+                btn.addEventListener("click", function () {
+                  manualLayerLocked = true;
+                  kbLayer = kbLayer === "shift" ? "main" : "shift";
+                  renderKeyboard();
+                });
+              } else if (spec.type === "bksp") {
+                btn.textContent = "⌫";
+                btn.setAttribute("aria-label", "退格");
+                btn.className = "tp-kb-key fn fn-edge";
+                btn.addEventListener("click", handleBackspace);
+              } else if (spec.type === "layer") {
+                btn.textContent = spec.label;
+                btn.setAttribute("aria-label", spec.to === "num" ? "数字符号键盘" : "泰文主键盘");
+                var needLayerHint = (spec.to === "num" && targetLayer === "num" && kbLayer !== "num") ||
+                                    (spec.to === "main" && (targetLayer === "main" || targetLayer === "shift") && kbLayer === "num");
+                btn.className = "tp-kb-key fn fn-layer" + (needLayerHint ? " hint-shift" : "");
+                btn.addEventListener("click", function () {
+                  manualLayerLocked = true;
+                  kbLayer = spec.to;
+                  renderKeyboard();
+                });
+              } else if (spec.type === "space") {
+                btn.className = "tp-kb-key fn fn-space";
+                btn.setAttribute("aria-label", "空格");
+                btn.innerHTML = '<span>' + spec.label + '</span>' + (spec.sub ? '<span class="tp-kb-space-sub">' + spec.sub + '</span>' : '');
+                btn.addEventListener("click", function () { handleInputChar(spec.ch); });
+              } else if (spec.type === "return" || spec.type === "sym") {
+                btn.textContent = spec.label;
+                btn.className = "tp-kb-key fn " + (spec.type === "return" ? "fn-return" : "fn-edge") + " is-disabled";
+                btn.disabled = true;
+                btn.setAttribute("aria-disabled", "true");
+              }
               rowDiv.appendChild(btn);
             });
-            panel.appendChild(rowDiv);
+            rowsWrap.appendChild(rowDiv);
           });
-          var fnRow = document.createElement("div");
-          fnRow.className = "tp-kb-row";
-          var shiftBtn = document.createElement("button");
-          shiftBtn.type = "button";
-          shiftBtn.textContent = inShift && !shiftOn ? "Shift (目标在此层)" : "Shift";
-          shiftBtn.className = "tp-kb-key fn" + (shiftOn ? " active" : "") + (inShift && !shiftOn ? " hint-shift" : "");
-          shiftBtn.addEventListener("click", function () { manualShiftLocked = true; shiftOn = !shiftOn; renderKeyboard(); });
-          var bkBtn = document.createElement("button");
-          bkBtn.type = "button"; bkBtn.textContent = "⌫ 退格"; bkBtn.className = "tp-kb-key fn";
-          bkBtn.addEventListener("click", handleBackspace);
-          fnRow.appendChild(shiftBtn); fnRow.appendChild(bkBtn);
-          panel.appendChild(fnRow);
+          panel.appendChild(rowsWrap);
         }
         function handleInputChar(ch) {
           if (pos >= activeList.length) return;
@@ -11800,7 +12018,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             target = activeList[pos];
           }
           if (ch === target.ch) {
-            pos += 1; isErrState = false; manualShiftLocked = false;
+            pos += 1; isErrState = false; manualLayerLocked = false;
             renderStage(); renderStatusSlot(); renderKeyboard();
             if (pos >= activeList.length) finishCurrentItem();
           } else {
@@ -11810,7 +12028,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         }
         function handleBackspace() {
           if (pos > 0 && pos < activeList.length) {
-            pos -= 1; isErrState = false; manualShiftLocked = false;
+            pos -= 1; isErrState = false; manualLayerLocked = false;
             renderStage(); renderStatusSlot(); renderKeyboard();
           }
         }
@@ -11908,7 +12126,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           /* 重置本题重打同一词/句：进度/错误/提示清零，countedCurrent 保持
              已计状态，重打完成不再重复计统计 */
           pos = 0; errCount = 0; isErrState = false; hintUsed = false; revealFirst = false;
-          manualShiftLocked = false; startTime = Date.now();
+          manualLayerLocked = false; startTime = Date.now();
           var btnHint = $("tpBtnHint");
           btnHint.disabled = false; btnHint.innerHTML = ownIc("bulb") + "提示";
           syncKeyboardVisibility();
