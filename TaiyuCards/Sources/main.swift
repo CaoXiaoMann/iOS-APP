@@ -122,7 +122,8 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         const msg = {
           tab: on ? on.getAttribute('data-tab') : null,
           visible: VISIBLE.some(c => document.body.classList.contains(c)),
-          badge: badge
+          badge: badge,
+          theme: localStorage.getItem('thai-cards-theme-v1') || 'system'
         };
         const key = JSON.stringify(msg);
         if (key === last) return;
@@ -137,6 +138,12 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         new MutationObserver(report).observe(bar,
           { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'],
             childList: true, characterData: true });
+        new MutationObserver(report).observe(document.documentElement,
+          { attributes: true, attributeFilter: ['data-theme'] });
+        if (window.matchMedia) {
+          window.matchMedia('(prefers-color-scheme: dark)')
+            .addEventListener('change', report);
+        }
         report();
         return true;
       };
@@ -146,6 +153,36 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
       }
     })();
     """#
+
+    // 网站款练字图标：SVG 路径
+    // M4.5 19.5l1-3.8L16.8 4.4a2 2 0 0 1 2.8 2.8L8.3 18.5l-3.8 1z
+    // M14.8 6.4l2.8 2.8 / M11.5 20.5H18，24 网格缩放到 25pt。
+    private static func typingTabIcon() -> UIImage {
+        let size = CGSize(width: 25, height: 25)
+        let s = size.width / 24
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: x * s, y: y * s)
+        }
+        let img = UIGraphicsImageRenderer(size: size).image { _ in
+            UIColor.black.setStroke()
+            let path = UIBezierPath()
+            path.lineWidth = 1.8 * s
+            path.lineCapStyle = .round
+            path.lineJoinStyle = .round
+            path.move(to: p(4.5, 19.5))
+            path.addLine(to: p(5.5, 15.7))
+            path.addLine(to: p(16.8, 4.4))
+            path.addQuadCurve(to: p(19.6, 7.2), controlPoint: p(19.9, 4.1))
+            path.addLine(to: p(8.3, 18.5))
+            path.close()
+            path.move(to: p(14.8, 6.4))
+            path.addLine(to: p(17.6, 9.2))
+            path.move(to: p(11.5, 20.5))
+            path.addLine(to: p(18, 20.5))
+            path.stroke()
+        }
+        return img.withRenderingMode(.alwaysTemplate)
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -175,19 +212,23 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
         webView.allowsBackForwardNavigationGestures = true
         webView.translatesAutoresizingMaskIntoConstraints = false
 
-        // 系统 Tab：SF Symbols + 标题，不碰 appearance/tint，材质全交系统
+        // 系统 Tab：标题 + 图标，不碰 appearance/tint，材质全交系统。
+        // 练字图标按用户定与网站款一致：不用 SF pencil.line，按网站
+        // .tab-btn[data-tab=typing] 的 SVG 路径（24 网格、线宽 1.8、
+        // 圆头圆角）原样描一支斜铅笔 + 右下短横线，模板图随系统染色。
         let defs: [(String, String)] = [
             ("学习", "book"),
             ("查词", "magnifyingglass"),
-            ("练字", "pencil.line"),
+            ("练字", ""),
             ("单词本", "bookmark"),
             ("设置", "gearshape"),
         ]
         hosts = defs.enumerated().map { i, d in
             let host = TabHostViewController()
-            host.tabBarItem = UITabBarItem(title: d.0,
-                                           image: UIImage(systemName: d.1),
-                                           tag: i)
+            host.tabBarItem = UITabBarItem(
+                title: d.0,
+                image: i == 2 ? Self.typingTabIcon() : UIImage(systemName: d.1),
+                tag: i)
             return host
         }
         viewControllers = hosts
@@ -236,6 +277,25 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
            let idx = tabKeys.firstIndex(of: tab), idx != selectedIndex {
             selectedIndex = idx
             attachWebView(to: hosts[idx])
+        }
+        // 新 zip §九：手动外观同步原生外层——根窗口 overrideUserInterfaceStyle
+        // 决定状态栏字色与原生 TabBar 玻璃深浅；跟随系统回 unspecified。
+        // 窗口/WebView/宿主底色同页面顶色（深 #000 / 浅 #FAF8F4）无缝衔接。
+        if let theme = body["theme"] as? String {
+            let style: UIUserInterfaceStyle =
+                theme == "dark" ? .dark : (theme == "light" ? .light : .unspecified)
+            overrideUserInterfaceStyle = style
+            view.window?.overrideUserInterfaceStyle = style
+            let dark = style == .dark ||
+                (style == .unspecified && traitCollection.userInterfaceStyle == .dark)
+            let bg = dark ? UIColor.black
+                : UIColor(red: 0.980, green: 0.973, blue: 0.957, alpha: 1)
+            view.window?.backgroundColor = bg
+            view.backgroundColor = bg
+            webView.backgroundColor = bg
+            webView.scrollView.backgroundColor = bg
+            hosts.forEach { $0.view.backgroundColor = bg }
+            setNeedsStatusBarAppearanceUpdate()
         }
     }
 
