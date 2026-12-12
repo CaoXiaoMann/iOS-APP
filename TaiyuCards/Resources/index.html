@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#FAF8F4" />
-    <script>try{var _th=localStorage.getItem("thai-cards-theme-v1");if(_th==="light"||_th==="dark")document.documentElement.setAttribute("data-theme",_th);var _dk=_th==="dark"||(_th!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var _chrome=_dk?"#000000":"#FAF8F4";var _cs=document.querySelector('meta[name="color-scheme"]');if(_cs)_cs.setAttribute("content",_th==="light"?"light":(_th==="dark"?"dark":"light dark"));var _tm=document.querySelector('meta[name="theme-color"]');if(_tm)_tm.setAttribute("content",_chrome);document.documentElement.style.backgroundColor=_chrome;if(_th==="light"||_th==="dark")document.documentElement.style.colorScheme=_th;}catch(e){}</script>
+    <script>try{var _th=localStorage.getItem("thai-cards-theme-v1");var _dk=_th==="dark"||(_th!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",_dk?"dark":"light");var _chrome=_dk?"#000000":"#FAF8F4";var _cs=document.querySelector('meta[name="color-scheme"]');if(_cs)_cs.setAttribute("content",_th==="light"?"light":(_th==="dark"?"dark":"light dark"));var _tm=document.querySelector('meta[name="theme-color"]');if(_tm)_tm.setAttribute("content",_chrome);document.documentElement.style.backgroundColor=_chrome;if(_th==="light"||_th==="dark")document.documentElement.style.colorScheme=_th;}catch(e){}</script>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/png" href="assets/logo-light.png?v=20261212newlogo2" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/png" href="assets/logo-dark.png?v=20261212newlogo2" media="(prefers-color-scheme: dark)" />
@@ -2891,6 +2891,15 @@ html[data-theme="dark"] body { background: var(--ambient); }
       html[data-theme="dark"] .presence-note strong { color: #A6F4C5; }
       html[data-theme="dark"] .btn-start-primary, html[data-theme="dark"] .btn-speak.solid, html[data-theme="dark"] .tp-next-btn, html[data-theme="dark"] .a2hs-close,
       html[data-theme="dark"] .backup-choice.primary, html[data-theme="dark"] .toast { color: #111113; }
+      /* 深色继续学习改词书行同款（2026-12-12 用户定）：深色玻璃卡面 + 橙字，
+         不再亮橙渐变黑字；高度/圆角/文案不变，浅色与其它主按钮不动 */
+      html[data-theme="dark"] .home-continue {
+        background: var(--glass-card); border-color: var(--glass-card-edge);
+        box-shadow: var(--glass-card-shadow); color: var(--green-text);
+      }
+      html[data-theme="dark"] .home-continue:active {
+        background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 52%), var(--green-soft);
+      }
       html[data-theme="dark"] .tp-pill:not(.slow):not(.hint):not(.ghost) { color: #111113; }
       html[data-theme="dark"] .tp-pill:disabled { color: var(--muted); }
       html[data-theme="dark"] .round-chip.on, html[data-theme="dark"] .book-chip.on, html[data-theme="dark"] .fb-chip.on, html[data-theme="dark"] .set-choice.on { color: #111113; }
@@ -3025,6 +3034,15 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       html:not([data-theme="light"]) .presence-note strong { color: #A6F4C5; }
       html:not([data-theme="light"]) .btn-start-primary, html:not([data-theme="light"]) .btn-speak.solid, html:not([data-theme="light"]) .tp-next-btn, html:not([data-theme="light"]) .a2hs-close,
       html:not([data-theme="light"]) .backup-choice.primary, html:not([data-theme="light"]) .toast { color: #111113; }
+      /* 深色继续学习改词书行同款（2026-12-12 用户定）：深色玻璃卡面 + 橙字，
+         不再亮橙渐变黑字；高度/圆角/文案不变，浅色与其它主按钮不动 */
+      html:not([data-theme="light"]) .home-continue {
+        background: var(--glass-card); border-color: var(--glass-card-edge);
+        box-shadow: var(--glass-card-shadow); color: var(--green-text);
+      }
+      html:not([data-theme="light"]) .home-continue:active {
+        background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 52%), var(--green-soft);
+      }
       html:not([data-theme="light"]) .tp-pill:not(.slow):not(.hint):not(.ghost) { color: #111113; }
       html:not([data-theme="light"]) .tp-pill:disabled { color: var(--muted); }
       html:not([data-theme="light"]) .round-chip.on, html:not([data-theme="light"]) .book-chip.on, html:not([data-theme="light"]) .fb-chip.on, html:not([data-theme="light"]) .set-choice.on { color: #111113; }
@@ -3249,6 +3267,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
       @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
         html:not([data-theme="light"]) .drawer { background: #1C1C1E; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      }
+      @media (max-width: 340px) {
+        .home-head { gap: 6px; }
+        .home-h1 { font-size: 19px; }
+        .home-head .presence-note { padding: 0 7px; font-size: 11px; gap: 3px; }
+        .tp-audio-bar, .tp-nav-row, .card-actions { gap: 6px; }
+        .tp-pill, .tp-nav-btn { padding-left: 9px; padding-right: 9px; font-size: 13.5px; }
       }
     </style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
@@ -9687,9 +9712,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
       function applyTheme() {
         var t = themeSel();
-        if (t === "system") document.documentElement.removeAttribute("data-theme");
-        else document.documentElement.setAttribute("data-theme", t);
         var dark = t === "dark" || (t === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
         syncBrowserChrome(t, dark);
         /* 下一帧再重建一次：外观弹层关闭后的重绘时 Safari 再采样一遍，
            顶/底两处都不用切到学习页才变色 */
