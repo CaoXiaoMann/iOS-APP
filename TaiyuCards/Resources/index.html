@@ -203,7 +203,7 @@
       /* 列表行泰文（2026-12-10 用户真机：ไม่มีใคร 的 ไม่ 前置元音 ไ 与 ม+่ 挤）：
          纯文本渲染不拆簇（§107 shaping 结论：组合符前有 DOM 边界会脱离基字），
          只在字距/行高层放宽——letter-spacing 按字素簇加距、行高给上标留空 */
-      .wrow .wt { font-size: 17.5px; font-weight: 700; flex: none; letter-spacing: .035em; line-height: 1.55; }
+      .wrow .wt { font-size: 17.5px; font-weight: 700; flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-wrap: break-word; letter-spacing: .035em; line-height: 1.55; }
       .wrow .wr { font-size: 13px; color: var(--muted); flex: none; }
       /* 列表行中文释义（2026-12-09 用户圈图定）：与卡片释义同口径——墨色、700 粗，15.5px 与同行泰文 17.5px 协调；不再用淡灰细字 */
       .wrow .wz { font-size: 15.5px; font-weight: 700; color: var(--ink); margin-left: auto; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -991,13 +991,14 @@
       .btn-start-primary:disabled:active { transform: none; }
       .book-row { align-items: center; }
       .book-main {
-        flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px;
-        background: none; border: none; padding: 0; text-align: left; color: var(--ink); min-height: 44px;
+        flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+        background: none; border: none; padding: 2px 0; text-align: left; color: var(--ink); min-height: 44px;
       }
       .book-main:active { transform: none; }
-      /* 单词本行：长罗马音在行内省略，不许溢出压到「移出」钮；中文义保底完整显示 */
-      .book-main .wr { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .book-main .wz { flex: none; }
+      /* 单词本行：长句/长词按词组换行，「移出」钮固定右侧不被压；长罗马音行内省略 */
+      .book-main .wt { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: break-word; line-height: 1.55; }
+      .book-main .wr { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .book-main .wz { flex: 1 1 auto; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; text-align: left; margin-left: 0; line-height: 1.45; }
       .book-remove {
         flex: none; min-height: 32px; padding: 5px 12px; border-radius: 999px;
         background: var(--green-soft); border: 1px solid var(--panel-line); color: var(--green-text);
@@ -3718,7 +3719,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       .ov-a-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
       .ov-a-label { font-size: 14.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
       .ov-a-note { font-size: 10.5px; color: var(--faint); white-space: nowrap; }
-      .ov-card .ov-big { font-size: 32px; line-height: 1.12; margin-top: 2px; }
+      .ov-card .ov-big { font-size: 30px; line-height: 1.18; margin-top: 2px; margin-bottom: 2px; }
       .ov-card.is-complete .ov-ring-prog { stroke: var(--done); }
       .ov-card.is-complete .ov-big > span { color: var(--done); }
       .ov-a-cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -3740,6 +3741,94 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         .ov-card .ov-pct i { font-size: 16px; }
         .ov-card .ov-big { font-size: 28px; }
         .ov-a-cell { padding: 6px 8px; }
+      }
+
+      /* §238 练字顶部双分段控件重做：胶囊轨道 + 无橙边悬浮白丸 */
+      .tp-seg-bar, .tp-mode-tabs {
+        padding: 4px;
+        gap: 4px;
+        border-radius: 999px;
+        background: rgba(38, 32, 25, .055);
+        border: 1px solid rgba(38, 32, 25, .06);
+        box-shadow: inset 0 1px 2px rgba(38, 32, 25, .05);
+      }
+      .tp-seg-bar { margin-bottom: 8px; }
+      .tp-mode-tabs { margin-bottom: 10px; }
+      .tp-seg-btn, .tp-mode-tab {
+        min-height: 34px;
+        height: 34px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .01em;
+        color: var(--muted);
+        padding: 0 6px;
+      }
+      .tp-seg-btn.active, .tp-mode-tab.active {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .tp-seg-bar .glass-slider, .tp-mode-tabs .glass-slider {
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        width: calc((100% - 16px) / 3);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #ffffff 0%, rgba(255, 252, 247, .96) 100%);
+        border: 1px solid rgba(38, 32, 25, .06);
+        box-shadow: 0 2px 8px rgba(38, 32, 25, .10), 0 1px 2px rgba(38, 32, 25, .05), inset 0 1px 0 #fff;
+      }
+      .tp-seg-bar:not(.has-slider) .tp-seg-btn.active,
+      .tp-mode-tabs:not(.has-slider) .tp-mode-tab.active {
+        background: linear-gradient(180deg, #ffffff 0%, rgba(255, 252, 247, .96) 100%);
+        border: 1px solid rgba(38, 32, 25, .06);
+        box-shadow: 0 2px 8px rgba(38, 32, 25, .10), 0 1px 2px rgba(38, 32, 25, .05), inset 0 1px 0 #fff;
+      }
+      html[data-theme="dark"] .tp-seg-bar,
+      html[data-theme="dark"] .tp-mode-tabs {
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(255, 255, 255, .08);
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35);
+      }
+      html[data-theme="dark"] .tp-seg-bar .glass-slider,
+      html[data-theme="dark"] .tp-mode-tabs .glass-slider,
+      html[data-theme="dark"] .tp-seg-bar:not(.has-slider) .tp-seg-btn.active,
+      html[data-theme="dark"] .tp-mode-tabs:not(.has-slider) .tp-mode-tab.active {
+        background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .10));
+        border: 1px solid rgba(255, 255, 255, .16);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .22);
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .tp-seg-bar,
+        html:not([data-theme="light"]) .tp-mode-tabs {
+          background: rgba(255, 255, 255, .07);
+          border: 1px solid rgba(255, 255, 255, .08);
+          box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35);
+        }
+        html:not([data-theme="light"]) .tp-seg-bar .glass-slider,
+        html:not([data-theme="light"]) .tp-mode-tabs .glass-slider,
+        html:not([data-theme="light"]) .tp-seg-bar:not(.has-slider) .tp-seg-btn.active,
+        html:not([data-theme="light"]) .tp-mode-tabs:not(.has-slider) .tp-mode-tab.active {
+          background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .10));
+          border: 1px solid rgba(255, 255, 255, .16);
+          box-shadow: 0 3px 10px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .22);
+        }
+      }
+
+      /* 单词本「✓ 已记住」标签（外部包 §240）：释义之后，柔翠绿小胶囊无边框 */
+      .book-row .book-main .wz { flex: 0 1 auto; }
+      .wrow.book-row .tag.known-tag {
+        flex: none; background: rgba(22, 163, 74, .10); color: #15803D;
+        border: none; box-shadow: none; font-size: 11px; font-weight: 600;
+        padding: 2px 8px; border-radius: 999px;
+      }
+      html[data-theme="dark"] .wrow.book-row .tag.known-tag {
+        background: rgba(74, 222, 128, .15); color: #4ADE80;
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .wrow.book-row .tag.known-tag {
+          background: rgba(74, 222, 128, .15); color: #4ADE80;
+        }
       }
 </style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
@@ -4040,7 +4129,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         </div>
         <div id="tpPracticeView">
           <div class="tp-card">
-            <button class="btn-report tp-report-btn" id="tpBtnReport" type="button">反馈</button>
+            <button class="btn-report tp-report-btn" id="tpBtnReport" type="button">纠错</button>
             <div class="tp-audio-bar">
               <button class="tp-pill" id="tpBtnPlay" type="button"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>发音</button>
               <button class="tp-pill slow" id="tpBtnSlow" type="button"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>慢速</button>
@@ -4287,7 +4376,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <script src="assets/data.js?v=20261212b"></script>
     <!-- exdict/exseg 懒加载（2026-12-10 性能单）：首屏关键路径少约 150KB(br)，
          idle 时后台拉、进牌堆/详情时催；未到时例句整句渲染、到达后局部重渲 -->
-    <script src="assets/engine.js?v=20261212d"></script>
+    <script src="assets/engine.js?v=20261213b"></script>
     <script src="assets/groups.js?v=20261210c"></script>
     <script>
       var WORDS = window.WORD_DATA || [];
@@ -5162,20 +5251,26 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           var tpSt = JSON.parse(localStorage.getItem("thai-cards-typing-stats-v1") || "null");
           if (tpSt && typeof tpSt.totalDone === "number") typingTotal = tpSt.totalDone;
         } catch (e) {}
-        var ovPct = total ? Math.round(n / total * 100) : 0;
-        [["ovKnown", n], ["ovTotal", total], ["ovSentKnown", sKnown], ["ovTypingTotal", typingTotal],
-         ["setOvKnown", n], ["setOvTyping", typingTotal], ["setOvSent", sKnown]].forEach(function (kv) {
+        var allKnown = n + sKnown, allTotal = total + sTotal;
+        var ovRawPct = allTotal ? (allKnown / allTotal * 100) : 0;
+        var ovPct = allKnown > 0 && ovRawPct < 1 ? Number(ovRawPct.toFixed(1)) : Math.round(ovRawPct);
+        var ovRingPct = allKnown > 0 ? Math.max(ovRawPct, 1.5) : 0;
+        [["ovKnown", allKnown], ["ovTotal", allTotal], ["ovSentKnown", sKnown], ["ovTypingTotal", typingTotal],
+         ["setOvKnown", allKnown], ["setOvTyping", typingTotal], ["setOvSent", sKnown]].forEach(function (kv) {
           var e2 = document.getElementById(kv[0]); if (e2) e2.textContent = kv[1];
         });
-        var ovFill = document.getElementById("ovFill"); if (ovFill) ovFill.style.width = ovPct + "%";
-        var ovPctEl = document.getElementById("ovPct"); if (ovPctEl) ovPctEl.textContent = ovPct + "%";
-        var ovRing = document.getElementById("ovPctRing"); if (ovRing) ovRing.style.setProperty("--ov-pct", ovPct);
-        var ovCard = document.getElementById("ovCard"); if (ovCard) ovCard.classList.toggle("is-complete", ovPct >= 100);
+        var ovPctEl = document.getElementById("ovPct");
+        if (ovPctEl) {
+          ovPctEl.textContent = ovPct + "%";
+          ovPctEl.style.fontSize = String(ovPct).length >= 3 ? "15px" : "";
+        }
+        var ovRing = document.getElementById("ovPctRing"); if (ovRing) ovRing.style.setProperty("--ov-pct", ovRingPct);
+        var ovCard = document.getElementById("ovCard"); if (ovCard) ovCard.classList.toggle("is-complete", allTotal > 0 && allKnown >= allTotal);
         var ovRingProg = document.getElementById("ovRingProg");
         if (ovRingProg) {
           var ovCirc = 237.19;
           ovRingProg.style.strokeDasharray = ovCirc;
-          ovRingProg.style.strokeDashoffset = (ovCirc * (1 - ovPct / 100)).toFixed(2);
+          ovRingProg.style.strokeDashoffset = (ovCirc * (1 - ovRingPct / 100)).toFixed(2);
         }
         syncSentRoundChips();
         var bkBtn = document.getElementById("startBookBtn");
@@ -7196,11 +7291,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       var fbState = null; /* {word, roman, mean, categories:[], context, from}，打开纠错页时按当前词填；类型多选。
          context 是提交给 Worker 的来源标记（study/detail/全站）；from 是返回导航用的来源视图，两者分开存 */
       var fbSending = false; /* 提交中锁：防重复点击 */
-      function openFeedback(w, context, preselect, from) {
+      function openFeedback(w, context, preselect, from, returnFocus) {
         if (!w) return;
         var roman = "";
         try { roman = headRoman(w) || ""; } catch (e) { roman = w.r || ""; }
-        fbState = { word: w.t || "", roman: roman, mean: w.z || "", categories: [], context: context, from: from || context, images: [] };
+        fbState = { word: w.t || "", roman: roman, mean: w.z || "", categories: [], context: context, from: from || context, returnFocus: !!returnFocus, images: [] };
         document.getElementById("fbWordThai").textContent = fbState.word;
         document.getElementById("fbWordRoman").textContent = fbState.roman ? "[" + fbState.roman + "]" : "";
         document.getElementById("fbWordMean").textContent = fbState.mean;
@@ -9256,14 +9351,110 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          静态文件加载失败自动回退谷歌 TTS，再失败才弹失败提示。系统语音读错泰语声调，已弃用 */
       var audio = new Audio();
       audio.preload = "none";
-      /* 灵动岛抑制（v11 取优）：ambient 会话 + 不设 MediaSession metadata，
-         短发音不占 iOS Now Playing/灵动岛；不整链换 WebAudio（解锁/回退链风险）。
-         ambient 下静音开关可能静音发音，属系统行为，真机验证后定夺。 */
-      function configureAmbientAudio() {
-        try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
+      /* 静音模式发音 + 禁止灵动岛（2026-12-13 外部包摘改）：
+         audioSession 改 playback，静音键开启仍出声（原 ambient 会被系统静音）；
+         主链路走 Web Audio API（AudioContext 解码播放），iOS 不识别为媒体播放器，
+         不触发灵动岛/锁屏控件；fetch 解码失败（跨域等）才回退 HTMLAudioElement。
+         MediaSession metadata 保持 null、playbackState none。 */
+      function configurePlaybackAudio() {
+        try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {}
         try { if (navigator.mediaSession) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = "none"; } } catch (e) {}
       }
-      configureAmbientAudio();
+      configurePlaybackAudio();
+      var audioCtx = null;
+      var activeWaSource = null;
+      var activeWaTimer = null;
+      var waBufMem = new Map();
+      var waDecodeInflight = new Map();
+      var WA_BUF_MAX = 40;
+      function getAudioCtx() {
+        if (audioCtx) return audioCtx;
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        try { audioCtx = new Ctx(); } catch (e) { audioCtx = null; }
+        return audioCtx;
+      }
+      function waBufPut(url, buf) {
+        if (waBufMem.has(url)) waBufMem.delete(url);
+        waBufMem.set(url, buf);
+        while (waBufMem.size > WA_BUF_MAX) {
+          var first = waBufMem.keys().next().value;
+          if (first === undefined) break;
+          waBufMem.delete(first);
+        }
+      }
+      function stopWebAudio() {
+        if (activeWaTimer) { clearTimeout(activeWaTimer); activeWaTimer = null; }
+        if (activeWaSource) {
+          var s = activeWaSource;
+          activeWaSource = null;
+          try { s.onended = null; s.stop(); s.disconnect(); } catch (e) {}
+        }
+      }
+      function waDecodeUrl(url) {
+        var ctx = getAudioCtx();
+        if (!ctx) return Promise.resolve(null);
+        if (waBufMem.has(url)) {
+          var hit = waBufMem.get(url);
+          waBufMem.delete(url);
+          waBufMem.set(url, hit);
+          return Promise.resolve(hit);
+        }
+        if (waDecodeInflight.has(url)) return waDecodeInflight.get(url);
+        var srcUrl = ttsMem.get(url) || url;
+        var p = fetch(srcUrl).then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.arrayBuffer();
+        }).then(function (ab) {
+          return new Promise(function (resolve, reject) {
+            var res = ctx.decodeAudioData(ab, resolve, reject);
+            if (res && typeof res.then === "function") res.then(resolve, reject);
+          });
+        }).then(function (buf) {
+          if (buf) waBufPut(url, buf);
+          return buf;
+        }).catch(function () { return null; }).then(function (buf) {
+          waDecodeInflight.delete(url);
+          return buf;
+        });
+        waDecodeInflight.set(url, p);
+        return p;
+      }
+      function waPlayUrl(url, rate, isStale, onStart, onEnd, onFail) {
+        var ctx = getAudioCtx();
+        if (!ctx) { onFail(); return; }
+        configurePlaybackAudio();
+        var resumeP = (ctx.state === "suspended" && ctx.resume) ? ctx.resume().catch(function () {}) : Promise.resolve();
+        Promise.all([resumeP, waDecodeUrl(url)]).then(function (vals) {
+          if (isStale()) return;
+          var buf = vals[1];
+          if (!buf) { onFail(); return; }
+          try {
+            stopWebAudio();
+            var src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.playbackRate.value = rate || 1;
+            src.connect(ctx.destination);
+            activeWaSource = src;
+            var ended = false;
+            var finish = function () {
+              if (ended) return;
+              ended = true;
+              if (activeWaTimer) { clearTimeout(activeWaTimer); activeWaTimer = null; }
+              if (activeWaSource === src) activeWaSource = null;
+              if (!isStale()) onEnd();
+            };
+            src.onended = finish;
+            var durMs = (buf && buf.duration ? (buf.duration / (rate || 1)) * 1000 : 3000) + 450;
+            activeWaTimer = setTimeout(finish, Math.max(800, Math.min(durMs, 30000)));
+            if (onStart) onStart();
+            src.start(0);
+          } catch (e) {
+            if (activeWaSource) activeWaSource = null;
+            onFail();
+          }
+        });
+      }
       var toastEl = document.getElementById("toast");
       var toastTimer = null;
       function showToast(msg) {
@@ -9487,6 +9678,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
            §219 同步递增 playToken / autoPlayToken，旧条异步回调不延迟补播、不重叠。 */
         ++playToken;
         ++autoPlayToken;
+        stopWebAudio();
         try { audio.pause(); audio.removeAttribute("src"); } catch (e) {}
         setActivePlayBtn(null);
         document.querySelectorAll(".btn-speak.loading, .row-spk.loading, .syl-spk.loading, .tp-pill.loading, .dlg-pl.loading").forEach(function (b) { b.classList.remove("loading"); });
@@ -9522,8 +9714,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           if (token !== playToken) return;
           if (ui >= urls.length) { fail(); return; }
           var url = urls[ui];
-          function start(src) {
+          function startFallback(src) {
             if (token !== playToken) return;
+            configurePlaybackAudio();
             audio.onended = clearLoading;
             audio.onerror = function () { if (token === playToken) attempt(ui + 1); };
             audio.src = src;
@@ -9533,9 +9726,17 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               p.catch(function () { if (token === playToken) attempt(ui + 1); });
             }
           }
-          /* 缓存命中直接播 Blob URL；未命中才联网（ttsFetch 内部先查磁盘缓存），抓到回填两层 */
-          if (ttsMem.has(url)) { start(ttsMem.get(url)); return; }
-          ttsFetch(url).then(function (bu) { start(bu || url); });
+          function startWa(targetUrl) {
+            waPlayUrl(targetUrl, rate, function () { return token !== playToken; },
+              function () { if (btn) btn.classList.remove("loading"); },
+              clearLoading,
+              function () {
+                if (token !== playToken) return;
+                if (ttsMem.has(targetUrl)) { startFallback(ttsMem.get(targetUrl)); return; }
+                ttsFetch(targetUrl).then(function (bu) { startFallback(bu || targetUrl); });
+              });
+          }
+          startWa(url);
         }
         attempt(0);
       }
@@ -9548,7 +9749,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          慢速不另备文件：同一文件 playbackRate 0.65。playToken 防旧序列迟到出声、防串音。 */
       var playToken = 0;
       function playAudio(spec) {
-        configureAmbientAudio();
+        configurePlaybackAudio();
         lastManualPlayAt = Date.now();
         stopAudio();
         var token = ++playToken;
@@ -9571,17 +9772,24 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             if (token !== playToken) return;
             if (k >= srcs.length) { playTTS(spec.gtext, !!spec.gslow, btn); return; }
             var raw = srcs[k++];
-            audio.onended = function () {
+            var nextItem = function () {
               if (token !== playToken) return;
               i++;
               playItem();
             };
-            audio.onerror = function () { if (token === playToken) trySrc(); };
-            audio.src = ttsMem.get(raw) || raw;
-            audio.playbackRate = spec.rate || 1;
-            var p = audio.play();
-            if (p && p.catch) p.catch(function () { if (token === playToken) trySrc(); });
-            if (!ttsMem.has(raw)) ttsFetch(raw); /* 顺手回填缓存，下次同文件直取 Blob */
+            waPlayUrl(raw, spec.rate || 1, function () { return token !== playToken; },
+              function () { if (btn) btn.classList.remove("loading"); },
+              nextItem,
+              function () {
+                if (token !== playToken) return;
+                audio.onended = nextItem;
+                audio.onerror = function () { if (token === playToken) trySrc(); };
+                audio.src = ttsMem.get(raw) || raw;
+                audio.playbackRate = spec.rate || 1;
+                var p = audio.play();
+                if (p && p.catch) p.catch(function () { if (token === playToken) trySrc(); });
+                if (!ttsMem.has(raw)) ttsFetch(raw); /* 顺手回填缓存，下次同文件直取 Blob */
+              });
           }
           trySrc();
         }
@@ -9709,21 +9917,27 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         }
         function attempt(src) {
           if (stale()) return null;
-          try {
-            setActivePlayBtn(autoBtn);
-            audio.onended = function () { if (token === autoPlayToken) setActivePlayBtn(null); };
-            audio.onerror = function () { if (token === autoPlayToken) setActivePlayBtn(null); };
-            audio.src = src;
-            audio.playbackRate = 1;
-            var p = audio.play();
-            if (p && p.catch) {
-              return p.catch(function (err) {
-                if (token === autoPlayToken) setActivePlayBtn(null);
-                throw err;
+          configurePlaybackAudio();
+          setActivePlayBtn(autoBtn);
+          return new Promise(function (resolve, reject) {
+            waPlayUrl(src, 1, stale, null,
+              function () { if (token === autoPlayToken) setActivePlayBtn(null); resolve(); },
+              function () {
+                if (stale()) { resolve(); return; }
+                try {
+                  audio.onended = function () { if (token === autoPlayToken) setActivePlayBtn(null); resolve(); };
+                  audio.onerror = function (err) { if (token === autoPlayToken) setActivePlayBtn(null); reject(err || new Error("audio err")); };
+                  audio.src = src;
+                  audio.playbackRate = 1;
+                  var p = audio.play();
+                  if (p && p.then) p.then(function () {}, function (err) {
+                    if (token === autoPlayToken) setActivePlayBtn(null);
+                    reject(err);
+                  });
+                  else resolve();
+                } catch (e) { if (token === autoPlayToken) setActivePlayBtn(null); reject(e); }
               });
-            }
-            return Promise.resolve();
-          } catch (e) { setActivePlayBtn(null); return Promise.reject(e); }
+          });
         }
         if (ttsMem.has(url)) {
           var mp = attempt(ttsMem.get(url));
@@ -9754,6 +9968,20 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       var audioUnlocked = false;
       function tryUnlockAudio() {
         if (audioUnlocked) return;
+        configurePlaybackAudio();
+        var ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            if (ctx.state === "suspended" && ctx.resume) ctx.resume().catch(function () {});
+            var buf = ctx.createBuffer(1, 1, 22050);
+            var s = ctx.createBufferSource();
+            s.buffer = buf;
+            s.connect(ctx.destination);
+            s.start(0);
+            audioUnlocked = true;
+            return;
+          } catch (e) {}
+        }
         try {
           if (!audio.paused && !audio.ended) { audioUnlocked = true; return; }
           audio.src = "assets/silence.wav";
@@ -9761,7 +9989,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           if (p && p.then) {
             p.then(function () {
               audioUnlocked = true;
-              /* 只停还停留在静音源上的播放，别误停已接上的真实发音 */
               try { if ((audio.currentSrc || "").indexOf("silence.wav") >= 0) audio.pause(); } catch (e) {}
             }, function () {});
           } else { audioUnlocked = true; }
@@ -10217,8 +10444,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       function renderSearchHist() {
         var a = loadSearchHist();
         var dqCount = loadDailyQueryState().words.length;
-        var dqHint = '<div class="search-note" style="margin-top:8px;">今日已查 ' + dqCount + ' / ' + DAILY_QUERY_LIMIT + ' 词</div>';
-        if (!a.length) return '<div class="empty-note">输入泰文、罗马音或中文，<br>查库里的 ' + WORDS.length + ' 个词。</div>' + dqHint;
+        var dqHint = '<div class="search-note" style="margin-top:8px;">今日已查 ' + dqCount + ' 词</div>';
+        if (!a.length) return dqHint;
         return '<div class="hist-head"><span class="hist-title">搜索历史</span>' +
           '<button class="hist-clear" type="button" data-clear-history>清除历史记录</button></div>' +
           '<div class="hist-chips">' + a.map(function (q) {
@@ -10490,8 +10717,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         return '<div class="wrow book-row">' +
           '<button class="book-main" type="button" data-detail="' + i + '">' +
           '<span class="wt">' + esc(w.t) + '</span>' +
+          '<span class="wz">' + esc(glossShort(w.z)) + '</span>' +
           (isKnown(i) ? '<span class="tag known-tag">✓ 已记住</span>' : '') +
-          '<span class="wz">' + esc(glossShort(w.z)) + '</span></button>' +
+          '</button>' +
           '<button class="book-remove" type="button" data-remove="' + i + '">移出</button></div>';
       }
       /* 单词本里的自定义（在线）词行：与库内词同列显示，多一个「在线」标，点词进简化详情 */
@@ -11177,7 +11405,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         showToast("备份已导出（.json 文件）");
       }
       function parseBackup(text) {
-        var obj = JSON.parse(text);
+        var obj;
+        try { obj = JSON.parse(text); } catch (e) { return null; }
         if (!obj || obj.format !== BACKUP_FORMAT || typeof obj.version !== "number" ||
             obj.version < 1 || obj.version > BACKUP_VERSION ||
             !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data)) return null;
@@ -12218,7 +12447,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             /* §176 收起=切回系统优先：顶部切换钮同步「系统优先」，
                不自动弹系统键盘（点单词才唤起）；再显示虚拟靠顶部切换 */
             useBuiltinKb = false; lsSet(LS_KB_KEY, "system");
-            restoreAutoTop(); /* §233 收虚拟键盘恢复顶部 */
             syncKeyboardVisibility(); renderKeyboard();
           });
           headRow.appendChild(collapseBtn); panel.appendChild(headRow);
@@ -12478,19 +12706,25 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         }
         function prevItem() {
           audioArmed = true;
-          if (qIdx > 0) { collapseKbTemp(); loadItem(qIdx - 1, true); }
+          if (qIdx > 0) {
+            loadItem(qIdx - 1, kbTempHidden);
+            if (!useBuiltinKb && !sysKbSuppressed) focusSysInput();
+          }
         }
         function nextItem() {
           audioArmed = true;
-          collapseKbTemp(); /* §231 点下一个/跳过切题先收键盘（同发音/慢速口径，不改偏好、点词面恢复） */
           if (qIdx + 1 >= queue.length) {
+            collapseKbTemp(); /* 本轮打完进汇总页才收键盘并恢复顶部 */
             var sec = Math.max(1, Math.round((Date.now() - roundStats.startTime) / 1000));
             $("tpPracticeView").classList.add("tp-hidden");
             $("tpSummaryView").classList.remove("tp-hidden");
             $("tpSummaryStats").textContent = "共完成 " + roundStats.done + " 题 · 零错完成 " +
               roundStats.clean + " 题 · 总用时 " + sec + " 秒";
             renderTypingTopToggle();
-          } else loadItem(qIdx + 1, true);
+          } else {
+            loadItem(qIdx + 1, kbTempHidden);
+            if (!useBuiltinKb && !sysKbSuppressed) focusSysInput();
+          }
         }
         /* §178 键盘位置自适应不遮卡（用户定）：键盘流式紧贴卡下（见
            .tp-input-dock），本函数只在卡+键盘放不下时滚动——键盘底被底部
@@ -12610,7 +12844,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           requestAnimationFrame(function () { if (sysKbSuppressed) inp.blur(); });
           setTimeout(function () { if (sysKbSuppressed) inp.blur(); }, 80);
           if (useBuiltinKb && !kbTempHidden) { kbTempHidden = true; syncKeyboardVisibility(); }
-          restoreAutoTop(); /* §233 收键盘（发音/慢速/切题）恢复顶部手动原样 */
         }
         function restoreKbTemp() {
           if (!kbTempHidden) return;
@@ -12784,24 +13017,21 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             lsSet(LS_SRC_KEY, "vocab");
             startRound(true);
           });
-          /* 反馈（2026-12-11 用户定）：同主页意见反馈——无分类、一个输入框
-             直接写、内部归「其他」；提交带当前题与词源/模式方便定位。
+          /* 纠错（2026-12-12 用户定：练字「反馈」改「纠错」）：与背词卡
+             同口径，绑当前题打开纠错分类表单（8 类 chips，须选一类）。
              pointerdown 不抢焦点防键盘闪收，打开表单时主动 blur 收键盘，
              返回时按进表单前状态恢复（closeFeedback + refocusSys）；
-             卡片点击既有排除 button，点反馈不误调键盘 */
+             卡片点击既有排除 button，点纠错不误调键盘 */
           $("tpBtnReport").addEventListener("pointerdown", function (e) { e.preventDefault(); });
           $("tpBtnReport").addEventListener("click", function () {
             var item = queue[qIdx];
             var wasFocused = document.activeElement === $("tpSysInput");
             if (wasFocused) $("tpSysInput").blur();
-            var srcL = { vocab: "单词", scene: "句子", notebook: "单词本" }[currentSource];
-            var modeL = { trace: "照打", look: "看词打字", dictation: "听写" }[currentMode];
-            openSiteFeedback({
-              context: "练字", from: "typing", returnFocus: wasFocused,
-              word: item && item.word ? item.word : "练字反馈",
-              roman: item ? (item.rom || "") : "",
-              mean: item ? ("练字当前题：" + item.word + (item.zh ? "（" + item.zh + "）" : "") + " · " + srcL + " · " + modeL) : "练字页（无当前题）"
-            });
+            if (item && item.word) {
+              openFeedback({ t: item.word, r: item.rom || "", z: item.zh || "" }, "练字", null, "typing", wasFocused);
+            } else {
+              openSiteFeedback({ context: "练字", from: "typing", returnFocus: wasFocused, word: "练字纠错", mean: "练字页（无当前题）" });
+            }
           });
           /* 提示开关式：点显示、再点隐藏，可一直切换（用过仍不算零错） */
           $("tpBtnHint").addEventListener("click", function () {
@@ -12843,11 +13073,18 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               }).catch(function () {});
             }
             setBodyView("view-typing");
+            /* §236 再次进入练字默认不显示键盘、顶部展开（用户定）：
+               不改键盘偏好，点词面才调出键盘并自动折叠顶部 */
+            kbTempHidden = true; sysKbSuppressed = true;
+            topAutoCollapsed = false; topCollapsedManual = false;
+            $("tpSysInput").blur();
             if (!started) {
               started = true;
               bind();
               renderStatsStrip();
-              startRound(); /* 首次进入静默首题，用户开始后才播 */
+              startRound(); /* 首次进入静默首题且不弹键盘 */
+              kbTempHidden = true; sysKbSuppressed = true;
+              syncKeyboardVisibility(); renderKeyboard(); renderTypingTopToggle();
             } else {
               poolCache = {}; /* 单词本可能在别处变了，词源按钮与统计刷新；当前题不动 */
               updateSourceButtons();
@@ -12855,7 +13092,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               syncKeyboardVisibility();
               renderKeyboard();
               renderTypingTopToggle();
-              if (useBuiltinKb) scrollCardIntoView();
             }
           },
           /* 反馈表单返回练字时恢复系统键盘焦点（站内键盘不聚焦；
@@ -12952,18 +13188,23 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         track(document.getElementById("tpModeBar"), ".tp-mode-tab", "active", 4);
         track(document.querySelector(".set-gender"), ".gender-chip", "on", 12, "b");
         /* 词单索引抽屉懒建：出现时再接筛选滑块 */
-        function tryDrawer() {
+        function tryDrawer(muts, obs) {
           var f = document.querySelector(".drawer-filters");
-          if (!f || f.querySelector(".glass-slider")) return;
-          f.querySelectorAll(".filter-btn").forEach(function (b) {
-            if (!b.querySelector(".lg-pop-tx")) {
-              b.innerHTML = '<span class="lg-pop-tx">' + b.textContent + "</span>";
-            }
-          });
-          track(f, ".filter-btn", "on", 7);
+          if (!f) return;
+          if (!f.querySelector(".glass-slider")) {
+            f.querySelectorAll(".filter-btn").forEach(function (b) {
+              if (!b.querySelector(".lg-pop-tx")) {
+                b.innerHTML = '<span class="lg-pop-tx">' + b.textContent + "</span>";
+              }
+            });
+            track(f, ".filter-btn", "on", 7);
+          }
+          if (obs) obs.disconnect();
         }
         tryDrawer();
-        new MutationObserver(tryDrawer).observe(document.body, { childList: true });
+        if (!document.querySelector(".drawer-filters")) {
+          new MutationObserver(tryDrawer).observe(document.body, { childList: true });
+        }
         /* 底部 Tab：滑块已有（.tab-glider），只补图标落位微跳，选中态不变 */
         document.querySelectorAll(".tab-btn").forEach(function (b) {
           b.addEventListener("click", function () { pop(b.querySelector("svg")); });
@@ -13127,6 +13368,16 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-4', date: '2026-12-13', items: ['发音播放结束判定加兜底，按钮状态不再卡住'] },
+          { version: '20261213-3', date: '2026-12-13', items: ['发音切分再优化：ศึกษาธิการ、วัตถุประสงค์等学术词切分更准', 'สรุป、จริยธรรม、พิจารณา等高频词拆解补全'] },
+          { version: '20261213-2', date: '2026-12-13', items: ['静音模式下点击发音也能正常出声', '发音不再触发灵动岛与锁屏播放条'] },
+          { version: '20261213-1', date: '2026-12-13', items: ['发音切分再优化：นวัตกรรม、วิศวกรรม、ผลิต、พลัง等梵巴借词与复合词切分更准', 'ทร读ซ复合词补全：อินทรีย์、ทรัพยากร等'] },
+          { version: '20261212-21', date: '2026-12-12', items: ['单词本「已记住」标签移到释义后，改柔翠绿小胶囊', '修复抽屉滑块监听泄漏与备份导入异常防护'] },
+          { version: '20261212-20', date: '2026-12-12', items: ['累计已记住打通单词与句子，记住句子进度环立刻有反馈'] },
+          { version: '20261212-19', date: '2026-12-12', items: ['练字顶部双分段控件改胶囊轨道与悬浮白丸，与底部导航风格统一', '练字键盘收起后顶部保持收起，手动展开或退出重进才恢复'] },
+          { version: '20261212-18', date: '2026-12-12', items: ['练字点上一个/下一个/跳过切题键盘保持原样，系统键盘与虚拟键盘都不收起，本轮打完进汇总页才收'] },
+          { version: '20261212-17', date: '2026-12-12', items: ['再次进入练字默认不显示键盘、顶部展开，点词面调出键盘后顶部收起', '查词今日已查只显示个数，不提限额，查满 50 个才提醒', '删除查词页多余提示句', '单词本长句长词换行，不再超出屏幕'] },
+          { version: '20261212-16', date: '2026-12-12', items: ['练字页「反馈」改名为「纠错」，绑当前题打开纠错分类'] },
           { version: '20261212-15', date: '2026-12-12', items: ['练字删除静音符提示条，词面与中文释义间距拉开'] },
           { version: '20261212-14', date: '2026-12-12', items: ['练字虚拟键盘开始打字时顶部设置区自动折叠腾空间，收键盘或切题后恢复'] },
           { version: '20261212-13', date: '2026-12-12', items: ['练字点下一个/发音/慢速时手机自带键盘可靠收起，点词面才重新调起'] },

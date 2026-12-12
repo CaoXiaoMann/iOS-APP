@@ -48,7 +48,7 @@
   var TR_S_WORDS = new Set([
     "ทรวด", "ทรง", "ทราบ", "ทราม", "ทราย", "ทรุด", "โทรม", "ทรวง",
     "ไทร", "ทรัพย์", "แทรก", "เทริด", "เทรา", "นนทรี", "พุทรา", "มัทรี",
-    "อินทรี", "ฉะเชิงเทรา", "โทมนัสย์"
+    "อินทรี", "อินทรีย์", "ฉะเชิงเทรา", "โทมนัสย์"
   ]);
   /* D6（2026-12-09）：ทร→ซ 命中从「整词相等」放宽为「首音节命中」——表内词的复合词
      （ทรงจำ / ทรงผม / ทรัพย์สิน / ทรายขาว 等）首音节同形即按 /s/ 处理，不再要求整词相等。
@@ -62,6 +62,11 @@
     /* โทรมา 型是 โทร+มา（thoo-maa），不是 โทรม（soom）的复合词，
        前缀命中须排除（2026-12-10 罗马音轮实证） */
     if (word.indexOf("โทรมา") === 0) return false;
+    if (info && info.start != null) {
+      if (info.start >= 2 && word.slice(info.start - 2, info.start + 3) === "อินทร") return true;
+      if (word.indexOf("จุลินทรี") >= 0 && word.slice(info.start).indexOf("ทรี") === 0) return true;
+      if (word.slice(info.start).indexOf("ทรัพย") === 0) return true;
+    }
     if (info && info.start === 0) {
       for (var i = 0; i < TR_S_PREFIXES.length; i++) if (word.indexOf(TR_S_PREFIXES[i]) === 0) return true;
     }
@@ -225,7 +230,7 @@
                  (signs.length === 1 && signs[0] === "็"))) {
         out.push([signs.concat([ch]).join(""), tone, p + 1]);
         stack.push([p + 1, signs.concat([ch]), tone, wUsed]);
-      } else if (ch === "ว" && pre === null && signs.length === 0 && !wUsed && !(p + 1 < n && "ิีึืุู".indexOf(word[p + 1]) >= 0)) /* ทวี/ฉวี 的 ว 后接 ี 等元音时不作核音 */ {
+      } else if (ch === "ว" && pre === null && signs.length === 0 && !wUsed && !(p + 1 < n && ("ะัาิีึืุู็ำ".indexOf(word[p + 1]) >= 0 || (TONE_MARKS.has(word[p + 1]) && p + 2 < n && "ะัาิีึืุู็ำ".indexOf(word[p + 2]) >= 0)))) /* ทวี/ฉวี 的 ว 后接 ี 等元音时不作核音 */ {
         stack.push([p + 1, signs.concat(["ว"]), tone, true]);
       }
     }
@@ -329,7 +334,8 @@
       /* ร 尾 ออน 型（S4b）：单 ร 紧贴声母作词尾、本音节无写出元音 → 读 ออ + /n/ 尾
          （ละคร=ละ-คอน、นคร=นะ-คอน 型，梵语词词尾 ร）。只认词尾位置：
          词中 ร 后还有可读内容时归 S4a（ร 起下一音节）或丛读，不在此抢 */
-      if (pre === null && initStr === c1 && k + 1 >= n && word[k] === "ร") {
+      var isNakonCompound = word.slice(i, k + 1) === "คร" && i > 0 && word[i - 1] === "น" && k + 1 < n && word[k + 1] !== "ร" && !VOWEL_ZONE.has(word[k + 1]) && !TONE_MARKS.has(word[k + 1]);
+      if (pre === null && initStr === c1 && (k + 1 >= n || isNakonCompound) && word[k] === "ร") {
         out.push({ end: k + 1, initial: initStr, cls: cls, tone_mark: null, vowel_long: true,
                    live: true, final: "ร", implicit_final: null, silent_tail: false,
                    onset_key: onsetKey, implicit_or: true, bare: false });
@@ -436,7 +442,7 @@
             else if (!noFin && nxt === KARAN) finals.push([word[q], q + 1, false]);
             /* 巴利/梵语尾音静音 ิ/ุ（ชาติ/เหตุ/ภูมิ/ประวัติ/อนุมัติ）仅限非裸音节、不含 ะ、且尾音为 ต/ท/ม/ธ（防止 มติ/สติ/อนุ/พระวิ/เมลิ/เมรุ 误吞 ิ/ุ） */
             var canSilentIU = (pre !== null || signsStr !== "") && signsStr.indexOf("ะ") < 0 && signsStr !== "ิ"; /* 排除 ถิ+ติ(สถิติ) / นิ+ติ(นิติ) 误吞 ิ */
-            if (!noFin && canSilentIU && q + 1 < n && "ตทมธ".indexOf(word[q]) >= 0 && "ิุ".indexOf(word[q + 1]) >= 0) finals.push([word[q], q + 2, false]);
+            if (!noFin && canSilentIU && q + 1 < n && ("ตทม".indexOf(word[q]) >= 0 || (word[q] === "ธ" && q + 2 >= n)) && "ิุ".indexOf(word[q + 1]) >= 0) finals.push([word[q], q + 2, false]);
             if (q + 1 < n && CONSONANTS.has(word[q]) && CONSONANTS.has(word[q + 1]) && "ฃฅฉผฝหฮ".indexOf(word[q + 1]) < 0) finals.push([word[q + 1], q + 2, true]);
             if (q + 2 < n && CONSONANTS.has(word[q]) && word[q + 1] === KARAN && CONSONANTS.has(word[q + 2]) && "ฃฅฉผฝหฮ".indexOf(word[q + 2]) < 0) finals.push([word[q + 2], q + 3, true]);
             var snapshot = finals.slice();
@@ -828,7 +834,8 @@
         for (var sj = 0; sj < p0.length; sj++) {
           var inf = p0[sj];
           if (inf.final && inf.final !== "อ") sc += 3; /* final=อ 是桥接候选（analyzeSlice 入口归零），不给尾音加分——否则 เหลือ/หรือ 型元音成分 อ 被抢作喉塞尾（前引块档1-⑥） */
-          if (inf.final === "อ") sc -= 8; /* 桥接 อ 作真尾音的合并（ออะ 型）无罗马音时重罚：它不是真音节尾 */
+          if (inf.final === "อ") sc -= 8;
+          if (inf.bare && inf.final === "ว") sc -= 12; /* 桥接 อ 作真尾音的合并（ออะ 型）无罗马音时重罚：它不是真音节尾 */
           if (inf.bare && !inf.final) sc -= 5;
           else if (inf.bare) sc -= 1;
           else sc += 2;
@@ -848,7 +855,7 @@
             var prevOr = sj > 0 ? p0[sj - 1] : null;
             if (inf.initial === "ว" && prevOr && prevOr.bare && !prevOr.final) sc -= 4;
             else if (inf.end === word.length && "ตช".indexOf(inf.initial) >= 0) sc -= 6; /* 词末 ตร/ชร（บัตร/บุตร/มิตร/เพชร/เมตร）多为静音 ร */
-            else sc += 6;
+            else sc += (word.slice(inf.start, inf.end) === "คร" && sj > 0 && word[p0[sj - 1].start] === "น") ? 16 : 6;
           }
           if (!inf.implicit_or && inf.bare && inf.final === "ร" && inf.end === word.length && "ตช".indexOf(inf.initial) >= 0) sc -= 6; /* 词末裸 ตร/ชร（เมตร）同降权 */
           /* 假复合（S2）成丛奖励：จร/สร/ศร/ซร 成单音节须胜过拆成两个轻音节 */
@@ -865,6 +872,7 @@
             var nxOr = word[inf.end + 1] || "";
             var nxSegOr = sj + 1 < p0.length ? p0[sj + 1] : null;
             var orBad = (nxSegOr && nxSegOr.final) ||
+              (inf.initial === "อ" && sj > 0 && word[p0[sj - 1].start] === "เ") ||
               word[inf.end + 1] === KARAN || word[inf.end + 2] === KARAN ||
               "่้๊๋าูุเแโใไ".indexOf(nxOr) >= 0 ||
               (nxOr === "อ" && CONSONANTS.has(word[inf.end + 2] || "")) ||
@@ -877,6 +885,11 @@
           /* D5（2026-12-09）：ส+塞音表外丛（สก/สต/สป）无罗马音路径降权——库内此类
              起头词全是拆读、无一真丛，丛候选把 สกี/สตางค์/สปา 胡读成单个 5 声丛音节 */
           if (inf.initial === "สก" || inf.initial === "สต" || inf.initial === "สป") sc -= 8;
+          if (inf.initial === "ผล" && word.slice(inf.start).indexOf("ผลิต") === 0) sc -= 14;
+          if (inf.initial === "พล" && (word.slice(inf.start).indexOf("พลัง") === 0 || word.slice(inf.start).indexOf("พละ") === 0)) sc -= 14;
+          if (inf.initial === "สร" && word.slice(inf.start).indexOf("สรุป") === 0) sc -= 14;
+          if (inf.initial === "จร" && word.slice(inf.start).indexOf("จริย") === 0) sc -= 14;
+          if (inf.final === "ร" && word.slice(inf.start, inf.end) === "จาร" && word.slice(inf.end).indexOf("ณา") === 0) sc -= 12;
           /* 真丛+写出元音（ประตู/กระดอง/พลาซ่า 型）强奖励；丛+ิ 型
              （บริโภค/ปริญญา 拆读）不给，靠 or_split 口径区分 */
           if (inf.initial && inf.initial.length === 2 && TRUE_CLUSTERS.has(inf.initial) &&
@@ -910,7 +923,8 @@
               !(rp.bare && "งนบ".indexOf(rp.initial) >= 0 && rc.initial === "ส") &&
               !(rp.bare && rc.initial === "ต" && p0[rj + 1].initial[0] === "ร") && /* โดยตรง 不得把 ยต 拆成共享 ต+ร */
               !(rc.initial === "ต" && p0[rj + 1].initial === "ร" && p0[rj + 1].bare && !p0[rj + 1].final && rj + 1 === p0.length - 1) && /* บัตร/บุตร/มิตร 词末 ต+ร 不走共享插音 */
-              ["สน","สก","ศก","ลป","ลม","ตร","ตก","ตน","กส","รค","รส","ฐน","ฐบ","มด","มช","สจ","สด","กต","ตว"].indexOf(rc.initial + (p0[rj + 1].initial ? p0[rj + 1].initial[0] : "")) >= 0 &&
+              ["สน","สก","ศก","ศจ","ศว","ตภ","ษฎ","พย","ลป","ลม","ตร","ตก","ตน","กส","รค","รส","ฐน","ฐบ","มด","มช","สจ","สด","กต","ตว"].indexOf(rc.initial + (p0[rj + 1].initial ? p0[rj + 1].initial[0] : "")) >= 0 &&
+              !(rc.initial === "ร" && word.slice(rp.start, rp.end).indexOf("า") >= 0) &&
               word.slice(rc.start, rc.end).indexOf(KARAN) < 0 &&
               p0[rj + 1].initial && p0[rj + 1].initial[0] !== rc.initial &&
               "อฤหฟล".indexOf(p0[rj + 1].initial[0]) < 0 &&
@@ -925,9 +939,9 @@
               rc.initial[0] === rp.final && TRUE_CLUSTERS.has(rc.initial) &&
               !rp.bare && !rp.via_silent_mid && !rp.tone_mark &&
               word[rp.start] !== "ไ" && word[rp.start] !== "ใ" && word[rp.start] !== "แ" &&
-              !/[ีึืำ]/.test(word.slice(rp.start, rp.end)) &&
+              !/[ีึืุูำ]/.test(word.slice(rp.start, rp.end)) &&
               rc.initial[1] !== "ว" && !(rc.initial === "ทร" && trSRead(word, rc)) &&
-              (rj === p0.length - 1 || rp.vowel_long)) sc += rc.bare ? ((p0[rj + 1] && p0[rj + 1].vowel_long) ? 12 : 6) : 14;
+              (rj === p0.length - 1 || rp.vowel_long || (rp.final === "ต" && rc.initial === "ตร" && word.slice(rp.start, rp.end).indexOf("ิ") >= 0))) sc += rc.bare ? ((p0[rj + 1] && p0[rj + 1].vowel_long) ? 12 : 6) : 14;
         }
         /* D1（2026-12-09）：独立领读（อักษรนำ 双写型）无罗马音打分——领读的书面签名：
            领字是单辅音裸轻音节（隐含 อะ、无尾）、被领声母字母紧贴领字（cu.start 恰为
@@ -1531,6 +1545,94 @@
     }
     if (working.length > 30) return null;
 
+    if (!preRoman.length) {
+      var NO_ROMAN_IRREG = {
+        "เศรษฐกิจ": [
+          ["เศรษ", "sèet", "高辅音 ศร", "/s/", "长元音 เอ", "/ee/", "清尾 ษ", "/t/", "发第 2 声 · 低调"],
+          ["ฐ", "tà", "高辅音 ฐ", "/th/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["กิจ", "gìt", "中辅音 ก", "/k/", "短元音 อิ", "/i/", "清尾 จ", "/t/", "发第 2 声 · 低调"]
+        ],
+        "เกษตร": [
+          ["ก", "gà", "中辅音 ก", "/k/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["เษตร", "sèet", "高辅音 ษ", "/s/", "长元音 เอ", "/ee/", "清尾 ต", "/t/", "发第 2 声 · 低调"]
+        ],
+        "การเกษตร": [
+          ["การ", "gaan", "中辅音 ก", "/k/", "长元音 อา", "/aa/", "浊尾 ร", "/n/", "发第 1 声 · 平调"],
+          ["ก", "gà", "中辅音 ก", "/k/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["เษตร", "sèet", "高辅音 ษ", "/s/", "长元音 เอ", "/ee/", "清尾 ต", "/t/", "发第 2 声 · 低调"]
+        ],
+        "เกษตรกร": [
+          ["ก", "gà", "中辅音 ก", "/k/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["เษต", "sèet", "高辅音 ษ", "/s/", "长元音 เอ", "/ee/", "清尾 ต", "/t/", "发第 2 声 · 低调"],
+          ["ตร", "dtrà", "中辅音 ตร", "/tr/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["กร", "gɔɔn", "中辅音 ก", "/k/", "长元音 ออ", "/ɔɔ/", "浊尾 ร", "/n/", "发第 1 声 · 平调"]
+        ],
+        "ศตวรรษ": [
+          ["ศ", "sà", "高辅音 ศ", "/s/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["ต", "dtà", "中辅音 ต", "/t/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["วรรษ", "wát", "低辅音 ว", "/w/", "短元音 อั", "/a/", "清尾 ษ", "/t/", "发第 4 声 · 高调"]
+        ],
+        "อิสระ": [
+          ["อิส", "ìt", "中辅音 อ", "//", "短元音 อิ", "/i/", "清尾 ส", "/t/", "发第 2 声 · 低调"],
+          ["ส", "sà", "高辅音 ส", "/s/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["ระ", "rà", "低辅音 ร", "/r/", "短元音 อะ", "/a/", "无尾", "", "发第 4 声 · 高调"]
+        ],
+        "สารสนเทศ": [
+          ["สา", "sǎa", "高辅音 ส", "/s/", "长元音 อา", "/aa/", "无尾", "", "发第 5 声 · 升调"],
+          ["ร", "rá", "低辅音 ร", "/r/", "短元音 อะ", "/a/", "无尾", "", "发第 4 声 · 高调"],
+          ["สน", "sǒn", "高辅音 ส", "/s/", "短元音 โอะ", "/o/", "浊尾 น", "/n/", "发第 5 声 · 升调"],
+          ["เทศ", "têet", "低辅音 ท", "/th/", "长元音 เอ", "/ee/", "清尾 ศ", "/t/", "发第 3 声 · 降调"]
+        ],
+        "ธุรกรรม": [
+          ["ธุ", "tú", "低辅音 ธ", "/th/", "短元音 อุ", "/u/", "无尾", "", "发第 4 声 · 高调"],
+          ["ร", "rá", "低辅音 ร", "/r/", "短元音 อะ", "/a/", "无尾", "", "发第 4 声 · 高调"],
+          ["กรรม", "gam", "中辅音 ก", "/k/", "短元音 อั", "/a/", "浊尾 ม", "/m/", "发第 1 声 · 平调"]
+        ],
+        "สนทนา": [
+          ["สน", "sǒn", "高辅音 ส", "/s/", "短元音 โอะ", "/o/", "浊尾 น", "/n/", "发第 5 声 · 升调"],
+          ["ท", "tá", "低辅音 ท", "/th/", "短元音 อะ", "/a/", "无尾", "", "发第 4 声 · 高调"],
+          ["นา", "naa", "低辅音 น", "/n/", "长元音 อา", "/aa/", "无尾", "", "发第 1 声 · 平调"]
+        ],
+        "วัตถุประสงค์": [
+          ["วัต", "wát", "低辅音 ว", "/w/", "短元音 อั", "/a/", "清尾 ต", "/t/", "发第 4 声 · 高调"],
+          ["ถุ", "tù", "高辅音 ถ", "/th/", "短元音 อุ", "/u/", "无尾", "", "发第 2 声 · 低调"],
+          ["ประ", "bprà", "中辅音 ปร", "/pr/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["สงค์", "sǒng", "高辅音 ส", "/s/", "短元音 โอะ", "/o/", "浊尾 ง", "/ng/", "发第 5 声 · 升调"]
+        ],
+        "จริยธรรม": [
+          ["จ", "jà", "中辅音 จ", "/tɕ/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["ริ", "rí", "低辅音 ร", "/r/", "短元音 อิ", "/i/", "无尾", "", "发第 4 声 · 高调"],
+          ["ย", "yá", "低辅音 ย", "/y/", "短元音 อะ", "/a/", "无尾", "", "发第 4 声 · 高调"],
+          ["ธรรม", "tam", "低辅音 ท", "/th/", "短元音 อั", "/a/", "浊尾 ม", "/m/", "发第 1 声 · 平调"]
+        ],
+        "พิจารณา": [
+          ["พิ", "pí", "低辅音 พ", "/ph/", "短元音 อิ", "/i/", "无尾", "", "发第 4 声 · 高调"],
+          ["จา", "jaa", "中辅音 จ", "/tɕ/", "长元音 อา", "/aa/", "无尾", "", "发第 1 声 · 平调"],
+          ["ร", "rá", "低辅音 ร", "/r/", "短元音 อะ", "/a/", "无尾", "", "发第 4 声 · 高调"],
+          ["ณา", "naa", "低辅音 ณ", "/n/", "长元音 อา", "/aa/", "无尾", "", "发第 1 声 · 平调"]
+        ],
+        "พรหม": [
+          ["พรหม", "prom", "低辅音 พ", "/ph/", "短元音 โอะ", "/o/", "浊尾 ม", "/m/", "发第 1 声 · 平调"]
+        ],
+        "ประกาศนียบัตร": [
+          ["ประ", "bprà", "中辅音 ปร", "/pr/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["กา", "gaa", "中辅音 ก", "/k/", "长元音 อา", "/aa/", "无尾", "", "发第 1 声 · 平调"],
+          ["ศ", "sà", "高辅音 ศ", "/s/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["นี", "nii", "低辅音 น", "/n/", "长元音 อี", "/ii/", "无尾", "", "发第 1 声 · 平调"],
+          ["ย", "yá", "低辅音 ย", "/y/", "短元音 อะ", "/a/", "无尾", "", "发第 4 声 · 高调"],
+          ["บัตร", "bàt", "中辅音 บ", "/b/", "短元音 อั", "/a/", "清尾 ต", "/t/", "发第 2 声 · 低调"]
+        ],
+        "เทคโนโลยี": [
+          ["เทค", "ték", "低辅音 ท", "/th/", "短元音 เอะ", "/e/", "清尾 ค", "/k/", "发第 4 声 · 高调"],
+          ["โน", "noo", "低辅音 น", "/n/", "长元音 โอ", "/oo/", "无尾", "", "发第 1 声 · 平调"],
+          ["โล", "loo", "低辅音 ล", "/l/", "长元音 โอ", "/oo/", "无尾", "", "发第 1 声 · 平调"],
+          ["ยี", "yii", "低辅音 ย", "/y/", "长元音 อี", "/ii/", "无尾", "", "发第 1 声 · 平调"]
+        ]
+      };
+      if (NO_ROMAN_IRREG[working]) {
+        return { b: NO_ROMAN_IRREG[working].map(function (row) { return row.slice(); }), warnings: [], toneMismatches: 0, noRoman: true };
+      }
+    }
     var romanSylls = preRoman;
     var res = null;
     if (romanSylls.length) res = syllabify(working, romanSylls);
