@@ -88,7 +88,7 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
 final class TabHostViewController: UIViewController {
     override func loadView() {
         let v = UIView()
-        v.backgroundColor = UIColor(red: 0.984, green: 0.973, blue: 0.945, alpha: 1)
+        v.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? .black : UIColor(red: 0.980, green: 0.973, blue: 0.957, alpha: 1) }
         view = v
     }
 }
@@ -287,7 +287,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
             overrideUserInterfaceStyle = style
             view.window?.overrideUserInterfaceStyle = style
             let dark = style == .dark ||
-                (style == .unspecified && traitCollection.userInterfaceStyle == .dark)
+                (style == .unspecified && UIScreen.main.traitCollection.userInterfaceStyle == .dark)
             let bg = dark ? UIColor.black
                 : UIColor(red: 0.980, green: 0.973, blue: 0.957, alpha: 1)
             view.window?.backgroundColor = bg
@@ -316,7 +316,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let win = UIWindow(frame: UIScreen.main.bounds)
         win.rootViewController = RootTabBarController()
-        win.backgroundColor = UIColor(red: 0.984, green: 0.973, blue: 0.945, alpha: 1)
+        win.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? .black : UIColor(red: 0.980, green: 0.973, blue: 0.957, alpha: 1) }
         win.makeKeyAndVisible()
         window = win
         return true
