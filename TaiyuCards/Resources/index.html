@@ -3919,6 +3919,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           <button class="set-tile" id="importBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/></svg></span><span class="nm">导入</span><span class="ct">选择同格式 JSON 合并</span></button>
         </div>
         <button class="set-tile set-wide" id="siteFeedbackBtn" type="button"><span class="nm">意见反馈</span><span class="arw">›</span></button>
+        <button class="set-tile set-wide" id="audioDiagBtn" type="button"><span class="nm">音频与灵动岛诊断日志</span><span class="ct" id="audioDiagEntrySub">点击查看 / 复制打点</span><span class="arw">›</span></button>
         <button class="set-tile set-wide" id="contentUpdateBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></span><span class="nm">内容更新</span><span class="ct upd-entry-status" data-update-entry-status>已是最新</span><span class="arw">›</span></button>
         <button class="set-tile set-wide set-clear" id="clearDataBtn" type="button" aria-label="清除本机学习数据"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></span><span class="nm">清除数据</span><span class="ct">不可恢复 ›</span></button>
         <div class="set-note">本站是个人自用的泰语学习小站，收录生活常用词与情景短句。所有学习数据只保存在你的设备上，不上传、不注册。查词时会把查询内容发送给翻译与发音服务。</div>
@@ -9374,6 +9375,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         return url;
       }
       function configurePlaybackAudio() {
+        var __prevAs = (navigator.audioSession && navigator.audioSession.type) || "none";
         try {
           if (location.protocol !== "taiyu:" && navigator.audioSession && navigator.audioSession.type !== "ambient") {
             navigator.audioSession.type = "ambient";
@@ -9389,6 +9391,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             });
           }
         } catch (e) {}
+        if (window.__taiyuAudioDiag) window.__taiyuAudioDiag.log("CFG_AUDIO", "prevAs=" + __prevAs);
       }
       configurePlaybackAudio();
       var audioCtx = null;
@@ -9495,11 +9498,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               if (activeWaTimer) { clearTimeout(activeWaTimer); activeWaTimer = null; }
               if (activeWaSource === src) activeWaSource = null;
               scheduleCtxIdleSuspend();
+              if (window.__taiyuAudioDiag) window.__taiyuAudioDiag.log("WA_END", "stale=" + isStale(), url);
               if (!isStale()) onEnd();
             };
             src.onended = finish;
             var durMs = (buf && buf.duration ? (buf.duration / (rate || 1)) * 1000 : 3000) + 450;
             activeWaTimer = setTimeout(finish, Math.max(800, Math.min(durMs, 30000)));
+            if (window.__taiyuAudioDiag) { window.__taiyuAudioDiag.log("WA_START", "rate=" + (rate || 1), url); window.__taiyuAudioDiag.probeNative("waStart"); }
             if (onStart) onStart();
             src.start(0);
           } catch (e) {
@@ -13385,6 +13390,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-13', date: '2026-12-13', time: '07:25', items: ['新增音频与灵动岛诊断日志（设置页），方便定位播放触发灵动岛的原因'] },
           { version: '20261213-12', date: '2026-12-13', time: '07:20', items: ['切后台或锁屏自动停播，喇叭按钮不再卡亮', '联网发音失败不再重复请求'] },
           { version: '20261213-11', date: '2026-12-13', time: '07:03', items: ['彻底关闭灵动岛：浏览器发音改 ambient 不注册播放条，App 内不覆盖原生音频会话'] },
           { version: '20261213-10', date: '2026-12-13', time: '06:53', items: ['ปริญญา 读法按实际发音修正为 bprìn-yaa，ปริญญาตรี/โท/เอก 同步'] },
@@ -13460,5 +13466,191 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         else window.addEventListener('load', function () { setTimeout(selfTest, 300); });
       })();
     </script>
+    <style>
+      #audioDiagFab {
+        position: fixed; right: 12px; bottom: 88px; z-index: 9998;
+        padding: 7px 12px; border-radius: 999px; border: 1px solid var(--panel-line);
+        background: var(--card); color: var(--green-text); font-size: 12.5px; font-weight: 800;
+        box-shadow: 0 6px 18px rgba(0,0,0,.18); display: none;
+      }
+      #audioDiagModal {
+        position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.55);
+        display: none; align-items: flex-end; justify-content: center; padding: 12px;
+      }
+      #audioDiagModal.open { display: flex; }
+      #audioDiagSheet {
+        width: 100%; max-width: 640px; max-height: 82vh; background: var(--card); color: var(--ink);
+        border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+        box-shadow: 0 12px 36px rgba(0,0,0,.28);
+      }
+      #audioDiagPre {
+        flex: 1; min-height: 220px; max-height: 52vh; overflow: auto; margin: 0;
+        padding: 10px; border-radius: 10px; background: rgba(0,0,0,.06);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+        line-height: 1.45; white-space: pre-wrap; word-break: break-all;
+        -webkit-user-select: text !important; user-select: text !important;
+      }
+      html[data-theme="dark"] #audioDiagPre { background: rgba(255,255,255,.08); }
+      .diag-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .diag-btn {
+        border: 1px solid var(--panel-line); background: var(--green-soft); color: var(--green-text);
+        border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13px; font-weight: 700;
+      }
+      .diag-btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+    </style>
+    <button id="audioDiagFab" type="button">音频日志</button>
+    <div id="audioDiagModal" role="dialog" aria-modal="true" aria-label="音频与灵动岛诊断日志">
+      <div id="audioDiagSheet">
+        <div class="diag-row" style="justify-content:space-between">
+          <strong style="font-size:16px">音频与灵动岛诊断日志</strong>
+          <button class="diag-btn" id="audioDiagClose" type="button">关闭</button>
+        </div>
+        <div class="diag-row">
+          <button class="diag-btn primary" id="audioDiagCopy" type="button">复制全部日志</button>
+          <button class="diag-btn" id="audioDiagRefresh" type="button">采集当前状态</button>
+          <button class="diag-btn" id="audioDiagFloatToggle" type="button">悬浮球：关</button>
+          <button class="diag-btn" id="audioDiagClear" type="button">清空</button>
+        </div>
+        <pre id="audioDiagPre"></pre>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var MAX_LOGS = 150;
+        var STORE_KEY = "taiyu_audio_diag_logs_v1";
+        var FLOAT_KEY = "taiyu_audio_diag_float_v1";
+        var logs = [];
+        try { logs = JSON.parse(sessionStorage.getItem(STORE_KEY) || "[]") || []; } catch (e) {}
+        function nowStr() {
+          var d = new Date();
+          return d.toTimeString().slice(0, 8) + "." + String(d.getMilliseconds()).padStart(3, "0");
+        }
+        function shortUrl(u) {
+          if (!u) return "";
+          u = String(u);
+          if (u.indexOf("blob:") === 0) return "blob:(" + u.slice(-10) + ")";
+          return u.replace("https://taiyu-cards.pages.dev/", "").replace("https://taiyu-feedback.wangdelei1997.workers.dev", "worker:");
+        }
+        function envSnapshot() {
+          var asType = "unsupported";
+          try { if (navigator.audioSession) asType = navigator.audioSession.type; } catch (e) { asType = "err"; }
+          var msState = "unsupported", msHasMeta = false;
+          try {
+            if (navigator.mediaSession) {
+              msState = navigator.mediaSession.playbackState;
+              msHasMeta = !!navigator.mediaSession.metadata;
+            }
+          } catch (e) {}
+          return {
+            proto: location.protocol,
+            as: asType,
+            ms: msState,
+            meta: msHasMeta,
+            ctx: window.__taiyuAudioCtxState ? window.__taiyuAudioCtxState() : "unknown"
+          };
+        }
+        function push(tag, detail) {
+          var env = envSnapshot();
+          var line = "[" + nowStr() + "] " + tag + " | proto=" + env.proto +
+            " as=" + env.as + " ms=" + env.ms + " meta=" + env.meta + " ctx=" + env.ctx +
+            (detail ? " | " + detail : "");
+          logs.push(line);
+          if (logs.length > MAX_LOGS) logs.splice(0, logs.length - MAX_LOGS);
+          try { sessionStorage.setItem(STORE_KEY, JSON.stringify(logs)); } catch (e) {}
+          var pre = document.getElementById("audioDiagPre");
+          if (pre && document.getElementById("audioDiagModal").classList.contains("open")) {
+            pre.textContent = logs.join("\n");
+            pre.scrollTop = pre.scrollHeight;
+          }
+        }
+        function askNative(evt) {
+          try {
+            var h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag;
+            if (h) h.postMessage({ event: evt || "probe" });
+          } catch (e) {}
+        }
+        window.__taiyuNativeAudioDiag = function (info) {
+          try { push("NATIVE", JSON.stringify(info)); } catch (e) {}
+        };
+        window.__taiyuAudioDiag = {
+          log: function (tag, detail, url) {
+            push(tag, (detail ? detail + " " : "") + (url ? "url=" + shortUrl(url) : ""));
+          },
+          probeNative: askNative,
+          dump: function () { return logs.join("\n"); }
+        };
+        /* Hook HTMLMediaElement.play / window.Audio / speechSynthesis 以捕获任何隐蔽的媒体调用 */
+        try {
+          if (window.HTMLMediaElement && HTMLMediaElement.prototype && HTMLMediaElement.prototype.play) {
+            var origPlay = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function () {
+              push("ALERT:HTMLMediaElement.play", "tag=" + this.tagName + " src=" + shortUrl(this.currentSrc || this.src));
+              return origPlay.apply(this, arguments);
+            };
+          }
+          if (window.Audio) {
+            var OrigAudio = window.Audio;
+            window.Audio = function (src) {
+              push("ALERT:new_Audio", "src=" + shortUrl(src));
+              return new OrigAudio(src);
+            };
+            window.Audio.prototype = OrigAudio.prototype;
+          }
+          if (window.speechSynthesis && window.speechSynthesis.speak) {
+            var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+            window.speechSynthesis.speak = function (utt) {
+              push("ALERT:speechSynthesis", "text=" + (utt && utt.text ? String(utt.text).slice(0, 20) : ""));
+              return origSpeak(utt);
+            };
+          }
+        } catch (e) {}
+        push("BOOT", "ver=20261213-13-diag bridge=" + (!!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag)) + " ua=" + navigator.userAgent.slice(0, 90));
+        askNative("boot");
+
+        var modal = document.getElementById("audioDiagModal");
+        var pre = document.getElementById("audioDiagPre");
+        var fab = document.getElementById("audioDiagFab");
+        var floatBtn = document.getElementById("audioDiagFloatToggle");
+        function syncFloat() {
+          var on = localStorage.getItem(FLOAT_KEY) === "1";
+          fab.style.display = on ? "inline-flex" : "none";
+          floatBtn.textContent = "悬浮球：" + (on ? "开" : "关");
+        }
+        function openModal() {
+          askNative("openModal");
+          pre.textContent = logs.join("\n");
+          modal.classList.add("open");
+          setTimeout(function () { pre.scrollTop = pre.scrollHeight; }, 40);
+        }
+        syncFloat();
+        document.getElementById("audioDiagBtn")?.addEventListener("click", openModal);
+        fab.addEventListener("click", openModal);
+        document.getElementById("audioDiagClose").addEventListener("click", function () { modal.classList.remove("open"); });
+        modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+        document.getElementById("audioDiagRefresh").addEventListener("click", function () {
+          push("MANUAL_PROBE", "");
+          askNative("manual");
+        });
+        document.getElementById("audioDiagClear").addEventListener("click", function () {
+          logs = [];
+          try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+          pre.textContent = "";
+        });
+        floatBtn.addEventListener("click", function () {
+          var on = localStorage.getItem(FLOAT_KEY) === "1";
+          localStorage.setItem(FLOAT_KEY, on ? "0" : "1");
+          syncFloat();
+        });
+        document.getElementById("audioDiagCopy").addEventListener("click", function () {
+          var txt = logs.join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              if (window.showToast) showToast("已复制诊断日志");
+            }).catch(function () {});
+          }
+        });
+      })();
+    </script>
+
   </body>
 </html>
