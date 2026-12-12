@@ -1995,6 +1995,39 @@
       /* 17 练字设置二级页 */
       body.view-typingsettings .topbar, body.view-typingsettings main, body.view-typingsettings .navbar { display: none; }
       body.view-typingsettings #typingSettingsScreen { display: flex; }
+      /* §225 内容更新二级页 */
+      body.view-updatesettings .topbar, body.view-updatesettings main, body.view-updatesettings .navbar { display: none; }
+      body.view-updatesettings #updateSettingsScreen { display: flex; }
+      body.view-updatesettings .tabbar { display: flex; }
+      body.view-updatesettings .page-inner { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      #settingsScreen .set-banner, #settingsScreen .set-gender, #settingsScreen .set-grid, #settingsScreen .set-wide, #settingsScreen .set-note { flex-shrink: 0; }
+      .upd-entry-status { flex: none; margin-top: 0 !important; }
+      .upd-log-item { padding: 14px 0; border-top: 1px solid var(--line); }
+      .upd-log-item:first-of-type { border-top: 0; padding-top: 2px; }
+      .upd-log-item:last-of-type { padding-bottom: 2px; }
+      .upd-log-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .upd-log-ver { font-weight: 800; font-size: 15px; letter-spacing: .2px; font-variant-numeric: tabular-nums; color: var(--ink); }
+      .upd-log-date { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+      .upd-log-new { color: var(--green-text); font-size: 12px; font-weight: 800; border: 1px solid var(--panel-line); border-radius: 999px; padding: 2px 8px; }
+      .upd-log-item ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+      .upd-log-item li { margin: 4px 0; overflow-wrap: break-word; text-wrap: pretty; }
+      .upd-log-item li::marker { color: var(--muted); }
+      [data-update-status] { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.55; }
+      [data-current-version] { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+
+      /* §226 检查更新加载态：按钮转圈 + 轻量玻璃加载遮罩（不挡返回） */
+      .upd-spinner { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid var(--panel-line); border-top-color: var(--green-text); animation: upd-spin .8s linear infinite; }
+      .upd-spinner.big { width: 30px; height: 30px; border-width: 3px; }
+      @keyframes upd-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .upd-spinner { animation-duration: 2s; } }
+      #checkUpdateBtn { display: inline-flex; align-items: center; gap: 8px; }
+      #checkUpdateBtn:disabled { opacity: .75; }
+      .upd-loading { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .18s ease; }
+      .upd-loading.show { opacity: 1; }
+      .upd-loading-card { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 30px; border-radius: 22px; background: var(--glass-face); border: 1px solid var(--glass-edge); box-shadow: var(--glass-hi), 0 18px 44px rgba(38,32,25,.20); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); color: var(--ink); font-size: 15px; font-weight: 700; }
+      .upd-progress { width: 150px; height: 6px; border-radius: 999px; background: var(--panel-line); overflow: hidden; display: none; }
+      .upd-progress.show { display: block; }
+      .upd-progress-fill { height: 100%; width: 0; border-radius: 999px; background: var(--green); transition: width .25s ease; }
       .set-group-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
       .set-group-title { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; }
       .set-choice-row { display: flex; gap: 8px; }
@@ -2709,6 +2742,10 @@
       #startScreen .entry-zone { flex: 1 1 auto; min-height: 0; }
       #startScreen .stile-grid { flex: 1 1 auto; grid-auto-rows: 1fr; }
       #startScreen .stile { display: flex; flex-direction: column; justify-content: center; }
+      /* §227 四磁贴恢复下架继续学习前高度：磁贴区高度扣回按钮 52+间距，
+         空出高度由概览卡下方间距与区块间距吸收，首页仍一页填满 */
+      #startScreen .entry-zone { justify-content: space-between; padding-top: 14px; }
+      #startScreen .stile-grid { max-height: calc(100% - 209px); }
       /* 设置页：标题栏露出（此前 §195 隐藏），24px 标题；页脚贴底
          （padding-bottom 96 同首页口径，距 tab 20px，磁贴区弹性吸收） */
       #settingsScreen .page-head { display: flex; }
@@ -3657,7 +3694,58 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         .tp-kb-key.fn-edge { flex: 1.12; font-size: 13px; }
         .tp-kb-key.fn-layer, .tp-kb-key.fn-return { flex: 1.35; font-size: 12px; }
       }
-    </style>
+    
+      /* ---------- §228 累计概览卡 A+（圆头进度环 + 均分胶囊 + 顶部右对齐说明） ----------
+         左圆头 SVG 进度环（100% 切换完成绿）、右上角弱化说明齐平、
+         下方 1fr 1fr 均分双胶囊防窄屏贴边；卡高 ~136px，四磁贴高度不动。 */
+      .ov-card { padding: 14px 16px; }
+      .ov-a-row { display: flex; align-items: center; gap: 16px; }
+      .ov-card .ov-pct {
+        position: relative; width: 84px; height: 84px; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        background: none !important; border-radius: 50%;
+      }
+      .ov-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+      .ov-ring-track { fill: none; stroke: var(--green-soft); stroke-width: 8.5; }
+      .ov-ring-prog {
+        fill: none; stroke: var(--green); stroke-width: 8.5; stroke-linecap: round;
+        stroke-dasharray: 237.19; stroke-dashoffset: 237.19;
+        transition: stroke-dashoffset .35s ease, stroke .2s ease;
+      }
+      .ov-card .ov-pct i {
+        position: relative; z-index: 1; width: auto; height: auto;
+        background: none !important; box-shadow: none !important;
+        font-style: normal; font-size: 18px; font-weight: 700; color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .ov-a-main { flex: 1; min-width: 0; }
+      .ov-a-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+      .ov-a-label { font-size: 14.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+      .ov-a-note { font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+      .ov-card .ov-big { font-size: 32px; line-height: 1.12; margin-top: 2px; }
+      .ov-card.is-complete .ov-ring-prog { stroke: var(--done); }
+      .ov-card.is-complete .ov-big > span { color: var(--done); }
+      .ov-a-cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+      .ov-a-cell {
+        min-width: 0; background: var(--green-soft);
+        border: 1px solid rgba(232, 118, 45, .10); border-radius: 12px;
+        padding: 7px 10px; font-variant-numeric: tabular-nums;
+      }
+      html[data-theme="dark"] .ov-a-cell { border-color: rgba(255, 159, 10, .16); }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .ov-a-cell { border-color: rgba(255, 159, 10, .16); }
+      }
+      .ov-a-cell b { display: block; font-size: 16.5px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+      .ov-a-cell span { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
+      @media (max-width: 360px) {
+        .ov-card { padding: 12px 13px; }
+        .ov-a-row { gap: 12px; }
+        .ov-card .ov-pct { width: 72px; height: 72px; }
+        .ov-card .ov-pct i { font-size: 16px; }
+        .ov-card .ov-big { font-size: 28px; }
+        .ov-a-cell { padding: 6px 8px; }
+      }
+</style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
          手机 <560px 不触发；列宽 >=560 clamp(430,86vw,600)、竖向半折、桌面 hover -->
     <style id="compatLayerStyle">
@@ -3683,16 +3771,27 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             <button class="home-gear" id="homeSettingsBtn" type="button" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
         </div>
-        <div class="start-card ov-card" aria-label="学习概览">
-          <div class="ov-top">
-            <div>
-              <div class="ov-label">累计已记住（点「记住了」才计算）</div>
-              <div class="ov-big"><span id="ovKnown">0</span> <small>/ <span id="ovTotal">0</span></small></div>
+        <div class="start-card ov-card" id="ovCard" aria-label="学习概览">
+          <div class="ov-a-row">
+            <div class="ov-pct" id="ovPctRing">
+              <svg class="ov-ring-svg" viewBox="0 0 84 84" aria-hidden="true">
+                <circle class="ov-ring-track" cx="42" cy="42" r="37.75"/>
+                <circle class="ov-ring-prog" id="ovRingProg" cx="42" cy="42" r="37.75"/>
+              </svg>
+              <i id="ovPct">0%</i>
             </div>
-            <div class="ov-pct" id="ovPctRing"><i id="ovPct">0%</i></div>
+            <div class="ov-a-main">
+              <div class="ov-a-head">
+                <div class="ov-a-label">累计已记住</div>
+                <div class="ov-a-note">点「记住了」才计算</div>
+              </div>
+              <div class="ov-big"><span id="ovKnown">0</span> <small>/ <span id="ovTotal">0</span></small></div>
+              <div class="ov-a-cells">
+                <div class="ov-a-cell"><b id="ovSentKnown">0</b><span>句子已记住</span></div>
+                <div class="ov-a-cell"><b id="ovTypingTotal">0</b><span>累计练字</span></div>
+              </div>
+            </div>
           </div>
-          <div class="ov-track"><div class="ov-fill" id="ovFill" style="width:0%"></div></div>
-          <div class="ov-sub">句子已记住 <b id="ovSentKnown">0</b> · 累计练字 <b id="ovTypingTotal">0</b></div>
         </div>
         <div class="entry-zone">
           <div class="stile-grid">
@@ -3701,7 +3800,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             <button class="stile" id="startScenesBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5h9A2.5 2.5 0 0 1 20 7v5.5a2.5 2.5 0 0 1-2.5 2.5H13l-3.6 3v-3H8.5A2.5 2.5 0 0 1 6 12.5V7a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M6 15.5H5.5A2.5 2.5 0 0 1 3 13V8.5"/><path d="M10.2 9.8h.01M13.4 9.8h.01M16.6 9.8h.01"/></svg></span><span class="nm">情景泰语</span><span class="ct" id="tileSceneCount"><b>35</b> 个场景</span></button>
             <button class="stile" id="tileTypingBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-3.8L16.8 4.4a2 2 0 0 1 2.8 2.8L8.3 18.5l-3.8 1z"/><path d="M14.8 6.4l2.8 2.8"/><path d="M11.5 20.5H18"/></svg></span><span class="nm">练字</span><span class="ct">照打 / 看词打字 / 听写</span></button>
           </div>
-          <button class="btn-start-primary home-continue" id="homeContinueBtn" type="button">继续学习</button>
           <div class="start-card tool-row home-book-row">
             <button class="tool-book-btn" id="startBookName" type="button"><span class="tb-name">泰语常用词汇750</span><span class="tb-arrow">切换词书 ›</span></button>
           </div>
@@ -3736,19 +3834,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           <button class="set-tile" id="importBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/></svg></span><span class="nm">导入</span><span class="ct">选择同格式 JSON 合并</span></button>
         </div>
         <button class="set-tile set-wide" id="siteFeedbackBtn" type="button"><span class="nm">意见反馈</span><span class="arw">›</span></button>
-        <div class="set-tile" data-taiyu-update-panel style="margin-top:10px;padding:14px 16px;background:var(--glass-card);border:1px solid var(--glass-card-edge);border-radius:20px;box-shadow:var(--glass-card-shadow, var(--shadow))">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="ic" style="width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--pill-bg);box-shadow:var(--glass-inset)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></span>
-            <span class="nm" style="margin-top:0;flex:1;text-align:left">内容更新</span>
-            <span class="ct" style="margin-top:0" data-current-version>网站最新版</span>
-          </div>
-          <div class="ct" data-update-status role="status" aria-live="polite" style="text-align:left;margin-top:10px">当前已是最新版本</div>
-          <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
-            <button type="button" id="checkUpdateBtn" data-check-update style="flex:none;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;background:var(--panel-bg);color:var(--green-text);box-shadow:inset 0 0 0 1px var(--panel-line)">检查更新</button>
-            <span class="ct" style="margin-top:0;text-align:left">上次检查：<span data-last-check>尚未检查</span></span>
-          </div>
-          <div class="ct" style="text-align:left;margin-top:8px">学习数据保存在本地，不受更新影响。</div>
-        </div>
+        <button class="set-tile set-wide" id="contentUpdateBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></span><span class="nm">内容更新</span><span class="ct upd-entry-status" data-update-entry-status>已是最新</span><span class="arw">›</span></button>
         <button class="set-tile set-wide set-clear" id="clearDataBtn" type="button" aria-label="清除本机学习数据"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></span><span class="nm">清除数据</span><span class="ct">不可恢复 ›</span></button>
         <div class="set-note">本站是个人自用的泰语学习小站，收录生活常用词与情景短句。所有学习数据只保存在你的设备上，不上传、不注册。查词时会把查询内容发送给翻译与发音服务。</div>
       </div>
@@ -3794,6 +3880,30 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             <button class="set-choice" type="button" data-set-sent-round="20">20 句</button>
           </div>
           <div class="set-group-note">这里改的是默认数量，下次开始新一轮时生效；正在进行的一轮不受影响。</div>
+        </div>
+      </div>
+    </section>
+    <section class="page-screen" id="updateSettingsScreen" aria-label="内容更新">
+      <div class="in page-inner">
+        <div class="page-head">
+          <button class="btn-back" id="updateSettingsBackBtn" type="button">‹ 设置</button>
+          <span class="page-title">内容更新</span>
+        </div>
+        <div class="set-group-card" data-taiyu-update-panel>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="flex:1;font-size:17px;font-weight:800">当前内容版本</span>
+            <span class="ct" style="margin-top:0" data-current-version>网站最新版</span>
+          </div>
+          <div class="ct" data-update-status role="status" aria-live="polite" style="margin-top:12px">当前已是最新版本</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button type="button" id="checkUpdateBtn" data-check-update style="flex:none;min-height:44px;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;background:var(--panel-bg);color:var(--green-text);box-shadow:inset 0 0 0 1px var(--panel-line)">检查更新</button>
+            <span class="ct" style="margin-top:0">上次检查：<span data-last-check>尚未检查</span></span>
+          </div>
+          <div class="set-group-note">学习数据保存在本地，不受更新影响。</div>
+        </div>
+        <div class="set-group-card">
+          <div class="set-group-title">更新日志</div>
+          <div data-update-changelog></div>
         </div>
       </div>
     </section>
@@ -4151,6 +4261,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       </button>
     </nav>
 
+    <div class="upd-loading" id="updLoading" aria-hidden="true"><div class="upd-loading-card"><span class="upd-spinner big"></span><span data-upd-loading-text>正在检查更新…</span><span class="upd-progress" data-upd-progress><span class="upd-progress-fill" data-upd-progress-fill style="display:block"></span></span></div></div>
     <div class="toast" id="toast" role="status"></div>
     <template id="drawerTpl">
       <div class="scrim"></div>
@@ -4181,7 +4292,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     <script src="assets/data.js?v=20261212b"></script>
     <!-- exdict/exseg 懒加载（2026-12-10 性能单）：首屏关键路径少约 150KB(br)，
          idle 时后台拉、进牌堆/详情时催；未到时例句整句渲染、到达后局部重渲 -->
-    <script src="assets/engine.js?v=20261212c"></script>
+    <script src="assets/engine.js?v=20261212d"></script>
     <script src="assets/groups.js?v=20261210c"></script>
     <script>
       var WORDS = window.WORD_DATA || [];
@@ -5064,8 +5175,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var ovFill = document.getElementById("ovFill"); if (ovFill) ovFill.style.width = ovPct + "%";
         var ovPctEl = document.getElementById("ovPct"); if (ovPctEl) ovPctEl.textContent = ovPct + "%";
         var ovRing = document.getElementById("ovPctRing"); if (ovRing) ovRing.style.setProperty("--ov-pct", ovPct);
-        var contBtn = document.getElementById("homeContinueBtn");
-        if (contBtn) contBtn.textContent = "继续学习（" + bookDef().name + "）";
+        var ovCard = document.getElementById("ovCard"); if (ovCard) ovCard.classList.toggle("is-complete", ovPct >= 100);
+        var ovRingProg = document.getElementById("ovRingProg");
+        if (ovRingProg) {
+          var ovCirc = 237.19;
+          ovRingProg.style.strokeDasharray = ovCirc;
+          ovRingProg.style.strokeDashoffset = (ovCirc * (1 - ovPct / 100)).toFixed(2);
+        }
         syncSentRoundChips();
         var bkBtn = document.getElementById("startBookBtn");
         if (bkBtn) bkBtn.textContent = "单词本" + (bookList.length ? "（" + bookList.length + "）" : "");
@@ -5080,7 +5196,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         updateStudyPanel();
       }
       /* 视图切换：同一时刻只挂一个 view-* 类（无类 = 背词卡片视图） */
-      var VIEW_CLASSES = ["view-start", "view-done", "view-search", "view-book", "view-detail", "view-feedback", "view-scenes", "view-scene", "view-dialogue", "view-tones", "view-reviewlist", "view-wordstart", "view-sentstart", "view-typing", "view-settings", "view-typingsettings"];
+      var VIEW_CLASSES = ["view-start", "view-done", "view-search", "view-book", "view-detail", "view-feedback", "view-scenes", "view-scene", "view-dialogue", "view-tones", "view-reviewlist", "view-wordstart", "view-sentstart", "view-typing", "view-settings", "view-typingsettings", "view-updatesettings"];
       function setBodyView(cls) { if (typeof stopAudioSafe === "function") stopAudioSafe();
         VIEW_CLASSES.forEach(function (c) { document.body.classList.toggle(c, c === cls); });
         syncTabs();
@@ -5096,7 +5212,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         else if (cl.contains("view-search")) tab = "search";
         else if (cl.contains("view-typing")) tab = "typing";
         else if (cl.contains("view-book")) tab = "book";
-        else if (cl.contains("view-settings") || cl.contains("view-typingsettings")) tab = "settings";
+        else if (cl.contains("view-settings") || cl.contains("view-typingsettings") || cl.contains("view-updatesettings")) tab = "settings";
         else if (cl.contains("view-scenes") || cl.contains("view-scene") || cl.contains("view-dialogue") || cl.contains("view-tones") || cl.contains("view-reviewlist")) tab = "learn";
         else if (cl.contains("view-detail")) tab = detailFrom === "book" ? "book" : ((detailFrom === "card" || detailFrom === "scene") ? "learn" : "search");
         if (!bar.querySelector(".tab-glider")) {
@@ -6924,7 +7040,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         ensureHeadSvg(); /* 进牌堆即催当前书烘焙包（幂等，未加载时词头先走文本版、到达后原地替换） */
         ensureExData(); /* 例句切分数据同催（未到时例句整句、到达后局部重渲） */
         var w = getWord(idx);
-        if (!w) { card.innerHTML = '<div class="empty-note">词库没有加载出来，请刷新页面重试。</div>'; return; }
+        if (!w) { card.innerHTML = '<div class="empty-note">词库没有加载出来，请重新打开重试。</div>'; return; }
         /* 翻看不计数（2026-12-08 晚重构）：render 不再写 study-log，学习记录只认「记住了」 */
         CARD_GLOSS_FULL = false; /* 背词卡释义走 glossShort（详情页才全量） */
         var isSent = typeof idx === "string";
@@ -9022,6 +9138,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           var openLb = document.querySelector(".fb-lightbox.show");
           if (openLb) { openLb.classList.remove("show"); return true; }
           if (typeof themeCard !== "undefined" && themeCard && themeCard.classList.contains("show")) { closeAppearance(); return true; }
+          if (typeof queryLimitCard !== "undefined" && queryLimitCard && queryLimitCard.classList.contains("show")) { closeQueryLimitModal(); return true; }
           var clearC = document.querySelector(".clear-card.show");
           if (clearC) { if (typeof closeClearDialog === "function") closeClearDialog(); else clearC.classList.remove("show"); return true; }
           var dlgC = document.querySelector(".dialog-card.show");
@@ -9049,6 +9166,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             "view-sentstart": "sentStartBackBtn",
             "view-reviewlist": "reviewListBackBtn",
             "view-typingsettings": "typingSettingsBackBtn",
+            "view-updatesettings": "updateSettingsBackBtn",
             "view-feedback": "feedbackBackBtn",
             "view-scenes": "scenesBackBtn",
             "view-scene": "sceneBackBtn",
@@ -10013,6 +10131,69 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           '<span class="wz">' + esc(glossShort(w.z)) + '</span>' + libSpkHtml(i) + '</button>';
       }
       /* 搜索历史（2026-12-11 用户定）：回车/点结果时记，查词页空输入时显示，可一键清除 */
+      /* 每日查词限额（每天最多查询 50 个去重词，次日 0 点自动重置，超限弹窗提示） */
+      var DAILY_QUERY_LIMIT = 50;
+      var DAILY_QUERY_KEY = "thai-cards-daily-query-v1";
+      var queryLimitScrim = null, queryLimitCard = null;
+      function todayDateKey() {
+        var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+        return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+      }
+      function loadDailyQueryState() {
+        var today = todayDateKey();
+        try {
+          var raw = JSON.parse(localStorage.getItem(DAILY_QUERY_KEY) || "null");
+          if (raw && raw.date === today && Array.isArray(raw.words)) {
+            return { date: today, words: raw.words.filter(function (x) { return typeof x === "string" && x; }) };
+          }
+        } catch (e) {}
+        return { date: today, words: [] };
+      }
+      function saveDailyQueryState(st) {
+        try { localStorage.setItem(DAILY_QUERY_KEY, JSON.stringify(st)); } catch (e) {}
+      }
+      function closeQueryLimitModal() {
+        if (!queryLimitCard) return;
+        queryLimitCard.classList.remove("show");
+        if (queryLimitScrim) queryLimitScrim.classList.remove("show");
+      }
+      function showQueryLimitModal() {
+        if (!queryLimitCard) {
+          queryLimitScrim = document.createElement("div");
+          queryLimitScrim.className = "clear-scrim";
+          queryLimitCard = document.createElement("div");
+          queryLimitCard.className = "clear-card";
+          queryLimitCard.setAttribute("role", "dialog");
+          queryLimitCard.setAttribute("aria-label", "今日查询已达上限");
+          queryLimitCard.innerHTML =
+            "<h2>今日查询已达上限</h2>" +
+            '<p class="a2hs-note" style="margin-top:6px;">每天最多查询 <strong>' + DAILY_QUERY_LIMIT + "</strong> 个单词，今日额度已用完。请明天 0 点后再继续查词。</p>" +
+            '<button class="a2hs-close" type="button">知道了</button>';
+          document.body.appendChild(queryLimitScrim);
+          document.body.appendChild(queryLimitCard);
+          queryLimitScrim.addEventListener("click", closeQueryLimitModal);
+          queryLimitCard.querySelector(".a2hs-close").addEventListener("click", closeQueryLimitModal);
+        }
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            queryLimitCard.classList.add("show");
+            if (queryLimitScrim) queryLimitScrim.classList.add("show");
+          });
+        });
+      }
+      function checkAndConsumeDailyQuery(q) {
+        q = String(q || "").trim();
+        if (!q) return true;
+        var st = loadDailyQueryState();
+        if (st.words.indexOf(q) >= 0) return true;
+        if (st.words.length >= DAILY_QUERY_LIMIT) {
+          showQueryLimitModal();
+          return false;
+        }
+        st.words.push(q);
+        saveDailyQueryState(st);
+        return true;
+      }
       var SEARCH_HIST_KEY = "thai-cards-search-history-v1";
       function loadSearchHist() {
         try { var a = JSON.parse(localStorage.getItem(SEARCH_HIST_KEY) || "[]"); return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string" && x; }).slice(0, 12) : []; }
@@ -10026,7 +10207,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
       function renderSearchHist() {
         var a = loadSearchHist();
-        if (!a.length) return '<div class="empty-note">输入泰文、罗马音或中文，<br>查库里的 ' + WORDS.length + ' 个词。</div>';
+        var dqCount = loadDailyQueryState().words.length;
+        var dqHint = '<div class="search-note" style="margin-top:8px;">今日已查 ' + dqCount + ' / ' + DAILY_QUERY_LIMIT + ' 词</div>';
+        if (!a.length) return '<div class="empty-note">输入泰文、罗马音或中文，<br>查库里的 ' + WORDS.length + ' 个词。</div>' + dqHint;
         return '<div class="hist-head"><span class="hist-title">搜索历史</span>' +
           '<button class="hist-clear" type="button" data-clear-history>清除历史记录</button></div>' +
           '<div class="hist-chips">' + a.map(function (q) {
@@ -10075,6 +10258,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         else if (onlineState.status === "loading") {
           box.innerHTML = '<div class="dict-online-label">在线翻译</div>' +
             '<div class="list-card"><div class="online-state">正在联网查询…</div></div>';
+        }
+        else if (onlineState.status === "limit") {
+          box.innerHTML = '<div class="dict-online-label">在线翻译</div>' +
+            '<div class="list-card"><div class="online-state">今日查询已达上限（' + DAILY_QUERY_LIMIT + ' / ' + DAILY_QUERY_LIMIT + ' 词），请明天再试。</div></div>';
         }
         else if (onlineState.status === "fail") {
           box.innerHTML = '<div class="dict-online-label">在线翻译</div>' +
@@ -10236,6 +10423,12 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         })();
       }
       function fetchOnline(q) {
+        if (!checkAndConsumeDailyQuery(q)) {
+          onlineToken++;
+          onlineState = { status: "limit", q: q, entry: null };
+          renderOnline();
+          return;
+        }
         var token = ++onlineToken;
         onlineState = { status: "loading", q: q, entry: null };
         renderOnline();
@@ -10251,7 +10444,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           return;
         }
         if (e.target.closest("[data-online-open]")) {
-          if (onlineState.status === "ok" && onlineState.entry) { recordSearchHist(dictInput.value); openOnlineDetail(onlineState.entry, "search"); }
+          if (onlineState.status === "ok" && onlineState.entry) {
+            if (!checkAndConsumeDailyQuery(onlineState.q || onlineState.entry.t)) return;
+            recordSearchHist(dictInput.value); openOnlineDetail(onlineState.entry, "search");
+          }
         }
       });
 
@@ -10265,6 +10461,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (e.key === "Enter") {
           var q = dictInput.value.trim();
           if (q) {
+            if (!checkAndConsumeDailyQuery(q)) { e.preventDefault(); return; }
             recordSearchHist(q);
             var m = findMatches(q, 1);
             if (m.length) openDetail(m[0], "search");
@@ -10327,7 +10524,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (bookList.length) startRound("book");
       });
       document.getElementById("homeSettingsBtn").addEventListener("click", showSettings);
-      document.getElementById("homeContinueBtn").addEventListener("click", showWordStart);
       document.getElementById("tileTypingBtn").addEventListener("click", function () { showTyping(); });
       /* ---------- 外观（2026-12-11 用户定）：默认跟随系统（原生深色），可手动浅/深 ---------- */
       var THEME_KEY = "thai-cards-theme-v1";
@@ -10445,6 +10641,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
       document.getElementById("setTypingBtn").addEventListener("click", showTypingSettings);
       document.getElementById("typingSettingsBackBtn").addEventListener("click", showSettings);
+      function showUpdateSettings() { stopAudioSafe(); setBodyView("view-updatesettings"); }
+      document.getElementById("contentUpdateBtn").addEventListener("click", showUpdateSettings);
+      document.getElementById("updateSettingsBackBtn").addEventListener("click", showSettings);
       document.querySelectorAll("[data-set-kb]").forEach(function (b) {
         b.addEventListener("click", function () {
           try { localStorage.setItem(KB_PREF_KEY, b.getAttribute("data-set-kb")); } catch (e) {}
@@ -10498,7 +10697,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           doDictSearch(); showToast("搜索历史已清除"); return;
         }
         var hq = e.target.closest("[data-history-q]");
-        if (hq) { dictInput.value = hq.getAttribute("data-history-q"); doDictSearch(); dictInput.focus(); return; }
+        if (hq) {
+          var hqv = hq.getAttribute("data-history-q");
+          if (!checkAndConsumeDailyQuery(hqv)) return;
+          dictInput.value = hqv; doDictSearch(); dictInput.focus(); return;
+        }
         var rmc = e.target.closest("[data-remove-custom]");
         if (rmc) {
           var ct = decodeURIComponent(rmc.getAttribute("data-remove-custom"));
@@ -10513,7 +10716,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var dc = e.target.closest("[data-detail-custom]");
         if (dc) {
           var dit = findCustomItem(decodeURIComponent(dc.getAttribute("data-detail-custom")));
-          if (dit) openOnlineDetail(customToWord(dit), dc.closest("#bookScreen") ? "book" : "search");
+          if (dit) {
+            var isBookSrc = !!dc.closest("#bookScreen");
+            if (!isBookSrc && !checkAndConsumeDailyQuery(dit.t)) return;
+            openOnlineDetail(customToWord(dit), isBookSrc ? "book" : "search");
+          }
           return;
         }
         var rm = e.target.closest("[data-remove]");
@@ -10529,8 +10736,14 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         }
         var d = e.target.closest("[data-detail]");
         if (d) {
-          if (d.closest("#searchScreen")) recordSearchHist(dictInput.value);
-          openDetail(parseInt(d.getAttribute("data-detail"), 10), d.closest("#bookScreen") ? "book" : "search");
+          var wi = parseInt(d.getAttribute("data-detail"), 10);
+          var isSearchSrc = !!d.closest("#searchScreen");
+          if (isSearchSrc) {
+            var qWord = (WORDS[wi] && WORDS[wi].t) || dictInput.value;
+            if (!checkAndConsumeDailyQuery(qWord)) return;
+            recordSearchHist(dictInput.value);
+          }
+          openDetail(wi, d.closest("#bookScreen") ? "book" : "search");
           return;
         }
         if (e.target.closest(".js-go-search")) showSearch();
@@ -12741,43 +12954,150 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          普通浏览器静默隐藏、零影响。页面初始化后上报自检供新版回退判定。 */
       (function () {
         var bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuUpdate;
+        var IS_APP = !!bridge || location.protocol === 'taiyu:';
         var panel = document.querySelector('[data-taiyu-update-panel]');
+        var entryStatusEl = document.querySelector('[data-update-entry-status]');
         if (panel) {
           var versionEl = panel.querySelector('[data-current-version]');
           var statusEl = panel.querySelector('[data-update-status]');
           var checkButton = panel.querySelector('[data-check-update]');
           var lastCheckEl = panel.querySelector('[data-last-check]');
+          var loadingEl = document.getElementById('updLoading');
+          var loadingText = loadingEl && loadingEl.querySelector('[data-upd-loading-text]');
+          var progressEl = loadingEl && loadingEl.querySelector('[data-upd-progress]');
+          var progressFill = loadingEl && loadingEl.querySelector('[data-upd-progress-fill]');
+          var checking = false, checkStartedAt = 0, checkTimer = null;
+          var MIN_LOADING_MS = 600, CHECK_TIMEOUT_MS = 15000;
+          function toast(msg) {
+            var t = document.getElementById('toast'); if (!t) return;
+            t.textContent = msg; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+            clearTimeout(t._updTimer); t._updTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+          }
+          function fmtDate(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+          function setLoading(on, label, progress) {
+            if (checkButton) {
+              checkButton.disabled = !!on;
+              checkButton.setAttribute('aria-busy', on ? 'true' : 'false');
+              checkButton.innerHTML = on ? '<span class="upd-spinner" aria-hidden="true"></span>' + (label || '检查中…') : '检查更新';
+            }
+            if (loadingEl) {
+              loadingEl.classList.toggle('show', !!on);
+              loadingEl.setAttribute('aria-hidden', on ? 'false' : 'true');
+              if (loadingText && label) loadingText.textContent = label === '检查中…' ? '正在检查更新…' : label;
+              if (progressEl) progressEl.classList.toggle('show', !!(on && progress != null));
+              if (progressFill && progress != null) progressFill.style.width = Math.round(Math.max(0, Math.min(1, progress)) * 100) + '%';
+            }
+          }
+          function finishCheck(statusText, toastText, entryText) {
+            var wait = Math.max(0, MIN_LOADING_MS - (Date.now() - checkStartedAt));
+            setTimeout(function () {
+              checking = false; clearTimeout(checkTimer); setLoading(false);
+              if (statusEl && statusText) statusEl.textContent = statusText;
+              if (entryStatusEl && entryText) entryStatusEl.textContent = entryText;
+              if (lastCheckEl) lastCheckEl.textContent = fmtDate(new Date());
+              if (toastText) toast(toastText);
+            }, wait);
+          }
+          function beginCheck() {
+            checking = true; checkStartedAt = Date.now();
+            setLoading(true, '检查中…', null);
+            if (statusEl) statusEl.textContent = '正在检查更新…';
+            clearTimeout(checkTimer);
+            checkTimer = setTimeout(function () { if (checking) finishCheck('检查超时，已保留旧版', '检查超时，已保留旧版', null); }, CHECK_TIMEOUT_MS);
+          }
           window.__taiyuUpdateStatus = function (st) {
             st = st || {};
             if (versionEl) versionEl.textContent = st.currentVersion || '包内版';
             if (lastCheckEl && st.lastCheck) {
               var d = new Date(st.lastCheck);
-              lastCheckEl.textContent = isNaN(d) ? st.lastCheck
-                : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+              lastCheckEl.textContent = isNaN(d) ? st.lastCheck : fmtDate(d);
             }
-            if (!statusEl) return;
-            var msgs = {
-              upToDate: '当前已是最新版本',
-              readyToApply: '新版已下载，下次启动生效',
-              shellTooOld: '请更新 App 后再获取此内容',
-              failed: '检查失败，已保留旧版',
-              deferredCellular: '发现新版，更新较大，等 Wi-Fi 时自动下载'
-            };
-            statusEl.textContent = st.state === 'downloading'
-              ? '发现新版，下载中 ' + Math.round((st.progress || 0) * 100) + '%'
-              : (msgs[st.state] || ('当前内容版本 ' + (st.currentVersion || '包内版')));
-          };
-          if (checkButton) checkButton.addEventListener('click', function () {
-            if (!bridge) {
-              if (statusEl) statusEl.textContent = '当前已是最新版本';
-              if (lastCheckEl) { var n = new Date(); lastCheckEl.textContent = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+            if (st.state === 'downloading') {
+              var pct = Math.round((st.progress || 0) * 100);
+              if (!checking) { checking = true; checkStartedAt = Date.now(); }
+              setLoading(true, '下载中 ' + pct + '%', st.progress || 0);
+              if (statusEl) statusEl.textContent = '发现新版，下载中 ' + pct + '%';
+              if (entryStatusEl) entryStatusEl.textContent = '下载中';
               return;
             }
-            if (statusEl) statusEl.textContent = '正在检查更新…';
-            bridge.postMessage({ action: 'check' });
+            var msgs = {
+              upToDate: ['已是最新版', '已是最新版', '已是最新'],
+              readyToApply: ['更新完成，重启 App 后生效', '更新完成，重启 App 后生效', '有新版'],
+              shellTooOld: ['请更新 App 后再获取此内容', '请更新 App 后再获取此内容', '有新版'],
+              failed: ['检查失败，已保留旧版', '检查失败，已保留旧版', null],
+              deferredCellular: ['发现新版，更新较大，等 Wi-Fi 时自动下载', '发现新版，等 Wi-Fi 时自动下载', '有新版']
+            };
+            if (msgs[st.state]) {
+              if (checking) finishCheck(msgs[st.state][0], msgs[st.state][1], msgs[st.state][2]);
+              else {
+                if (statusEl) statusEl.textContent = st.state === 'upToDate' ? '当前已是最新版本' : msgs[st.state][0];
+                if (entryStatusEl && msgs[st.state][2]) entryStatusEl.textContent = msgs[st.state][2];
+              }
+            } else if (statusEl && !checking) {
+              statusEl.textContent = '当前内容版本 ' + (st.currentVersion || '包内版');
+            }
+          };
+          if (checkButton) checkButton.addEventListener('click', function () {
+            if (checking) return;
+            beginCheck();
+            if (bridge) { bridge.postMessage({ action: 'check' }); return; }
+            if (IS_APP) { finishCheck('更新完成，重启 App 后生效', '重启 App 后生效', '有新版'); return; }
+            var cur = null;
+            if (versionEl && /^\d{8}-\d+$/.test(versionEl.textContent.trim())) cur = versionEl.textContent.trim();
+            try {
+              fetch('https://taiyu-cards.pages.dev/app-content/manifest.json', { cache: 'no-store' })
+                .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+                .then(function (m) {
+                  if (!checking) return;
+                  if (m && m.contentVersion && cur && verCmp(m.contentVersion, cur) > 0) {
+                    finishCheck('发现新版 ' + m.contentVersion + '，刷新页面即可获取新版', '发现新版，刷新页面获取', '有新版');
+                  } else {
+                    if (versionEl && m && m.contentVersion) versionEl.textContent = m.contentVersion;
+                    finishCheck('已是最新版', '已是最新版', '已是最新');
+                  }
+                })
+                .catch(function () { if (checking) finishCheck('检查失败，已保留旧版', '检查失败，已保留旧版', null); });
+            } catch (e) { finishCheck('检查失败，已保留旧版', '检查失败，已保留旧版', null); }
           });
           if (bridge) bridge.postMessage({ action: 'status' });
         }
+
+        /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
+           版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
+        var EMBEDDED_CHANGELOG = [
+          { version: '20261212-8', date: '2026-12-12', items: ['首页累计概览卡改环形主视觉：百分比大环、句子与练字双小格'] },
+          { version: '20261212-7', date: '2026-12-12', items: ['首页四磁贴恢复原来高度，间距重新分配'] },
+          { version: '20261212-6', date: '2026-12-12', items: ['更新提示分 App 与网站：App 内提示重启 App 后生效，不再写刷新页面'] },
+          { version: '20261212-5', date: '2026-12-12', items: ['内容更新详情页去掉图标，文字左对齐'] },
+          { version: '20261212-4', date: '2026-12-12', items: ['下架继续学习重复入口，首页布局顺排'] },
+          { version: '20261212-3', date: '2026-12-12', items: ['检查更新增加加载效果：点击转圈检查，已是最新会明确提示，有新版自动更新'] },
+          { version: '20261212-2', date: '2026-12-12', items: ['内容联网更新：以后改词库、界面只更新网站，App 自动获取新版', '设置页「内容更新」改为二级页面，新增更新日志'] },
+          { version: '20261212-1', date: '2026-12-12', items: ['切分逻辑修复：无罗马音时真复合辅音、插入音节切分更准', 'บั๊ก 拼写补全声调符，发音改为 4 声', 'โรงเรียน 罗马音修正为 roong-riian', 'ฉัน 加注记：口语常读 4 声 chán'] },
+          { version: '20261212-0', date: '2026-12-12', items: ['情景泰语敬语上线：男生ครับ、女生ค่ะ / คะ，配音重录', '发音按钮未播放时与慢速同款，播放时点亮、播完熄回', '练字虚拟键盘按 iOS 泰语键盘三层布局重构', '背单词、背句子顶部与操作区布局优化，点下一个自动播放'] }
+        ];
+        function verCmp(a, b) { var pa = String(a).split('-'), pb = String(b).split('-'); if (pa[0] !== pb[0]) return pa[0] < pb[0] ? -1 : 1; return (parseInt(pa[1],10)||0) - (parseInt(pb[1],10)||0); }
+        function renderChangelog(list, currentVersion) {
+          var box = document.querySelector('[data-update-changelog]');
+          if (!box || !list || !list.length) return;
+          box.innerHTML = list.map(function (e) {
+            var isNew = currentVersion && e.version && verCmp(e.version, currentVersion) > 0;
+            var items = (e.items || []).map(function (t) { return '<li>' + String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</li>'; }).join('');
+            return '<div class="upd-log-item"><div class="upd-log-head"><span class="upd-log-ver">' + e.version + '</span><span class="upd-log-date">' + (e.date || '') + '</span>' + (isNew ? '<span class="upd-log-new">新版</span>' : '') + '</div><ul>' + items + '</ul></div>';
+          }).join('');
+        }
+        renderChangelog(EMBEDDED_CHANGELOG, null);
+        try {
+          fetch('https://taiyu-cards.pages.dev/app-content/manifest.json', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (m) {
+              if (!m) return;
+              var cur = null;
+              var vEl = panel && panel.querySelector('[data-current-version]');
+              if (vEl && /^\d{8}-\d+$/.test(vEl.textContent.trim())) cur = vEl.textContent.trim();
+              if (m.changelog && m.changelog.length) renderChangelog(m.changelog, cur);
+              if (entryStatusEl && cur && verCmp(m.contentVersion, cur) > 0) entryStatusEl.textContent = '有新版';
+            }).catch(function () {});
+        } catch (e) {}
         function selfTest() {
           if (!bridge) return;
           try {

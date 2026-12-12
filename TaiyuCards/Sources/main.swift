@@ -351,6 +351,9 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
             do {
                 try content.write(to: tmpURL, atomically: true, encoding: .utf8)
                 let av = UIActivityViewController(activityItems: [tmpURL], applicationActivities: nil)
+                av.completionWithItemsHandler = { _, _, _, _ in
+                    try? FileManager.default.removeItem(at: tmpURL)
+                }
                 if let pop = av.popoverPresentationController {
                     pop.sourceView = view
                     pop.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)

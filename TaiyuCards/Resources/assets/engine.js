@@ -58,6 +58,7 @@
   function trSRead(word, info) {
     if (!word) return false;
     if (TR_S_WORDS.has(word)) return true;
+    if (info && info.start != null && info.end != null && TR_S_WORDS.has(word.slice(info.start, info.end))) return true;
     /* โทรมา 型是 โทร+มา（thoo-maa），不是 โทรม（soom）的复合词，
        前缀命中须排除（2026-12-10 罗马音轮实证） */
     if (word.indexOf("โทรมา") === 0) return false;
@@ -224,7 +225,7 @@
                  (signs.length === 1 && signs[0] === "็"))) {
         out.push([signs.concat([ch]).join(""), tone, p + 1]);
         stack.push([p + 1, signs.concat([ch]), tone, wUsed]);
-      } else if (ch === "ว" && pre === null && signs.length === 0 && !wUsed) {
+      } else if (ch === "ว" && pre === null && signs.length === 0 && !wUsed && !(p + 1 < n && "ิีึืุู".indexOf(word[p + 1]) >= 0)) /* ทวี/ฉวี 的 ว 后接 ี 等元音时不作核音 */ {
         stack.push([p + 1, signs.concat(["ว"]), tone, true]);
       }
     }
@@ -410,6 +411,9 @@
 
         extVariants.forEach(function (ev) {
           var signsStr = ev[0], q = ev[1];
+          if (pre === "ใ" && signsStr !== "") return;
+          if (pre === "ไ" && signsStr !== "" && signsStr !== "็") return;
+          if (pre === "แ" && /[อิีึืุู]/.test(signsStr)) return; /* แ 不与 อ/ิ/ี/ึ/ื/ุ/ู 共存（แครอท/แคลิฟอร์เนีย） */
           /* 「อ+ั」只能是 อ 自作声母的音节（อัน 型）：声母非 อ 时 signs 以 อั 开头的是把
              下一音节的 อัน 误吞进本音节的伪候选（ติดอันดับ 的 ดอัน），不生成 */
           if (initStr !== "อ" && signsStr.charAt(0) === "อ" && signsStr.charAt(1) === "ั") return;
@@ -430,12 +434,14 @@
             var nxt = q + 1 < n ? word[q + 1] : null;
             if (!noFin && (nxt === null || (!VOWEL_ZONE.has(nxt) && !TONE_MARKS.has(nxt)))) finals.push([word[q], q + 1, false]);
             else if (!noFin && nxt === KARAN) finals.push([word[q], q + 1, false]);
-            if (!noFin && q + 1 < n && CONSONANTS.has(word[q]) && "ิุ".indexOf(word[q + 1]) >= 0) finals.push([word[q], q + 2, false]);
+            /* 巴利/梵语尾音静音 ิ/ุ（ชาติ/เหตุ/ภูมิ/ประวัติ/อนุมัติ）仅限非裸音节、不含 ะ、且尾音为 ต/ท/ม/ธ（防止 มติ/สติ/อนุ/พระวิ/เมลิ/เมรุ 误吞 ิ/ุ） */
+            var canSilentIU = (pre !== null || signsStr !== "") && signsStr.indexOf("ะ") < 0 && signsStr !== "ิ"; /* 排除 ถิ+ติ(สถิติ) / นิ+ติ(นิติ) 误吞 ิ */
+            if (!noFin && canSilentIU && q + 1 < n && "ตทมธ".indexOf(word[q]) >= 0 && "ิุ".indexOf(word[q + 1]) >= 0) finals.push([word[q], q + 2, false]);
             if (q + 1 < n && CONSONANTS.has(word[q]) && CONSONANTS.has(word[q + 1]) && "ฃฅฉผฝหฮ".indexOf(word[q + 1]) < 0) finals.push([word[q + 1], q + 2, true]);
             if (q + 2 < n && CONSONANTS.has(word[q]) && word[q + 1] === KARAN && CONSONANTS.has(word[q + 2]) && "ฃฅฉผฝหฮ".indexOf(word[q + 2]) < 0) finals.push([word[q + 2], q + 3, true]);
             var snapshot = finals.slice();
             snapshot.forEach(function (f2) {
-              if (f2[0] !== null && f2[1] < n && "ิุ".indexOf(word[f2[1]]) >= 0) finals.push([f2[0], f2[1] + 1, f2[2]]);
+              if (f2[0] !== null && canSilentIU && "ตทมธ".indexOf(f2[0]) >= 0 && f2[1] < n && "ิุ".indexOf(word[f2[1]]) >= 0) finals.push([f2[0], f2[1] + 1, f2[2]]);
             });
           }
           finals.forEach(function (fe) {
@@ -444,6 +450,8 @@
                带尾时脱落，无尾的 อว 序列实为 อะ+ว◌ 拆读（อวกาศ / อวสาน，复合块
                探针）。后接前元音时 ว 无处可去、只能是本音节核音（ชวเลข 的 ชว
                后接 เลข 的 เ），保留；词尾开音节（end === n）保留 */
+            if (initStr.length === 2 && initStr[0] === "ห" && H_NAM_SECOND.has(initStr[1]) && (pre === "เ" || pre === "โ") && signsStr === "" && final === null) return; /* เหว/โหน/โหม/โหย 属 ห 声母+响音尾，非 ห นำ 开音节 */
+            if (pre === null && signsStr === "ั" && final === null) return; /* 裸 -ั 无尾音不合法（防 บัตร 拆成 บั+ตร） */
             if (signsStr === "ว" && final === null && end < n && CONSONANTS.has(word[end])) return;
             /* signs=วา + 无尾：不生成——วา 核音无尾时实为 C+อะ / ว+า 拆读
                （ผวา = ผะ-วา）；带尾的 วา 是 สว่าง 型（สว 准丛 + า + 尾），保留 */
@@ -474,7 +482,7 @@
                带罗马音时由声调打分裁决；无罗马音时结构打分（活+长加分）维持长读优先 */
             if (final === null && tone === null &&
                 (pre === "เ" || pre === "แ" || pre === "โ") && live) lvVariants.push([false, false]);
-            if (d9Shape) lvVariants = [[false, vl0[0]], [live, vl0[0]]];
+            if (d9Shape) lvVariants = [[live, vl0[0]], [false, vl0[0]]];
             /* แ-ะ 借词隐藏短元音（แฮป=hɛ́p 型）：แ+塞音尾补短死变体，
                带罗马音由声调裁决，无罗马音只对 ฮ 声母借词形优先短读（见打分） */
             if (pre === "แ" && final !== null && STOP_FINAL_CLASS[final] && tone === null && signsStr === "") lvVariants.push([false, false]);
@@ -630,7 +638,13 @@
             /* 共享尾音接真丛（มาตรการ มาต-ตระ、ศัตรู ศัต-ตรู 型）：尾音字母
                同时作真丛声母首字母，下一音节可带写出元音，不限裸轻音节 */
             var clusterRecut = rest.length && rest[0].initial && rest[0].initial.length === 2 &&
-              rest[0].initial[0] === fin && TRUE_CLUSTERS.has(rest[0].initial) && rest[0].final === null;
+              rest[0].initial[0] === fin && TRUE_CLUSTERS.has(rest[0].initial) && rest[0].final === null &&
+              !(rest[0].bare && rest.length === 1) &&
+              !cand.bare && !cand.via_silent_mid && !cand.tone_mark &&
+              word[pos] !== "ไ" && word[pos] !== "ใ" && word[pos] !== "แ" &&
+              !/[ีึืำ]/.test(word.slice(pos, cand.end)) &&
+              rest[0].initial[1] !== "ว" &&
+              !(rest[0].initial === "ทร" && trSRead(word, rest[0]));
             if (!rest.length || (rest[0].initial !== fin && !clusterRecut) || rest[0].final !== null) continue;
             if (cand.silent_r && word[cand.end] === "ร") continue; /* รร 型（ธรรมดา）静音重切会把 รร 拆成伪音节，不开放 */
             if (SONORANT_FINALS.has(fin)) { if (!rest[0].bare && !cand.rr_final && !clusterRecut) continue; }
@@ -818,7 +832,7 @@
           if (inf.bare && !inf.final) sc -= 5;
           else if (inf.bare) sc -= 1;
           else sc += 2;
-          if (inf.via_silent_mid) sc -= 6;
+          if (inf.via_silent_mid) sc -= (!inf.bare && word[inf.end - 2] === "ร" && "ตถ".indexOf(inf.final) >= 0) ? 0 : 6;
           if (inf.force_mid) sc -= 2;
           /* 隐含 ออ 变体（裸音节长变体，บดี 型）无罗马音时降权：它是带罗马音
              拟合用的候选，无罗马音场合不得靠它把丛/尾拆成独立音节凑分 */
@@ -830,27 +844,43 @@
           /* รร 位置规则命中的音节强奖励：不用它，รร 常被拆成「กะ+รม」式错切（กรรม→gam 须胜过 ka-rom） */
           if (inf.rr_an || inf.rr_final) sc += 10;
           /* ร 尾 ออน 型（S4b）奖励：ละคร/นคร 的 คอน/มอน 须胜过「ลัค+ร默」式单音节错切 */
-          if (inf.implicit_or) sc += 6;
+          if (inf.implicit_or) {
+            var prevOr = sj > 0 ? p0[sj - 1] : null;
+            if (inf.initial === "ว" && prevOr && prevOr.bare && !prevOr.final) sc -= 4;
+            else if (inf.end === word.length && "ตช".indexOf(inf.initial) >= 0) sc -= 6; /* 词末 ตร/ชร（บัตร/บุตร/มิตร/เพชร/เมตร）多为静音 ร */
+            else sc += 6;
+          }
+          if (!inf.implicit_or && inf.bare && inf.final === "ร" && inf.end === word.length && "ตช".indexOf(inf.initial) >= 0) sc -= 6; /* 词末裸 ตร/ชร（เมตร）同降权 */
           /* 假复合（S2）成丛奖励：จร/สร/ศร/ซร 成单音节须胜过拆成两个轻音节 */
           if (["จร", "สร", "ศร", "ซร"].indexOf(inf.initial) >= 0) sc += 6;
           /* 真丛成丛奖励（2026-12-11 #731 同型）：โปร/โทร/ใคร 型无罗马音时
              丛解析须胜过单声母+「ร 作 /n/ 尾」伪解析（尾音 +3 的便宜）；
              สก/สต/สป 已有 D5 降权、不在此列 */
           if (inf.initial && inf.initial.length === 2 && TRUE_CLUSTERS.has(inf.initial) &&
-              ["สก", "สต", "สป"].indexOf(inf.initial) < 0 && inf.initial[1] !== "ว" &&
+              ["สก", "สต", "สป"].indexOf(inf.initial) < 0 &&
+              (inf.initial[1] !== "ว" || /[ะาเแโใไ]/.test(word.slice(inf.start, inf.end))) &&
               !(inf.initial[1] === "ร" && word[inf.start + (PRE_VOWELS.has(word[inf.start]) ? 1 : 0) + 2] === "ร")) sc += 4;
           /* 辅音+ร→ออ 拆分（S4a）奖励：มรดก=มอ-ระ-ดก 须胜过「มร」合并成一音节 */
-          if (inf.or_split) sc += (TRUE_CLUSTERS.has(inf.initial + "ร") &&
-              (PRE_VOWELS.has(word[inf.start]) || "ะา".indexOf(word[inf.end + 1] || "") >= 0 ||
-               ("กคพตทศสด".indexOf(inf.initial) >= 0 && "ิีึืุู".indexOf(word[inf.end + 1] || "") >= 0) ||
-               ("กคพต".indexOf(inf.initial) >= 0 && CONSONANTS.has(word[inf.end + 1] || "")))) ? -12 : 8;
+          if (inf.or_split) {
+            var nxOr = word[inf.end + 1] || "";
+            var nxSegOr = sj + 1 < p0.length ? p0[sj + 1] : null;
+            var orBad = (nxSegOr && nxSegOr.final) ||
+              word[inf.end + 1] === KARAN || word[inf.end + 2] === KARAN ||
+              "่้๊๋าูุเแโใไ".indexOf(nxOr) >= 0 ||
+              (nxOr === "อ" && CONSONANTS.has(word[inf.end + 2] || "")) ||
+              (TRUE_CLUSTERS.has(inf.initial + "ร") &&
+               (PRE_VOWELS.has(word[inf.start]) || "ะาั".indexOf(nxOr) >= 0 ||
+                ("กคปพตทศสด".indexOf(inf.initial) >= 0 && "ิีึืุู".indexOf(nxOr) >= 0) ||
+                ("กคปพต".indexOf(inf.initial) >= 0 && CONSONANTS.has(nxOr))));
+            sc += orBad ? -12 : 8;
+          }
           /* D5（2026-12-09）：ส+塞音表外丛（สก/สต/สป）无罗马音路径降权——库内此类
              起头词全是拆读、无一真丛，丛候选把 สกี/สตางค์/สปา 胡读成单个 5 声丛音节 */
           if (inf.initial === "สก" || inf.initial === "สต" || inf.initial === "สป") sc -= 8;
           /* 真丛+写出元音（ประตู/กระดอง/พลาซ่า 型）强奖励；丛+ิ 型
              （บริโภค/ปริญญา 拆读）不给，靠 or_split 口径区分 */
           if (inf.initial && inf.initial.length === 2 && TRUE_CLUSTERS.has(inf.initial) &&
-              inf.initial[1] !== "ว" && /[ะาเแโใไ]/.test(word.slice(inf.start, inf.end))) sc += 6;
+              /[ะาเแโใไ]/.test(word.slice(inf.start, inf.end))) sc += 6;
           /* 词中裸音节插入读（อารบิก ระ/ไสยศาสตร์ ยะ/กัลปพฤกษ์ ปะ 型）：梵巴借词
              辅音集、非首非末、下一声母不同、全词无声调符时按隐含 อะ 插入读 */
           if (sj > 0 && sj < p0.length - 1 && inf.bare && !inf.final &&
@@ -875,7 +905,11 @@
            下一裸音节声母、且后面还有音节时强奖励；词末共享不给（尾音就是尾音） */
         for (var rj = 1; rj < p0.length; rj++) {
           var rp = p0[rj - 1], rc = p0[rj];
-          if (rj < p0.length - 1 && rc.start < rp.end && rp.final && rc.initial === rp.final && rc.bare && !rc.final &&
+          if (rp.bare && rp.final && SONORANT_FINALS.has(rp.final) && !rp.rr_an && !rp.rr_final && rc.initial === "อ" && rc.start === rp.end) sc -= 6;
+          if (rj < p0.length - 1 && rc.start < rp.end && !rp.via_silent_mid && rp.final && rc.initial === rp.final && rc.bare && !rc.final &&
+              !(rp.bare && "งนบ".indexOf(rp.initial) >= 0 && rc.initial === "ส") &&
+              !(rp.bare && rc.initial === "ต" && p0[rj + 1].initial[0] === "ร") && /* โดยตรง 不得把 ยต 拆成共享 ต+ร */
+              !(rc.initial === "ต" && p0[rj + 1].initial === "ร" && p0[rj + 1].bare && !p0[rj + 1].final && rj + 1 === p0.length - 1) && /* บัตร/บุตร/มิตร 词末 ต+ร 不走共享插音 */
               ["สน","สก","ศก","ลป","ลม","ตร","ตก","ตน","กส","รค","รส","ฐน","ฐบ","มด","มช","สจ","สด","กต","ตว"].indexOf(rc.initial + (p0[rj + 1].initial ? p0[rj + 1].initial[0] : "")) >= 0 &&
               word.slice(rc.start, rc.end).indexOf(KARAN) < 0 &&
               p0[rj + 1].initial && p0[rj + 1].initial[0] !== rc.initial &&
@@ -889,6 +923,10 @@
               rc.initial[0] === rp.final && TRUE_CLUSTERS.has(rc.initial))) sc -= 6;
           if (rc.start < rp.end && rp.final && rc.initial && rc.initial.length === 2 &&
               rc.initial[0] === rp.final && TRUE_CLUSTERS.has(rc.initial) &&
+              !rp.bare && !rp.via_silent_mid && !rp.tone_mark &&
+              word[rp.start] !== "ไ" && word[rp.start] !== "ใ" && word[rp.start] !== "แ" &&
+              !/[ีึืำ]/.test(word.slice(rp.start, rp.end)) &&
+              rc.initial[1] !== "ว" && !(rc.initial === "ทร" && trSRead(word, rc)) &&
               (rj === p0.length - 1 || rp.vowel_long)) sc += rc.bare ? ((p0[rj + 1] && p0[rj + 1].vowel_long) ? 12 : 6) : 14;
         }
         /* D1（2026-12-09）：独立领读（อักษรนำ 双写型）无罗马音打分——领读的书面签名：
@@ -909,7 +947,7 @@
           if (cu.cls !== "A") continue;
           if (!cu.final && !cu.bare) continue;
           if (cu.bare && pv.bare) continue; /* 插入音节序列（อุตรดิตถ์ ตะ-ระ）按本类读，不借领读类 */
-          if (pvCls === "A" || !cu.live) sc += 4;
+          if (pvCls === "A" || !cu.live || cu.tone_mark) sc += 4;
         }
         /* D1 附带（§60 标注的 หร- 4 错同源）：ห นำ 单音节候选加分；ห 的 or_split 候选
            在 หร- 结构下倒罚——หรา/หรู/หราด 无罗马音时「ห+ออ、ร 起下音节」原本压过 ห นำ */
@@ -921,11 +959,11 @@
         /* ทร→ซ 命中（整词或首音节，D6）：强奖励「ทร 成单音节丛」的解析、强罚「ท+ร 拆开」的解析 */
         var trWhole = TR_S_WORDS.has(word);
         var trFirst = !trWhole && trSRead(word, { start: 0 });
-        if (trWhole || trFirst) {
-          for (var tj = 0; tj < p0.length; tj++) {
-            if (p0[tj].initial === "ทร" && (trWhole || p0[tj].start === 0)) sc += 30;
-            else if (p0[tj].initial === "ท" && (trWhole || p0[tj].start === 0) && tj + 1 < p0.length &&
-                     (p0[tj + 1].initial || "").charAt(0) === "ร") sc -= 30;
+        for (var tj = 0; tj < p0.length; tj++) {
+          var trSliceHit = TR_S_WORDS.has(word.slice(p0[tj].start, p0[tj].end));
+          if (p0[tj].initial === "ทร" && (trWhole || (trFirst && p0[tj].start === 0) || trSliceHit)) sc += 30;
+          else if (p0[tj].initial === "ท" && tj + 1 < p0.length && (p0[tj + 1].initial || "").charAt(0) === "ร") {
+            if (trWhole || (trFirst && p0[tj].start === 0) || TR_S_WORDS.has(word.slice(p0[tj].start, p0[tj + 1].end))) sc -= 30;
           }
         }
         if (sc > bestScore) { bestScore = sc; bestParse = p0; }
@@ -940,7 +978,7 @@
   var VOWEL_FORM_TABLE = {
     "|ะ": ["อะ", "อะ", false], "|ั": ["อะ", "อั", true], "|ิ": ["อิ", "อิ", false],
     "|ี": ["อี", "อี", false], "|ึ": ["อึ", "อึ", false], "|ุ": ["อุ", "อุ", false],
-    "|ู": ["อู", "อู", false], "|า": ["อา", "อา", false], "|ำ": ["อำ", "อำ", false],
+    "|ู": ["อู", "อู", false], "|า": ["อา", "อา", false], "|อา": ["อา", "อา", false], "|ำ": ["อำ", "อำ", false],
     "|ื": ["อื", "อื", false], "|ือ": ["อือ", "อือ", false], "|อ": ["ออ", "ออ", false],
     "|็อ": ["เอาะ", "เอาะ", false], "|ัวะ": ["อัวะ", "อัวะ", false],
     "เ|": ["เอ", "เอ", false], "เ|ะ": ["เอะ", "เอะ", false], "เ|็": ["เอะ", "เอ็", true],
@@ -948,14 +986,14 @@
     "เ|อะ": ["เออะ", "เออะ", false], "เ|ียะ": ["เอียะ", "เอียะ", false],
     "เ|ื": ["เอือ", "เอือ", false], "เ|ือ": ["เอือ", "เอือ", false],
     "แ|": ["แอ", "แอ", false], "แ|ะ": ["แอะ", "แอะ", false], "แ|็": ["แอะ", "แอ็", true],
-    "โ|": ["โอ", "โอ", false], "โ|ะ": ["โอะ", "โอะ", false], "โ|็": ["โอะ", "โ็", true],
+    "โ|": ["โอ", "โอ", false], "โ|อ": ["โอ", "โอ", false], "โ|ะ": ["โอะ", "โอะ", false], "โ|็": ["โอะ", "โ็", true],
     "ใ|": ["ใอ", "ใอ", false], "ไ|": ["ไอ", "ไอ", false]
   };
   function vowelForm(pre, signs, hasFinal, finChar) {
     var key = (pre || "") + "|" + signs;
     /* เ + 尾音（无其他符号）：一般读 เอ（เมตร=เมด、เกม、เลน）；只有尾音 ร 时才是 เออ（เกอ 型）。
        原 build_v2 口径一律给 เออ，会让 เมตร 这类词的元音名实不符，故按尾音分开 */
-    if (key === "เ|" && hasFinal) return (finChar === "ร" || finChar === "ย") ? ["เออ", "เออ", false] : ["เอ", "เอ", false]; /* 尾 ย 时是 เ-ย 形，元音名 เออ（定稿 V8）——เลย/เคย/เฉย 型旧版一律名 เอ、面板符号连带错显 เ-（元音块档1-2） */
+    if (key === "เ|" && hasFinal) return finChar === "ย" ? ["เออ", "เออ", false] : ["เอ", "เอ", false]; /* เ+C+ร 如 เณร 读 เอ(neen)，仅 เ+C+ย(เลย/เคย) 读 เออ */ /* 尾 ย 时是 เ-ย 形，元音名 เออ（定稿 V8）——เลย/เคย/เฉย 型旧版一律名 เอ、面板符号连带错显 เ-（元音块档1-2） */
     if (key === "เ|าะ") return ["เอาะ", "เอาะ", false];
     if (key === "|าะ") return ["อาะ", "อาะ", false];
     if (key === "|็") return ["เอาะ", "็", true];
@@ -1300,18 +1338,21 @@
         /* 真丛声母罗马音补第二字母（พลา=plaa、โตร=dtroo、ประตู=bprà 型）；
            假丛（สร/ศร/จร/ซร/ทร→s/j/tr）与 ว 载体（อัว）不补 */
         if (info.initial && info.initial.length === 2 && TRUE_CLUSTERS.has(info.initial) &&
-            (info.initial[1] === "ร" || info.initial[1] === "ล") &&
-            ["สร", "ศร", "จร", "ซร", "ทร"].indexOf(info.initial) < 0) onset += info.initial[1] === "ร" ? "r" : "l";
+            ["สร", "ศร", "จร", "ซร", "ทร"].indexOf(info.initial) < 0) {
+          if (info.initial[1] === "ร") onset += "r";
+          else if (info.initial[1] === "ล") onset += "l";
+          else if (info.initial[1] === "ว" && res.vowel_base !== "อัว" && res.vowel_base !== "อัวะ") onset += "w";
+        }
       }
       else if (info.initial === "อ") onset = "";
       else onset = (ONSETS[info.onset_key || info.initial[0]] || [""])[0] || "";
-      vow = VOWEL_ROMAN[res.vowel_base];
+      vow = res.vowel_written === "เอิ" ? "əə" : VOWEL_ROMAN[res.vowel_base]; /* เ-ิ 恒为长元音 เอิ（เดิม/เพิ่ม/เชิญ -> dəəm/pə̂əm/chəən），不取 เออะ 短 ə */
       if (vow === undefined) return null;
     }
     var fin = "";
     if (res.vowel_base === "อำ") vow = res.vowel_long ? "aam" : "am"; /* -ำ 自带 /m/，不再叠尾音 m（น้ำ=náam、กำ=gam） */
     if (res.final_text && res.vowel_base !== "อำ") {
-      if (res.final_text === "ย") fin = "i";
+      if (res.final_text === "ย") fin = vow.slice(-1) === "i" ? "" : "i"; /* ไอ/ใอ+ย（ไทย/ไสย）不叠写 ii */
       else if (res.final_text === "ว") fin = "o";
       else fin = FINAL_SOUND[res.final_text] || "";
     }
