@@ -697,6 +697,7 @@
       if (SON.indexOf(info.initial) < 0) continue;
       if (consonantClass(info.initial) !== "C") continue;
       var recut = !!(pv.final && pv.final === info.initial && info.start < pv.end);
+      if (i >= 2 && pv.bare && !pv.final && pv.start < parse[i - 2].end) continue;
       var bridge = pv.final === "อ";
       /* -ำ 音节带隐含尾 ม（implicit_final），是完整活音节、不是轻音节领字：
          ตำรวจ 的 ตำ 不领 รวจ（รวจ 第 2 声属固定读法，见 SPECIAL_READINGS），
@@ -898,6 +899,7 @@
           if (inf.final === "ร" && word.slice(inf.start, inf.end) === "จาร" && word.slice(inf.end).indexOf("ณา") === 0) sc -= 12;
           if (inf.final === "ค" && !inf.tone_mark && sj + 1 < p0.length && "ณต".indexOf((p0[sj + 1].initial || "").charAt(0)) >= 0) sc -= 12;
           if (inf.final === "ก" && inf.bare && word.slice(inf.end).indexOf("ฎา") === 0) sc -= 12;
+          if (inf.start === 0 && !inf.or_split && (inf.end === 2 || inf.end === 3) && word.slice(0, 3) === "กรก") sc -= 16;
           /* 真丛+写出元音（ประตู/กระดอง/พลาซ่า 型）强奖励；丛+ิ 型
              （บริโภค/ปริญญา 拆读）不给，靠 or_split 口径区分 */
           if (inf.initial && inf.initial.length === 2 && TRUE_CLUSTERS.has(inf.initial) &&
@@ -931,12 +933,14 @@
         for (var rj = 1; rj < p0.length; rj++) {
           var rp = p0[rj - 1], rc = p0[rj];
           if (rp.bare && rp.final && SONORANT_FINALS.has(rp.final) && !rp.rr_an && !rp.rr_final && rc.initial === "อ" && rc.start === rp.end) sc -= 6;
-          if (rp.rr_final && rc.start < rp.end && rc.initial === rp.final && !rc.final && (word.slice(rc.start, rc.end) === rc.initial + "ะ" || (rj < p0.length - 1 && rc.bare && rc.initial === "ม"))) sc += 12;
+          if (rp.rr_final && rc.start < rp.end && rc.initial === rp.final && !rc.final && (word.slice(rc.start, rc.end) === rc.initial + "ะ" || (rj < p0.length - 1 && rc.bare && "มถ".indexOf(rc.initial) >= 0))) sc += 12;
           else if (rj < p0.length - 1 && rc.start < rp.end && !rp.via_silent_mid && rp.final && rc.initial === rp.final && rc.bare && !rc.final &&
+              word[rp.start] !== "ไ" && word[rp.start] !== "ใ" &&
+              !(rp.bare && rc.initial === "ข") &&
               !(rp.bare && "งนบ".indexOf(rp.initial) >= 0 && rc.initial === "ส") &&
               !(rp.bare && rc.initial === "ต" && p0[rj + 1].initial[0] === "ร") && /* โดยตรง 不得把 ยต 拆成共享 ต+ร */
               !(rc.initial === "ต" && p0[rj + 1].initial === "ร" && p0[rj + 1].bare && !p0[rj + 1].final && rj + 1 === p0.length - 1) && /* บัตร/บุตร/มิตร 词末 ต+ร 不走共享插音 */
-              ["สน","สก","ศก","ศจ","ศว","ตภ","ษฎ","พย","ลป","ลม","ตร","ตก","ตน","กส","รค","รส","ฐน","ฐบ","มด","มช","สจ","สด","กต","ตว","ทย","ธย","ฒน","กช","ณภ","ชว","ชบ","ลธ","ลจ","มก","มศ","ตศ","ทศ"].indexOf(rc.initial + (p0[rj + 1].initial ? p0[rj + 1].initial[0] : "")) >= 0 &&
+              ["สน","สก","ศก","ศจ","ศว","ตภ","ษฎ","พย","ลป","ลม","ตร","ตก","ตน","กส","รค","รส","ฐน","ฐบ","มด","มช","สจ","สด","กต","ตว","ทย","ธย","ฒน","กช","ณภ","ชว","ชบ","ลธ","ลจ","มก","มศ","ตศ","ทศ","ขค","ปก"].indexOf(rc.initial + (p0[rj + 1].initial ? p0[rj + 1].initial[0] : "")) >= 0 &&
               !(rc.initial === "ร" && word.slice(rp.start, rp.end).indexOf("า") >= 0) &&
               word.slice(rc.start, rc.end).indexOf(KARAN) < 0 &&
               p0[rj + 1].initial && p0[rj + 1].initial[0] !== rc.initial &&
@@ -965,6 +969,7 @@
         for (var lj = 1; lj < p0.length; lj++) {
           var pv = p0[lj - 1], cu = p0[lj];
           if (!pv.bare || pv.final || !pv.initial || pv.initial.length !== 1) continue;
+          if (lj >= 2 && pv.start < p0[lj - 2].end) continue;
           if (cu.start !== pv.end) continue;
           if (word.charAt(cu.start) !== (cu.initial || "").charAt(0)) continue; /* 被领音节不得带前置元音（ขโมย 的 โมย 是写全的独立音节） */
           var pvCls = consonantClass(pv.initial);
@@ -1006,6 +1011,7 @@
         if (!lpv || !lcu) continue;
         if (!lpv.bare || lpv.final || lpv.implicit_final || !lpv.initial || lpv.initial.length !== 1) continue;
         if (lcu.start !== lpv.end) continue;
+        if (li >= 2 && lpv.start < bestParse[li - 2].end) continue;
         if (word.charAt(lcu.start) !== (lcu.initial || "").charAt(0)) continue;
         var lpvCls = consonantClass(lpv.initial);
         if (lpvCls !== "A" && lpvCls !== "B") continue;

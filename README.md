@@ -1,6 +1,6 @@
 # iOS-APP
 
-iOS App 代码仓库（现行打包仓）。
+iOS App 代码仓库（现行打包仓，公开仓库：标准 runner 免费打包；已审计无密钥无令牌。注意 HeiliaoClean 也在本仓一并公开）。
 
 ## 目录分类
 
