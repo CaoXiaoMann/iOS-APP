@@ -4608,6 +4608,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       var drawer = null, scrim = null, drawerList = null;
 
       /* ---------- 已记住标记（localStorage 持久化，不可用时退回内存态） ---------- */
+      function safeJsonParse(raw, fallback) { try { var v = JSON.parse(raw); return (v === null || v === undefined) ? fallback : v; } catch (e) { return fallback; } }
       var KNOWN_KEY = "thai-cards-known-v1";
       var ROUND_KEY = "thai-cards-round-size-v1";
       var GENDER_KEY = "thai-cards-gender-v1";
@@ -4853,7 +4854,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         try {
           var raw = localStorage.getItem(KNOWN_KEY);
           if (!raw) return new Set();
-          var arr = JSON.parse(raw);
+          var arr = safeJsonParse(raw, null);
           if (!Array.isArray(arr)) return new Set();
           var s = new Set();
           arr.forEach(function (v) {
@@ -4889,7 +4890,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         try {
           var raw = localStorage.getItem(KNOWN_DATES_KEY);
           if (!raw) return map;
-          var obj = JSON.parse(raw);
+          var obj = safeJsonParse(raw, null);
           if (!obj || typeof obj !== "object") return map;
           Object.keys(obj).forEach(function (k) {
             if (/^(ex|sc):\d+$/.test(k)) {
@@ -4970,7 +4971,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         try {
           var raw = localStorage.getItem(BOOK_KEY);
           if (!raw) return [];
-          var arr = JSON.parse(raw);
+          var arr = safeJsonParse(raw, null);
           if (!Array.isArray(arr)) return [];
           var out = [], seen = {};
           arr.forEach(function (v) {
@@ -5093,7 +5094,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         try {
           var raw = localStorage.getItem(STUDY_KEY);
           if (!raw) return log;
-          var obj = JSON.parse(raw);
+          var obj = safeJsonParse(raw, null);
           if (!obj || typeof obj !== "object") return log;
           Object.keys(obj).forEach(function (k) {
             if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !Array.isArray(obj[k])) return;
@@ -13444,6 +13445,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-21', date: '2026-12-13', time: '08:13', items: ['学习记录读取容错加固，损坏数据不再影响打开'] },
           { version: '20261213-20', date: '2026-12-13', time: '08:08', items: ['发音引擎优化：สมควร、อักขรวิธี、สันสกฤต 等学术词切分更准'] },
           { version: '20261213-19', date: '2026-12-13', time: '07:59', items: ['发音引擎优化：前引字声调传递更准，ถนน、ขนม等查词声调修正', '-ำ音节切分与อัว/อิว罗马音口径统一（ตัว=dtua、คิว=kiu）'] },
           { version: '20261213-18', date: '2026-12-13', time: '07:40', items: ['设置页「诊断日志」加上图标，与内容更新、清除数据对齐'] },
@@ -13680,7 +13682,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           installMediaHooks();
           var hasAudioBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudio);
           var hasDiagBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag);
-          push("BOOT", "ver=20261213-20-diag audioBridge=" + hasAudioBridge + " diagBridge=" + hasDiagBridge + " ua=" + navigator.userAgent.slice(0, 90));
+          push("BOOT", "ver=20261213-21-diag audioBridge=" + hasAudioBridge + " diagBridge=" + hasDiagBridge + " ua=" + navigator.userAgent.slice(0, 90));
           askNative("boot");
         }
 
