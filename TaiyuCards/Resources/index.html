@@ -1692,7 +1692,7 @@
          表单同主页意见反馈：无分类、一个输入框直接写、内部归「其他」 */
       .tp-report-row { display: flex; justify-content: flex-end; margin-top: 8px; }
       /* 练字常驻导航（2026-12-11 用户真机报缺上一个/下一个）：未打完点
-         「跳过」不计统计直接下一题，打完同钮变「下一个」；上一个回看上一题，
+         「跳过」不计统计直接下一题，打完最后一个字同钮变「完成 ✓」（2026-12-13 用户定，不再显示「下一个」）；上一个回看上一题，
          已计统计的题重打不重复计（_tpCounted 随本轮队列克隆、开轮清零）。
          与反馈同排：导航居左成组、反馈居右，热区 44px 不抢键盘焦点 */
       .tp-nav-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 6px; }
@@ -3842,8 +3842,19 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     </style>
     <!-- Cloudflare Web Analytics（2026-12-08 启用，免费无 cookie 统计；token 即下方 data-cf-beacon，存放位置以此为准） -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "be54d822af09413889f9206b51ee3d18"}'></script>
-  </head>
-  <body class="view-start">
+  <style id="taiyu-typing-err-css">
+  .tp-err-report { background: #fff4ef; border: 1px solid rgba(226, 72, 61, .28); border-radius: 16px; padding: 10px 12px; margin-top: 8px; text-align: left; font-size: 13px; line-height: 1.55; }
+  .tp-err-report.ok { background: #eef9f2; border-color: rgba(31, 157, 99, .28); }
+  .tp-err-cmp { font-family: "Sarabun", sans-serif; font-size: 19px; font-weight: 800; margin: 4px 0 6px; letter-spacing: .5px; }
+  .tp-err-bad { color: #d93025; text-decoration: underline wavy #d93025; }
+  .tp-err-good { color: #1f9d63; }
+  .tp-err-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #ffe2dc; color: #c5221f; margin-right: 6px; }
+  .tp-tip-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  html[data-theme="dark"] .tp-err-report { background: rgba(226,72,61,.14); }
+  html[data-theme="dark"] .tp-err-report.ok { background: rgba(31,157,99,.14); }
+</style>
+</head>
+  <body class="view-start tp-top-collapsed">
     <section class="start-screen" id="startScreen" aria-label="开始背单词">
       <div class="in start-inner">
         <div class="home-head">
@@ -3867,7 +3878,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             </div>
             <div class="ov-a-main">
               <div class="ov-a-head">
-                <div class="ov-a-label">累计已记住</div>
+                <div class="ov-a-label" id="ovLabel">当前书已记住</div>
                 <div class="ov-a-note">点「记住了」才计算</div>
               </div>
               <div class="ov-big"><span id="ovKnown">0</span> <small>/ <span id="ovTotal">0</span></small></div>
@@ -3903,7 +3914,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         </div>
         <div class="set-banner" aria-label="学习概览">
           <div class="set-banner-row">
-            <div class="set-banner-cell"><b id="setOvKnown">0</b><span>累计已记住</span></div>
+            <div class="set-banner-cell"><b id="setOvKnown">0</b><span id="setOvLabel">当前书已记住</span></div>
             <div class="set-banner-cell"><b id="setOvTyping">0</b><span>累计练字</span></div>
             <div class="set-banner-cell"><b id="setOvSent">0</b><span>累计背词</span></div>
           </div>
@@ -3947,6 +3958,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             <button class="set-choice" type="button" data-set-typing-round="15">15 题</button>
             <button class="set-choice" type="button" data-set-typing-round="20">20 题</button>
           </div>
+          <div class="set-group-note">默认 10 题，改了下一轮练字生效。</div>
         </div>
         <div class="set-group-card">
           <div class="set-group-title">背单词每轮数量</div>
@@ -4098,19 +4110,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         <div class="tp-head">
           <div class="tp-head-left">
             <span class="page-title">练字</span>
-            <select class="tp-round-select" id="tpRoundSelect" aria-label="每轮题量">
-              <option value="5">5题</option>
-              <option value="10" selected>10题</option>
-              <option value="15">15题</option>
-              <option value="20">20题</option>
-            </select>
           </div>
           <div class="tp-head-right">
             <button class="tp-ctrl-btn" id="tpKbSwitchBtn" type="button"></button>
           </div>
         </div>
         <div class="tp-compact-bar" id="tpCompactBar">
-          <button type="button" class="tp-compact-expand" id="tpCompactExpand" aria-label="收起练字设置" aria-expanded="true" aria-controls="tpTopControls"><span id="tpCompactSummary"></span><span id="tpCompactToggleLabel">收起设置 ▴</span></button>
+          <button type="button" class="tp-compact-expand" id="tpCompactExpand" aria-label="展开练字设置" aria-expanded="false" aria-controls="tpTopControls"><span id="tpCompactSummary"></span><span id="tpCompactToggleLabel">展开设置 ▾</span></button>
         </div>
         <div class="tp-top-controls" id="tpTopControls">
         <div class="tp-seg-bar" id="tpSourceBar" role="group" aria-label="练字词源">
@@ -4375,6 +4381,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     </template>
 
     <script src="assets/data.js?v=20261212b"></script>
+    <script src="assets/a1a2.js?v=20261213-38"></script>
     <!-- exdict/exseg 懒加载（2026-12-10 性能单）：首屏关键路径少约 150KB(br)，
          idle 时后台拉、进牌堆/详情时催；未到时例句整句渲染、到达后局部重渲 -->
     <script src="assets/engine.js?v=20261213e"></script>
@@ -4548,6 +4555,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       function ensureHeadSvgFor(w) {
         if (!w || w._li == null) return;
         var lib = WORDS[w._li];
+        if (lib && lib.a1a2) return;
         ensureHeadSvg(lib && (lib.k & 8) ? "core" : "scene");
       }
       function applyHeadSvg() {
@@ -4642,8 +4650,18 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          并设为默认。存量 bookSel="life" 经 loadBookSel 校验自动落到本书，不死页；
          旧书 2149 条与 k=4 条目都不进背单词池（k=4 走情景、旧书三池零可见）。 */
       var BOOK_DEFS = [
-        { id: "core600", name: "泰语常用词汇750", mask: 8 }
+        { id: "core600", name: "泰语常用词汇750", short: "常用750", mask: 8 },
+        { id: "thai-a1", name: "泰语 A1", short: "泰语A1", mask: 16 },
+        { id: "thai-a2", name: "泰语 A2", short: "泰语A2", mask: 32 }
       ];
+      /* 查词来源标签（2026-12-13 用户定）：查词可查全部在架词书，结果行标注来自哪本书；
+         A1 词同时在 A2 累计本里（k=48）会带两个标签。旧书/情景条目不在注册表，不进查词。 */
+      function bookSourceTagsHtml(i) {
+        var bm = wordBookMask(WORDS[i]);
+        return BOOK_DEFS.filter(function (d) { return bm & d.mask; }).map(function (d) {
+          return '<span class="tag book-tag">' + esc(d.short || d.name) + '</span>';
+        }).join("");
+      }
       var BOOK_KEY = "thai-cards-book-v1";
       var bookSel = loadBookSel();
       function bookDef() {
@@ -4690,8 +4708,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         syncBookChips();
         updateStartScreen(); /* 首页计数/进度/复习随新词池刷新 */
         if (changed) {
-          /* 代码打通：牌堆按新词表重组、查词结果按新范围刷新、练字词源下次进入重算 */
-          try { buildShuffle(); if (order && order.length) { idx = order[0]; render(0); } } catch (e) {}
+          /* 代码打通：固定重组背单词牌堆（不看上次停在背句子/单词本模式）、
+             背句子句池随书切换、练字单词下次进入按新书重组；查词查全部词书不随选书变 */
+          try { currentMode = "learn"; reviewKind = null; buildShuffle(); if (order && order.length) { idx = order[0]; render(0); } } catch (e) {}
           try { if (typeof doDictSearch === "function") doDictSearch(); } catch (e) {}
           showToast("已切换到「" + bookDef().name + "」");
         }
@@ -4699,7 +4718,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       var bookSheet = null, bookScrim = null;
       function bookWordCount(d) {
         var n = 0;
-        for (var i = 0; i < WORDS.length; i++) if (wordBookMask(WORDS[i]) & d.mask) n++;
+        for (var i = 0; i < WORDS.length; i++) {
+          if (!(wordBookMask(WORDS[i]) & d.mask)) continue;
+          var g = dualGroup(i);
+          if (g === null || g === "w") n++; /* 与背单词池同口径：待定/情景分组不计（如已删词 ดื่น） */
+        }
         return n;
       }
       function buildBookSheet() {
@@ -4716,10 +4739,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       function openBookSheet() {
         if (!bookSheet) buildBookSheet();
         bookSheet.innerHTML = '<div class="book-sheet-head"><span class="bt">切换单词表</span><button class="btn-close" type="button" aria-label="关闭选书">' + ownIc("close") + '</button></div>' +
-          '<div class="book-sheet-sub">背单词、词单索引、查词的本地范围和练字单词都跟随当前词表；切换不丢已记住和单词本。</div>' +
+          '<div class="book-sheet-sub">背单词、背句子、词单索引和练字单词跟随当前词表；查词可查全部词书并标注来源。切换不丢已记住和单词本。</div>' +
           BOOK_DEFS.map(function (d) {
             var total = bookWordCount(d), kn = 0;
-            for (var i = 0; i < WORDS.length; i++) if ((wordBookMask(WORDS[i]) & d.mask) && isKnown(i)) kn++;
+            for (var i = 0; i < WORDS.length; i++) if ((wordBookMask(WORDS[i]) & d.mask) && isKnown(i) && (dualGroup(i) === null || dualGroup(i) === "w")) kn++;
             return '<button class="book-row' + (d.id === bookSel ? " on" : "") + '" type="button" data-booksel="' + d.id + '" aria-pressed="' + (d.id === bookSel) + '"><span>' + esc(d.name) + '<div class="bc">共 ' + total + ' 词 · 已记住 ' + kn + '</div></span>' + (d.id === bookSel ? '<span class="bcur">当前使用</span>' : '<span class="bcheck">切换 ›</span>') + "</button>";
           }).join("");
         bookSheet.querySelector(".btn-close").addEventListener("click", closeBookSheet);
@@ -4931,7 +4954,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       function sentRefSet() {
         if (SENT_REF_SET) return SENT_REF_SET;
         var s = {};
-        buildSentPool().forEach(function (p) { s[p.ref] = 1; });
+        /* 今日/本周句子数是全局习惯统计：取三本书句池并集，切书不丢数；
+           已退役旧池标记不在并集内，仍只闲置不计 */
+        BOOK_DEFS.forEach(function (d) {
+          buildSentPoolFor(d).forEach(function (p) { s[p.ref] = 1; });
+        });
         SENT_REF_SET = s;
         return s;
       }
@@ -5012,7 +5039,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          旧逻辑按 WORD_DATA 顺序首现优先，650 个 token 指向已屏蔽旧书（罗马音/释义/详情/音频同源污染）。
          全站同词查找一律走这里（切分词典、联网借库内、词头 SVG、静态音频共用同一判据）。 */
       var LIB_INDEX = null;
-      function libRank(w) { return (w.k & 8) ? 0 : (w.k & 4) ? 1 : 2; }
+      function libRank(w) { return (w.k & 8) ? 0 : (w.k & 4) ? 1 : (w.a1a2 ? 2 : 3); }
       function libWordIndexOf(t) {
         if (!LIB_INDEX) {
           LIB_INDEX = {};
@@ -5032,7 +5059,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (li < 0) return w;
         w._li = li;
         var lib = WORDS[li];
-        if (libRank(lib) < 2) {
+        if (libRank(lib) < 3) {
           if (lib.r) w.r = lib.r;
           if (!w.z && lib.z) w.z = lib.z;
           if (lib.b && lib.b.length) { w.b = lib.b; w.bCalc = false; }
@@ -5264,6 +5291,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          ["setOvKnown", allKnown], ["setOvTyping", typingTotal], ["setOvSent", sKnown]].forEach(function (kv) {
           var e2 = document.getElementById(kv[0]); if (e2) e2.textContent = kv[1];
         });
+        var ovLabelText = (bookDef().short || bookDef().name) + "已记住";
+        var ovLabelEl = document.getElementById("ovLabel"); if (ovLabelEl) ovLabelEl.textContent = ovLabelText;
+        var setOvLabelEl = document.getElementById("setOvLabel"); if (setOvLabelEl) setOvLabelEl.textContent = ovLabelText;
         var ovPctEl = document.getElementById("ovPct");
         if (ovPctEl) {
           ovPctEl.textContent = ovPct + "%";
@@ -6222,7 +6252,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         }
         /* 联网/自定义同词借库内：可见书罗马音/b 优先于现算与旧推算缓存（逻辑地基：
            已核实数据绝不让现算覆盖）。库内词自身 _li 指向自己时跳过，不自借。 */
-        if (w.custom && w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 2) {
+        if (w.custom && w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 3) {
           var libW = WORDS[w._li];
           if (libW.r) w.r = libW.r;
           if (libW.b && libW.b.length) { w.b = libW.b; w.bCalc = false; return w.b; }
@@ -6454,7 +6484,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             if (t.length > SEG_MAXLEN) SEG_MAXLEN = t.length;
           }
         }
-        [8, 4].forEach(function (mask) {
+        [8, 4, 32].forEach(function (mask) {
           WORDS.forEach(function (w, i) { if (w.k & mask) segPut(w.t, w.r, w.z, i); });
         });
         Object.keys(EX_DICT_SUPP).forEach(function (t) { segPut(t, EX_DICT_SUPP[t][0], EX_DICT_SUPP[t][1], -1); });
@@ -7266,7 +7296,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         detailEl._exSeg = (w._segView !== undefined && w._segView !== null ? w._segView : w._seg) || null;
         fitHead(detailEl, w);
         fitSub(detailEl);
-        if (w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 2) prefetchUrl(wordAudioSrc(w._li, WORDS[w._li]));
+        if (w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 3) prefetchUrl(wordAudioSrc(w._li, WORDS[w._li]));
         else prefetchTTS(w.t, false);
       }
       function openOnlineDetail(entry, from) {
@@ -8471,30 +8501,34 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         return list;
       }
       /* ---------- 背句子池（2026-12-09 用户定，数据层规格 sentence-pool-20261209.md） ----------
-         2026-12-10 结构段换源（DEV.md §100，用户定）：句池只取 泰语常用词汇750（k=8）
-         条目的例句（ex:<源词序号>，句面=源词条例句）。旧来源（情景条 sc: 段与
-         生活词卡例句）全部退出；旧数据仍在 data.js 里不删，回滚 = 把来源谓词改回。
-         规范化 norm=cleanExText（去空格标点）后去重；例句与词头相同（只是单词
-         本身）剔除、空例句剔除。实测 750 例句 → 749 条（#682 ผักชี 例句与
-         #9 ใส่ 例句逐字相同，去重落一条）。句子记住标记按源词序号存（ex:<序号>），
-         新池序号段 5382–6131 与旧池不重叠，旧标记只变孤儿、不串账。 */
-      var SENT_POOL = null, SENT_BY_REF = {};
-      function buildSentPool() {
-        if (SENT_POOL) return SENT_POOL;
+         2026-12-13 切换词书逻辑修复：句池跟随当前书——切哪本背哪本的例句
+         （750 例句 749 条、A1 例句 794 条、A2 例句 1494 条，与背单词词池同口径：
+         书目标记位 + dualGroup 分组，已删词 ดื่น 不进）。旧来源（情景条 sc: 段与
+         生活词卡例句）全部退出；旧数据仍在 data.js 里不删。
+         规范化 norm=cleanExText（去空格标点）后在书内去重；例句与词头相同（只是单词
+         本身）剔除、空例句剔除。句子记住标记按源词序号存（ex:<序号>）：
+         A1 词同时在 A2 累计本里、同一源序号，两本书共用一条句子已记住；
+         与 750 互不影响，旧标记只变孤儿、不串账。 */
+      var SENT_POOLS = {}, SENT_BY_REF = {};
+      function buildSentPoolFor(def) {
+        if (SENT_POOLS[def.id]) return SENT_POOLS[def.id];
         var seen = {}, out = [], i, w;
         for (i = 0; i < WORDS.length; i++) {
           w = WORDS[i];
-          if (!(wordBookMask(w) & 8)) continue;
+          if (!(wordBookMask(w) & def.mask)) continue;
+          var g = dualGroup(i);
+          if (g !== null && g !== "w") continue;
           if (!w.e || !w.e[0]) continue;
           var ne = cleanExText(w.e[0]);
           if (!ne || ne === cleanExText(w.t) || seen[ne]) continue;
           seen[ne] = 1;
           out.push({ ref: "ex:" + i, kind: "ex", src: i, t: w.e[0], r: w.e[1] || "", z: w.e[2] || "", srcT: w.t, srcZ: w.z || "" });
         }
-        SENT_POOL = out;
+        SENT_POOLS[def.id] = out;
         out.forEach(function (p) { SENT_BY_REF[p.ref] = p; });
         return out;
       }
+      function buildSentPool() { return buildSentPoolFor(bookDef()); }
       function sentKnownCount() {
         var n = 0;
         buildSentPool().forEach(function (p) { if (isKnown(p.ref)) n++; });
@@ -8503,7 +8537,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       var SENT_WORDS = {};
       function getSentWord(ref) {
         if (SENT_WORDS[ref]) return SENT_WORDS[ref];
-        var p = SENT_BY_REF[ref] || (buildSentPool(), SENT_BY_REF[ref]);
+        var p = SENT_BY_REF[ref];
+        if (!p) { BOOK_DEFS.forEach(function (d) { buildSentPoolFor(d); }); p = SENT_BY_REF[ref]; }
         if (!p) return null;
         var w = { t: p.t, r: p.r, z: p.z, s: 2, sentRef: ref, sentKind: p.kind, srcIdx: p.src, srcT: p.srcT || "", srcZ: p.srcZ || "", src: p.kind === "sc" ? "情景句" : "例句" };
         SENT_WORDS[ref] = w;
@@ -9701,6 +9736,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         "assets/audio/tc/0e440e140e490e400e250e22_______.mp3": 1 };
       function wordAudioSrc(wi, w) {
         w = w || WORDS[wi];
+        if (w && w.a1a2 && w.aw) return "https://taiyu-audio.pages.dev/a1a2/" + w.aw;
         var src = (w && w.aw) ? "assets/audio/tc/" + w.aw : "assets/audio/w/" + wi + ".mp3";
         return AUDIO_REREC[src] ? src + "?v=20261212" : src;
       }
@@ -9717,6 +9753,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
              切分丢掉，这类差异不算替换；只有真换了字才算女生版 */
           var norm = function (s) { return String(s).replace(/[^0-9A-Za-z\u0E00-\u0E7F]/g, ""); };
           female = norm(sentenceSpeechText(w)) !== norm(w.e[0]);
+        }
+        if (w && w.a1a2 && w.ae) {
+          return { src: "https://taiyu-audio.pages.dev/a1a2/" + ((female && w.aef) ? w.aef : w.ae), alts: [] };
         }
         if (w && w.ae) {
           if (useGenderView && scenePoliteOn(w)) {
@@ -9749,7 +9788,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           return;
         }
         if (i >= 0 && i < WORDS.length) prefetchUrl(wordAudioSrc(i, w));
-        else if (w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 2) prefetchUrl(wordAudioSrc(w._li, WORDS[w._li]));
+        else if (w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 3) prefetchUrl(wordAudioSrc(w._li, WORDS[w._li]));
         else prefetchTTS(w.t, false);
       }
       function prefetchCardAudio() {
@@ -9905,7 +9944,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (!container) return (idx >= 0 && idx < WORDS.length) ? idx : -1;
         if (container._custom) {
           var cli = container._custom._li;
-          return (cli != null && WORDS[cli] && WORDS[cli].t === container._custom.t && libRank(WORDS[cli]) < 2) ? cli : -1;
+          return (cli != null && WORDS[cli] && WORDS[cli].t === container._custom.t && libRank(WORDS[cli]) < 3) ? cli : -1;
         }
         var wi = container._wi;
         return (wi !== undefined && wi !== null && wi >= 0 && wi < WORDS.length) ? wi : -1;
@@ -9981,7 +10020,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           var entry = onlineState.status === "ok" ? onlineState.entry : null;
           if (entry && entry.t) {
             var oli2 = libWordIndexOf(entry.t);
-            if (oli2 >= 0 && libRank(WORDS[oli2]) < 2) playAudio({ items: [{ src: wordAudioSrc(oli2, WORDS[oli2]) }], rate: onl.getAttribute("data-rate") !== "1" ? 0.65 : 1, gtext: entry.t, gslow: onl.getAttribute("data-rate") !== "1", btn: onl });
+            if (oli2 >= 0 && libRank(WORDS[oli2]) < 3) playAudio({ items: [{ src: wordAudioSrc(oli2, WORDS[oli2]) }], rate: onl.getAttribute("data-rate") !== "1" ? 0.65 : 1, gtext: entry.t, gslow: onl.getAttribute("data-rate") !== "1", btn: onl });
             else playTTS(entry.t, onl.getAttribute("data-rate") !== "1", onl);
           }
         }
@@ -10006,7 +10045,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           url = ssp ? ssp.src : relayTtsUrl(w.t);
         } else {
           url = (idx >= 0 && idx < WORDS.length) ? wordAudioSrc(idx, w)
-            : (w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 2)
+            : (w._li != null && WORDS[w._li] && WORDS[w._li].t === w.t && libRank(WORDS[w._li]) < 3)
               ? wordAudioSrc(w._li, WORDS[w._li]) : relayTtsUrl(w.t);
         }
         var gurl = relayTtsUrl(w.t);
@@ -10109,7 +10148,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var nq = norm(q);
         var matches = [];
         for (var i = 0; i < WORDS.length; i++) {
-          if (!inCurrentBook(i)) continue; /* 本地词库范围跟随选书；联网查词与单词本不受限 */
+          if (!BOOK_DEFS.some(function (d) { return wordBookMask(WORDS[i]) & d.mask; })) continue; /* 查词查全部在架词书（750/A1/A2），不跟随选书；旧书与情景条目不进 */
           if (dualGroup(i) === "p") continue; /* 待定/屏蔽下架条目不进查词结果（2026-12-09，No.31 卫塞节下架起） */
           var w = WORDS[i];
           if (w.t.indexOf(q) >= 0 || w.z.indexOf(q) >= 0 || (nq && normRoman[i].indexOf(nq) >= 0)) matches.push(i);
@@ -10136,10 +10175,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           return !libMatches.some(function (i) { return WORDS[i].t === it.t; });
         });
       }
-      function customSearchRowHtml(it, attr, cur) {
-        /* 列表行简化（2026-12-08 22:09）：同规矩去掉罗马音与「单词本」标签，只留泰文+中文+喇叭 */
+      function customSearchRowHtml(it, attr, cur, srcTag) {
+        /* 列表行简化（2026-12-08 22:09）：只留泰文+中文+喇叭；查词页另带来源标签（2026-12-13） */
         return '<button class="wrow' + (cur ? " cur" : "") + '" type="button" ' + attr + '="' + esc(encodeURIComponent(it.t)) + '">' +
-          '<span class="wt">' + esc(it.t) + '</span>' +
+          '<span class="wt">' + esc(it.t) + '</span>' + (srcTag ? '<span class="tag book-tag">' + esc(srcTag) + '</span>' : "") +
           '<span class="wz">' + esc(glossShort(it.z || "")) + '</span>' + customSpkHtml(it.t) + '</button>';
       }
       /* 列表行简化（2026-12-08 22:09 定、22:19 细化）：查词下拉与单词索引行完全一致，
@@ -10440,7 +10479,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       function dictRowHtml(i) {
         var w = WORDS[i];
         return '<button class="wrow" type="button" data-detail="' + i + '">' +
-          '<span class="wt">' + esc(w.t) + '</span>' +
+          '<span class="wt">' + esc(w.t) + '</span>' + bookSourceTagsHtml(i) +
           '<span class="wz">' + esc(glossShort(w.z)) + '</span>' + libSpkHtml(i) + '</button>';
       }
       /* 搜索历史（2026-12-11 用户定）：回车/点结果时记，查词页空输入时显示，可一键清除 */
@@ -10550,7 +10589,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var html = matches.length > 60 ? '<div class="search-note">共 ' + matches.length + ' 个结果，只显示前 60 个，输得再准一点。</div>' : "";
         html += '<div class="dict-online-label">本地词库</div>' +
           '<div class="list-card">' + matches.slice(0, 60).map(dictRowHtml).join("") +
-          cusMatches.map(function (it) { return customSearchRowHtml(it, "data-detail-custom"); }).join("") + '</div>';
+          cusMatches.map(function (it) { return customSearchRowHtml(it, "data-detail-custom", false, "单词本"); }).join("") + '</div>';
         dictResults.innerHTML = html;
       }
       /* ---------- 联网查询（查词页：联网结果优先显示、本地词库排其后，泰文/中文输入同时发起在线查询） ----------
@@ -10932,20 +10971,25 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         if (head) head.classList.toggle("is-scrolled", t.scrollTop > 4);
       }, { capture: true, passive: true });
 
-      /* ---------- 练字键盘与题量二级页（2026-12-11 用户定）：不跳打字页 ---------- */
+      /* ---------- 练字键盘二级页（2026-12-11 用户定）：不跳打字页 ---------- */
       var TYPING_ROUND_KEY = "thai-cards-typing-round-v1";
       var KB_PREF_KEY = "taiyu_typing_kb_pref_v1";
       function typingRoundSel() {
         try { var n = parseInt(localStorage.getItem(TYPING_ROUND_KEY), 10); if ([5,10,15,20].indexOf(n) >= 0) return n; } catch (e) {}
-        var sel = document.getElementById("tpRoundSelect");
-        return sel ? (parseInt(sel.value, 10) || 10) : 10;
+        return 10;
       }
       function syncTypingSettings() {
         var kb = "system";
         try { kb = localStorage.getItem(KB_PREF_KEY) === "builtin" ? "builtin" : "system"; } catch (e) {}
         document.querySelectorAll("[data-set-kb]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-set-kb") === kb); });
         document.querySelectorAll("[data-set-typing-round]").forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-set-typing-round"), 10) === typingRoundSel()); });
-        document.querySelectorAll("[data-set-word-round]").forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-set-word-round"), 10) === roundSizeSel); });
+        document.querySelectorAll("[data-set-typing-round]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          try { localStorage.setItem(TYPING_ROUND_KEY, b.getAttribute("data-set-typing-round")); } catch (e) {}
+          syncTypingSettings(); showToast("练字每轮 " + typingRoundSel() + " 题，下一轮生效");
+        });
+      });
+      document.querySelectorAll("[data-set-word-round]").forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-set-word-round"), 10) === roundSizeSel); });
         document.querySelectorAll("[data-set-sent-round]").forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-set-sent-round"), 10) === sentRoundSizeSel); });
         var sub = document.getElementById("setTypingSub");
         if (sub) sub.textContent = (kb === "builtin" ? "站内键盘" : "系统键盘") + " · 练字每轮 " + typingRoundSel() + " 题";
@@ -10962,14 +11006,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         b.addEventListener("click", function () {
           try { localStorage.setItem(KB_PREF_KEY, b.getAttribute("data-set-kb")); } catch (e) {}
           syncTypingSettings(); showToast(b.getAttribute("data-set-kb") === "builtin" ? "练字键盘：站内键盘" : "练字键盘：系统键盘");
-        });
-      });
-      document.querySelectorAll("[data-set-typing-round]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var v = b.getAttribute("data-set-typing-round");
-          try { localStorage.setItem(TYPING_ROUND_KEY, v); } catch (e) {}
-          var sel = document.getElementById("tpRoundSelect"); if (sel) sel.value = v;
-          syncTypingSettings();
         });
       });
       document.querySelectorAll("[data-set-word-round]").forEach(function (b) {
@@ -11738,13 +11774,13 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         var pos = 0, errCount = 0, isErrState = false, hintUsed = false, revealFirst = false;
         var countedCurrent = false; /* 本题是否已计入统计：再打一遍只计首次完成 */
         var startTime = 0, roundStats = { done: 0, clean: 0, startTime: 0 };
-        var started = false, poolCache = {}, tpFontReady = false;
+        var started = false, poolCache = {}, tpFontReady = false, queueBook = null;
         /* 首次进入练字不自动发音（2026-12-11 用户真机：一点进去就播吓一跳）：
            audioArmed 初始 false，首题静默出题；用户开始动作（点卡面/打字/
            切词源模式题量/再来一轮/手动点发音）后才置 true 并播当前词，
            之后进新题恢复三模式自动播。页面重载重新静默首题。 */
         var audioArmed = false;
-        var topCollapsedManual = false, isComposing = false; /* §175/§177 顶部默认展开，折叠条手动翻转 */
+        var topCollapsedManual = true, isComposing = false; /* 2026-12-13 用户定（正式环境）：练字顶部默认折叠，折叠条手动展开 */
         var topAutoCollapsed = false; /* §233 自动折叠（虚拟键盘弹出/开始输入、点词面）：与手动状态分离，收键盘/切题恢复手动原样 */
         var ruleOpen = false; /* 发音规则面板展开态：翻题自动收起防串词/听写剧透 */
         var switchingKb = false, kbSwitchTimer = null; /* v8 #5 键盘切换锁：切换瞬间锁住折叠态防闪烁/跳动 */
@@ -11883,7 +11919,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           };
         }
         function vocabPool() {
-          if (poolCache.vocab) return poolCache.vocab;
+          if (poolCache.vocab && poolCache.vocabBook === bookSel) return poolCache.vocab;
           var out = [];
           for (var i = 0; i < WORDS.length; i++) {
             if (!inWordsPool(i)) continue;
@@ -11901,7 +11937,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               });
             } else out.push(it);
           }
-          poolCache.vocab = out; return out;
+          poolCache.vocab = out; poolCache.vocabBook = bookSel; return out;
         }
         function scenePool() {
           if (poolCache.scene) return poolCache.scene;
@@ -11961,7 +11997,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           return Math.max(lines, Math.ceil(total / perLine));
         }
         function startRound(userStarted) {
-          /* 只有用户主动开轮（切词源/模式/题量/再来一轮，事件对象或 true）
+          /* 只有用户主动开轮（切词源/模式/再来一轮，事件对象或 true）
              才解锁自动发音；首次进入 show() 无参调用保持静默首题 */
           if (userStarted) audioArmed = true;
           updateSourceButtons();
@@ -11970,7 +12006,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             /* 句子词源超 3 行不出题（主站行数估算过滤，v5 并入保留） */
             items = items.filter(function (x) { return sentenceLines(x.word) <= 3; });
           }
-          var n = Number($("tpRoundSelect").value) || 10;
+          var n = typingRoundSel(); /* 练字每轮题量：设置页 5/10/15/20，默认 10，下一轮生效 */
           $("tpSummaryView").classList.add("tp-hidden");
           $("tpPracticeView").classList.remove("tp-hidden");
           var tpCardEl = document.querySelector("#tpPracticeView .tp-card");
@@ -11993,6 +12029,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           if (tpCardEl) tpCardEl.classList.remove("is-empty-queue");
           $("tpEmptyBox").classList.add("tp-hidden");
           shuffleInPlace(items);
+          queueBook = currentSource === "vocab" ? bookSel : null; /* 本轮队列所属书，切书后进入练字据此重组 */
           var count = Math.min(n, items.length);
           queue = items.slice(0, count).map(function (x) { var c = Object.assign({}, x); c._tpCounted = false; return c; });
           qIdx = 0;
@@ -12484,7 +12521,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             slot.innerHTML = '<div class="tp-done-stats">打错 ' + errCount + " 次 · 用时 " + sec + " 秒</div>" +
               '<div class="tp-done-actions">' +
               '<button class="tp-redo-btn" id="tpBtnRedo" type="button">' + ownIc("redo") + '再打一遍</button></div>';
-            /* 下一个只留底部导航行（打完跳过钮变下一个），完成区不重复放（2026-12-11 用户真机） */
+            /* 完成只留底部导航行（打完最后一个字跳过钮变「完成 ✓」），完成区不重复放 */
             /* §186 再打一遍点按不抢焦点，系统键盘不闪收（同上一个/下一个） */
             $("tpBtnRedo").addEventListener("pointerdown", function (e) {
               if (document.activeElement === $("tpSysInput")) e.preventDefault();
@@ -12614,6 +12651,17 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             if (pos >= activeList.length) finishCurrentItem();
           } else {
             errCount += 1; isErrState = true;
+            try {
+              var curItem = queue[qIdx];
+              var seqChars = activeList.map(function (x) { return x.ch; });
+              var info = window.TaiyuTypingAnalyzer
+                ? window.TaiyuTypingAnalyzer.classifyTypingMistake(curItem ? curItem.word : "", seqChars, pos, target.ch, ch)
+                : { errorType: "输入错", tip: "应输入 " + target.ch };
+              window._tpCurWordErrs = window._tpCurWordErrs || [];
+              window._tpCurWordErrs.push({ pos: pos, expected: target.ch, actual: ch, errorType: info.errorType, tip: info.tip });
+              window._tpRoundErrAgg = window._tpRoundErrAgg || {};
+              window._tpRoundErrAgg[info.errorType] = (window._tpRoundErrAgg[info.errorType] || 0) + 1;
+            } catch (e) {}
             renderStage(); renderStatusSlot(); renderKeyboard();
           }
         }
@@ -12638,11 +12686,51 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             if (isPerfect) roundStats.clean += 1;
           }
           /* §186 打完字键盘不收起（2026-12-11 用户定）：系统键盘保持聚焦、
-             站内键盘保持显示，点「下一个/再打一遍」直接继续，不用重点词面。
+             站内键盘保持显示，点「完成/再打一遍」直接继续，不用重点词面。
              本轮完成页（nextItem 汇总分支）才收系统键盘 */
           syncKeyboardVisibility();
           renderKeyboard(); /* 站内键盘清目标高亮、保持显示 */
           renderTypingTopToggle(); /* 同步折叠条摘要（累计数）；手动折叠状态不变 */
+          try {
+            var slot = $("tpStatusSlot");
+            var errs = window._tpCurWordErrs || [];
+            var tips = window.TaiyuTypingAnalyzer ? window.TaiyuTypingAnalyzer.computeWordEasyTips(item.word) : [];
+            if (slot) {
+              if (!errs.length && isPerfect) {
+                slot.insertAdjacentHTML("beforeend", '<div class="tp-err-report ok"><b>✓ 全对通过</b>' +
+                  (tips.length ? '<div class="tp-tip-note">易错提示：' + tips.join("；") + '</div>' : '') + '</div>');
+              } else if (errs.length) {
+                var badPosMap = {};
+                errs.forEach(function (er) { if (!badPosMap[er.pos]) badPosMap[er.pos] = er.actual; });
+                var wrongHtml = Array.from(item.word).map(function (c, ci) {
+                  return badPosMap[ci] ? '<span class="tp-err-bad">' + badPosMap[ci] + '</span>' : c;
+                }).join("");
+                var seenTypes = {}, errItems = [];
+                errs.forEach(function (er) {
+                  if (!seenTypes[er.errorType + er.pos]) {
+                    seenTypes[er.errorType + er.pos] = true;
+                    errItems.push('<div><span class="tp-err-tag">' + er.errorType + '</span>' + er.tip + '</div>');
+                  }
+                });
+                slot.insertAdjacentHTML("beforeend", '<div class="tp-err-report"><b>本词错处对照与提示</b>' +
+                  '<div class="tp-err-cmp">误打：' + wrongHtml + ' → 正确：<span class="tp-err-good">' + item.word + '</span></div>' +
+                  errItems.slice(0, 3).join("") +
+                  (tips.length ? '<div class="tp-tip-note">易错点：' + tips.join("；") + '</div>' : '') + '</div>');
+                try {
+                  var mMap = JSON.parse(localStorage.getItem("thai-cards-mistakes-v1") || "{}");
+                  if (Array.isArray(mMap)) mMap = {};
+                  var uniqTypes = Array.from(new Set(errs.map(function (x) { return x.errorType; })));
+                  var prevM = mMap[item.word] || { t: item.word, r: item.rom || "", z: item.zh || "", count: 0 };
+                  prevM.count = (prevM.count || 0) + 1;
+                  prevM.source = "练字（" + uniqTypes.join("/") + "）";
+                  prevM.errorTypes = uniqTypes;
+                  mMap[item.word] = prevM;
+                  localStorage.setItem("thai-cards-mistakes-v1", JSON.stringify(mMap));
+                } catch (e2) {}
+              }
+            }
+            window._tpCurWordErrs = [];
+          } catch (e) {}
           playItemAudio(item, false, null);
         }
         function recordWordAndWrongBook(wordKey, errors, isPerfect) {
@@ -12779,7 +12867,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           if (!prev || !skip) return;
           prev.disabled = !queue.length || qIdx <= 0;
           skip.disabled = !queue.length;
-          skip.textContent = (activeList.length && pos >= activeList.length) ? "下一个 ›" : "跳过 ›";
+          var isFinished = !!(activeList.length && pos >= activeList.length);
+          var isLast = queue.length > 0 && qIdx + 1 >= queue.length;
+          skip.textContent = isFinished ? (isLast ? "完成" : "下一个 ›") : "跳过 ›";
         }
         function prevItem() {
           audioArmed = true;
@@ -12797,6 +12887,12 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             $("tpSummaryView").classList.remove("tp-hidden");
             $("tpSummaryStats").textContent = "共完成 " + roundStats.done + " 题 · 零错完成 " +
               roundStats.clean + " 题 · 总用时 " + sec + " 秒";
+            try {
+              var agg = window._tpRoundErrAgg || {};
+              var topKey = Object.keys(agg).sort(function (a, b) { return agg[b] - agg[a]; })[0];
+              if (topKey) $("tpSummaryStats").textContent += " · 本轮最易错：" + topKey + "（" + agg[topKey] + " 次）";
+              window._tpRoundErrAgg = {};
+            } catch (e) {}
             renderTypingTopToggle();
           } else {
             loadItem(qIdx + 1, kbTempHidden);
@@ -13083,11 +13179,12 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           $("tpSysInput").addEventListener("keydown", function (e) {
             if (e.key === "Backspace") handleBackspace();
           });
-          $("tpRoundSelect").addEventListener("change", function (e) { try { localStorage.setItem("thai-cards-typing-round-v1", e.target.value); } catch (err) {} startRound(e); }); /* 折叠手动不变 */
           /* §229 打字中点发音/慢速先收键盘再播（用户定，推翻 §184 不收起）：
              系统键盘 blur、站内键盘临时藏（不改偏好），点词面重新调起 */
-          $("tpBtnPlay").addEventListener("click", function () { collapseKbTemp(); armTypingAudio(false); playItemAudio(queue[qIdx], false, this); });
-          $("tpBtnSlow").addEventListener("click", function () { collapseKbTemp(); armTypingAudio(false); playItemAudio(queue[qIdx], true, this); });
+          $("tpBtnPlay").addEventListener("pointerdown", function (e) { if (document.activeElement === $("tpSysInput")) e.preventDefault(); });
+          $("tpBtnPlay").addEventListener("click", function () { armTypingAudio(false); playItemAudio(queue[qIdx], false, this); });
+          $("tpBtnSlow").addEventListener("pointerdown", function (e) { if (document.activeElement === $("tpSysInput")) e.preventDefault(); });
+          $("tpBtnSlow").addEventListener("click", function () { armTypingAudio(false); playItemAudio(queue[qIdx], true, this); });
           $("tpEmptyGoBookBtn").addEventListener("click", function () { if (typeof showSearch === "function") showSearch(); });
           $("tpEmptyToVocabBtn").addEventListener("click", function () {
             currentSource = "vocab";
@@ -13124,7 +13221,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           });
           $("tpBtnRestartRound").addEventListener("click", startRound);
           /* 常驻上一个/跳过：pointerdown 不抢焦点，系统键盘不闪收；
-             跳过不计统计（nextItem 只翻题），打完同钮为下一个 */
+             跳过不计统计（nextItem 只翻题），打完最后一个字同钮为「完成 ✓」，点按进下一题/汇总 */
           ["tpBtnPrevItem", "tpBtnSkipItem"].forEach(function (id) {
             $(id).addEventListener("pointerdown", function (e) { e.preventDefault(); });
           });
@@ -13139,9 +13236,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         return {
           show: function () {
             stopAudioSafe();
-            /* 设置二级页改的键盘/题量在此生效（每次进入重读偏好） */
+            /* 设置二级页改的键盘在此生效（每次进入重读偏好） */
             useBuiltinKb = lsGet(LS_KB_KEY) === "builtin";
-            try { var _tr = localStorage.getItem("thai-cards-typing-round-v1"); if (["5","10","15","20"].indexOf(_tr) >= 0) $("tpRoundSelect").value = _tr; } catch (e) {}
             if (document.fonts && document.fonts.load && !tpFontReady) {
               tpFontReady = true;
               document.fonts.load('700 44px Sarabun').then(function () {
@@ -13150,10 +13246,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               }).catch(function () {});
             }
             setBodyView("view-typing");
-            /* §236 再次进入练字默认不显示键盘、顶部展开（用户定）：
-               不改键盘偏好，点词面才调出键盘并自动折叠顶部 */
+            /* 2026-12-13 用户定（正式环境）：再次进入练字默认不显示键盘、顶部默认折叠；
+               不改键盘偏好，点折叠条手动展开，点词面调出键盘 */
             kbTempHidden = true; sysKbSuppressed = true;
-            topAutoCollapsed = false; topCollapsedManual = false;
+            topAutoCollapsed = false; topCollapsedManual = true;
             $("tpSysInput").blur();
             if (!started) {
               started = true;
@@ -13163,7 +13259,14 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               kbTempHidden = true; sysKbSuppressed = true;
               syncKeyboardVisibility(); renderKeyboard(); renderTypingTopToggle();
             } else {
-              poolCache = {}; /* 单词本可能在别处变了，词源按钮与统计刷新；当前题不动 */
+              poolCache = {}; /* 单词本可能在别处变了，词源按钮与统计刷新 */
+              if (currentSource === "vocab" && queueBook !== bookSel) {
+                /* 切过单词书：旧书队列作废，进练字直接按新书组新一轮；
+                   静默首题不自动发音、键盘保持默认不显示 */
+                audioArmed = false;
+                startRound();
+                kbTempHidden = true; sysKbSuppressed = true;
+              }
               updateSourceButtons();
               renderStatsStrip();
               syncKeyboardVisibility();
@@ -13445,6 +13548,15 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-38', date: '2026-12-13', time: '16:55', items: ['练字最后一题打完按钮显示「完成」，非最后一题显示「下一个」，未打完显示「跳过」', '练字点发音/慢速键盘不收起，听完接着打；设置页恢复练字每轮数量 5/10/15/20 题，默认 10 题下一轮生效', '练字打错后显示逐字错处对照与错误分类提示，本轮汇总提示最易错类别'] },
+          { version: '20261213-37', date: '2026-12-13', time: '16:41', items: ['练字打完最后一个字后，右下按钮改为显示「完成 ✓」，不再显示「下一个」；点「完成」进下一题，最后一题进本轮汇总，未打完仍显示「跳过」'] },
+          { version: '20261213-36', date: '2026-12-13', time: '16:40', items: ['切换单词书逻辑修复：背句子跟随当前词书，切《泰语 A1》背 A1 例句 794 句、切《泰语 A2》背 A2 例句 1494 句，首页与起始卡计数同步', '练字单词跟随当前词书：切书后进入练字直接按新书组题，不再打旧书的词；首页概览改为当前书口径并标注书名', '点进背单词、背句子、练字都会按当前词书刷新；查词仍可查全部词书并标注来源，学习记录不丢'] },
+          { version: '20261213-35', date: '2026-12-13', time: '16:36', items: ['练字顶部设置改为默认折叠：进入练字只显示「单词 · 照打 · 累计」折叠条，点「展开设置」才显示词源、统计与模式三行'] },
+          { version: '20261213-34', date: '2026-12-13', time: '16:35', items: ['查词改为可查全部词书：《泰语常用词汇750》《泰语 A1》《泰语 A2》一起查，不再只查当前选中的书', '查词结果标注来源：每条结果带「常用750 / 泰语A1 / 泰语A2 / 单词本」标签，A1 词同时在 A2 里会显示两个标签'] },
+          { version: '20261213-33', date: '2026-12-13', time: '16:32', items: ['修复切换词书后背单词仍显示 750 词：补齐 App 内容热更新包，切换《泰语 A1》显示 794 词、《泰语 A2》显示 1496 词，背单词卡池与计数随书切换', '网页刷新、App 检查更新并重启后生效，不用重新安装 App；学习记录不丢'] },
+          { version: '20261213-32', date: '2026-12-13', time: '16:28', items: ['练字「选择每轮多少题」功能下架：页头题量下拉与设置页题量选项一并移除，练字每轮固定 10 题；背单词、背句子每轮数量设置保留'] },
+          { version: '20261213-31', date: '2026-12-13', time: '16:30', items: ['新增两本词书《泰语 A1》（794 词）与《泰语 A2》（累计 1496 词，含 A1 全部）：切换词书里可选，背单词卡池、计数、词单索引与查词范围随书切换，刷新后记住所选书', 'A1、A2 单词与例句配音全部用本站 Emma 音色重新合成；例句逐词可点、整句可播，女生口径例句同步换音', '学习记录口径：A1 与 A2 同词共用一条已记住记录，与 750 互不影响、切回原记录完好；只点过「记住了」才计数', '本版只上架两本词书与切换逻辑，首页与原有功能保持原样；网页与 App 内容热更新，不用重新安装 App'] },
+          { version: '20261213-23', date: '2026-12-13', time: '09:13', items: ['诊断日志弹窗居中展示并避让底部导航栏，不再超出屏幕'] },
           { version: '20261213-22', date: '2026-12-13', time: '08:40', items: ['发音引擎优化：เลขคณิต、อุปการะ、สมรรถนะ、กรกฎาคม 等连读切分更准'] },
           { version: '20261213-21', date: '2026-12-13', time: '08:13', items: ['学习记录读取容错加固，损坏数据不再影响打开'] },
           { version: '20261213-20', date: '2026-12-13', time: '08:08', items: ['发音引擎优化：สมควร、อักขรวิธี、สันสกฤต 等学术词切分更准'] },
@@ -13532,23 +13644,29 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     </script>
     <style>
       #audioDiagFab {
-        position: fixed; right: 12px; bottom: 88px; z-index: 9998;
+        position: fixed; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 9998;
         padding: 7px 12px; border-radius: 999px; border: 1px solid var(--panel-line);
         background: var(--card); color: var(--green-text); font-size: 12.5px; font-weight: 800;
         box-shadow: 0 6px 18px rgba(0,0,0,.18); display: none;
       }
       #audioDiagModal {
         position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.55);
-        display: none; align-items: flex-end; justify-content: center; padding: 12px;
+        display: none; align-items: center; justify-content: center;
+        padding: calc(12px + env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom));
+        box-sizing: border-box;
       }
       #audioDiagModal.open { display: flex; }
       #audioDiagSheet {
-        width: 100%; max-width: 640px; max-height: 82vh; background: var(--card); color: var(--ink);
+        width: 100%; max-width: 640px;
+        max-height: calc(100vh - 108px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        max-height: calc(100dvh - 108px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        background: var(--card); color: var(--ink);
         border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+        box-sizing: border-box; overflow: hidden;
         box-shadow: 0 12px 36px rgba(0,0,0,.28);
       }
       #audioDiagPre {
-        flex: 1; min-height: 200px; max-height: 50vh; overflow: auto; margin: 0;
+        flex: 1 1 auto; min-height: 120px; max-height: 44vh; overflow: auto; margin: 0;
         padding: 10px; border-radius: 10px; background: rgba(0,0,0,.06);
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
         line-height: 1.45; white-space: pre-wrap; word-break: break-all;
@@ -13683,7 +13801,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           installMediaHooks();
           var hasAudioBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudio);
           var hasDiagBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag);
-          push("BOOT", "ver=20261213-22-diag audioBridge=" + hasAudioBridge + " diagBridge=" + hasDiagBridge + " ua=" + navigator.userAgent.slice(0, 90));
+          push("BOOT", "ver=20261213-23-diag audioBridge=" + hasAudioBridge + " diagBridge=" + hasDiagBridge + " ua=" + navigator.userAgent.slice(0, 90));
           askNative("boot");
         }
 
@@ -13765,5 +13883,80 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         });
       })();
     </script>
-  </body>
+  <script id="taiyu-typing-error-analyzer">
+(function () {
+  var MID_C = "กจฎฏดตบปอ";
+  var HIGH_C = "ขฃฉฐถผฝศษสห";
+  var LOW_PAIR_C = "คฅฆชซฌฑฒทธพฟภฮ";
+  var LOW_SINGLE_C = "งญณนมนยรลวฬ";
+  var SHORT_V = "ะัิึุ";
+  var LONG_V = "าีืูเแโใไ";
+  var LEAD_V = "เแโใไ";
+  var TONE_MAP = { "่": "่（第2声/低音调符）", "้": "้（第3声/降调符）", "๊": "๊（第4声/高调符）", "๋": "๋（第5声/升调符）" };
+  var CLEAR_FINALS = "กดบ";
+  var NASAL_FINALS = "งนมยว";
+
+  function consClass(ch) {
+    if (MID_C.indexOf(ch) >= 0) return "中辅音";
+    if (HIGH_C.indexOf(ch) >= 0) return "高辅音";
+    if (LOW_PAIR_C.indexOf(ch) >= 0) return "偶低辅音";
+    if (LOW_SINGLE_C.indexOf(ch) >= 0) return "奇低辅音";
+    return "";
+  }
+
+  function computeWordEasyTips(word) {
+    var w = String(word || "");
+    var tips = [];
+    if (w.indexOf("์") >= 0) tips.push("这个词有静音符 ์，์ 前面的字母不发音，别漏打 ์");
+    if (w.indexOf("ๆ") >= 0) tips.push("这个词有重复符 ๆ，记得单独打出 ๆ");
+    if (/[ก-ฮ]ร(?=[ก-ฮ]|$)/.test(w) || w.endsWith("ร")) tips.push("ร 作尾音时读 /n/，别误打成 น");
+    if (w.indexOf("ำ") >= 0 && /[่้๊๋]/.test(w)) tips.push("含 -ำ 和声调符时，先打辅音再打 -ำ 和声调符（如 น้ำ：น→ำ→้）");
+    if (/[เแโ]/.test(w) && /[่้๊๋]/.test(w) && w.indexOf("า") >= 0) tips.push("声调符要在长元音 า 之前打（如 เช้า：เ→ช→้→า）");
+    if (/[เแโใไ]/.test(w)) tips.push("含前置元音（เ/แ/โ/ใ/ไ），要先打前置元音再打辅音");
+    if (/[ะัิึุ]/.test(w) && /[าีืู]/.test(w)) tips.push("词内同时有短元音和长元音，注意区分长短");
+    return tips.slice(0, 2);
+  }
+
+  function classifyTypingMistake(word, seq, pos, expected, actual) {
+    var nextCh = seq[pos + 1] || "";
+    var prevCh = pos > 0 ? seq[pos - 1] : "";
+    if (!actual) return { errorType: "漏字/多字", tip: "漏打了「" + expected + "」，请补齐该成分。" };
+    if (expected === "์" || actual === "์" || expected === "ๆ" || actual === "ๆ") {
+      return { errorType: "静音符/重复符错", tip: "正确应打「" + expected + "」（静音符 ์ / 重复符 ๆ 易漏打或位置错）。" };
+    }
+    if (actual === nextCh || actual === prevCh) {
+      return {
+        errorType: "顺序错",
+        tip: "打字顺序不对，应先打「" + expected + "」。标准顺序：前置元音→辅音→上/下组合元音与 -ำ→声调符→后置元音→尾辅音→์/ๆ。"
+      };
+    }
+    if (TONE_MAP[expected] || TONE_MAP[actual]) {
+      return {
+        errorType: "声调符错",
+        tip: TONE_MAP[expected] ? ("声调符应打 " + TONE_MAP[expected] + "，当前误打了「" + actual + "」。") : ("这里不需要声调符「" + actual + "」，应打「" + expected + "」。")
+      };
+    }
+    if (SHORT_V.indexOf(expected) >= 0 || LONG_V.indexOf(expected) >= 0 || expected === "ำ") {
+      var kind = SHORT_V.indexOf(expected) >= 0 ? "短元音" : (expected === "ำ" ? "特殊元音 -ำ" : "长元音");
+      return { errorType: "元音错", tip: "元音打错了，正确是" + kind + "「" + expected + "」，注意长短元音与字形区分。" };
+    }
+    var cc = consClass(expected);
+    if (cc) {
+      var isFinal = (pos === seq.length - 1) || LEAD_V.indexOf(nextCh) >= 0 || nextCh === " ";
+      if (isFinal && (CLEAR_FINALS.indexOf(expected) >= 0 || NASAL_FINALS.indexOf(expected) >= 0 || expected === "ร")) {
+        var fKind = CLEAR_FINALS.indexOf(expected) >= 0 ? "清尾（-ก/-ด/-บ）" : "浊尾（-ง/-น/-ม/-ย/-ว，ร 尾归 -น 类）";
+        return { errorType: "尾音错", tip: "尾辅音应打「" + expected + "」（" + fKind + "），避免用同音尾辅音替代。" };
+      }
+      return { errorType: "辅音错", tip: "辅音打错了，正确应打「" + expected + "」（" + cc + "），不要与同音异类辅音混淆。" };
+    }
+    return { errorType: "漏字/多字", tip: "此处应输入「" + expected + "」，实际误输入了「" + actual + "」。" };
+  }
+
+  window.TaiyuTypingAnalyzer = {
+    computeWordEasyTips: computeWordEasyTips,
+    classifyTypingMistake: classifyTypingMistake
+  };
+})();
+</script>
+</body>
 </html>

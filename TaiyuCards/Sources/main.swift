@@ -692,7 +692,7 @@ import Network
 
 final class ContentUpdateManager {
     static let shared = ContentUpdateManager()
-    static let bundleContentVersion = "20261213-22"
+    static let bundleContentVersion = "20261213-38"
 
     enum UpdateStatus {
         case upToDate

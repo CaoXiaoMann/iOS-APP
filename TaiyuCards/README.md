@@ -1,6 +1,6 @@
 # TaiyuCards 泰语单词卡 iOS
 
-当前 App 1.0.33，内容版本 20261213-18（2026-12-13）。无 Xcode 项目：Swift WKWebView 壳 + GitHub Actions（macos）swiftc 编译，未签名 IPA，自签安装（Sideloadly / AltStore）。
+当前 App 1.0.35 (36)，包内正式内容版本 20261213-38（2026-12-13）。无 Xcode 项目：Swift WKWebView 壳 + GitHub Actions（macos）swiftc 编译，未签名 IPA，自签安装（Sideloadly / AltStore）。
 
 - 本地打包：`Resources/index.html` + `assets/`（数据 core750r、发音引擎、词头烘焙、字体图标），离线可学。`Resources/` 与 XiaoMan-Core `thai-cards/iOS-Web/` 同步，网页准版在那边。
 - 音频不打包，`assets/audio/*` 由壳转发正式站 https://taiyu-cards.pages.dev 在线取（情景敬语音频走 taiyu-audio）；查词/反馈/TTS 本就联网。
