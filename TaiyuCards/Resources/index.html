@@ -13444,6 +13444,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261213-20', date: '2026-12-13', time: '08:08', items: ['发音引擎优化：สมควร、อักขรวิธี、สันสกฤต 等学术词切分更准'] },
+          { version: '20261213-19', date: '2026-12-13', time: '07:59', items: ['发音引擎优化：前引字声调传递更准，ถนน、ขนม等查词声调修正', '-ำ音节切分与อัว/อิว罗马音口径统一（ตัว=dtua、คิว=kiu）'] },
           { version: '20261213-18', date: '2026-12-13', time: '07:40', items: ['设置页「诊断日志」加上图标，与内容更新、清除数据对齐'] },
           { version: '20261213-17', date: '2026-12-13', time: '07:38', items: ['诊断日志默认关闭、零后台开销，需要排查时在面板里打开抓日志'] },
           { version: '20261213-16', date: '2026-12-13', time: '07:36', items: ['诊断日志入口保留，名称改为「诊断日志」'] },
@@ -13678,7 +13680,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           installMediaHooks();
           var hasAudioBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudio);
           var hasDiagBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.taiyuAudioDiag);
-          push("BOOT", "ver=20261213-18-diag audioBridge=" + hasAudioBridge + " diagBridge=" + hasDiagBridge + " ua=" + navigator.userAgent.slice(0, 90));
+          push("BOOT", "ver=20261213-20-diag audioBridge=" + hasAudioBridge + " diagBridge=" + hasDiagBridge + " ua=" + navigator.userAgent.slice(0, 90));
           askNative("boot");
         }
 
