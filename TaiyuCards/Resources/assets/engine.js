@@ -430,7 +430,7 @@
           var hasAm = signsStr.indexOf("ำ") >= 0;
           /* finals 第三元 = 是否经「静音中辅音」路径拿到尾音（仅供无罗马音时的解析打分用，不影响带罗马音的口径） */
           var finals = [[null, q, false]];
-          if (signsStr.indexOf("ะ") < 0 && q < n && CONSONANTS.has(word[q])) {
+          if (!hasAm && signsStr.indexOf("ะ") < 0 && q < n && CONSONANTS.has(word[q])) {
             /* 永不作尾音的 7 字（ฃ ฅ ฉ ผ ฝ ห ฮ，44 字母底表）：不得进尾音候选——
                否则下一音节声母被吸作「尾音 ห / 尾音 ผ」式伪行（尾音块档1-②：
                สัญญาณหลุด、เข้าใจผิด 等）。อ 不在此列：final=อ 是既有桥接候选，
@@ -880,7 +880,7 @@
             var orBad = (nxSegOr && nxSegOr.final) ||
               (inf.initial === "อ" && sj > 0 && word[p0[sj - 1].start] === "เ") ||
               word[inf.end + 1] === KARAN || word[inf.end + 2] === KARAN ||
-              "่้๊๋าูุเแโใไ".indexOf(nxOr) >= 0 ||
+              "่้๊๋าูุำเแโใไ".indexOf(nxOr) >= 0 ||
               (nxOr === "อ" && CONSONANTS.has(word[inf.end + 2] || "")) ||
               (TRUE_CLUSTERS.has(inf.initial + "ร") &&
                (PRE_VOWELS.has(word[inf.start]) || "ะาั".indexOf(nxOr) >= 0 ||
@@ -917,7 +917,7 @@
           /* 静音尾吞字轻罚（อารมณ์ 误作 aan 型）；การันต์ 本身是正字法常态 */
           if (inf.silent_tail) sc -= 2;
           /* 辅音+ฤ 核音节（วิกฤตการณ์ กฤต、กัลปพฤกษ์ พฤกษ์ 型）优先于 ฤ 自成节 */
-          if (inf.nucleus_rue && inf.initial && inf.initial.length === 1) sc += 6;
+          if (inf.nucleus_rue && inf.initial && inf.initial.length === 1) sc += 10;
           /* แฮป 型借词短读：ฮ+แ+塞音尾短死变体优先 */
           if (inf.initial === "ฮ" && !inf.vowel_long && inf.final && STOP_FINAL_CLASS[inf.final] &&
               word[inf.start] === "แ") sc += 4;
@@ -999,6 +999,23 @@
     }
     if (!bestParse) return null;
     attributeLedClasses(bestParse);
+    if (bestParse && bestParse.length > 1) {
+      var SON_LED = "งญณนมยรลวฬ";
+      for (var li = 1; li < bestParse.length; li++) {
+        var lpv = bestParse[li - 1], lcu = bestParse[li];
+        if (!lpv || !lcu) continue;
+        if (!lpv.bare || lpv.final || lpv.implicit_final || !lpv.initial || lpv.initial.length !== 1) continue;
+        if (lcu.start !== lpv.end) continue;
+        if (word.charAt(lcu.start) !== (lcu.initial || "").charAt(0)) continue;
+        var lpvCls = consonantClass(lpv.initial);
+        if (lpvCls !== "A" && lpvCls !== "B") continue;
+        if (!lcu.initial || lcu.initial.length !== 1 || SON_LED.indexOf(lcu.initial) < 0) continue;
+        if (consonantClass(lcu.initial) !== "C") continue;
+        if (!lcu.final && lcu.bare && lpv.bare) continue;
+        if (!lcu.final && lcu.live && !lcu.tone_mark) continue;
+        if (lpvCls === "A" || !lcu.live || lcu.tone_mark) lcu.cls = lpvCls;
+      }
+    }
     return { parse: bestParse, toneMatches: 0, onsetMatches: 0, noRoman: true };
   }
 
@@ -1339,7 +1356,7 @@
     "ออ": "ɔɔ", "เอาะ": "ɔ", "อาะ": "ɔ", "เออะ": "ə", "เออ": "əə", "เอิ": "ə",
     "อำ": "am", "ไอ": "ai", "ใอ": "ai", "เอา": "ao",
     "เอียะ": "ia", "เอีย": "iia", "เอือะ": "ʉa", "เอือ": "ʉa",
-    "อัวะ": "ua", "อัว": "uua", "อื": "ʉʉ", "อือ": "ʉʉ", "ฤ": "ri"
+    "อัวะ": "ua", "อัว": "ua", "อื": "ʉʉ", "อือ": "ʉʉ", "ฤ": "ri"
   };
   var TONE_COMBINING = { low: "̀", high: "́", falling: "̂", rising: "̌" };
   function synthRomanSyllable(info, res, word) {
@@ -1381,7 +1398,7 @@
     if (res.vowel_base === "อำ") vow = res.vowel_long ? "aam" : "am"; /* -ำ 自带 /m/，不再叠尾音 m（น้ำ=náam、กำ=gam） */
     if (res.final_text && res.vowel_base !== "อำ") {
       if (res.final_text === "ย") fin = vow.slice(-1) === "i" ? "" : "i"; /* ไอ/ใอ+ย（ไทย/ไสย）不叠写 ii */
-      else if (res.final_text === "ว") fin = "o";
+      else if (res.final_text === "ว") fin = (vow === "i" || vow === "ii") ? "u" : "o";
       else fin = FINAL_SOUND[res.final_text] || "";
     }
     var tone = toneOf(info);
@@ -1846,6 +1863,17 @@
           ["ศาส", "sàat", "高辅音 ศ", "/s/", "长元音 อา", "/aa/", "清尾 ส", "/t/", "发第 2 声 · 低调"],
           ["ส", "sà", "高辅音 ส", "/s/", "短元音 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
           ["นา", "nǎa", "高辅音 หน", "/n/", "长元音 อา", "/aa/", "无尾", "", "发第 5 声 · 升调"]
+        ],
+        "สมควร": [
+          ["สม", "sǒm", "高辅音 ส", "/s/", "隐含 อะ/โอะ", "/o/", "浊尾 ม", "/m/", "发第 5 声 · 升调"],
+          ["ควร", "kuan", "低辅音 ค", "/kh/", "长元音 อัว", "/ua/", "浊尾 ร", "/n/", "发第 1 声 · 平调"]
+        ],
+        "อักขรวิธี": [
+          ["อัก", "àk", "中辅音 อ", "", "短元音 อั", "/a/", "清尾 ก", "/k/", "发第 2 声 · 低调"],
+          ["ข", "kà", "高辅音 ข", "/kh/", "隐含 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["ร", "rà", "低辅音 ร", "/r/", "隐含 อะ", "/a/", "无尾", "", "发第 2 声 · 低调"],
+          ["วิ", "wí", "低辅音 ว", "/w/", "短元音 อิ", "/i/", "无尾", "", "发第 4 声 · 高调"],
+          ["ธี", "tii", "低辅音 ท", "/th/", "长元音 อี", "/ii/", "无尾", "", "发第 1 声 · 平调"]
         ],
         /* ปริญญา 以实际发音为主（2026-12-13 用户定）：拼写带 ปริ 字面构成，
            实际连读 bprìn-yaa，不拆 bpà-rin 多余短音节；ปริญญาตรี/โท/เอก
