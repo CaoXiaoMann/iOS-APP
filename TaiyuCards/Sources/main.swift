@@ -114,7 +114,12 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
     private var nativePlayer: AVAudioPlayer?
     private var nativeAudioId: Int = 0
     private var nativeAudioTask: URLSessionDataTask?
-    private var nativeAudioCache: [String: Data] = [:]
+    private let nativeAudioCache: NSCache<NSString, NSData> = {
+        let c = NSCache<NSString, NSData>()
+        c.countLimit = 60
+        c.totalCostLimit = 8 * 1024 * 1024
+        return c
+    }()
     private lazy var nativeAudioSession: URLSession = {
         let cfg = URLSessionConfiguration.default
         cfg.timeoutIntervalForRequest = 15
@@ -450,8 +455,8 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
                 nativeAudioId = id
                 stopNativeAudio()
                 let resolved = rawUrl.hasPrefix("assets/") ? ("https://taiyu-cards.pages.dev/" + rawUrl) : rawUrl
-                if let cached = nativeAudioCache[resolved] {
-                    startNativeAudio(id: id, data: cached, rate: rate)
+                if let cached = nativeAudioCache.object(forKey: resolved as NSString) {
+                    startNativeAudio(id: id, data: cached as Data, rate: rate)
                     return
                 }
                 guard let url = URL(string: resolved) else {
@@ -468,8 +473,7 @@ final class RootTabBarController: UITabBarController, UITabBarControllerDelegate
                         guard let data, !data.isEmpty else {
                             self.sendNativeAudioEvent(id, "fail"); return
                         }
-                        if self.nativeAudioCache.count > 60 { self.nativeAudioCache.removeAll() }
-                        self.nativeAudioCache[resolved] = data
+                        self.nativeAudioCache.setObject(data as NSData, forKey: resolved as NSString, cost: data.count)
                         self.startNativeAudio(id: id, data: data, rate: rate)
                     }
                 }
@@ -688,7 +692,7 @@ import Network
 
 final class ContentUpdateManager {
     static let shared = ContentUpdateManager()
-    static let bundleContentVersion = "20261213-20"
+    static let bundleContentVersion = "20261213-21"
 
     enum UpdateStatus {
         case upToDate
@@ -739,7 +743,12 @@ final class ContentUpdateManager {
         var lastCheck: Date?
         var candidateToVerify: String?
     }
-    private var state = State()
+    private let stateLock = NSRecursiveLock()
+    private var _state = State()
+    private var state: State {
+        get { stateLock.lock(); defer { stateLock.unlock() }; return _state }
+        set { stateLock.lock(); defer { stateLock.unlock() }; _state = newValue }
+    }
 
     private init() {
         try? fm.createDirectory(at: versionsDir, withIntermediateDirectories: true)
