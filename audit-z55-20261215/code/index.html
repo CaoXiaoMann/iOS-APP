@@ -2827,6 +2827,7 @@
       @keyframes lgSweep { to { transform: translateX(110%); } }
       /* 底部 tab 滑块同款过冲曲线（图标与选中态不变） */
       .tab-glider { transition: transform 380ms var(--ease-glass-slide), left 380ms var(--ease-glass-slide), width 380ms var(--ease-glass-slide), opacity .25s ease; }
+      .tab-glider.no-anim { transition: none; } /* 首次量测定位不滑行（审计 P2） */
       @media (prefers-reduced-motion: reduce) {
         .glass-slider, .tab-glider { transition: none; }
         .pop-bounce { animation: none; }
@@ -5428,6 +5429,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
              背句子句池随书切换、练字单词下次进入按新书重组；查词查全部词书不随选书变 */
           try { currentMode = "learn"; reviewKind = null; buildShuffle(); if (order && order.length) { idx = order[0]; render(0); } } catch (e) {}
           try { if (typeof doDictSearch === "function") doDictSearch(); } catch (e) {}
+          /* 切书清题型练习旧题（审计 P1）：答题/完成页不残留上一本书的题 */
+          try { lqState = null; stopAudioSafe();
+            if (typeof lqShowPane === "function") lqShowPane("setup");
+            if (typeof lqSyncEntry === "function") lqSyncEntry(); } catch (e) {}
           showToast("已切换到「" + bookDef().name + "」");
         }
       }
@@ -6077,6 +6082,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
            量不到（隐藏/0 宽）时保留 CSS 公式兜底，resize/字体就绪后重测 */
         var gliderEl = bar.querySelector(".tab-glider");
         var onBtn = ti >= 0 ? bar.querySelector('.tab-btn[data-tab="' + tab + '"]') : null;
+        var gliderFirst = gliderEl && !gliderEl.style.left; /* 首次量测加 no-anim，下一帧移除 */
+        if (gliderFirst) gliderEl.classList.add("no-anim");
         if (gliderEl && onBtn) { /* fixed 元素 offsetParent 为 null，只靠矩形宽度判隐藏 */
           var br = bar.getBoundingClientRect(), or = onBtn.getBoundingClientRect();
           if (br.width > 0 && or.width > 0) {
@@ -6088,6 +6095,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             gliderEl.style.transform = "none";
           }
         }
+        if (gliderFirst) requestAnimationFrame(function () {
+          requestAnimationFrame(function () { gliderEl.classList.remove("no-anim"); });
+        });
         bar.querySelectorAll(".tab-btn").forEach(function (b) {
           var on = b.getAttribute("data-tab") === tab;
           b.classList.toggle("on", on);
@@ -15639,8 +15649,10 @@ function sstPlayStep(){
           prompt.innerHTML = '<button class="lq-play" type="button" id="lqPromptPlay">' + ownIc("speaker") + '播放</button>' +
             '<div class="lq-roman">听声音，选出听到的单词</div>';
         } else if (q.type === "cloze") {
-          var ex = String(w.e[0]), at = ex.indexOf(w.t);
-          var shown = esc(ex.slice(0, at)) + '<span class="lq-blank">＿＿＿＿</span>' + esc(ex.slice(at + w.t.length));
+          var ex = String(w.e[0]);
+          /* 同句原词出现多次全部挖空，不漏答案（审计 P2） */
+          var shown = ex.split(w.t).map(function (seg) { return esc(seg); })
+            .join('<span class="lq-blank">＿＿＿＿</span>');
           prompt.innerHTML = '<div class="lq-cloze">' + shown + '</div>' +
             (w.e[2] ? '<div class="lq-exzh">' + esc(w.e[2]) + '</div>' : "");
         } else {
@@ -15682,6 +15694,7 @@ function sstPlayStep(){
         if (q.type === "spelling") {
           var input = lqEl("lqSpellInput");
           input.disabled = true; lqEl("lqSpellCheck").disabled = true;
+          try { input.blur(); } catch (e) {} /* 提交收键盘，露出答后栏与下一题 */
           input.classList.add(ok ? "is-correct" : "is-wrong");
         } else {
           lqEl("lqOpts").querySelectorAll(".lq-opt").forEach(function (b, i) {
@@ -15755,14 +15768,27 @@ function sstPlayStep(){
         if (lqState.pos + 1 >= lqState.qs.length) lqRenderDone();
         else { lqState.pos++; lqRenderQuestion(); }
       });
+      /* 拼写判分归一化（审计 P1）：ำ+声调符两种键入顺序等价
+         （词库存序 辅音+่้๊๋+ำ，iOS 键盘自然序 辅音+ำ+่้๊๋），与练字双向兼容同口径 */
+      function lqNormThai(x) {
+        var t = String(x || "").replace(/\s+/g, "");
+        if (t.normalize) t = t.normalize("NFC");
+        return t.replace(/ํา/g, "ำ").replace(/([่้๊๋])ำ/g, "ำ$1");
+      }
       function lqCheckSpelling() {
         if (!lqState || lqState.answered) return;
         var q = lqState.qs[lqState.pos], w = WORDS[q.wi];
-        var v = lqEl("lqSpellInput").value.replace(/\s+/g, "");
+        var v = lqNormThai(lqEl("lqSpellInput").value);
         if (!v) { showToast("先打泰文再检查"); return; }
-        lqAnswer(v === String(w.t).replace(/\s+/g, ""), null);
+        lqAnswer(v === lqNormThai(w.t), null);
       }
       lqEl("lqSpellCheck").addEventListener("click", lqCheckSpelling);
+      lqEl("lqSpellInput").addEventListener("focus", function () {
+        var inp = this;
+        setTimeout(function () {
+          try { inp.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+        }, 260); /* 等键盘吊起再对齐，小屏输入与检查钮不被遮 */
+      });
       lqEl("lqSpellInput").addEventListener("keydown", function (e) {
         if (e.key === "Enter") { e.preventDefault(); lqCheckSpelling(); }
       });
