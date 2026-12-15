@@ -1,0 +1,42 @@
+# Cloudflare Pages response headers.
+# Broad rules first; narrow rules later detach inherited Cache-Control
+# with "! Cache-Control" then set their own, so values replace instead
+# of concatenating. Versioned JS/JSON and fonts: immutable 1y.
+# Audio: immutable 30d. Other assets: 1d. Pages: revalidate.
+
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/assets/audio/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/:name.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/:name.json
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/app-content/manifest.json
+  ! Cache-Control
+  Cache-Control: no-store
+
+/app-content/:version/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
