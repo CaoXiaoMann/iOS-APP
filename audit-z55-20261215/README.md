@@ -1,7 +1,7 @@
-# 泰语单词卡正式版审查代码（Z57 候选，2026-12-15 更新）
+# 泰语单词卡正式版审查代码（Z57 已上线，2026-12-15 同步）
 
-线上正式站 https://taiyu-cards.pages.dev 为 Z56（manifest 20261215-56）；code/index.html 为 Z57 候选（Z56 + 全站滑块 + 开屏动画 + 打错震动修复 + 题型练习融合一页），等站长审核通过后再推热更新，未部署、未打包。
+线上正式站 https://taiyu-cards.pages.dev 为 Z57（manifest 20261215-57，deployment 4a2d4146-f70d-4984-a8e5-35d97251a762，2026-12-15 13:28 部署）；code/index.html 为已部署 Z57 正式版（sha256 8a900182acd5491e724942461853c7a55f7382b786db63d5d1c2f5f073dbd8d2），与线上首页逐字节一致。App 走热更新，未打包。
 
-- code/：正式版全部代码（index.html 候选、assets 数据/引擎/字形、Pages 同地址代理、headers/routes、changelog）。音频 15913 个文件未入仓，用正式站探针核。
+- code/：正式版全部代码（index.html 已部署版、assets 数据/引擎/字形、Pages 同地址代理、headers/routes、changelog Z57）。音频 15913 个文件未入仓，用正式站探针核。
 - backend/worker.js：现行正式 Worker。在线按设备去重为测试已验候选，未上正式。
-- docs/：全部功能审计与记录。本次重点 docs/题型练习融合一页审计-20261215.md（融合一页/缩放/题型口径/请审计项）与 docs/滑块开屏震动候选审计-20261215.md（滑块全界面清单、开屏、打错不震根因与修复、审计教训复查项）。
+- docs/：全部功能审计与记录。Z57 上线记录见 docs/Z57上线记录-20261215.md。
