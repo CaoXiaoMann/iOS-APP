@@ -4009,6 +4009,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
   #lqPlay.answered .lq-spell input{min-height:48px;font-size:24px}
   #lqPlay.answered .lq-check-btn{min-height:48px}
   .lq-next{margin-top:12px;width:100%}
+  .lq-skip-row{display:flex;justify-content:flex-end;margin-top:8px}
+  .lq-skip-row[hidden]{display:none}
+  .lq-skip{min-height:44px;border:0;background:transparent;color:var(--muted);
+    font:inherit;font-size:15px;font-weight:700;padding:8px 14px;cursor:pointer}
+  #lqPlay.answered .lq-skip-row{display:none}
   .lq-done-score{font-size:clamp(26px,7.5vw,32px);font-weight:800;text-align:center}
   .lq-done-sub{text-align:center;color:var(--muted);font-size:14px;margin-top:4px}
   .lq-done-types{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
@@ -4705,6 +4710,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               <input id="lqSpellInput" type="text" lang="th" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="打泰文" aria-label="拼写答案" />
               <button class="lq-check-btn" id="lqSpellCheck" type="button">检查</button>
             </div>
+            <div class="lq-skip-row" id="lqSkipRow"><button class="lq-skip" id="lqSkipBtn" type="button">跳过</button></div>
             <div class="lq-answer-bar" id="lqAnswerBar" hidden>
               <div class="lq-feedback" id="lqFeedback"></div>
               <button class="btn-start-primary lq-next" id="lqNextBtn" type="button">下一题</button>
@@ -15636,6 +15642,8 @@ function sstPlayStep(){
         lqEl("lqQFill").style.width = (lqState.pos / lqState.qs.length * 100) + "%";
         lqEl("lqPlay").classList.remove("answered");
         lqEl("lqAnswerBar").hidden = true;
+        lqEl("lqSkipRow").hidden = false;
+        lqEl("lqSkipBtn").textContent = lqState.pos + 1 >= lqState.qs.length ? "跳过，看结果" : "跳过";
         lqEl("lqFeedback").innerHTML = "";
         /* 切题回顶：上一题答后若页面滚过，下一题直接从题面开始，不用手动上滑 */
         var lqScroller = document.querySelector("#wordStartScreen .page-inner");
@@ -15684,7 +15692,7 @@ function sstPlayStep(){
         if (q.type === "listening") {
           var playBtn = lqEl("lqPromptPlay");
           setTimeout(function () {
-            if (lqState && lqState.qs[lqState.pos] === q && !lqEl("lqPanel").hidden) lqPlayWord(q.wi, playBtn);
+            if (lqState && lqState.qs[lqState.pos] === q && !lqEl("lqPanel").hidden && document.body.classList.contains("view-wordstart")) lqPlayWord(q.wi, playBtn);
           }, 250);
         }
       }
@@ -15714,13 +15722,15 @@ function sstPlayStep(){
           esc(w.t) + (lqRoman(w) ? " [" + esc(lqRoman(w)) + "]" : "") + " · " + esc(w.z || "") + '</span>' +
           '<button class="lq-fb-play" type="button" id="lqFbPlay">' + ownIc("speaker") + '播放</button>';
         lqEl("lqPlay").classList.add("answered");
+        lqEl("lqSkipRow").hidden = true;
         lqEl("lqAnswerBar").hidden = false;
         var fp = lqEl("lqFbPlay");
         fp.addEventListener("click", function () { lqPlayWord(q.wi, fp); });
       }
       function lqRenderDone() {
         lqShowPane("done");
-        lqEl("lqDoneScore").textContent = "答对 " + lqState.right + " / " + lqState.qs.length;
+        lqEl("lqDoneScore").textContent = "答对 " + lqState.right + " / " + lqState.qs.length +
+          (lqState.skipped ? " · 跳过 " + lqState.skipped : "");
         lqEl("lqDoneTypes").innerHTML = Object.keys(LQ_TYPE_NAMES)
           .filter(function (t) { return lqState.byType[t]; })
           .map(function (t) { var b = lqState.byType[t];
@@ -15736,7 +15746,7 @@ function sstPlayStep(){
         var qs = lqBuildQuestions();
         if (!qs.length) { showToast("当前词书可出题的词不够，换一本书试试"); return; }
         if (qs.length < lqCountSel) showToast("这一轮出 " + qs.length + " 题");
-        lqState = { qs: qs, pos: 0, right: 0, byType: {}, wrong: [], answered: false };
+        lqState = { qs: qs, pos: 0, right: 0, byType: {}, wrong: [], skipped: 0, answered: false };
         lqShowPane("play");
         lqRenderQuestion();
       }
@@ -15771,6 +15781,19 @@ function sstPlayStep(){
         if (lqState.pos + 1 >= lqState.qs.length) lqRenderDone();
         else { lqState.pos++; lqRenderQuestion(); }
       });
+      /* 跳过（2026-12-15 用户真机：题型练习没有跳过）：不算答对，
+         记入错题列表供完成页回看，直接下一题/看结果；拼写题先收键盘。 */
+      lqEl("lqSkipBtn").addEventListener("click", function () {
+        if (!lqState || lqState.answered) return;
+        var q = lqState.qs[lqState.pos];
+        lqState.skipped++;
+        var bt = lqState.byType[q.type] || (lqState.byType[q.type] = { right: 0, total: 0 });
+        bt.total++; lqState.wrong.push(q.wi);
+        stopAudioSafe();
+        try { lqEl("lqSpellInput").blur(); } catch (e) {}
+        if (lqState.pos + 1 >= lqState.qs.length) lqRenderDone();
+        else { lqState.pos++; lqRenderQuestion(); }
+      });
       /* 拼写判分归一化（审计 P1）：ำ+声调符两种键入顺序等价
          （词库存序 辅音+่้๊๋+ำ，iOS 键盘自然序 辅音+ำ+่้๊๋），与练字双向兼容同口径 */
       function lqNormThai(x) {
@@ -15786,12 +15809,8 @@ function sstPlayStep(){
         lqAnswer(v === lqNormThai(w.t), null);
       }
       lqEl("lqSpellCheck").addEventListener("click", lqCheckSpelling);
-      lqEl("lqSpellInput").addEventListener("focus", function () {
-        var inp = this;
-        setTimeout(function () {
-          try { inp.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
-        }, 260); /* 等键盘吊起再对齐，小屏输入与检查钮不被遮 */
-      });
+      /* 拼写输入不上移（2026-12-15 用户真机）：点输入框不再 scrollIntoView，
+         题面/输入框保持原位，键盘在下方吊起；提交后 blur 收键盘露答后栏。 */
       lqEl("lqSpellInput").addEventListener("keydown", function (e) {
         if (e.key === "Enter") { e.preventDefault(); lqCheckSpelling(); }
       });
