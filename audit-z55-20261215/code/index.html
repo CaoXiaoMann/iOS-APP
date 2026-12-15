@@ -3990,6 +3990,23 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     background:transparent;color:var(--green-text);font:inherit;font-weight:700;padding:8px 16px;cursor:pointer;
     display:inline-flex;align-items:center;gap:6px}
   .lq-feedback .lq-fb-play .own-ic{width:18px;height:18px}
+  /* 答后一页不下滑（2026-12-15 用户圈图：两个一起弹、点下一题要下滑）：
+     反馈与下一题合成一条答后栏只弹一次；答后题面/选项同步收一档，
+     给答后栏让位，整卡高度不增反减，不用下滑找下一题。 */
+  .lq-answer-bar{display:flex;align-items:stretch;gap:8px;margin-top:10px}
+  .lq-answer-bar[hidden]{display:none}
+  .lq-answer-bar .lq-feedback{flex:1;min-width:0;margin-top:0;padding:8px 12px}
+  .lq-answer-bar .lq-next{flex:none;width:auto;min-width:104px;margin-top:0;padding:0 18px}
+  #lqPlay.answered .lq-prompt{min-height:0;padding:2px 4px;gap:2px}
+  #lqPlay.answered .lq-thai{font-size:clamp(26px,7.5vw,32px)}
+  #lqPlay.answered .lq-zh{font-size:clamp(20px,6vw,24px)}
+  #lqPlay.answered .lq-cloze{font-size:clamp(17px,5vw,20px);line-height:1.45}
+  #lqPlay.answered .lq-play{display:none}
+  #lqPlay.answered .lq-opts{gap:6px;margin-top:6px}
+  #lqPlay.answered .lq-opt{min-height:44px;padding:5px 8px}
+  #lqPlay.answered .lq-spell{margin-top:6px}
+  #lqPlay.answered .lq-spell input{min-height:48px;font-size:24px}
+  #lqPlay.answered .lq-check-btn{min-height:48px}
   .lq-next{margin-top:12px;width:100%}
   .lq-done-score{font-size:clamp(26px,7.5vw,32px);font-weight:800;text-align:center}
   .lq-done-sub{text-align:center;color:var(--muted);font-size:14px;margin-top:4px}
@@ -4016,6 +4033,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
     .lq-prompt{min-height:74px;padding:2px}
     .lq-opts{gap:6px}.lq-opt{min-height:48px;padding:6px 8px}
     .lq-feedback{margin-top:8px;padding:8px 12px}
+    .lq-answer-bar{margin-top:8px}
+    .lq-answer-bar .lq-feedback{margin-top:0;padding:7px 10px;font-size:14px}
+    .lq-answer-bar .lq-next{min-width:92px;margin-top:0}
     .lq-next{margin-top:9px}
     .lq-spell input{min-height:50px;font-size:24px}.lq-check-btn{min-height:50px}
   }
@@ -4681,8 +4701,10 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               <input id="lqSpellInput" type="text" lang="th" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="打泰文" aria-label="拼写答案" />
               <button class="lq-check-btn" id="lqSpellCheck" type="button">检查</button>
             </div>
-            <div class="lq-feedback" id="lqFeedback" hidden></div>
-            <button class="btn-start-primary lq-next" id="lqNextBtn" type="button" hidden>下一题</button>
+            <div class="lq-answer-bar" id="lqAnswerBar" hidden>
+              <div class="lq-feedback" id="lqFeedback"></div>
+              <button class="btn-start-primary lq-next" id="lqNextBtn" type="button">下一题</button>
+            </div>
           </div>
           <div id="lqDone" hidden>
             <div class="lq-done-score" id="lqDoneScore">答对 0 / 0</div>
@@ -15599,9 +15621,12 @@ function sstPlayStep(){
         lqEl("lqQPos").textContent = (lqState.pos + 1) + " / " + lqState.qs.length;
         lqEl("lqQScore").textContent = "答对 " + lqState.right;
         lqEl("lqQFill").style.width = (lqState.pos / lqState.qs.length * 100) + "%";
-        lqEl("lqFeedback").hidden = true;
+        lqEl("lqPlay").classList.remove("answered");
+        lqEl("lqAnswerBar").hidden = true;
         lqEl("lqFeedback").innerHTML = "";
-        lqEl("lqNextBtn").hidden = true;
+        /* 切题回顶：上一题答后若页面滚过，下一题直接从题面开始，不用手动上滑 */
+        var lqScroller = document.querySelector("#wordStartScreen .page-inner");
+        if (lqScroller) lqScroller.scrollTop = 0;
         lqEl("lqNextBtn").textContent = lqState.pos + 1 >= lqState.qs.length ? "看结果" : "下一题";
         var prompt = lqEl("lqPrompt"), optsBox = lqEl("lqOpts"), spell = lqEl("lqSpell");
         optsBox.innerHTML = ""; spell.hidden = q.type !== "spelling";
@@ -15672,10 +15697,10 @@ function sstPlayStep(){
         fb.innerHTML = '<span class="lq-fb-tx">' + (ok ? "答对了" : "答错了") + " · " +
           esc(w.t) + (lqRoman(w) ? " [" + esc(lqRoman(w)) + "]" : "") + " · " + esc(w.z || "") + '</span>' +
           '<button class="lq-fb-play" type="button" id="lqFbPlay">' + ownIc("speaker") + '播放</button>';
-        fb.hidden = false;
+        lqEl("lqPlay").classList.add("answered");
+        lqEl("lqAnswerBar").hidden = false;
         var fp = lqEl("lqFbPlay");
         fp.addEventListener("click", function () { lqPlayWord(q.wi, fp); });
-        lqEl("lqNextBtn").hidden = false;
       }
       function lqRenderDone() {
         lqShowPane("done");
