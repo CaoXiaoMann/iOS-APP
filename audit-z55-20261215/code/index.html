@@ -1128,7 +1128,7 @@
       body.view-dialogue .tabbar, body.view-tones .tabbar { display: flex; }
       body.view-scenes .page-inner, body.view-scene .page-inner,
       body.view-dialogue .page-inner, body.view-tones .page-inner {
-        padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       body.view-scenes .toast, body.view-scene .toast,
       body.view-dialogue .toast, body.view-tones .toast {
@@ -1414,7 +1414,7 @@
       body.view-settings .page-inner,
       body.view-reviewlist .page-inner,
       body.view-wordstart .page-inner, body.view-sentstart .page-inner {
-        padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       body.view-start .toast, body.view-search .toast,
       body.view-book .toast, body.view-detail .toast, body.view-settings .toast,
@@ -2004,7 +2004,7 @@
       body.view-updatesettings .topbar, body.view-updatesettings main, body.view-updatesettings .navbar { display: none; }
       body.view-updatesettings #updateSettingsScreen { display: flex; }
       body.view-updatesettings .tabbar { display: flex; }
-      body.view-updatesettings .page-inner { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      body.view-updatesettings .page-inner { padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       #settingsScreen .set-banner, #settingsScreen .set-gender, #settingsScreen .set-grid, #settingsScreen .set-wide, #settingsScreen .set-note { flex-shrink: 0; }
       .upd-entry-status { flex: none; margin-top: 0 !important; }
       .upd-log-item { padding: 14px 0; border-top: 1px solid var(--line); }
@@ -2147,7 +2147,7 @@
         border-color: var(--glass-edge); box-shadow: var(--glass-shadow);
       }
       body.view-typingsettings .tabbar { display: flex; }
-      body.view-typingsettings .page-inner { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      body.view-typingsettings .page-inner { padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       .tab-glider {
         position: absolute; left: 6px; top: 6px; bottom: 6px; z-index: 0; pointer-events: none;
         width: calc((100% - 12px - 16px) / 5); border-radius: 999px;
@@ -2762,7 +2762,7 @@
       }
       #settingsScreen .page-inner {
         padding-top: calc(2px + env(safe-area-inset-top, 0px));
-        padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       #settingsScreen .set-note { margin-top: auto; padding-top: 10px; }
 
@@ -3639,7 +3639,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       main.in {
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       main > #card { flex: 0 0 auto; overflow: visible; }
       main > #card > .known-row { margin-top: 12px; flex: none; }
@@ -3870,6 +3870,30 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           background: rgba(74, 222, 128, .15); color: #4ADE80;
         }
       }
+
+      /* P1-5 修（Gemini 审计 Z55）：系统深色 + 手动浅色时，裸 @media dark 块
+         不得盖住浅色。data-theme 由首屏脚本按手动选择定版，此处以
+         html[data-theme="light"] 高特异性统一重置变量与审计点名表面。 */
+      html[data-theme="light"] {
+        --bg: #FBF8F1; --card: #FFFFFF; --ink: #262019; --muted: #6A5647;
+        --faint: #C9C2B2; --line: #EFE9DC; --green: #E8762D; --green-press: #C85F1D;
+        --green-text: #C05F1B; --green-soft: #FDEEE1; --done: #0B7A55; --done-press: #095F42;
+        --pill-bg: #F7F2E7; --panel-bg: #FFF4E6; --bar-bg: rgba(251, 248, 241, .85);
+        color-scheme: light;
+      }
+      html[data-theme="light"] .tabbar { background: transparent; border-color: transparent; box-shadow: none; }
+      html[data-theme="light"] .tabbar::after {
+        background: rgba(255, 253, 248, .72); border-color: rgba(38, 32, 25, .09);
+        box-shadow: 0 8px 24px rgba(40, 25, 0, .12);
+      }
+      html[data-theme="light"] body.view-settings, html[data-theme="light"] #settingsScreen { background: #F5F5F7; }
+      html[data-theme="light"] body.view-settings .tabbar::before { background: #F5F5F7; }
+      html[data-theme="light"] .set-banner { background: var(--card); }
+      html[data-theme="light"] .set-gender .gender-chip, html[data-theme="light"] .set-tile {
+        background: var(--card); border-color: var(--line); color: var(--ink);
+      }
+      html[data-theme="light"] .tp-err-banner { color: var(--danger-text, #C0392B); }
+      html[data-theme="light"] .syl-chip.on { color: var(--ink); border-color: var(--line); background: var(--green-soft); }
 </style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
          手机 <560px 不触发；列宽 >=560 clamp(430,86vw,600)、竖向半折、桌面 hover -->
@@ -3902,7 +3926,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
   body.view-sst .topbar, body.view-sst main, body.view-sst .navbar { display: none; }
   body.view-sst #sstScreen { display: flex; }
   body.view-sst .tabbar { display: flex; }
-  #sstScreen .page-inner { padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  #sstScreen .page-inner { padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
   #fSst { color: var(--ink, inherit); }
   .sst-mut { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
   .sst-th { font-family: "Sarabun", sans-serif; }
@@ -3997,7 +4021,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
   body.view-srs .topbar, body.view-srs main, body.view-srs .navbar { display: none; }
   body.view-srs #srsScreen { display: flex; }
   body.view-srs .tabbar { display: flex; }
-  #srsScreen .page-inner { padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  #srsScreen .page-inner { padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
   /* 首页到期复习 + 随身听横排一行两格（与四磁贴同款同高）：
      四磁贴/三小块/切换词书各收一档，移动首屏仍一页放下、不被底部 Tab 遮挡 */
   #startScreen .entry-zone { gap: 8px; padding-top: 8px; }
@@ -4202,7 +4226,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           <div class="set-banner-row">
             <div class="set-banner-cell"><b id="setOvKnown">0</b><span id="setOvLabel">当前书已记住</span></div>
             <div class="set-banner-cell"><b id="setOvTyping">0</b><span>累计练字</span></div>
-            <div class="set-banner-cell"><b id="setOvSent">0</b><span>累计背词</span></div>
+            <div class="set-banner-cell"><b id="setOvSent">0</b><span>已记句子</span></div>
           </div>
         </div>
         <div class="set-gender" role="group" aria-label="性别口径">
@@ -4461,6 +4485,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           <p id="tpSummaryStats" style="color:var(--muted); font-size:14px; margin:0 0 12px;"></p><!-- 明细不设 max-height/overflow（2026-12-14 根因修）：旧内层滚动套外层
                .page-inner，手指落在明细区只滚内层、外层滚不到底，「再来一轮」
                停在悬浮五 Tab 下面；现随整页一个滚动容器滚动 --><div id="tpSummaryDetails" style="text-align:left;padding:2px 2px 14px;margin:0 0 16px;"></div>
+          <button class="tp-next-btn tp-hidden" id="tpBtnRetryWrong" type="button" style="margin-bottom:10px">专项复练错词</button>
           <button class="tp-next-btn" id="tpBtnRestartRound" type="button">再来一轮</button>
         </div>
       </div>
@@ -5246,6 +5271,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         } else {
           knownSet.delete(i);
           delete knownDates[i];
+          /* P2-2：取消记住了同步删 SRS 排期，重新记住按新词排，不复活旧间隔 */
+          try {
+            var _srs = JSON.parse(localStorage.getItem("thai-cards-srs-v1") || "{}");
+            if (_srs && _srs[i]) { delete _srs[i]; localStorage.setItem("thai-cards-srs-v1", JSON.stringify(_srs)); }
+          } catch (e) {}
         }
         saveKnown();
         saveKnownDates();
@@ -5532,7 +5562,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           return;
         }
         var total = currentMode === "book" ? bookList.length : poolCount();
-        var n = currentMode === "book" ? knownSet.size : poolKnownCount();
+        var n = currentMode === "book"
+          ? bookList.reduce(function (acc, it) { return acc + ((typeof it === "number" && knownSet.has(it)) || (isCustomItem(it) && libWordIndexOf(it.t) >= 0 && knownSet.has(libWordIndexOf(it.t))) ? 1 : 0); }, 0)
+          : poolKnownCount(); /* P1-4：单词本只数本内成员，不再拿全局 knownSet（含他书/句子键） */
         el.textContent = "共 " + total + " 个单词 · 已记住 " + n + (currentMode === "review" ? " · 复习已记住" : (currentMode === "book" ? " · 背单词本" : ""));
       }
       function updateStartScreen() {
@@ -5887,7 +5919,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          复制改小号文字按钮放释义行右端（wordCardHTML 的 .head-sub 内），不再占词头行宽度 */
       function speakBtns(kind, rate) {
         return '<span class="speak-btns">' +
-          '<button class="btn-speak solid" type="button" data-speak="' + kind + '" data-rate="' + (rate || 1) + '">' + ownIc("speaker") + (kind === "word" ? "发音" : (kind === "sent" ? "播放整句" : "播放例句")) + '</button>' +
+          '<button class="btn-speak solid" type="button" data-speak="' + kind + '" data-rate="' + (rate || 1) + '">' + ownIc("speaker") + (kind === "word" ? "发音" : "播放") + '</button>' +
           '<button class="btn-speak line" type="button" data-speak="' + kind + '" data-rate="0.65">' + ownIc("clock") + '慢速</button>' +
           '</span>';
       }
@@ -7808,15 +7840,20 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         btn.textContent = fbSending ? "提交中…" : "提交";
       }
       function sendFeedback(item) {
+        /* P2-4：12 秒超时兜底，弱网挂起走失败分支转待发箱，不锁死提交按钮 */
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000) : null;
         return fetch(FEEDBACK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(item)
+          body: JSON.stringify(item),
+          signal: ctrl ? ctrl.signal : undefined
         }).then(function (r) {
+          if (timer) clearTimeout(timer);
           if (!r.ok) throw new Error("http " + r.status);
           /* Worker 落库后回带编号 no（整数）；解析失败也不阻断提交成功流程 */
           return r.json().catch(function () { return {}; });
-        });
+        }, function (e) { if (timer) clearTimeout(timer); throw e; });
       }
       function loadFbOutbox() {
         try {
@@ -9740,6 +9777,8 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             "view-scene": "sceneBackBtn",
             "view-dialogue": "dlgBackBtn",
             "view-tones": "tonesBackBtn",
+            "view-sst": "sstBackBtn",
+            "view-srs": "srsBackBtn",
             "card": "homeBtn"
           };
           var bid = btnMap[v];
@@ -10036,7 +10075,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
          结果按 url@rate 缓存（上限 20），重复点慢速不重算。 */
       var waStretchMem = new Map();
       function waStretchBuffer(ctx, buf, rate, cacheKey) {
-        if (!buf || !rate || rate >= 0.99) return buf;
+        if (!buf || !rate || (rate > 0.99 && rate < 1.01)) return buf; /* P1-3：>1 倍速也走 WSOLA 保调加速，不再原速播被 capMs 截断 */
         if (cacheKey && waStretchMem.has(cacheKey)) {
           var hitS = waStretchMem.get(cacheKey);
           waStretchMem.delete(cacheKey); waStretchMem.set(cacheKey, hitS);
@@ -10148,7 +10187,9 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             var playBuf = waStretchBuffer(ctx, buf, rate || 1, String(url) + "@" + (rate || 1));
             var src = ctx.createBufferSource();
             src.buffer = playBuf;
-            src.playbackRate.value = 1; /* 慢速已保调拉伸，不再变速变调 */
+            /* 已保调拉伸/加速的 buffer 按 1 播；过短未拉伸的加速请求用原生倍率兜底，时长同步除倍率 */
+            var nativeRate = (playBuf === buf && rate && rate > 1.01) ? rate : 1;
+            src.playbackRate.value = nativeRate;
             src.connect(ctx.destination);
             activeWaSource = src;
             var ended = false;
@@ -10162,7 +10203,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
               if (!isStale()) onEnd();
             };
             src.onended = finish;
-            var durMs = (playBuf && playBuf.duration ? playBuf.duration * 1000 : 3000) + 450;
+            var durMs = (playBuf && playBuf.duration ? playBuf.duration * 1000 / nativeRate : 3000) + 450;
             activeWaTimer = setTimeout(finish, Math.max(800, Math.min(durMs, 30000)));
             if (window.__taiyuAudioDiag) { window.__taiyuAudioDiag.log("WA_START", "rate=" + (rate || 1), url); window.__taiyuAudioDiag.probeNative("waStart"); }
             if (onStart) onStart();
@@ -11595,12 +11636,6 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         try { kb = localStorage.getItem(KB_PREF_KEY) === "builtin" ? "builtin" : "system"; } catch (e) {}
         document.querySelectorAll("[data-set-kb]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-set-kb") === kb); });
         document.querySelectorAll("[data-set-typing-round]").forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-set-typing-round"), 10) === typingRoundSel()); });
-        document.querySelectorAll("[data-set-typing-round]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          try { localStorage.setItem(TYPING_ROUND_KEY, b.getAttribute("data-set-typing-round")); } catch (e) {}
-          syncTypingSettings(); showToast("练字每轮 " + typingRoundSel() + " 题，下一轮生效");
-        });
-      });
       document.querySelectorAll("[data-set-word-round]").forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-set-word-round"), 10) === roundSizeSel); });
         document.querySelectorAll("[data-set-sent-round]").forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-set-sent-round"), 10) === sentRoundSizeSel); });
         var sub = document.getElementById("setTypingSub");
@@ -11614,6 +11649,14 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       function showUpdateSettings() { stopAudioSafe(); setBodyView("view-updatesettings"); }
       document.getElementById("contentUpdateBtn").addEventListener("click", showUpdateSettings);
       document.getElementById("updateSettingsBackBtn").addEventListener("click", showSettings);
+      /* P0 修（Gemini 审计 Z55）：题量按钮只绑一次，syncTypingSettings 只同步选中态，
+         此前在 sync 内重复绑定、回调又调 sync，监听器指数增长卡死 */
+      document.querySelectorAll("[data-set-typing-round]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          try { localStorage.setItem(TYPING_ROUND_KEY, b.getAttribute("data-set-typing-round")); } catch (e) {}
+          syncTypingSettings(); showToast("练字每轮 " + typingRoundSel() + " 题，下一轮生效");
+        });
+      });
       document.querySelectorAll("[data-set-kb]").forEach(function (b) {
         b.addEventListener("click", function () {
           try { localStorage.setItem(KB_PREF_KEY, b.getAttribute("data-set-kb")); } catch (e) {}
@@ -12671,7 +12714,7 @@ function sstPlayStep(){
         var exText = (w.e && w.e[0]) ? sceneExampleText(w) : "";
         var ex = exText ? '<div class="sc-ex" data-sc-ex="' + i + '"><div class="sc-et"' + sentFsAttr(exText, 15, 13) + '>' + esc(exText) + '</div>' +
           (w.e[2] ? '<div class="sc-ez">' + esc(w.e[2]) + '</div>' : '') +
-          '<button class="sc-listen" type="button">' + ownIc("speaker") + '听例句</button></div>' : '';
+          '<button class="sc-listen" type="button">' + ownIc("speaker") + '播放</button></div>' : '';
         return '<div class="sc-item"><div class="sc-main"><div class="sc-head" data-sc-open="' + i + '">' +
           '<div class="sc-trow"><span class="sc-thai"' + sentFsAttr(w.t, 21, 16) + '>' + esc(w.t) + '</span>' +
           '<button class="sc-star' + (inBook(i) ? ' on' : '') + '" type="button" data-sc-star="' + i + '" aria-label="加入单词本">' + ownIc("star") + '</button></div>' +
@@ -12817,7 +12860,7 @@ function sstPlayStep(){
         var keys = [];
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
-          if (k && k.indexOf("thai-cards-") === 0) keys.push(k);
+          if (k && (k.indexOf("thai-cards-") === 0 || k.indexOf("taiyu_typing_") === 0 || k.indexOf("taiyu_diag_") === 0)) keys.push(k); /* P2-3 */
         }
         keys.forEach(function (k) { localStorage.removeItem(k); });
         try { sessionStorage.setItem("thai-cards-just-cleared", "1"); } catch (e) {}
@@ -12902,7 +12945,7 @@ function sstPlayStep(){
         var data = {};
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
-          if (k && k.indexOf("thai-cards-") === 0) data[k] = localStorage.getItem(k);
+          if (k && (k.indexOf("thai-cards-") === 0 || k.indexOf("taiyu_typing_") === 0)) data[k] = localStorage.getItem(k); /* P2-3：备份带练字偏好，诊断开关不入备份 */
         }
         return data;
       }
@@ -13269,21 +13312,36 @@ function sstPlayStep(){
         /* 判定序列：照书面形逐件，跳过件（空格/斜杠/连字符/省略号/数字/括号及括号内）自动跳过 */
         function buildTypingSequence(rawText, w) {
           /* 分隔符两侧空格合并（v11 #10）：หก / เจ็ด 不再占宽 */
-          var text = (rawText || "").trim().replace(/\s*([/\-])\s*/g, "$1");
+          /* P1-1：保留每字在原词中的下标 origIdx，汇总红字按 origIdx 标，
+             含空格/斜杠/标点或 ำ 换序都不标错位 */
+          var _raw = String(rawText || "");
+          var _lead = _raw.length - _raw.replace(/^\s+/, "").length;
+          var _trimmed = _raw.trim();
+          var text = "", _origMap = [];
+          for (var _mi = 0; _mi < _trimmed.length; _mi++) {
+            var _mc = _trimmed[_mi];
+            if (/\s/.test(_mc)) {
+              var _mj = _mi; while (_mj < _trimmed.length && /\s/.test(_trimmed[_mj])) _mj++;
+              if (_mj < _trimmed.length && "/-".indexOf(_trimmed[_mj]) >= 0) { _mi = _mj - 1; continue; }
+              if (text && "/-".indexOf(text[text.length - 1]) >= 0) { _mi = _mj - 1; continue; }
+              text += " "; _origMap.push(_lead + _mi); _mi = _mj - 1; continue;
+            }
+            text += _mc; _origMap.push(_lead + _mi);
+          }
           var bdRoles = rolesFromBreakdown(text, w);
           var units = [], inParen = false;
           for (var i = 0; i < text.length; i++) {
             var ch = text[i];
-            if (ch === "(" || ch === "（") { inParen = true; units.push({ ch: ch, skip: true, role: "none", hide: true }); continue; }
-            if (ch === ")" || ch === "）") { inParen = false; units.push({ ch: ch, skip: true, role: "none", hide: true }); continue; }
-            if (inParen) { units.push({ ch: ch, skip: true, role: "none", hide: true }); continue; }
-            if (isSkipChar(ch)) { units.push({ ch: ch, skip: true, role: "none", isSpace: ch === " " }); continue; }
+            if (ch === "(" || ch === "（") { inParen = true; units.push({ ch: ch, skip: true, role: "none", hide: true, origIdx: _origMap[i] }); continue; }
+            if (ch === ")" || ch === "）") { inParen = false; units.push({ ch: ch, skip: true, role: "none", hide: true, origIdx: _origMap[i] }); continue; }
+            if (inParen) { units.push({ ch: ch, skip: true, role: "none", hide: true, origIdx: _origMap[i] }); continue; }
+            if (isSkipChar(ch)) { units.push({ ch: ch, skip: true, role: "none", isSpace: ch === " ", origIdx: _origMap[i] }); continue; }
             var role = (bdRoles && bdRoles[i]) || ruleRole(ch);
             /* 组合符逐件角色（叠层点亮）：声调符橙、元音符红、์ 墨色 */
             if ("่้๊๋".indexOf(ch) >= 0) role = "tone";
             else if (ch === "์" || ch === "ๆ") role = "none";
             else if (COMBINING[ch] && ch !== "์") role = "vowel";
-            units.push({ ch: ch, skip: false, role: role });
+            units.push({ ch: ch, skip: false, role: role, origIdx: _origMap[i] });
           }
           /* 打字序显式规则（2026-12-11 เช้า 核定）：声调符在后置间距元音
              ะ/า 之前（เ→ช→้→า、โต๊ะ โ→ต→๊→ะ），不许被「声调最后」
@@ -13474,6 +13532,7 @@ function sstPlayStep(){
           var built = buildTypingSequence(targetText, w);
           tokens = built.clusters; activeList = built.active;
           pos = 0; errCount = 0; isErrState = false; hintUsed = false; revealFirst = false; countedCurrent = !!item._tpCounted;
+          window._tpCurWordErrs = []; /* P1-1：切题清上一词错误，不串题 */
           manualLayerLocked = false; dictShowZh = false; kbTempHidden = !!keepKbHidden; startTime = Date.now();
           var btnHint = $("tpBtnHint");
           btnHint.disabled = false; btnHint.innerHTML = ownIc("bulb") + "提示";
@@ -14148,9 +14207,10 @@ function sstPlayStep(){
                 ? window.TaiyuTypingAnalyzer.classifyTypingMistake(curItem ? curItem.word : "", seqChars, pos, target.ch, ch)
                 : { errorType: "输入错", tip: "应输入 " + target.ch };
               window._tpCurWordErrs = window._tpCurWordErrs || [];
-              window._tpCurWordErrs.push({ pos: pos, expected: target.ch, actual: ch, errorType: info.errorType, tip: info.tip });
+              var _dupErr = window._tpCurWordErrs.some(function (e) { return e.pos === pos && e.expected === target.ch && e.actual === ch; });
+              window._tpCurWordErrs.push({ pos: pos, origIdx: target.origIdx, expected: target.ch, actual: ch, errorType: info.errorType, tip: info.tip });
               window._tpRoundErrAgg = window._tpRoundErrAgg || {};
-              window._tpRoundErrAgg[info.errorType] = (window._tpRoundErrAgg[info.errorType] || 0) + 1;
+              if (!_dupErr) window._tpRoundErrAgg[info.errorType] = (window._tpRoundErrAgg[info.errorType] || 0) + 1; /* 同位连按不灌水 */
             } catch (e) {}
             renderStage(); renderStatusSlot(); renderKeyboard();
           }
@@ -14185,27 +14245,34 @@ function sstPlayStep(){
             /* 每词打完不弹大块提示（2026-12-13 用户定）：错处/易错先记下，
                本轮打完在汇总页统一提示，下一个按钮不被挤到键盘下 */
             var errs = window._tpCurWordErrs || [];
-            var tips = window.TaiyuTypingAnalyzer ? window.TaiyuTypingAnalyzer.computeWordEasyTips(item.word) : [];
+            /* P1-1：词形提醒只给真打错的词作次级辅助，零错词不发易错提示 */
+            var tips = (errs.length && window.TaiyuTypingAnalyzer) ? window.TaiyuTypingAnalyzer.computeWordEasyTips(item.word).slice(0, 1) : [];
             window._tpRoundDetails = window._tpRoundDetails || [];
             var badPosMap = {};
-            errs.forEach(function (er) { if (!badPosMap[er.pos]) badPosMap[er.pos] = er.actual; });
+            errs.forEach(function (er) { var oi = (typeof er.origIdx === "number" ? er.origIdx : er.pos); if (!badPosMap[oi]) badPosMap[oi] = er.actual; });
             var wrongHtml = Array.from(item.word).map(function (c, ci) {
-              return badPosMap[ci] ? '<span class="tp-err-bad">' + badPosMap[ci] + '</span>' : c;
+              return badPosMap[ci] ? '<span class="tp-err-bad">' + esc(badPosMap[ci]) + '</span>' : esc(c);
             }).join("");
-            var seenTypes = {}, errItems = [];
+            var seenTypes = {}, errItems = [], pairMap = {};
             errs.forEach(function (er) {
-              if (!seenTypes[er.errorType + er.pos]) {
-                seenTypes[er.errorType + er.pos] = true;
-                errItems.push({ errorType: er.errorType, tip: er.tip });
+              var pk = er.expected + ">" + er.actual;
+              if (!pairMap[pk]) pairMap[pk] = { expected: er.expected, actual: er.actual, errorType: er.errorType, count: 0 };
+              pairMap[pk].count += 1;
+              if (!seenTypes[er.pos + "|" + pk]) {
+                seenTypes[er.pos + "|" + pk] = true;
+                errItems.push({ errorType: er.errorType, tip: er.tip, expected: er.expected, actual: er.actual });
               }
             });
             window._tpRoundDetails.push({
               word: item.word,
               zh: item.zh || "",
               isPerfect: isPerfect && !errs.length,
+              assisted: !!hintUsed && !errs.length,
               wrongHtml: wrongHtml,
-              errItems: errItems.slice(0, 3),
-              tips: tips
+              errItems: errItems,
+              pairs: Object.keys(pairMap).map(function (k) { return pairMap[k]; }),
+              tips: tips,
+              itemRef: item
             });
             if (errs.length) {
               try {
@@ -14216,6 +14283,15 @@ function sstPlayStep(){
                 prevM.count = (prevM.count || 0) + 1;
                 prevM.source = "练字（" + uniqTypes.join("/") + "）";
                 prevM.errorTypes = uniqTypes;
+                /* P1-1 跨轮混淆对累计：pairs[应打>误打]={count,lastTs,words上限5} */
+                prevM.pairs = prevM.pairs || {};
+                Object.keys(pairMap).forEach(function (pk) {
+                  var pm = prevM.pairs[pk] || { count: 0, lastTs: 0, words: [] };
+                  pm.count += pairMap[pk].count; pm.lastTs = Date.now();
+                  if (pm.words.indexOf(item.word) < 0) pm.words.push(item.word);
+                  pm.words = pm.words.slice(-5);
+                  prevM.pairs[pk] = pm;
+                });
                 mMap[item.word] = prevM;
                 localStorage.setItem("thai-cards-mistakes-v1", JSON.stringify(mMap));
               } catch (e2) {}
@@ -14297,6 +14373,7 @@ function sstPlayStep(){
           /* 重置本题重打同一词/句：进度/错误/提示清零，countedCurrent 保持
              已计状态，重打完成不再重复计统计 */
           pos = 0; errCount = 0; isErrState = false; hintUsed = false; revealFirst = false;
+          window._tpCurWordErrs = []; /* 重打清错误 */
           manualLayerLocked = false; startTime = Date.now();
           var btnHint = $("tpBtnHint");
           btnHint.disabled = false; btnHint.innerHTML = ownIc("bulb") + "提示";
@@ -14386,33 +14463,76 @@ function sstPlayStep(){
               var detBox = $("tpSummaryDetails");
               if (detBox) {
                 var details = window._tpRoundDetails || [];
-                var wrongWords = details.filter(function (d) { return !d.isPerfect && d.errItems && d.errItems.length; });
+                var wrongWords = details.filter(function (d) { return d.errItems && d.errItems.length; });
+                var assistedWords = details.filter(function (d) { return d.assisted; });
                 var allTips = [];
-                details.forEach(function (d) {
+                wrongWords.forEach(function (d) {
                   (d.tips || []).forEach(function (t) { if (allTips.indexOf(t) < 0) allTips.push(t); });
                 });
+                /* 本轮混淆对聚合 + 历史累计 Top3 */
+                var roundPairs = {};
+                wrongWords.forEach(function (d) { (d.pairs || []).forEach(function (pr) {
+                  var k = pr.expected + ">" + pr.actual;
+                  if (!roundPairs[k]) roundPairs[k] = { expected: pr.expected, actual: pr.actual, errorType: pr.errorType, count: 0 };
+                  roundPairs[k].count += pr.count;
+                }); });
+                var roundPairList = Object.keys(roundPairs).map(function (k) { return roundPairs[k]; })
+                  .sort(function (x, y) { return y.count - x.count; });
+                var histPairs = {};
+                try {
+                  var _mm = JSON.parse(localStorage.getItem("thai-cards-mistakes-v1") || "{}");
+                  Object.keys(_mm).forEach(function (wk) {
+                    var prs = (_mm[wk] && _mm[wk].pairs) || {};
+                    Object.keys(prs).forEach(function (pk) {
+                      if (!histPairs[pk]) histPairs[pk] = { pair: pk, count: 0 };
+                      histPairs[pk].count += prs[pk].count || 0;
+                    });
+                  });
+                } catch (e3) {}
+                var histTop = Object.keys(histPairs).map(function (k) { return histPairs[k]; })
+                  .sort(function (x, y) { return y.count - x.count; }).slice(0, 3);
                 var outHtml = "";
                 if (aggKeys.length) {
                   outHtml += '<div class="tp-err-report" style="margin-bottom:10px"><b>本轮错误分类统计</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' +
-                    aggKeys.map(function (k) { return '<span class="tp-err-tag">' + k + ' ×' + agg[k] + '</span>'; }).join("") +
+                    aggKeys.map(function (k) { return '<span class="tp-err-tag">' + esc(k) + ' ×' + agg[k] + '</span>'; }).join("") +
                     '</div></div>';
+                }
+                if (roundPairList.length) {
+                  outHtml += '<div class="tp-err-report" style="margin-bottom:10px"><b>本轮易错字母（应打 → 误打）</b>' +
+                    roundPairList.map(function (pr) {
+                      return '<div class="tp-tip-note">• 「' + esc(pr.expected) + '」打成了「' + esc(pr.actual) + '」 ×' + pr.count + '（' + esc(pr.errorType) + '）</div>';
+                    }).join("") +
+                    (histTop.length ? '<div class="tp-tip-note">历史累计最容易混：' + histTop.map(function (h) {
+                      var pp = h.pair.split(">"); return '「' + esc(pp[0]) + '」→「' + esc(pp[1]) + '」 ×' + h.count;
+                    }).join("、") + '</div>' : '') + '</div>';
                 }
                 if (wrongWords.length) {
                   outHtml += '<div class="tp-err-report" style="margin-bottom:10px"><b>错处逐词对照</b>' +
                     wrongWords.map(function (w) {
                       return '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)">' +
-                        '<div class="tp-err-cmp">误打：' + w.wrongHtml + ' → 正确：<span class="tp-err-good">' + w.word + '</span>' + (w.zh ? '（' + w.zh + '）' : '') + '</div>' +
-                        w.errItems.map(function (er) { return '<div><span class="tp-err-tag">' + er.errorType + '</span>' + er.tip + '</div>'; }).join("") +
+                        '<div class="tp-err-cmp">误打：' + w.wrongHtml + ' → 正确：<span class="tp-err-good">' + esc(w.word) + '</span>' + (w.zh ? '（' + esc(w.zh) + '）' : '') + '</div>' +
+                        w.errItems.map(function (er) { return '<div><span class="tp-err-tag">' + esc(er.errorType) + '</span>' + esc(er.tip) + '</div>'; }).join("") +
                         '</div>';
                     }).join("") + '</div>';
-                } else if (details.length) {
+                } else if (details.length && !assistedWords.length) {
                   outHtml += '<div class="tp-err-report ok" style="margin-bottom:10px"><b>✓ 本轮全部零错通过</b></div>';
                 }
+                if (assistedWords.length) {
+                  outHtml += '<div class="tp-err-report" style="margin-bottom:10px"><b>用了提示的词</b>' +
+                    assistedWords.map(function (w) { return '<div class="tp-tip-note">• ' + esc(w.word) + (w.zh ? '（' + esc(w.zh) + '）' : '') + '</div>'; }).join("") + '</div>';
+                }
                 if (allTips.length) {
-                  outHtml += '<div class="tp-err-report ok"><b>本轮易错提示汇总</b>' +
-                    allTips.slice(0, 6).map(function (t) { return '<div class="tp-tip-note">• ' + t + '</div>'; }).join("") + '</div>';
+                  outHtml += '<div class="tp-err-report ok"><b>词形结构提醒（辅助）</b>' +
+                    allTips.slice(0, 6).map(function (t) { return '<div class="tp-tip-note">• ' + esc(t) + '</div>'; }).join("") + '</div>';
                 }
                 detBox.innerHTML = outHtml;
+                /* 专项复练错词入口：有错词才露 */
+                window._tpRetryItems = wrongWords.map(function (w) { return w.itemRef; }).filter(Boolean);
+                var retryBtn = $("tpBtnRetryWrong");
+                if (retryBtn) {
+                  retryBtn.classList.toggle("tp-hidden", !window._tpRetryItems.length);
+                  retryBtn.textContent = "专项复练错词（" + window._tpRetryItems.length + "）";
+                }
               }
               window._tpRoundErrAgg = {};
               window._tpRoundDetails = [];
@@ -14793,6 +14913,20 @@ function sstPlayStep(){
           /* 再来一轮点击后直接吊起键盘（2026-12-14 Cao 定）：显式 startRound(true)
              主动开轮播首题（此前靠 click 事件对象真值误打误撞），随后同步吊键盘 */
           $("tpBtnRestartRound").addEventListener("click", function () { startRound(true); raiseTypingKeyboard(); triggerTpKbRise(); });
+          var _retryBtn = $("tpBtnRetryWrong");
+          if (_retryBtn) _retryBtn.addEventListener("click", function () {
+            var items = (window._tpRetryItems || []).slice();
+            if (!items.length) return;
+            audioArmed = true;
+            window._tpRoundDetails = []; window._tpRoundErrAgg = {};
+            if ($("tpSummaryDetails")) $("tpSummaryDetails").innerHTML = "";
+            $("tpSummaryView").classList.add("tp-hidden");
+            $("tpPracticeView").classList.remove("tp-hidden");
+            queue = items.map(function (x) { var c = Object.assign({}, x); c._tpCounted = false; return c; });
+            qIdx = 0; roundStats = { done: 0, clean: 0, startTime: Date.now() };
+            loadItem(0);
+            raiseTypingKeyboard(); triggerTpKbRise();
+          });
           /* 常驻上一个/跳过：pointerdown 不抢焦点，系统键盘不闪收；
              跳过不计统计（nextItem 只翻题），打完最后一个字同钮为「完成 ✓」，点按进下一题/汇总 */
           ["tpBtnPrevItem", "tpBtnSkipItem"].forEach(function (id) {
@@ -15134,6 +15268,7 @@ function sstPlayStep(){
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
+          { version: '20261215-56', date: '2026-12-15', time: '10:43', items: ['正式版 Z56：修复练字设置反复打开会越来越卡、甚至假死的问题', '练字完成页易错提示改按实际打错的字母统计，比如把 น 打成 ม 会点名提示，还能专项复练错词；没打错的词不再乱给提示', '随身听 1.25 / 1.5 倍速真正加速且保调，长句不再被提前截断；随身听、到期和实时复习页左滑返回恢复', '单词本已记住计数、设置页已记句子、系统深色下手动浅色、页面底部留白、反馈弱网超时等一批小修复'] },
           { version: '20261215-55', date: '2026-12-15', time: '10:04', items: ['正式版 Z55：到期复习新增实时复习，学完一遍不用等到期，随时可以立即复习', '实时复习可选今日学过的词或全部已记住的词，每轮最多 50 词；到期为空时可直接进入实时复习', '实时复习评分只记本轮，不改 1/3/7/14/30 天到期排期；忘了、模糊的词本轮可再练不熟的'] },
           { version: '20261214-54', date: '2026-12-14', time: '23:00', items: ['正式版 Z54：修复发音没声音、发音慢的问题，练字切题、打完、手动点发音都恢复正常', '全站音频文件补齐，不再绕云端调读音；静音键下手动发音也能出声', '音频被打断后自动恢复，不用退出 App 重进'] },
           { version: '20261214-53', date: '2026-12-14', time: '21:00', items: ['正式版 Z53：晚上批量修复六项逻辑问题', '今天刚记住的词明天再进到期复习；随身听换书换范围不再播旧队列，切后台自动暂停不跳词，长中文播完再进下一步', '左滑返回先关索引抽屉和截图大图；选书记录与单词本分开存，不再互相影响'] },
@@ -15488,6 +15623,9 @@ function sstPlayStep(){
     </script>
   <script id="taiyu-typing-error-analyzer">
 (function () {
+  /* P1-1 重构（Gemini 审计 Z55）：按实际误按 (expected,actual) 混淆对归因，
+     三类：尾音同音替代 / 音同字异 / 形近；逐词点名误打字母；
+     声调只写数字 1-5 口径；顺序错降优先级。 */
   var MID_C = "กจฎฏดตบปอ";
   var HIGH_C = "ขฃฉฐถผฝศษสห";
   var LOW_PAIR_C = "คฅฆชซฌฑฒทธพฟภฮ";
@@ -15495,10 +15633,10 @@ function sstPlayStep(){
   var SHORT_V = "ะัิึุ";
   var LONG_V = "าีืูเแโใไ";
   var LEAD_V = "เแโใไ";
-  var TONE_MAP = { "่": "่（第2声/低音调符）", "้": "้（第3声/降调符）", "๊": "๊（第4声/高调符）", "๋": "๋（第5声/升调符）" };
-  var CLEAR_FINALS = "กดบ";
-  var NASAL_FINALS = "งนมยว";
-
+  var TONE_MAP = { "่": "่（声调符，读 2/3 声看辅音类）", "้": "้（声调符，读 3/4 声看辅音类）", "๊": "๊（声调符，读 4 声）", "๋": "๋（声调符，读 5 声）" };
+  var FINAL_REP = { "ก":"ก","ข":"ก","ค":"ก","ฆ":"ก","ด":"ด","จ":"ด","ช":"ด","ซ":"ด","ฎ":"ด","ฏ":"ด","ฐ":"ด","ฑ":"ด","ฒ":"ด","ต":"ด","ถ":"ด","ท":"ด","ธ":"ด","ศ":"ด","ษ":"ด","ส":"ด","บ":"บ","ป":"บ","พ":"บ","ฟ":"บ","ภ":"บ","ง":"ง","น":"น","ณ":"น","ญ":"น","ร":"น","ล":"น","ฬ":"น","ม":"ม","ย":"ย","ว":"ว" };
+  var SAME_SOUND = ["ขคฃฅฆ","สศษซ","ถทฐฑฒธ","ผพภ","ฝฟ","หฮ","ฉชฌ","จ","ฎด","ฏต","บป","ก","ง","ญณน","ม","ย","ร","ลฬ","ว","อ","ใไ","ิี","ึื","ุู","ะัา","เแ","โ"];
+  var SHAPE = ["นม","บปษ","คดต","ขช","ภถ","ฎฏ","พผฝ","าว","กถ","รธ","ลส","อฮ","เแ","ใไ","ิี","ุู","่้","๊๋","จฉ","ซช","ทห","ณญ","ฎฏฐ"];
   function consClass(ch) {
     if (MID_C.indexOf(ch) >= 0) return "中辅音";
     if (HIGH_C.indexOf(ch) >= 0) return "高辅音";
@@ -15506,7 +15644,24 @@ function sstPlayStep(){
     if (LOW_SINGLE_C.indexOf(ch) >= 0) return "奇低辅音";
     return "";
   }
-
+  function inGroup(groups, a, b) {
+    return groups.some(function (g) { return g.indexOf(a) >= 0 && g.indexOf(b) >= 0; });
+  }
+  function isFinalPos(seq, pos) {
+    var nextCh = seq[pos + 1] || "";
+    if (pos === seq.length - 1 || nextCh === " " || LEAD_V.indexOf(nextCh) >= 0) return true;
+    /* 下一字是间距/组合元音或声调符 => 本字是音节首辅音，不是尾音 */
+    if ("ะัิีึืุูาํำ็่้๊๋".indexOf(nextCh) >= 0) return false;
+    /* 下一字是辅音：本字前已有元音成分才算闭音节尾音（防复合词首辅音误判） */
+    for (var i = pos - 1; i >= 0; i--) {
+      var c = seq[i];
+      if (c === " " || LEAD_V.indexOf(c) >= 0) return true;
+      if ("ะัิีึืุูาํำ็".indexOf(c) >= 0) return true;
+      if (consClass(c)) continue;
+      return false;
+    }
+    return false;
+  }
   function computeWordEasyTips(word) {
     var w = String(word || "");
     var tips = [];
@@ -15519,42 +15674,40 @@ function sstPlayStep(){
     if (/[ะัิึุ]/.test(w) && /[าีืู]/.test(w)) tips.push("词内同时有短元音和长元音，注意区分长短");
     return tips.slice(0, 2);
   }
-
   function classifyTypingMistake(word, seq, pos, expected, actual) {
     var nextCh = seq[pos + 1] || "";
-    var prevCh = pos > 0 ? seq[pos - 1] : "";
+    var pair = "你把「" + expected + "」打成了「" + actual + "」。";
     if (!actual) return { errorType: "漏字/多字", tip: "漏打了「" + expected + "」，请补齐该成分。" };
     if (expected === "์" || actual === "์" || expected === "ๆ" || actual === "ๆ") {
-      return { errorType: "静音符/重复符错", tip: "正确应打「" + expected + "」（静音符 ์ / 重复符 ๆ 易漏打或位置错）。" };
-    }
-    if (actual === nextCh || actual === prevCh) {
-      return {
-        errorType: "顺序错",
-        tip: "打字顺序不对，应先打「" + expected + "」。标准顺序：前置元音→辅音→上/下组合元音与 -ำ→声调符→后置元音→尾辅音→์/ๆ。"
-      };
+      return { errorType: "静音符/重复符错", tip: pair + "正确应打「" + expected + "」（静音符 ์ / 重复符 ๆ 易漏打或位置错）。" };
     }
     if (TONE_MAP[expected] || TONE_MAP[actual]) {
-      return {
-        errorType: "声调符错",
-        tip: TONE_MAP[expected] ? ("声调符应打 " + TONE_MAP[expected] + "，当前误打了「" + actual + "」。") : ("这里不需要声调符「" + actual + "」，应打「" + expected + "」。")
-      };
+      return { errorType: "声调符错", tip: pair + (TONE_MAP[expected] ? ("声调符应打 " + TONE_MAP[expected] + "。") : ("这里不需要声调符「" + actual + "」，应打「" + expected + "」。")) };
     }
-    if (SHORT_V.indexOf(expected) >= 0 || LONG_V.indexOf(expected) >= 0 || expected === "ำ") {
+    var expVowel = SHORT_V.indexOf(expected) >= 0 || LONG_V.indexOf(expected) >= 0 || expected === "ำ";
+    if (expVowel) {
       var kind = SHORT_V.indexOf(expected) >= 0 ? "短元音" : (expected === "ำ" ? "特殊元音 -ำ" : "长元音");
-      return { errorType: "元音错", tip: "元音打错了，正确是" + kind + "「" + expected + "」，注意长短元音与字形区分。" };
+      var sub = inGroup(SAME_SOUND, expected, actual) ? "音同字异" : (inGroup(SHAPE, expected, actual) ? "形近" : "元音误按");
+      return { errorType: "元音错·" + sub, tip: pair + "正确是" + kind + "「" + expected + "」，注意长短元音与字形区分。" };
     }
     var cc = consClass(expected);
     if (cc) {
-      var isFinal = (pos === seq.length - 1) || LEAD_V.indexOf(nextCh) >= 0 || nextCh === " ";
-      if (isFinal && (CLEAR_FINALS.indexOf(expected) >= 0 || NASAL_FINALS.indexOf(expected) >= 0 || expected === "ร")) {
-        var fKind = CLEAR_FINALS.indexOf(expected) >= 0 ? "清尾（-ก/-ด/-บ）" : "浊尾（-ง/-น/-ม/-ย/-ว，ร 尾归 -น 类）";
-        return { errorType: "尾音错", tip: "尾辅音应打「" + expected + "」（" + fKind + "），避免用同音尾辅音替代。" };
+      if (FINAL_REP[expected] && FINAL_REP[actual] === FINAL_REP[expected] && isFinalPos(seq, pos)) {
+        return { errorType: "尾音同音替代", tip: pair + "尾音读 /-" + FINAL_REP[expected] + "/ 类，读音对但拼写要记原字母「" + expected + "」。" };
       }
-      return { errorType: "辅音错", tip: "辅音打错了，正确应打「" + expected + "」（" + cc + "），不要与同音异类辅音混淆。" };
+      if (inGroup(SAME_SOUND, expected, actual)) {
+        return { errorType: "音同字异", tip: pair + "两者同音，正确是「" + expected + "」（" + cc + "），记词形和辅音类别区分。" };
+      }
+      if (inGroup(SHAPE, expected, actual)) {
+        return { errorType: "形近误认", tip: pair + "两者字形接近，正确是「" + expected + "」（" + cc + "），看清字形再打。" };
+      }
+      if (actual === nextCh) {
+        return { errorType: "顺序错", tip: pair + "打字顺序不对，应先打「" + expected + "」。标准顺序：前置元音→辅音→上/下组合元音与 -ำ→声调符→后置元音→尾辅音→์/ๆ。" };
+      }
+      return { errorType: "辅音错", tip: pair + "正确应打「" + expected + "」（" + cc + "）。" };
     }
-    return { errorType: "漏字/多字", tip: "此处应输入「" + expected + "」，实际误输入了「" + actual + "」。" };
+    return { errorType: "漏字/多字", tip: pair + "此处应输入「" + expected + "」。" };
   }
-
   window.TaiyuTypingAnalyzer = {
     computeWordEasyTips: computeWordEasyTips,
     classifyTypingMistake: classifyTypingMistake
