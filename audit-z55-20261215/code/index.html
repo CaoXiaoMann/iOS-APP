@@ -3910,6 +3910,116 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
       }
       html[data-theme="light"] .tp-err-banner { color: var(--danger-text, #C0392B); }
       html[data-theme="light"] .syl-chip.on { color: var(--ink); border-color: var(--line); background: var(--green-soft); }
+
+  /* 题型练习融合一页（2026-12-15 用户定：与背单词融合成一个、一页放下）。
+     同页分段切换不跳页；选项 2x2 网格压高度，字号/间距用 clamp 流式缩放，
+     小屏（宽<=360 或高<=700）再收一档；拼写输入 28px 不用练字 52px，
+     键盘吊起时题面+输入+检查钮仍在一屏内。底部留白仍由 page-inner 112px 承接。 */
+  .lq-seg{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:999px;
+    background:var(--pill-bg);border:1px solid var(--panel-line)}
+  .lq-seg-btn{flex:1 1 0;min-height:48px;border:0;border-radius:999px;background:transparent;
+    color:var(--muted);font:inherit;font-size:clamp(15px,4.4vw,17px);font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+  .lq-seg-btn .own-ic{width:21px;height:21px;flex:none}
+  .lq-seg-btn.on{background:var(--green);color:#fff}
+  .lq-desc{font-size:15px;color:var(--muted)}
+  .lq-book{margin-top:6px;font-size:14px;color:var(--muted)}
+  .lq-book strong{color:var(--ink)}
+  .lq-row{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .lq-row-label{flex:none;font-size:15px;font-weight:700}
+  .lq-count-row{flex:1;display:flex;gap:6px}
+  .lq-count-chip{flex:1 1 0;min-width:0;min-height:44px;border-radius:999px;
+    border:1px solid var(--panel-line);background:transparent;color:var(--green-text);
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .lq-count-chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  .lq-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .lq-type-row{min-height:52px;border-radius:16px;border:1.5px solid var(--panel-line);
+    background:transparent;color:var(--muted);font:inherit;text-align:left;cursor:pointer;
+    display:flex;align-items:center;gap:8px;padding:8px 12px}
+  .lq-type-row b{display:block;font-size:15.5px;color:var(--ink)}
+  .lq-type-row small{display:block;font-size:12px;margin-top:1px}
+  .lq-type-row .lq-check{flex:none;width:22px;height:22px;border-radius:50%;
+    border:1.5px solid var(--panel-line);display:inline-flex;align-items:center;
+    justify-content:center;font-size:13px;font-weight:800;color:transparent}
+  .lq-type-row.on{border-color:var(--green);background:var(--green-soft)}
+  .lq-type-row.on .lq-check{background:var(--green);border-color:var(--green);color:#fff}
+  .lq-note{margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .lq-progress{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+  .lq-progress .lq-ptype{font-weight:800;color:var(--green-text)}
+  .lq-progress .lq-pscore{margin-left:auto;font-variant-numeric:tabular-nums}
+  .lq-track{height:6px;border-radius:99px;background:var(--pill-bg);margin:8px 0 4px;overflow:hidden}
+  .lq-fill{height:100%;border-radius:99px;background:var(--green);transition:width .3s ease}
+  .lq-prompt{min-height:clamp(86px,16dvh,118px);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;text-align:center;padding:6px 4px}
+  .lq-thai{font-size:clamp(32px,9.5vw,43.7px);font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  .lq-zh{font-size:clamp(24px,7vw,30px);font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+  .lq-roman{font-size:15px;color:var(--muted)}
+  .lq-cloze{font-size:clamp(20px,5.8vw,24px);font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+  .lq-cloze .lq-blank{color:var(--green-text);letter-spacing:1px}
+  .lq-exzh{font-size:14px;color:var(--muted)}
+  .lq-play{min-width:64px;min-height:52px;border-radius:999px;border:0;cursor:pointer;
+    background:var(--green);color:#fff;font:inherit;font-size:16px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px}
+  .lq-play .own-ic{width:22px;height:22px}
+  .lq-play.is-playing{opacity:.75}
+  .lq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .lq-opt{min-height:clamp(52px,8dvh,64px);border-radius:16px;border:1.5px solid var(--panel-line);
+    background:transparent;color:var(--ink);font:inherit;cursor:pointer;padding:8px 10px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .lq-opt .lq-opt-main{font-size:clamp(16px,4.8vw,19px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+  .lq-opt .lq-opt-sub{font-size:12.5px;color:var(--muted)}
+  .lq-opt.is-correct{border-color:#2e9e5b;background:rgba(46,158,91,.14)}
+  .lq-opt.is-wrong{border-color:#d64545;background:rgba(214,69,69,.13)}
+  .lq-opt:disabled{cursor:default;opacity:.92}
+  .lq-opt:disabled:not(.is-correct):not(.is-wrong){opacity:.55}
+  .lq-spell{display:flex;gap:8px;margin-top:8px}
+  .lq-spell input{flex:1;min-width:0;min-height:56px;border-radius:16px;
+    border:1.5px solid var(--panel-line);background:transparent;color:var(--ink);
+    font:inherit;font-size:28px;font-weight:700;text-align:center;padding:6px 10px}
+  .lq-spell input.is-correct{border-color:#2e9e5b;background:rgba(46,158,91,.12)}
+  .lq-spell input.is-wrong{border-color:#d64545;background:rgba(214,69,69,.11)}
+  .lq-check-btn{flex:none;min-height:56px;border:0;border-radius:16px;padding:10px 20px;
+    background:var(--green);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+  .lq-feedback{margin-top:10px;border-radius:16px;padding:10px 14px;font-size:15px;
+    display:flex;align-items:center;gap:10px;background:var(--pill-bg)}
+  .lq-feedback[hidden]{display:none}
+  .lq-feedback.ok{background:rgba(46,158,91,.14)}
+  .lq-feedback.bad{background:rgba(214,69,69,.12)}
+  .lq-feedback .lq-fb-tx{flex:1;min-width:0;line-height:1.5}
+  .lq-feedback .lq-fb-play{flex:none;min-height:44px;border-radius:999px;border:1px solid var(--panel-line);
+    background:transparent;color:var(--green-text);font:inherit;font-weight:700;padding:8px 16px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px}
+  .lq-feedback .lq-fb-play .own-ic{width:18px;height:18px}
+  .lq-next{margin-top:12px;width:100%}
+  .lq-done-score{font-size:clamp(26px,7.5vw,32px);font-weight:800;text-align:center}
+  .lq-done-sub{text-align:center;color:var(--muted);font-size:14px;margin-top:4px}
+  .lq-done-types{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .lq-done-types span{border-radius:999px;background:var(--pill-bg);padding:6px 12px;font-size:13.5px}
+  .lq-wrong-list{margin-top:12px;max-height:32dvh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+  .lq-wrong-row{display:flex;align-items:baseline;gap:8px;border:1px solid var(--panel-line);
+    border-radius:14px;padding:9px 12px;font-size:15px}
+  .lq-wrong-row .lq-wt{font-weight:800}
+  .lq-wrong-row .lq-wr{color:var(--muted);font-size:13px}
+  .lq-wrong-row .lq-wz{margin-left:auto;text-align:right}
+  .lq-done-actions{display:flex;gap:8px;margin-top:14px}
+  .lq-done-actions .btn-start-primary{flex:1;margin-top:0}
+  .lq-done-actions .lq-again2{flex:1;min-height:52px;border-radius:999px;cursor:pointer;
+    border:1.5px solid var(--panel-line);background:transparent;color:var(--green-text);
+    font:inherit;font-size:16px;font-weight:800}
+  @media (max-width:360px),(max-height:700px){
+    #wordStartScreen .page-head{margin-bottom:8px}
+    #wordStartScreen .start-card{padding:14px 16px 12px}
+    .lq-seg{margin-bottom:9px}.lq-seg-btn{min-height:44px}
+    .lq-types{gap:6px;margin-top:9px}.lq-type-row{min-height:46px;padding:6px 10px}
+    .lq-type-row small{display:none}
+    .lq-row{margin-top:10px}.lq-count-chip{min-height:40px}
+    .lq-prompt{min-height:74px;padding:2px}
+    .lq-opts{gap:6px}.lq-opt{min-height:48px;padding:6px 8px}
+    .lq-feedback{margin-top:8px;padding:8px 12px}
+    .lq-next{margin-top:9px}
+    .lq-spell input{min-height:50px;font-size:24px}.lq-check-btn{min-height:50px}
+  }
+  @media (prefers-reduced-motion:reduce){.lq-fill{transition:none}}
 </style>
     <!-- §171 v21 兼容性模块（空间验证，未上正式站）：独立隔离，顶部安全区零改动，
          手机 <560px 不触发；列宽 >=560 clamp(430,86vw,600)、竖向半折、桌面 hover -->
@@ -4521,7 +4631,11 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
           <button class="btn-back" id="wordStartBackBtn" type="button">‹ 返回</button>
           <span class="page-title"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10 4.7 7.4 4.2 4 4.2v13.6c3.4 0 6 .5 8 2 2-1.5 4.6-2 8-2V4.2c-3.4 0-6 .5-8 2z"/><path d="M12 6.2v13.6"/></svg>背单词</span>
         </div>
-        <div class="start-card entry-card startpage-card">
+        <div class="lq-seg" role="group" aria-label="背单词与题型练习">
+          <button class="lq-seg-btn on" type="button" data-lq-mode="cards" aria-pressed="true"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10 4.7 7.4 4.2 4 4.2v13.6c3.4 0 6 .5 8 2 2-1.5 4.6-2 8-2V4.2c-3.4 0-6 .5-8 2z"/><path d="M12 6.2v13.6"/></svg>背单词</button>
+          <button class="lq-seg-btn" type="button" data-lq-mode="quiz" aria-pressed="false"><svg class="own-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>题型练习</button>
+        </div>
+        <div class="start-card entry-card startpage-card" id="lqCardsPanel">
           <div class="entry-desc">一张卡一个词</div>
           <div class="mini-stats">共 <strong id="startTotal">0</strong> 词 · 已记住 <strong id="startKnown">0</strong></div>
           <div class="start-track"><div class="start-fill" id="startFill"></div></div>
@@ -4535,6 +4649,51 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
             </div>
           </div>
           <button class="btn-start-primary" id="startLearnBtn" type="button">开始背词</button>
+        </div>
+        <div class="start-card entry-card startpage-card" id="lqPanel" hidden>
+          <div id="lqSetup">
+            <div class="lq-desc">四种题型混合练，答对不算「记住了」</div>
+            <div class="lq-book">当前词书 <strong id="lqBookName">—</strong> · 共 <strong id="lqBookTotal">0</strong> 词</div>
+            <div class="lq-row">
+              <span class="lq-row-label">本轮</span>
+              <div class="lq-count-row" role="group" aria-label="题型练习学习单词数">
+                <button class="lq-count-chip" type="button" data-lq-count="5">5</button>
+                <button class="lq-count-chip" type="button" data-lq-count="10">10</button>
+                <button class="lq-count-chip" type="button" data-lq-count="15">15</button>
+                <button class="lq-count-chip" type="button" data-lq-count="20">20</button>
+              </div>
+            </div>
+            <div class="lq-types" role="group" aria-label="选择题型">
+              <button class="lq-type-row on" type="button" data-lq-type="semantic" aria-pressed="true"><span class="lq-check">✓</span><span><b>语义</b><small>看泰文选释义</small></span></button>
+              <button class="lq-type-row on" type="button" data-lq-type="listening" aria-pressed="true"><span class="lq-check">✓</span><span><b>听读</b><small>听声音选单词</small></span></button>
+              <button class="lq-type-row on" type="button" data-lq-type="cloze" aria-pressed="true"><span class="lq-check">✓</span><span><b>填空</b><small>例句挖空选词</small></span></button>
+              <button class="lq-type-row on" type="button" data-lq-type="spelling" aria-pressed="true"><span class="lq-check">✓</span><span><b>拼写</b><small>看中文打泰文</small></span></button>
+            </div>
+            <button class="btn-start-primary" id="lqStartBtn" type="button">开始练习</button>
+            <div class="lq-note">跟随当前词书；无例句的词不出填空，无释义的词不出语义和拼写。</div>
+          </div>
+          <div id="lqPlay" hidden>
+            <div class="lq-progress"><span class="lq-ptype" id="lqQType">语义</span><span id="lqQPos">1 / 10</span><span class="lq-pscore" id="lqQScore">答对 0</span></div>
+            <div class="lq-track"><div class="lq-fill" id="lqQFill" style="width:0%"></div></div>
+            <div class="lq-prompt" id="lqPrompt"></div>
+            <div class="lq-opts" id="lqOpts"></div>
+            <div class="lq-spell" id="lqSpell" hidden>
+              <input id="lqSpellInput" type="text" lang="th" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="打泰文" aria-label="拼写答案" />
+              <button class="lq-check-btn" id="lqSpellCheck" type="button">检查</button>
+            </div>
+            <div class="lq-feedback" id="lqFeedback" hidden></div>
+            <button class="btn-start-primary lq-next" id="lqNextBtn" type="button" hidden>下一题</button>
+          </div>
+          <div id="lqDone" hidden>
+            <div class="lq-done-score" id="lqDoneScore">答对 0 / 0</div>
+            <div class="lq-done-sub">答对不算「记住了」，不改到期复习排期</div>
+            <div class="lq-done-types" id="lqDoneTypes"></div>
+            <div class="lq-wrong-list" id="lqWrongList"></div>
+            <div class="lq-done-actions">
+              <button class="lq-again2" id="lqBackSetupBtn" type="button">调整题型</button>
+              <button class="btn-start-primary" id="lqAgainBtn" type="button">再来一轮</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -5937,6 +6096,7 @@ html:not([data-theme="light"]) body { background: var(--ambient); }
         stopAudioSafe();
         updateStartScreen();
         syncRoundChips();
+        if (typeof lqSyncEntry === "function") lqSyncEntry();
         setBodyView("view-wordstart");
       }
       function showSentStart() {
@@ -15307,6 +15467,282 @@ function sstPlayStep(){
       })();
       function showTyping() { typingApi.show(); }
 
+
+      /* ---------- 题型练习融合一页（2026-12-15 用户定） ----------
+         与背单词同页分段切换，不另开页面：设置/答题/完成都在背单词起始卡
+         下方同一张卡里，一页放下（选项 2x2、小屏收字号间距）。
+         口径：跟随当前词书词池；语义/听读/填空/拼写四题型默认全选至少一项；
+         混合出题目标词不重复、题型轮流；答对不算「记住了」，不写
+         knownSet/knownDates/SRS，不动首页计数。监听只在初始化绑一次，
+         同步选中态的函数不绑监听（Z55/Z57 审计教训）。 */
+      var LQ_COUNT_KEY = "thai-cards-quiz-count-v1";
+      var LQ_TYPES_KEY = "thai-cards-quiz-types-v1";
+      var LQ_TYPE_NAMES = { semantic: "语义", listening: "听读", cloze: "填空", spelling: "拼写" };
+      var lqCountSel = (function () {
+        try { var n = parseInt(localStorage.getItem(LQ_COUNT_KEY), 10);
+          if (n === 5 || n === 10 || n === 15 || n === 20) return n; } catch (e) {}
+        return 10;
+      })();
+      var lqTypesSel = (function () {
+        var all = ["semantic", "listening", "cloze", "spelling"];
+        try { var a = JSON.parse(localStorage.getItem(LQ_TYPES_KEY) || "null");
+          if (Array.isArray(a)) { a = a.filter(function (t) { return all.indexOf(t) >= 0; });
+            if (a.length) return a; } } catch (e) {}
+        return all.slice();
+      })();
+      var lqState = null; /* {qs:[{wi,type,opts}], pos, right, byType, wrong:[wi], answered} */
+      function lqEl(id) { return document.getElementById(id); }
+      function lqShuffle(a) {
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function lqPool() {
+        var out = [];
+        for (var i = 0; i < WORDS.length; i++) {
+          if (!inWordsPool(i)) continue;
+          var w = WORDS[i];
+          if (w && w.t) out.push(i);
+        }
+        return out;
+      }
+      function lqEligible(wi, type) {
+        var w = WORDS[wi];
+        if (!w || !w.t) return false;
+        if (type === "semantic" || type === "spelling") return !!w.z;
+        if (type === "listening") return true;
+        if (type === "cloze") return !!(w.e && w.e[0] && w.e[0].length > w.t.length && w.e[0].indexOf(w.t) >= 0);
+        return false;
+      }
+      function lqOptions(wi, type, pool) {
+        var w = WORDS[wi], field = type === "semantic" ? "z" : "t";
+        var seen = {}, vals = [];
+        seen[w[field]] = 1;
+        var cand = lqShuffle(pool.slice());
+        for (var i = 0; i < cand.length && vals.length < 3; i++) {
+          var cw = WORDS[cand[i]];
+          if (!cw || !cw[field] || seen[cw[field]]) continue;
+          seen[cw[field]] = 1; vals.push(cand[i]);
+        }
+        if (vals.length < 3) return null;
+        return lqShuffle([wi].concat(vals));
+      }
+      function lqBuildQuestions() {
+        var pool = lqPool();
+        if (pool.length < 4) return [];
+        var shuffled = lqShuffle(pool.slice()), used = {}, qs = [];
+        var types = lqTypesSel.slice(), guard = 0;
+        while (qs.length < lqCountSel && guard++ < lqCountSel * 8) {
+          var progressed = false;
+          for (var ti = 0; ti < types.length && qs.length < lqCountSel; ti++) {
+            var type = types[ti], picked = -1, opts = null;
+            for (var i = 0; i < shuffled.length; i++) {
+              var wi = shuffled[i];
+              if (used[wi] || !lqEligible(wi, type)) continue;
+              if (type !== "spelling") { opts = lqOptions(wi, type, pool); if (!opts) continue; }
+              picked = wi; break;
+            }
+            if (picked < 0) continue;
+            used[picked] = 1; progressed = true;
+            qs.push({ wi: picked, type: type, opts: opts });
+          }
+          if (!progressed) break;
+        }
+        return qs;
+      }
+      function lqSyncSetup() {
+        document.querySelectorAll("[data-lq-count]").forEach(function (c) {
+          c.classList.toggle("on", parseInt(c.getAttribute("data-lq-count"), 10) === lqCountSel);
+        });
+        document.querySelectorAll("[data-lq-type]").forEach(function (c) {
+          var on = lqTypesSel.indexOf(c.getAttribute("data-lq-type")) >= 0;
+          c.classList.toggle("on", on);
+          c.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      function lqSyncEntry() {
+        var bn = lqEl("lqBookName"), bt = lqEl("lqBookTotal");
+        if (bn) bn.textContent = bookDef().name;
+        if (bt) bt.textContent = poolCount();
+        lqSyncSetup();
+      }
+      function lqShowPane(name) {
+        lqEl("lqSetup").hidden = name !== "setup";
+        lqEl("lqPlay").hidden = name !== "play";
+        lqEl("lqDone").hidden = name !== "done";
+      }
+      function lqSetMode(mode) {
+        stopAudioSafe();
+        document.querySelectorAll("[data-lq-mode]").forEach(function (b) {
+          var on = b.getAttribute("data-lq-mode") === mode;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        lqEl("lqCardsPanel").hidden = mode !== "cards";
+        lqEl("lqPanel").hidden = mode !== "quiz";
+        if (mode === "quiz") lqSyncEntry();
+      }
+      function lqPlayWord(wi, btn) {
+        var w = WORDS[wi];
+        if (!w) return;
+        playAudio({ items: [{ src: wordAudioSrc(wi, w) }], rate: 1, gtext: w.t, gslow: false, btn: btn || null });
+      }
+      function lqRoman(w) {
+        try { return romanToneText(headRoman(w) || w.r || ""); }
+        catch (e) { return romanToneText(w.r || ""); }
+      }
+      function lqRenderQuestion() {
+        var q = lqState.qs[lqState.pos], w = WORDS[q.wi];
+        lqState.answered = false;
+        lqEl("lqQType").textContent = LQ_TYPE_NAMES[q.type];
+        lqEl("lqQPos").textContent = (lqState.pos + 1) + " / " + lqState.qs.length;
+        lqEl("lqQScore").textContent = "答对 " + lqState.right;
+        lqEl("lqQFill").style.width = (lqState.pos / lqState.qs.length * 100) + "%";
+        lqEl("lqFeedback").hidden = true;
+        lqEl("lqFeedback").innerHTML = "";
+        lqEl("lqNextBtn").hidden = true;
+        lqEl("lqNextBtn").textContent = lqState.pos + 1 >= lqState.qs.length ? "看结果" : "下一题";
+        var prompt = lqEl("lqPrompt"), optsBox = lqEl("lqOpts"), spell = lqEl("lqSpell");
+        optsBox.innerHTML = ""; spell.hidden = q.type !== "spelling";
+        optsBox.hidden = q.type === "spelling";
+        if (q.type === "semantic") {
+          prompt.innerHTML = '<div class="lq-thai">' + esc(w.t) + '</div>' +
+            (lqRoman(w) ? '<div class="lq-roman">[' + esc(lqRoman(w)) + ']</div>' : "") +
+            '<button class="lq-play" type="button" id="lqPromptPlay">' + ownIc("speaker") + '播放</button>';
+        } else if (q.type === "listening") {
+          prompt.innerHTML = '<button class="lq-play" type="button" id="lqPromptPlay">' + ownIc("speaker") + '播放</button>' +
+            '<div class="lq-roman">听声音，选出听到的单词</div>';
+        } else if (q.type === "cloze") {
+          var ex = String(w.e[0]), at = ex.indexOf(w.t);
+          var shown = esc(ex.slice(0, at)) + '<span class="lq-blank">＿＿＿＿</span>' + esc(ex.slice(at + w.t.length));
+          prompt.innerHTML = '<div class="lq-cloze">' + shown + '</div>' +
+            (w.e[2] ? '<div class="lq-exzh">' + esc(w.e[2]) + '</div>' : "");
+        } else {
+          prompt.innerHTML = '<div class="lq-zh">' + esc(w.z) + '</div>' +
+            (lqRoman(w) ? '<div class="lq-roman">[' + esc(lqRoman(w)) + ']</div>' : "");
+          var input = lqEl("lqSpellInput");
+          input.value = ""; input.disabled = false;
+          input.className = ""; lqEl("lqSpellCheck").disabled = false;
+        }
+        var pp = lqEl("lqPromptPlay");
+        if (pp) pp.addEventListener("click", function () { lqPlayWord(q.wi, pp); });
+        if (q.type !== "spelling") {
+          q.opts.forEach(function (owi) {
+            var ow = WORDS[owi], btn = document.createElement("button");
+            btn.type = "button"; btn.className = "lq-opt";
+            if (q.type === "semantic") {
+              btn.innerHTML = '<span class="lq-opt-main">' + esc(ow.z) + '</span>';
+            } else {
+              btn.innerHTML = '<span class="lq-opt-main">' + esc(ow.t) + '</span>' +
+                (lqRoman(ow) ? '<span class="lq-opt-sub">[' + esc(lqRoman(ow)) + ']</span>' : "");
+            }
+            btn.addEventListener("click", function () { lqAnswer(owi === q.wi, btn); });
+            optsBox.appendChild(btn);
+          });
+        }
+        if (q.type === "listening") {
+          var playBtn = lqEl("lqPromptPlay");
+          setTimeout(function () {
+            if (lqState && lqState.qs[lqState.pos] === q && !lqEl("lqPanel").hidden) lqPlayWord(q.wi, playBtn);
+          }, 250);
+        }
+      }
+      function lqAnswer(ok, pickedBtn) {
+        if (!lqState || lqState.answered) return;
+        lqState.answered = true;
+        var q = lqState.qs[lqState.pos], w = WORDS[q.wi];
+        var bt = lqState.byType[q.type] || (lqState.byType[q.type] = { right: 0, total: 0 });
+        bt.total++; if (ok) { bt.right++; lqState.right++; } else lqState.wrong.push(q.wi);
+        if (q.type === "spelling") {
+          var input = lqEl("lqSpellInput");
+          input.disabled = true; lqEl("lqSpellCheck").disabled = true;
+          input.classList.add(ok ? "is-correct" : "is-wrong");
+        } else {
+          lqEl("lqOpts").querySelectorAll(".lq-opt").forEach(function (b, i) {
+            b.disabled = true;
+            if (q.opts[i] === q.wi) b.classList.add("is-correct");
+            else if (b === pickedBtn) b.classList.add("is-wrong");
+          });
+        }
+        lqEl("lqQScore").textContent = "答对 " + lqState.right;
+        lqEl("lqQFill").style.width = ((lqState.pos + 1) / lqState.qs.length * 100) + "%";
+        var fb = lqEl("lqFeedback");
+        fb.className = "lq-feedback " + (ok ? "ok" : "bad");
+        fb.innerHTML = '<span class="lq-fb-tx">' + (ok ? "答对了" : "答错了") + " · " +
+          esc(w.t) + (lqRoman(w) ? " [" + esc(lqRoman(w)) + "]" : "") + " · " + esc(w.z || "") + '</span>' +
+          '<button class="lq-fb-play" type="button" id="lqFbPlay">' + ownIc("speaker") + '播放</button>';
+        fb.hidden = false;
+        var fp = lqEl("lqFbPlay");
+        fp.addEventListener("click", function () { lqPlayWord(q.wi, fp); });
+        lqEl("lqNextBtn").hidden = false;
+      }
+      function lqRenderDone() {
+        lqShowPane("done");
+        lqEl("lqDoneScore").textContent = "答对 " + lqState.right + " / " + lqState.qs.length;
+        lqEl("lqDoneTypes").innerHTML = Object.keys(LQ_TYPE_NAMES)
+          .filter(function (t) { return lqState.byType[t]; })
+          .map(function (t) { var b = lqState.byType[t];
+            return "<span>" + LQ_TYPE_NAMES[t] + " " + b.right + "/" + b.total + "</span>"; }).join("");
+        lqEl("lqWrongList").innerHTML = lqState.wrong.length
+          ? lqState.wrong.map(function (wi) { var w = WORDS[wi];
+              return '<div class="lq-wrong-row"><span class="lq-wt">' + esc(w.t) + '</span>' +
+                (lqRoman(w) ? '<span class="lq-wr">[' + esc(lqRoman(w)) + ']</span>' : "") +
+                '<span class="lq-wz">' + esc(w.z || "") + "</span></div>"; }).join("")
+          : '<div class="lq-done-sub">这一轮全对</div>';
+      }
+      function lqStart() {
+        var qs = lqBuildQuestions();
+        if (!qs.length) { showToast("当前词书可出题的词不够，换一本书试试"); return; }
+        if (qs.length < lqCountSel) showToast("这一轮出 " + qs.length + " 题");
+        lqState = { qs: qs, pos: 0, right: 0, byType: {}, wrong: [], answered: false };
+        lqShowPane("play");
+        lqRenderQuestion();
+      }
+      /* 初始化只绑一次；lqSyncSetup/lqSyncEntry 只同步状态不绑监听 */
+      document.querySelectorAll("[data-lq-mode]").forEach(function (b) {
+        b.addEventListener("click", function () { lqSetMode(b.getAttribute("data-lq-mode")); });
+      });
+      document.querySelectorAll("[data-lq-count]").forEach(function (c) {
+        c.addEventListener("click", function () {
+          lqCountSel = parseInt(c.getAttribute("data-lq-count"), 10);
+          try { localStorage.setItem(LQ_COUNT_KEY, String(lqCountSel)); } catch (e) {}
+          lqSyncSetup();
+        });
+      });
+      document.querySelectorAll("[data-lq-type]").forEach(function (c) {
+        c.addEventListener("click", function () {
+          var t = c.getAttribute("data-lq-type"), at = lqTypesSel.indexOf(t);
+          if (at >= 0) {
+            if (lqTypesSel.length <= 1) { showToast("至少选一种题型"); return; }
+            lqTypesSel.splice(at, 1);
+          } else lqTypesSel.push(t);
+          try { localStorage.setItem(LQ_TYPES_KEY, JSON.stringify(lqTypesSel)); } catch (e) {}
+          lqSyncSetup();
+        });
+      });
+      lqEl("lqStartBtn").addEventListener("click", lqStart);
+      lqEl("lqAgainBtn").addEventListener("click", lqStart);
+      lqEl("lqBackSetupBtn").addEventListener("click", function () { stopAudioSafe(); lqSyncEntry(); lqShowPane("setup"); });
+      lqEl("lqNextBtn").addEventListener("click", function () {
+        if (!lqState) return;
+        stopAudioSafe();
+        if (lqState.pos + 1 >= lqState.qs.length) lqRenderDone();
+        else { lqState.pos++; lqRenderQuestion(); }
+      });
+      function lqCheckSpelling() {
+        if (!lqState || lqState.answered) return;
+        var q = lqState.qs[lqState.pos], w = WORDS[q.wi];
+        var v = lqEl("lqSpellInput").value.replace(/\s+/g, "");
+        if (!v) { showToast("先打泰文再检查"); return; }
+        lqAnswer(v === String(w.t).replace(/\s+/g, ""), null);
+      }
+      lqEl("lqSpellCheck").addEventListener("click", lqCheckSpelling);
+      lqEl("lqSpellInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); lqCheckSpelling(); }
+      });
+      lqSyncEntry();
+
       flushFbOutbox(); /* 纠错待发箱：上次没发出去的举报，打开页面自动补发 */
       doDictSearch();
 
@@ -15791,7 +16227,7 @@ function sstPlayStep(){
         /* 更新日志：内嵌当前版记录兜底；能拉到 manifest 时用其 changelog，
            版本高于当前内容版的条目标「新版」。发新内容版时同步追加。 */
         var EMBEDDED_CHANGELOG = [
-          { version: '20261215-57', date: '2026-12-15', time: '12:30', items: ['正式版 Z57：全站选中滑块统一，底部导航、设置选项、切单词书、随身听、复习分段等切换时滑块真实滑行到位，图标描边生长加轻回弹', '新增开屏动画：刷新或首次打开先播约 1.6 秒 Logo 动画，轻点任意处可跳过，夜间不闪白', '修复练字打错不震动：App 内打错轻震一下，练字设置里可开关；打对不震，连按不连环震'] },
+          { version: '20261215-57', date: '2026-12-15', time: '12:30', items: ['正式版 Z57：全站选中滑块统一，底部导航、设置选项、切单词书、随身听、复习分段等切换时滑块真实滑行到位，图标描边生长加轻回弹', '新增开屏动画：刷新或首次打开先播约 1.6 秒 Logo 动画，轻点任意处可跳过，夜间不闪白', '修复练字打错不震动：App 内打错轻震一下，练字设置里可开关；打对不震，连按不连环震', '题型练习与背单词融合成一页：背单词页顶部切换语义、听读、填空、拼写四种题型，答题一页放下；答对不算记住了，不改到期复习排期'] },
           { version: '20261215-56', date: '2026-12-15', time: '12:00', items: ['正式版 Z56：修复练字设置反复打开会越来越卡、甚至假死的问题', '练字完成页易错提示改按实际打错的字母统计，比如把 น 打成 ม 会点名提示，还能专项复练错词；没打错的词不再乱给提示', '练字易错提示再修：长短元音混淆单独提示，专项复练错词不够时自动补同类字母的词；练字打错新增轻震提示，可在练字设置里开关', '随身听 1.25 / 1.5 倍速真正加速且保调，长句不再被提前截断；随身听、到期和实时复习页左滑返回恢复', '单词本已记住计数、设置页已记句子、系统深色下手动浅色、页面底部留白、反馈弱网超时等一批小修复'] },
           { version: '20261215-55', date: '2026-12-15', time: '10:04', items: ['正式版 Z55：到期复习新增实时复习，学完一遍不用等到期，随时可以立即复习', '实时复习可选今日学过的词或全部已记住的词，每轮最多 50 词；到期为空时可直接进入实时复习', '实时复习评分只记本轮，不改 1/3/7/14/30 天到期排期；忘了、模糊的词本轮可再练不熟的'] },
           { version: '20261214-54', date: '2026-12-14', time: '23:00', items: ['正式版 Z54：修复发音没声音、发音慢的问题，练字切题、打完、手动点发音都恢复正常', '全站音频文件补齐，不再绕云端调读音；静音键下手动发音也能出声', '音频被打断后自动恢复，不用退出 App 重进'] },
