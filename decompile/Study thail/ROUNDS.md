@@ -57,3 +57,12 @@
 - [ ] R4：逻辑可读化重写 / 证据审计 / 终版解密包（进行中）
 - [ ] R5：最终报告 / 原生签名逆向 / 解密包 v3（排队）
 - [ ] R6：证据链闭合校验 / 题型判分闭环 / 仓库最终发布（排队）
+
+## Round 04 — 2026-12-17 15:10 (+08:00)
+
+**三路完成，产物在 `rounds/R4_logic` `rounds/R4_audit` `rounds/R4_package`**
+- **A4 逻辑可读化重写**：`LEARN_REVIEW_LOGIC.md`(51.8KB, Mermaid 流程/状态机/客户端-服务端边界表) + `PSEUDOCODE_LEARN.md` + `PSEUDOCODE_REVIEW.md` + `API_SEQUENCE.md`。新增发现：Review「纯本地重练轮」通道（retryRound<3，不上报）；skip 处理器；四道上报闸门（`retryRound===0 && !isDrillRetry && questionMeta`）；`xpEarned` 为本地秒数；对 R2 的 5 条修正。
+- **B4 证据审计**：`AUDIT.md`（82 条行号断言：59 PASS / 23 FAIL，其中 21 条仅行号位移 ±1–12、2 条表述修正 → 修正：`ios:v1` 为拼接非字面量、`study-learn-blocked` 测试点 2031059、`learnEmptyReason` 有第 4 值 `quota_reached`、`handleLearnTestDone` 在 2027752）。补漏确证：**客户端无任何日期/间隔/SRS 计算库（date-fns/dayjs 0 命中）、无本地通知、无每日重置逻辑、mastery 只读服务端（80/50/20 分档、isMastered= suspendedAt!=null||mastery>=80；客户端无「60」）、suspend=已掌握不再复习（3 入口）、会话/待重试队列不落盘**。
+- **C4 终版解密包 v1**：`StudyThai.ai_1.0.16_decrypted.zip` **12,487,741 B / 447 条目 / sha256 9a28513e…**，`decompiled/` 实装 166 文件（报告/逻辑文档/索引/元数据/资源），MANIFEST 校验通过。
+- 同步 commits：`59432d9` `e3aad3f` `75ffb7a`。
+- **R5/R6 已排队**：R5 最终报告 / 签名逆核实测 / 解密包 v3；R6 证据链闭合校验 / 题型判分闭环 / 仓库最终发布。

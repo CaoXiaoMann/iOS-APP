@@ -145,3 +145,29 @@
 - `checks.tsv` / `results.tsv`：82 条行号断言与判定结果
 - `near.sh`：对 FAIL 项 ±60 行内找最近命中
 - `at.sh <L> [n]`：打印任意行上下文（截 220 字符）
+
+## 6. 追加复核（收尾阶段，关闭 3 条未解）
+
+### 6.1 `onRetryPending` 定位成功（未解 #2 → 已解）
+- 待重试重放器 `_fun73403`：**2027017–2027090** —— `setIsRetryingPending(true)`(2027026) → `Promise.all(pendingList.map(syncOneCard))`（2027036–2027053，`slot73.map(slot114)`）→ `finally` 复位(false)(2027062–2027068)。
+- 单卡同步器 `_closure2_slot114`（2027013，`useCallback` 6 依赖；包住 `_fun73393` 生成器 2026573–2027027）⇒ **重试就是逐张重 Post 同一条 `/api/study/session`（2026704）**，不批量、不换接口。
+
+### 6.2 两个会话列表的类型（未解 #3 → 已解）
+- 均为 **`useState([])` 的数组**（`new Array(0)`，2025060–2025076 / 2025078–2025090），**不是 `Set`**：
+  - A 组 `slot71`(值)/`slot72`(setter) = 已同步(learned)列表，成功时 `includes ? 原样 : [...a, cardKey]`（2026667 附近）；
+  - B 组 `slot73`(值)/`slot74`(setter) = 待重试(pending)列表，**成功→`filter(cardKey)` 移除，失败→`includes ? 原样 : [...]` 追加**。
+  - 唯一用 `new Set(...)` 的是**已挂起 id 集合** `_closure2_slot117`（2027326–2027331，会话内 suspend 后本地隐藏用）。
+- `learnedCount = A.length` / `pendingCount = B.length`（2031332–2031334）。⇒ 重试顺序 = 追加顺序（FIFO），去重按 `cardKey`。
+
+### 6.3 三个特判分支的精确位置（补 R2_learn 行号）
+| 分支 | 判码行 | 动作行 | 动作 |
+|---|---|---|---|
+| `SENSE_CARD_UNAVAILABLE` | 2026838 | 2026911–2026931 | pending 列表 `filter` 掉该卡 + `toast.warning(error.userMessage)`（不重试） |
+| `LEARN_SESSION_EXPIRED` | 2026816 | 2026934–2026952 | `slot79.current` 去重闸门 → toast warning → **`router.replace('/study')`（2026950）** |
+| `DAILY_NEW_WORD_LIMIT_REACHED` | 2026794 | 约 2026955–2026975 | `setQuotaBlocked(true)` → toast `learn.quotaReachedToast` → 触发收尾 `slot113()`（结算/结束 Learn）→ `slot49(true)` |
+| 其它错误 | — | 2026858–2026870 | `studyLogger.warn('Learn graduation failed')` + 压入 pending 列表（可重试） |
+
+### 6.4 未解清单更新
+- ~~#2 `onRetryPending`~~ → 已解（§6.1）。
+- ~~#3 列表类型~~ → 已解（§6.2）。
+- 仍开放：#1 服务端 SRS 参数/时区；#4 `quota_reached` 与 403 优先级；#5 PostHog payload；#6 R3_map 遗留 3 项；#7 会话内 suspend 后服务端队列剔除行为。

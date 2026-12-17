@@ -462,7 +462,7 @@ handleLearnTestDone()                                      // 生成器体 20276
 |---|---|---|---|
 | 无 `wordListId` | `GET /api/study/due-count`（自动注入 `currentWordListId`） | **`response.count`** ⚠️ 不是 `dueCount` | ★ `2022908`、`2022924` |
 | 有 `wordListId` | `fetchWordListDetail(wordListId)` | **`dueReviewCount`** | `2023026` |
-| 展示 | 有值 → `{count} 个词到期待复习`；0 → `landing.review.none`；未知 → `dashboard:today.valueUnavailable` | — | `2023118`、`2023136` |
+| 展示 | 有值 → `{count} 个词到期待复习`（`dashboard:today.review.dueCaption`，`2023125`）；0 → `landing.review.none`（`2023118`）；未知 → `dashboard:today.valueUnavailable` | — | `2023118`、`2023125`、`2023136` |
 
 > ⚠️ 命名澄清：`dueCount` / `newCount` 的其它三处命中（`2074155/2074170`、`2092234/2092239`、`2093782`）**属于字母/发音训练的 `progressStats`**，与词汇复习无关。
 
@@ -718,7 +718,7 @@ v1 ⏎ METHOD(大写) ⏎ pathname ⏎ canonicalQuery ⏎ timestampMs ⏎ nonce
    ⏎ sha256(body).hex().lower() ⏎ platform ⏎ appVersion||'unknown' ⏎ build||'unknown' ⏎ keyId
 ```
 
-  - `keyId = platform + ':v1'` ⇒ **`ios:v1`**（`799960`）
+  - `keyId = platform + ':v1'` ⇒ **`ios:v1`**（运行时拼接，`799964–799967`；⚠️ 字面量 `ios:v1` 在 bundle 中 **0 命中**，别去 grep 它）
   - `canonicalQuery`：`URLSearchParams.entries()` 按 (key,value) 字典升序排序后 `toString()`（`798983–799106`）
   - `nonce` = 12 随机字节 hex（`getRandomValues(16)` → hex → `slice(0,24)`，`799376–799438`）
   - `timestampMs = Date.now() + clockOffset`（`clockOffset` 由 403 `TIMESTAMP_EXPIRED` 修正，`799682`、`931691`）

@@ -66,11 +66,22 @@
 - 本地重练轮上限 `_closure2_slot46 = 3`(2024910) 与 drill 的 `DRILL_MAX_RETRIES=3`(1462554) 是**两个独立常量**，别混用。
 - 结算页 `xpEarned`/`totalCount` 为本地值(2031195–2031198)，非服务端。
 
-## 4. 未解
+## 4. 未解（收尾阶段已关闭 2 条，见 §5）
+
 1. 服务端 SRS 参数（间隔曲线、阈值 60、每日重置时区）→ 抓包/黑盒。
-2. `onRetryPending` 函数体未定位（2030950–2031372 无 SaveGenerator，赋值点在更早的巨型 switch 分支）。
-3. `pendingCount` 两列表是否为 `Set` 未 100% 确认（影响重试顺序语义）。
+2. ~~`onRetryPending` 函数体~~ **已解**：`_fun73403`（2027017–2027090）= `setIsRetryingPending(true)` → `Promise.all(pendingList.map(syncOneCard))` → finally 复位；单卡同步器 `_closure2_slot114`(2027013) 复用 `_fun73393`(2026573–2027027) ⇒ **逐张重发同一条 `POST /api/study/session`(2026704)**。
+3. ~~pending 两列表类型~~ **已解**：均为 `useState([])` **数组**（2025060–2025090），Learn=已同步列表(slot71/72)、pending=待重试列表(slot73/74，成功 filter 掉、失败追加)；唯一 `new Set` 是会话内已挂起 id 集合 slot117(2027326)。重试顺序 FIFO、去重按 `cardKey`。
 4. `learnEmptyReason.quota_reached` 与 403 `DAILY_NEW_WORD_LIMIT_REACHED` 的服务端优先级未知。
 5. PostHog `study_answer_submitted` 是否含 SRS 维度 → 抓包。
 6. R3_map 遗留：`/training/session`(2075642) 残留、`CapWordCardSheetShellTsx` 命名、`MasteryGrid`/`LearnShadowCard` 所属模块。
 7. 会话内挂起后服务端是否立即把该词从已下发队列剔除（客户端只做本地隐藏）。
+
+## 5. 追加复核：三特判分支精确行号
+
+| 分支 | 判码 | 动作 | 行为 |
+|---|---|---|---|
+| `SENSE_CARD_UNAVAILABLE` | 2026838 | 2026911–2026931 | pending 列表 filter 掉该卡 + `toast.warning(error.userMessage)`，不重试 |
+| `LEARN_SESSION_EXPIRED` | 2026816 | 2026934–2026952 | `slot79.current` 去重闸门 → toast → `router.replace('/study')`（**2026950**） |
+| `DAILY_NEW_WORD_LIMIT_REACHED` | 2026794 | ≈2026955–2026975 | `setQuotaBlocked(true)` → toast `learn.quotaReachedToast` → 触发收尾 → 结束 Learn |
+| 其它错误 | — | 2026858–2026870 | `studyLogger.warn('Learn graduation failed')` + 压入 pending（可重试） |
+
