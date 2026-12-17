@@ -1,0 +1,76 @@
+// SOURCE: decomp/A/decompiled.js  lines 1947486..1947560  (75 lines)
+                    r8 = function() { // Original name: handleCheck, environment: r8
+                        _fun71580: for(var _fun71580_ip = 0; ; ) switch(_fun71580_ip) {
+case 0:
+                            r1 = _closure2_slot4;
+                            if(r1) { _fun71580_ip = 138; continue _fun71580 }
+case 13:
+                            r1 = _closure2_slot6;
+                            if(r1) { _fun71580_ip = 44; continue _fun71580 }
+case 20:
+                            r2 = _closure2_slot5;
+                            r1 = null;
+                            if(!(r2 != r1)) { _fun71580_ip = 40; continue _fun71580 }
+case 30:
+                            r1 = r2.onReveal;
+                            r1 = r1.bind(r2)();
+case 40:
+                            r1 = undefined;
+                            return r1;
+case 44:
+                            r1 = _closure2_slot0;
+                            r3 = r1.options;
+                            r2 = r3.find;
+                            r1 = function(a0) { // Environment: r1
+                                r0 = a0;
+                                r1 = r0.id;
+                                r0 = _closure2_slot6;
+                                r0 = r1 === r0;
+                                return r0;
+                            };
+                            r1 = r2.bind(r3)(r1);
+                            if(r1) { _fun71580_ip = 79; continue _fun71580 }
+case 75:
+                            r2 = undefined;
+                            return r2;
+case 79:
+                            r4 = _closure2_slot3;
+                            r3 = r1.isCorrect;
+                            r7 = _closure1_slot15;
+                            r2 = _closure2_slot0;
+                            r10 = r2.type;
+                            r9 = _closure2_slot1;
+                            r8 = _closure2_slot2;
+                            r0 = undefined;
+                            r12 = undefined;
+                            r11 = r1;
+                            r2 = r12[r7](r11, r10, r9, r8, r7);
+                            r1 = r1.id;
+                            r1 = r4.bind(r0)(r3, r2, r1);
+                            return r0;
+case 138:
+                            r0 = undefined;
+                            return r0;
+                        }
+                    };
+                    r0['onCheck'] = r8;
+                    r8 = !r6;
+                    if(!r8) { _fun71573_ip = 2837; continue _fun71573 }
+case 2834:
+                    r8 = !r5;
+case 2837:
+                    r0['checkDisabled'] = r8;
+                    r0['isChecked'] = r4;
+                    r4 = undefined;
+                    if(!r5) { _fun71573_ip = 2871; continue _fun71573 }
+case 2852:
+                    if(r6) { _fun71573_ip = 2862; continue _fun71573 }
+case 2855:
+                    r6 = r5.label;
+                    _fun71573_ip = 2868; continue _fun71573;
+case 2862:
+                    r6 = r7.submit;
+case 2868:
+                    r4 = r6;
+case 2871:
+                    r0['checkLabel'] = r4;

@@ -1,0 +1,31 @@
+// SOURCE: decomp/A/decompiled.js  lines 1946796..1946825  (30 lines)
+                    r1 = function(a0) { // Original name: handleSelect, environment: r8
+                        _fun71578: for(var _fun71578_ip = 0; ; ) switch(_fun71578_ip) {
+case 0:
+                            r2 = _closure2_slot4;
+                            r0 = undefined;
+                            if(r2) { _fun71578_ip = 26; continue _fun71578 }
+case 12:
+                            r2 = _closure2_slot7;
+                            r1 = a0;
+                            r1 = r2.bind(r0)(r1);
+                            return r0;
+case 26:
+                            return r0;
+                        }
+                    };
+                    var _closure2_slot12 = r1;
+                    r1 = _closure1_slot5;
+                    r20 = r1.useWebNumberKeys;
+                    r1 = r12.options;
+                    r19 = r1.length;
+                    r17 = !r4;
+                    r1 = function(a0) { // Environment: r8
+                        r2 = _closure2_slot12;
+                        r0 = _closure2_slot0;
+                        r1 = r0.options;
+                        r0 = a0;
+                        r0 = r1[r0];
+                        r1 = r0.id;
+                        r0 = undefined;
+                        r0 = r2.bind(r0)(r1);

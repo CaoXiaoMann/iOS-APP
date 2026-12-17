@@ -1,0 +1,91 @@
+// SOURCE: decomp/A/decompiled.js  lines 1946037..1946126  (90 lines)
+                    r15 = function() { // Original name: handleSubmit, environment: r15
+                        _fun71560: for(var _fun71560_ip = 0; ; ) switch(_fun71560_ip) {
+case 0:
+                            r1 = _closure2_slot2;
+                            if(r1) { _fun71560_ip = 163; continue _fun71560 }
+case 13:
+                            r1 = _closure2_slot8;
+                            r2 = r1.length;
+                            r1 = 0;
+                            if(!(r2 !== r1)) { _fun71560_ip = 139; continue _fun71560 }
+case 28:
+                            r3 = _closure2_slot8;
+                            r2 = r3.map;
+                            r1 = function(a0) { // Environment: r1
+                                r0 = a0;
+                                r0 = r0.text;
+                                return r0;
+                            };
+                            r4 = r2.bind(r3)(r1);
+                            r3 = _closure1_slot22;
+                            r2 = _closure2_slot6;
+                            r1 = undefined;
+                            r2 = r3.bind(r1)(r4, r2);
+                            r3 = _closure2_slot12;
+                            if(r2) { _fun71560_ip = 115; continue _fun71560 }
+case 77:
+                            r2 = 'wrong';
+                            r2 = r3.bind(r1)(r2);
+                            r6 = _closure2_slot1;
+                            r5 = r4.join;
+                            r2 = ' ';
+                            r5 = r5.bind(r4)(r2);
+                            r2 = false;
+                            r2 = r6.bind(r1)(r2, r5, r4);
+                            return r1;
+case 115:
+                            r2 = 'idle';
+                            r2 = r3.bind(r1)(r2);
+                            r3 = _closure2_slot1;
+                            r2 = true;
+                            r2 = r3.bind(r1)(r2, r1, r4);
+                            return r1;
+case 139:
+                            r1 = _closure2_slot3;
+                            r0 = null;
+                            if(!(r1 != r0)) { _fun71560_ip = 159; continue _fun71560 }
+case 149:
+                            r0 = r1.onReveal;
+                            r0 = r0.bind(r1)();
+case 159:
+                            r0 = undefined;
+                            return r0;
+case 163:
+                            r0 = undefined;
+                            return r0;
+                        }
+                    };
+                    r8['onPress'] = r15;
+                    r8['disabled'] = r14;
+                    r8['levelTheme'] = r13;
+                    r8['label'] = r11;
+                    r11 = 'course-v3-check';
+                    if(!r12) { _fun71550_ip = 2308; continue _fun71550 }
+case 2302:
+                    r11 = 'study-learn-reveal';
+case 2308:
+                    r8['testID'] = r11;
+                    r8 = r10.bind(r3)(r9, r8);
+                    r5['children'] = r8;
+                    r5 = r7.bind(r3)(r6, r5);
+                    r4[2] = r5;
+                    r0['children'] = r4;
+                    r0 = r2.bind(r3)(r1, r0);
+                    return r0;
+                }
+            };
+            r1['AssembleQuestion'] = r0;
+            r0 = 0;
+            r1 = r4[r0];
+            r0 = undefined;
+            r6 = r3.bind(r0)(r1);
+            if(!r6) { _fun71534_ip = 138; continue _fun71534 }
+case 127:
+            r5 = r6.__esModule;
+            r1 = r6;
+            if(r5) { _fun71534_ip = 147; continue _fun71534 }
+case 138:
+            r5 = {};
+            r5['default'] = r6;
+            r1 = r5;

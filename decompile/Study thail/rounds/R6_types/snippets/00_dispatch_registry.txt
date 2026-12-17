@@ -1,0 +1,61 @@
+// SOURCE: decomp/A/decompiled.js  lines 1937228..1937287  (60 lines)
+                r1 = _closure1_slot4;
+                r11 = r1.contractViolation;
+                r4 = {};
+                r1 = r7.type;
+                r4['questionType'] = r1;
+                r1 = r7.id;
+                r4['questionId'] = r1;
+                r1 = 'mobile question.type 未注册题型组件';
+                r1 = r11.bind(r3)(r1, r4);
+case 780:
+                r1 = _closure1_slot5;
+                r1 = r1.chromeV3;
+                r16 = r1.bind(r3)(r38);
+                r1 = _closure1_slot14;
+                r1 = r1.useAppTheme;
+                r1 = r1.bind(r3)();
+                r44 = r1.surface;
+                r46 = r1.brandPrimary;
+                r43 = r1.brandPrimaryA10;
+                r1 = _closure1_slot6;
+                r1 = r1.deriveExpectedAnswer;
+                r55 = undefined;
+                r54 = r7;
+                r53 = r40;
+                r52 = r39;
+                r51 = r38;
+                r50 = r37;
+                r12 = r55[r1](r54, r53, r52, r51, r50, r49);
+                r1 = _closure1_slot6;
+                r4 = r1.deriveFeedbackDisplay;
+                r1 = {};
+                r11 = r7.type;
+                r1['questionType'] = r11;
+                r1['firstCorrect'] = r41;
+                r1['lastWrongAnswer'] = r8;
+                r1['speechResult'] = r21;
+                r11 = r4.bind(r3)(r1);
+                r1 = r11.showFirstAttemptNote;
+                r19 = undefined;
+                if(!r1) { _fun71392_ip = 915; continue _fun71392 }
+case 909:
+                r19 = r16.firstAttemptMissedNote;
+case 915:
+                r4 = r7.type;
+                r1 = 'speech_repeat';
+                r33 = r4 === r1;
+                r1 = _closure1_slot6;
+                r1 = r1.deriveFeedbackWord;
+                r55 = undefined;
+                r54 = r7;
+                r53 = r40;
+                r52 = r39;
+                r51 = r38;
+                r4 = r55[r1](r54, r53, r52, r51, r50);
+                r8 = undefined;
+                if(!r4) { _fun71392_ip = 995; continue _fun71392 }
+case 961:
+                r1 = {};
+                r31 = r4.thai;
+                r1['thai'] = r31;

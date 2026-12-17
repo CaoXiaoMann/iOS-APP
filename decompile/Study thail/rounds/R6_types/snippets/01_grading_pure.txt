@@ -1,0 +1,131 @@
+// SOURCE: decomp/A/decompiled.js  lines 1939027..1939156  (130 lines)
+    r10 = r0.__d;
+    r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Environment: r3
+        r1 = a5;
+        r0 = function(a0, a1) { // Original name: arraysMatchExact, environment: r2
+            _fun71433: for(var _fun71433_ip = 0; ; ) switch(_fun71433_ip) {
+case 0:
+                r2 = a0;
+                r1 = a1;
+                var _closure2_slot0 = r1;
+                r3 = r2.length;
+                r1 = r1.length;
+                if(!(r3 === r1)) { _fun71433_ip = 46; continue _fun71433 }
+case 26:
+                r1 = r2.every;
+                r0 = function(a0, a1) { // Environment: r0
+                    r1 = _closure2_slot0;
+                    r0 = a1;
+                    r1 = r1[r0];
+                    r0 = a0;
+                    r0 = r0 === r1;
+                    return r0;
+                };
+                r0 = r1.bind(r2)(r0);
+                return r0;
+case 46:
+                r0 = false;
+                return r0;
+            }
+        };
+        var _closure1_slot1 = r0;
+        r0 = global;
+        r5 = r0.Object;
+        r4 = r5.defineProperty;
+        r3 = {};
+        r0 = true;
+        r3['value'] = r0;
+        r0 = '__esModule';
+        r0 = r4.bind(r5)(r1, r0, r3);
+        r0 = function(a0, a1) { // Original name: checkSelectionAnswer, environment: r2
+            _fun71429: for(var _fun71429_ip = 0; ; ) switch(_fun71429_ip) {
+case 0:
+                r2 = a1;
+                r1 = a0;
+                var _closure2_slot0 = r1;
+                r3 = r2.find;
+                r1 = function(a0) { // Environment: r0
+                    r0 = a0;
+                    r1 = r0.id;
+                    r0 = _closure2_slot0;
+                    r0 = r1 === r0;
+                    return r0;
+                };
+                r4 = r3.bind(r2)(r1);
+                r1 = r2.find;
+                r0 = function(a0) { // Environment: r0
+                    r0 = a0;
+                    r0 = r0.isCorrect;
+                    return r0;
+                };
+                r1 = r1.bind(r2)(r0);
+                r0 = {};
+                r3 = null;
+                r5 = r4 == r3;
+                r2 = undefined;
+                if(r5) { _fun71429_ip = 65; continue _fun71429 }
+case 59:
+                r2 = r4.isCorrect;
+case 65:
+                if(!(r2 == r3)) { _fun71429_ip = 71; continue _fun71429 }
+case 69:
+                r2 = false;
+case 71:
+                r0['isCorrect'] = r2;
+                r0['correctOption'] = r1;
+                return r0;
+            }
+        };
+        r1['checkSelectionAnswer'] = r0;
+        r0 = function(a0, a1) { // Original name: checkWriteAnswer, environment: r2
+            r1 = _closure1_slot0;
+            r2 = r1.normalizeThaiText;
+            r3 = undefined;
+            r1 = a0;
+            r1 = r2.bind(r3)(r1);
+            r0 = _closure1_slot0;
+            r2 = r0.normalizeThaiText;
+            r0 = a1;
+            r0 = r2.bind(r3)(r0);
+            r0 = r1 === r0;
+            return r0;
+        };
+        r1['checkWriteAnswer'] = r0;
+        r0 = function(a0, a1) { // Original name: checkSyllableOrder, environment: r2
+            r3 = _closure1_slot1;
+            r2 = undefined;
+            r1 = a0;
+            r0 = a1;
+            r0 = r3.bind(r2)(r1, r0);
+            return r0;
+        };
+        r1['checkSyllableOrder'] = r0;
+        r0 = function(a0, a1) { // Original name: checkWordBoundary, environment: r2
+            r3 = _closure1_slot1;
+            r2 = undefined;
+            r1 = a0;
+            r0 = a1;
+            r0 = r3.bind(r2)(r1, r0);
+            return r0;
+        };
+        r1['checkWordBoundary'] = r0;
+        r1 = a6;
+        r0 = 0;
+        r3 = r1[r0];
+        r1 = a1;
+        r0 = undefined;
+        r1 = r1.bind(r0)(r3);
+        var _closure1_slot0 = r1;
+        return r0;
+    };
+    r8 = 8731;
+    r7 = [8732];
+    r7 = r10.bind(r2)(r9, r8, r7);
+    r10 = r0.__d;
+    r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Environment: r3
+        r2 = a5;
+        r0 = global;
+        r5 = r0.Object;
+        r4 = r5.defineProperty;
+        r3 = {};
+        r0 = true;

@@ -1,0 +1,101 @@
+// SOURCE: decomp/A/decompiled.js  lines 1938199..1938298  (100 lines)
+        r0 = function(a0, a1, a2, a3, a4) { // Original name: deriveExpectedAnswer, environment: r2
+            _fun71412: for(var _fun71412_ip = 0; ; ) switch(_fun71412_ip) {
+case 0:
+                r6 = a0;
+                r2 = a1;
+                r7 = a2;
+                r1 = a3;
+                var _closure2_slot0 = r6;
+                r4 = r6.type;
+                r3 = 'thai_to_meaning';
+                if(!(r3 !== r4)) { _fun71412_ip = 993; continue _fun71412 }
+case 34:
+                r3 = 'meaning_to_thai';
+                if(!(r3 !== r4)) { _fun71412_ip = 993; continue _fun71412 }
+case 45:
+                r3 = 'audio_to_thai';
+                if(!(r3 !== r4)) { _fun71412_ip = 993; continue _fun71412 }
+case 56:
+                r3 = 'audio_to_tone';
+                if(!(r3 !== r4)) { _fun71412_ip = 993; continue _fun71412 }
+case 67:
+                r3 = 'concept_choice';
+                if(!(r3 !== r4)) { _fun71412_ip = 993; continue _fun71412 }
+case 78:
+                r3 = 'sentence_to_meaning';
+                if(!(r3 !== r4)) { _fun71412_ip = 993; continue _fun71412 }
+case 89:
+                r3 = 'dialogue_reply';
+                if(!(r3 !== r4)) { _fun71412_ip = 993; continue _fun71412 }
+case 100:
+                r3 = 'matching';
+                if(!(r3 !== r4)) { _fun71412_ip = 965; continue _fun71412 }
+case 111:
+                r3 = 'assemble_thai';
+                if(!(r3 !== r4)) { _fun71412_ip = 873; continue _fun71412 }
+case 122:
+                r3 = 'assemble_audio';
+                if(!(r3 !== r4)) { _fun71412_ip = 873; continue _fun71412 }
+case 133:
+                r3 = 'assemble_word';
+                if(!(r3 !== r4)) { _fun71412_ip = 851; continue _fun71412 }
+case 144:
+                r3 = 'sentence_cloze';
+                if(!(r3 !== r4)) { _fun71412_ip = 786; continue _fun71412 }
+case 155:
+                r3 = 'word_boundary';
+                if(!(r3 !== r4)) { _fun71412_ip = 756; continue _fun71412 }
+case 166:
+                r3 = 'writing_check';
+                if(!(r3 !== r4)) { _fun71412_ip = 742; continue _fun71412 }
+case 177:
+                r3 = 'speech_repeat';
+                if(!(r3 !== r4)) { _fun71412_ip = 427; continue _fun71412 }
+case 188:
+                r3 = 'audio_to_number';
+                if(!(r3 !== r4)) { _fun71412_ip = 420; continue _fun71412 }
+case 199:
+                r3 = 'meaning_to_writing';
+                if(!(r3 !== r4)) { _fun71412_ip = 413; continue _fun71412 }
+case 210:
+                r3 = 'tone_decision';
+                if(!(r3 !== r4)) { _fun71412_ip = 275; continue _fun71412 }
+case 218:
+                r3 = global;
+                r5 = r3.Error;
+                r8 = r6.type;
+                r3 = r3.HermesInternal;
+                r4 = r3.concat;
+                r3 = 'deriveExpectedAnswer: unsupported question type ';
+                r16 = r4.bind(r3)(r8);
+                r4 = r5.prototype;
+                r4 = Object.create(r4, {constructor: {value: r5}});
+                r17 = r4;
+                r3 = new r17[r5](r16, r15);
+                r3 = r3 instanceof Object ? r3 : r4;
+                throw r3;
+case 275:
+                r4 = _closure1_slot1;
+                r10 = r4.requireEntity;
+                r5 = r7.get;
+                r4 = r6.targetSlug;
+                r9 = r5.bind(r7)(r4);
+                r8 = {};
+                r4 = r6.id;
+                r8['questionId'] = r4;
+                r4 = r6.targetSlug;
+                r8['slug'] = r4;
+                r4 = undefined;
+                r5 = 'tone_decision targetSlug 未命中词汇池';
+                r5 = r10.bind(r4)(r9, r5, r8);
+                r9 = r5.thai;
+                r3 = _closure1_slot4;
+                r3 = r3.toneDecisionStrings;
+                r3 = r3.bind(r4)(r1);
+                r4 = r3.toneLabels;
+                r3 = r6.decision;
+                r3 = r3.tone;
+                r8 = r4[r3];
+                r3 = global;
+                r3 = r3.HermesInternal;

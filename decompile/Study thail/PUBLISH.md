@@ -12,8 +12,10 @@
 |---|---|---|
 | 前序（同轮其它路） | `0f9ae48` | 第5轮(终版包)：重封版 zip 12.77 MB / 476 条目 + R5_sig 摘要 + 闭合校验修正 |
 | 前序（同轮其它路） | `31cb394` | 第6轮：证据链闭合校验 `EVIDENCE_CLOSURE` + 行号修正 + `rounds/R6_types/` |
-| **本次（C6 产物批）** | **`ef20624`** | 第6轮(C6) 仓库一致性发布：README/ROUNDS/ERRATA 重写 + 全量产物重同步 + 终版 zip 复核（402 文件 / 65.9 MB） |
-| 本次（PUBLISH 批） | `见 git log 顶部` | 追加 `PUBLISH.md` + `reports/R6_publish.md` + `SHA256SUMS.txt` 重算 |
+| **本次（C6 产物批）** | **`ef20624`** | 第6轮(C6) 仓库一致性发布：README/ROUNDS/ERRATA 重写 + 全量产物重同步 + 终版 zip 复核（402 文件 / 65.9 MB；收尾后 404 文件） |
+| 本次（PUBLISH 批 1） | `404fa65` | 追加 `PUBLISH.md` + `reports/R6_publish.md` + `SHA256SUMS.txt` 去注释表头 |
+| 本次（PUBLISH 批 2，**当前 main HEAD**） | `512c39e` | `rounds/R6_publish/` 去重（只留 `PUBLISH.md`）+ `SHA256SUMS.txt` 重算 |
+| 本次（收尾批） | 见 `git log` 顶部 | 仅改 `PUBLISH.md`/`README.md` 的统计数字（不改变文件集与校验值） |
 
 > 每个 commit 的完整 hash：`git log --format='%H %s' -6`。推送方式：`sync_to_repo.sh` 的 credential helper（`x-access-token` + `$GITHUB_TOKEN`），HTTP/1.1 + `postBuffer=512MB`，失败最多重试 5 次；本次 1 次成功，**token 未出现在任何输出中**。
 
@@ -23,14 +25,14 @@
 
 | 项 | 值 |
 |---|---|
-| 文件总数 | **402** |
+| 文件总数 | **404**（`SHA256SUMS.txt` 398 行 + README/ROUNDS/PUBLISH/top-level PUBLISH 等自指文件） |
 | 目录总体积 | **65.9 MB** |
 | gzip 产物 | 14 个 `.gz`（>512 KB 自动压缩） |
-| 顶层文档 | 8 个 md + `SHA256SUMS.txt`（无 `#` 表头，busybox/GNU `sha256sum -c` 均可直接校验；行数 = 目录内除 README/ROUNDS/PUBLISH/SHA256SUMS* 外的全部文件，现场生成） |
+| 顶层文档 | 7 个 md + `SHA256SUMS.txt` 398 行（无 `#` 表头，busybox/GNU `sha256sum -c` 均可直接校验；行数 = 目录内除 README/ROUNDS/PUBLISH/SHA256SUMS* 外的全部文件，现场生成） |
 
 | 子目录 | 文件数 | 体积 | 内容 |
 |---|---:|---:|---|
-| `reports/` | 19（+1 本轮） | 232 KB | A/B/C 报告 + A/B/C 摘要 + R2×3 + R3×3 + R4×3 + R5×3 + R6×2 |
+| `reports/` | 20 | 240 KB | A/B/C 报告 + A/B/C 摘要 + R2×3 + R3×3 + R4×3 + R5×3 + R6×2 |
 | `artifacts/` | 13 | 33.5 MB | `disasm.hasm.gz`(20.6 MB) `decompiled.js.gz`(10.9 MB) `strings.tsv.gz`(2.8 MB) + 函数名/端点/关键词 + `scripts/` |
 | `native/` | 144 | 12.0 MB | `plists/` 34、`strings/`、`ota/`、jsbundle 命中/扫描 + 脚本 |
 | `decrypted/` | 50 | 12.6 MB | 终版 zip（12.18 MB）+ `MANIFEST.sha256` + `PACKAGE_README.md` + `verify.sh` + `build_zip.sh` + `meta/` |

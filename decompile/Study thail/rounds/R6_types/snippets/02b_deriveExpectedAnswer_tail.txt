@@ -1,0 +1,161 @@
+// SOURCE: decomp/A/decompiled.js  lines 1938395..1938554  (160 lines)
+                r8 = r3.resolveTrainerParagraph;
+                r3 = r6.trainerParagraph;
+                r5 = r3.parts;
+                r4 = undefined;
+                r3 = a4;
+                r3 = r8.bind(r4)(r5, r3);
+                r3 = r3.thai;
+                return r3;
+case 742:
+                r3 = r6.character;
+                r3 = r3.letter;
+                return r3;
+case 756:
+                r3 = r6.boundary;
+                r5 = r3.correctSplit;
+                r4 = r5.join;
+                r3 = ' / ';
+                r3 = r4.bind(r5)(r3);
+                return r3;
+case 786:
+                r4 = _closure1_slot9;
+                r3 = undefined;
+                r3 = r4.bind(r3)(r6, r2);
+                r16 = r3.thai;
+                r3 = r3.translations;
+                r14 = r3[r1];
+                r3 = global;
+                r3 = r3.HermesInternal;
+                r8 = r3.concat;
+                r17 = '';
+                r15 = '（';
+                r13 = '）';
+                r3 = r17[r8](r16, r15, r14, r13, r12);
+                return r3;
+case 851:
+                r5 = r6.pieces;
+                r4 = r5.join;
+                r3 = '';
+                r3 = r4.bind(r5)(r3);
+                return r3;
+case 873:
+                r3 = _closure1_slot1;
+                r8 = r3.requireEntity;
+                r9 = r2.sentences;
+                r2 = null;
+                r2 = r9 == r2;
+                r5 = undefined;
+                r4 = undefined;
+                if(r2) { _fun71412_ip = 922; continue _fun71412 }
+case 905:
+                r3 = r9.find;
+                r2 = function(a0) { // Environment: r0
+                    r0 = a0;
+                    r1 = r0.id;
+                    r0 = _closure2_slot0;
+                    r0 = r0.sentenceId;
+                    r0 = r1 === r0;
+                    return r0;
+                };
+                r4 = r3.bind(r9)(r2);
+case 922:
+                r3 = {};
+                r2 = r6.id;
+                r3['questionId'] = r2;
+                r2 = r6.sentenceId;
+                r3['sentenceId'] = r2;
+                r2 = 'assemble 题 sentenceId 未命中句子池';
+                r2 = r8.bind(r5)(r4, r2, r3);
+                r2 = r2.thai;
+                return r2;
+case 965:
+                r2 = _closure1_slot2;
+                r3 = r2.chromeV3;
+                r2 = undefined;
+                r2 = r3.bind(r2)(r1);
+                r2 = r2.allMatchedCorrectly;
+                return r2;
+case 993:
+                r3 = _closure1_slot1;
+                r8 = r3.requireEntity;
+                r4 = r6.options;
+                r3 = r4.find;
+                r0 = function(a0) { // Environment: r0
+                    r0 = a0;
+                    r0 = r0.isCorrect;
+                    return r0;
+                };
+                r4 = r3.bind(r4)(r0);
+                r3 = {};
+                r0 = r6.id;
+                r3['questionId'] = r0;
+                r5 = undefined;
+                r0 = 'choice 题无正确选项';
+                r0 = r8.bind(r5)(r4, r0, r3);
+                r3 = 'slug';
+                r3 = r3 in r0;
+                if(r3) { _fun71412_ip = 1167; continue _fun71412 }
+case 1066:
+                r3 = 'thai';
+                r3 = r3 in r0;
+                if(!r3) { _fun71412_ip = 1085; continue _fun71412 }
+case 1077:
+                r3 = r0.thai;
+                if(r3) { _fun71412_ip = 1096; continue _fun71412 }
+case 1085:
+                r3 = r0.text;
+                r3 = r3[r1];
+                return r3;
+case 1096:
+                r3 = r0.text;
+                r12 = r3[r1];
+                if(!r12) { _fun71412_ip = 1117; continue _fun71412 }
+case 1108:
+                r3 = r0.thai;
+                if(!(r12 === r3)) { _fun71412_ip = 1124; continue _fun71412 }
+case 1117:
+                r3 = r0.thai;
+                _fun71412_ip = 1165; continue _fun71412;
+case 1124:
+                r16 = r0.thai;
+                r4 = global;
+                r4 = r4.HermesInternal;
+                r10 = r4.concat;
+                r17 = '';
+                r15 = '（';
+                r13 = '）';
+                r14 = r12;
+                r3 = r17[r10](r16, r15, r14, r13, r12);
+case 1165:
+                return r3;
+case 1167:
+                r2 = _closure1_slot1;
+                r4 = r2.requireEntity;
+                r3 = r7.get;
+                r2 = r0.slug;
+                r3 = r3.bind(r7)(r2);
+                r2 = {};
+                r6 = r6.id;
+                r2['questionId'] = r6;
+                r0 = r0.slug;
+                r2['slug'] = r0;
+                r0 = 'choice 正确选项 slug 未命中词汇池';
+                r0 = r4.bind(r5)(r3, r0, r2);
+                r16 = r0.thai;
+                r0 = r0.translations;
+                r14 = r0[r1];
+                r0 = global;
+                r0 = r0.HermesInternal;
+                r3 = r0.concat;
+                r17 = '';
+                r15 = '（';
+                r13 = '）';
+                r0 = r17[r3](r16, r15, r14, r13, r12);
+                return r0;
+            }
+        };
+        r3['deriveExpectedAnswer'] = r0;
+        r0 = function(a0, a1, a2, a3) { // Original name: deriveFeedbackWord, environment: r2
+            _fun71417: for(var _fun71417_ip = 0; ; ) switch(_fun71417_ip) {
+case 0:

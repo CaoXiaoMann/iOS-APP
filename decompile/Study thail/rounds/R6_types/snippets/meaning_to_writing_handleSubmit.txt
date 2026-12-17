@@ -1,0 +1,91 @@
+// SOURCE: decomp/A/decompiled.js  lines 1960281..1960370  (90 lines)
+                    r16 = function() { // Original name: handleSubmit, environment: r23
+                        _fun71825: for(var _fun71825_ip = 0; ; ) switch(_fun71825_ip) {
+case 0:
+                            r0 = _closure1_slot3;
+                            r4 = r0.normalizeThaiText;
+                            r3 = _closure2_slot3;
+                            r0 = undefined;
+                            r4 = r4.bind(r0)(r3);
+                            r3 = _closure2_slot2;
+                            if(r3) { _fun71825_ip = 114; continue _fun71825 }
+case 34:
+                            r5 = r4.length;
+                            r3 = 0;
+                            if(!(r5 !== r3)) { _fun71825_ip = 114; continue _fun71825 }
+case 45:
+                            r2 = _closure1_slot3;
+                            r5 = r2.checkWriteAnswer;
+                            r3 = _closure2_slot3;
+                            r2 = _closure2_slot0;
+                            r2 = r2.expected;
+                            r3 = r5.bind(r0)(r3, r2);
+                            r5 = _closure2_slot5;
+                            r2 = !r3;
+                            r2 = r5.bind(r0)(r2);
+                            if(r3) { _fun71825_ip = 97; continue _fun71825 }
+case 89:
+                            r2 = _closure2_slot6;
+                            r2 = r2.bind(r0)();
+case 97:
+                            r2 = _closure2_slot1;
+                            r1 = _closure2_slot3;
+                            r1 = r2.bind(r0)(r3, r1, r4);
+                            return r0;
+case 114:
+                            return r0;
+                        }
+                    };
+                    r0 = _closure1_slot3;
+                    r0 = r0.normalizeThaiText;
+                    r0 = r0.bind(r3)(r25);
+                    r14 = r0.length;
+                    r0 = _closure1_slot17;
+                    r2 = r0.jsxs;
+                    r0 = _closure1_slot15;
+                    r1 = r0.QuestionBody;
+                    r0 = {};
+                    r5 = _closure1_slot17;
+                    r7 = r5.jsxs;
+                    r5 = _closure1_slot15;
+                    r6 = r5.QuestionHero;
+                    r5 = {};
+                    r5['question'] = r21;
+                    r5['locale'] = r27;
+                    r31 = true;
+                    r5['withoutTitle'] = r31;
+                    r28 = r26;
+                    if(r28) { _fun71819_ip = 593; continue _fun71819 }
+case 590:
+                    r28 = r18;
+case 593:
+                    r5['withoutEyebrow'] = r28;
+                    r5['compact'] = r18;
+                    r28 = !r22;
+                    if(r28) { _fun71819_ip = 615; continue _fun71819 }
+case 609:
+                    r28 = r22.showTranslation;
+case 615:
+                    if(r28) { _fun71819_ip = 621; continue _fun71819 }
+case 618:
+                    r28 = r10;
+case 621:
+                    if(!r28) { _fun71819_ip = 665; continue _fun71819 }
+case 624:
+                    r18 = _closure1_slot17;
+                    r30 = r18.jsx;
+                    r18 = _closure1_slot13;
+                    r29 = r18.HeroTitle;
+                    r18 = {};
+                    r32 = r33.translations;
+                    r32 = r32[r27];
+                    r18['children'] = r32;
+                    r28 = r30.bind(r3)(r29, r18);
+case 665:
+                    r18 = new Array(5);
+                    r18[0] = r28;
+                    r28 = _closure1_slot17;
+                    r30 = r28.jsx;
+                    r28 = _closure1_slot13;
+                    r29 = r28.HeroCaption;
+                    r28 = {};
