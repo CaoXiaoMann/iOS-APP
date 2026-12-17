@@ -25,10 +25,10 @@
 
 | 项 | 值 |
 |---|---|
-| 文件总数 | **404**（`SHA256SUMS.txt` 398 行 + README/ROUNDS/PUBLISH/top-level PUBLISH 等自指文件） |
-| 目录总体积 | **65.9 MB** |
+| 文件总数 | **415**（2026-12-17 16:08 快照；`SHA256SUMS.txt` 409 行 = 除 README/ROUNDS/PUBLISH/SHA256SUMS* 外的全部文件）<br>⚠ B6 的 `rounds/R6_types/snippets/`（11 个片段）在本轮收尾时仍在落盘，数字会随下一轮 `sync_to_repo.sh` 增长 —— **以目录内 `wc -l SHA256SUMS.txt` 与 `find . -type f | wc -l` 为准** |
+| 目录总体积 | **66.0 MB** |
 | gzip 产物 | 14 个 `.gz`（>512 KB 自动压缩） |
-| 顶层文档 | 7 个 md + `SHA256SUMS.txt` 398 行（无 `#` 表头，busybox/GNU `sha256sum -c` 均可直接校验；行数 = 目录内除 README/ROUNDS/PUBLISH/SHA256SUMS* 外的全部文件，现场生成） |
+| 顶层文档 | 7 个 md + `SHA256SUMS.txt` 409 行（无 `#` 表头，busybox/GNU `sha256sum -c` 均可直接校验；行数 = 目录内除 README/ROUNDS/PUBLISH/SHA256SUMS* 外的全部文件，现场生成） |
 
 | 子目录 | 文件数 | 体积 | 内容 |
 |---|---:|---:|---|
@@ -36,7 +36,7 @@
 | `artifacts/` | 13 | 33.5 MB | `disasm.hasm.gz`(20.6 MB) `decompiled.js.gz`(10.9 MB) `strings.tsv.gz`(2.8 MB) + 函数名/端点/关键词 + `scripts/` |
 | `native/` | 144 | 12.0 MB | `plists/` 34、`strings/`、`ota/`、jsbundle 命中/扫描 + 脚本 |
 | `decrypted/` | 50 | 12.6 MB | 终版 zip（12.18 MB）+ `MANIFEST.sha256` + `PACKAGE_README.md` + `verify.sh` + `build_zip.sh` + `meta/` |
-| `rounds/` | 169 | 7.4 MB | 15 个字目录：R2_learn / R2_review / R2_contract / R3_map / R3_modules / R3_split / R4_logic / R4_audit / R4_package / R5_report / R5_sig / R5_pkg / R6_closure / R6_types / R6_publish |
+| `rounds/` | 180 | 7.4 MB | 15 个字目录：R2_learn / R2_review / R2_contract / R3_map / R3_modules / R3_split / R4_logic / R4_audit / R4_package / R5_report / R5_sig / R5_pkg / R6_closure / R6_types / R6_publish |
 
 **不变量**：`rounds/*/modules`（144 MB 切片原文）与未压缩的 `decompiled.js`(84 MB) / `disasm.hasm`(169 MB) / `decrypted/…_decrypted/`(26 MB) 有意不入库，见 `README.md` §2.1。
 
@@ -114,7 +114,7 @@ sha256         ff658c07…5f80  == FINAL_DELIVERY.md §2 / SHA256SUMS.txt 一致
 
 ## 6. 一致性检查清单（本轮逐项核对）
 
-- [x] 6 轮产物都在仓库：R1(`reports/`+`artifacts/`+`native/`+`decrypted/`) / R2 / R3 / R4 / R5 / R6
+- [x] 6 轮产物都在仓库（含 B6 `rounds/R6_types/{modq.py,_modq.json.gz,snippets/}`）：R1(`reports/`+`artifacts/`+`native/`+`decrypted/`) / R2 / R3 / R4 / R5 / R6
 - [x] `rounds/` 15 个子目录，与本地 `decomp/R*` 一一对应（`R6_publish` 只带 `PUBLISH.md`）
 - [x] 顶层交付文档齐全：`README.md` `ROUNDS.md` `ERRATA.md` `PUBLISH.md` `FINAL_REPORT.md` `EVIDENCE_CLOSURE.md` `FINAL_DELIVERY.md` `SHA256SUMS.txt`
 - [x] `reports/` 20 个 md = 3 路报告 + 17 份逐轮摘要（A/B/C + R2×3 + R3×3 + R4×3 + R5×3 + R6×2）
