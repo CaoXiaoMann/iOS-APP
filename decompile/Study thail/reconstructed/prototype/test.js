@@ -436,8 +436,20 @@ function wrongAnswer(q) {
       a.input = String(q.expected) + '0'; break;
     case 'assemble_word':
     case 'assemble_thai':
-    case 'assemble_audio':
-      a.chosen = [q.bank.length - 1]; break;
+    case 'assemble_audio': {
+      // 正确答案 = pieces 顺序。错误作答：倒序；只有 1 块（或倒序与原序等价）时重复一块 → 长度不同必错
+      const used = new Set();
+      const idxs = [];
+      q.pieces.forEach((t) => {
+        const i = q.bank.findIndex((b, k) => b === t && !used.has(k));
+        if (i >= 0) { used.add(i); idxs.push(i); }
+      });
+      const rev = idxs.slice().reverse();
+      if (rev.length >= 2 && rev.join(',') !== idxs.join(',')) a.chosen = rev;
+      else if (idxs.length) a.chosen = [idxs[0], idxs[0]];
+      else a.chosen = [q.bank.length - 1];
+      break;
+    }
     case 'writing_check':
       a.strokes = []; break;
     case 'sentence_cloze':
@@ -911,6 +923,75 @@ test('18 型都能在「作答 → 判分 → 反馈」链路上给出非空 det
     const b = Q.grade(q, wrongAnswer(q));
     assert.strictEqual(b.isCorrect, false, t + ' 错误作答被判对');
   });
+});
+
+
+/* ------------------------------------------------------------------ *
+ * 9. Clone A4：P1 契约修复的回归断言
+ * ------------------------------------------------------------------ */
+section('P1 契约修复回归（Clone A4）');
+
+test('P1-2：retryNonce 不进 GET session/v3 的 query（只是路由参数 / remount key）', () => {
+  const q = MockApi.buildSessionQuery({
+    mode: 'review', wordListId: 'wl_travel', reviewSize: '10', reviewMode: 'normal',
+    reviewWriting: true, locale: 'zh', retryNonce: '1797514535477',
+  });
+  assert.ok(!q.includes('retryNonce'), 'query 不应含 retryNonce：' + q);
+  assert.ok(q.includes('reviewMode=normal') && q.includes('reviewSize=10'));
+  const q2 = MockApi.buildSessionQuery({ mode: 'learn', wordListId: 'wl_travel', learnOrder: 'shuffle', locale: 'zh', retryNonce: 'x' });
+  assert.ok(!q2.includes('retryNonce'));
+  assert.ok(q2.includes('learnOrder=shuffle'));
+});
+
+test('P1-6：learnOrder 只允许 sequential / shuffle，并进 learn query', () => {
+  assert.deepStrictEqual(Core.LEARN_ORDER_OPTIONS, ['sequential', 'shuffle']);
+  assert.strictEqual(Core.isLearnOrderOption('shuffle'), true);
+  assert.strictEqual(Core.isLearnOrderOption('random'), false);
+  const q = MockApi.buildSessionQuery({ mode: 'learn', wordListId: 'wl_travel', learnOrder: 'sequential', locale: 'zh' });
+  assert.ok(q.includes('learnOrder=sequential'));
+});
+
+test('P1-8：isRegistered —— 18 型全注册，未知题型不注册（contractViolation 不渲染/不上报）', () => {
+  assert.strictEqual(MockApi.ALL_18_TYPES.length, 18);
+  MockApi.ALL_18_TYPES.forEach((t) => assert.strictEqual(Q.isRegistered(t), true, t + ' 未注册'));
+  assert.strictEqual(Q.isRegistered('not_a_real_type'), false);
+  // 未注册题型：render 返回空串（不渲染占位），grade 仍返回 isCorrect=false
+  assert.strictEqual(Q.render({ id: 'q_x', type: 'not_a_real_type' }, { answer: {}, submitted: false }), '');
+  const g = Q.grade({ id: 'q_x', type: 'not_a_real_type' }, {});
+  assert.strictEqual(g.isCorrect, false);
+});
+
+test('mock 复习空态 reason 可切换：no_due / current_list_no_learned / question_type_unavailable', async () => {
+  for (const reason of ['no_due', 'current_list_no_learned', 'question_type_unavailable']) {
+    const api = MockApi.create({});
+    api.control({ mockReviewEmptyReason: reason });
+    const d = (await api.get('/api/study/session/v3', { mode: 'review', wordListId: 'wl_travel', reviewSize: '10', reviewWriting: true, locale: 'zh' })).data;
+    assert.strictEqual(d.questions.length, 0);
+    assert.strictEqual(d.meta.reviewEmptyReason, reason);
+    api.control({ mockReviewEmptyReason: 'off' });
+    const d2 = (await api.get('/api/study/session/v3', { mode: 'review', wordListId: 'wl_travel', reviewSize: '10', reviewWriting: true, locale: 'zh' })).data;
+    assert.ok(d2.questions.length > 0, 'off 后应恢复正常出题');
+  }
+});
+
+test('mockGradFail：毕业上报 POST 返回 500（进 pending，可重试）', async () => {
+  const api = MockApi.create({});
+  api.control({ mockGradFail: true });
+  const r = await api.post('/api/study/session', { sessionId: 's1', globalWordId: 'gw_001', isCorrect: true, timeSpent: 100 });
+  assert.strictEqual(r.status, 500);
+  api.control({ mockGradFail: false });
+  const ok = await api.post('/api/study/session', { sessionId: 's1', globalWordId: 'gw_001', isCorrect: true, timeSpent: 100 });
+  assert.strictEqual(ok.status, 200);
+});
+
+test('P1-1：app.js 的 learn 毕业 body 不含 isNewWord（静态断言）', () => {
+  const fs = require('node:fs');
+  const src = fs.readFileSync(require('node:path').join(__dirname, 'app.js'), 'utf8');
+  const i = src.indexOf('function syncLearnGraduation');
+  assert.ok(i > 0, '找不到 syncLearnGraduation');
+  const body = src.slice(i, i + 900);
+  assert.ok(!/isNewWord:\s*true/.test(body), 'learn 毕业 body 仍带 isNewWord:true');
+  assert.ok(/globalWordId:/.test(body) && /timeSpent:/.test(body));
 });
 
 /* ------------------------------------------------------------------ *

@@ -130,3 +130,16 @@
 - [x] 服务端 SRS 抓包手册已备（等待真实抓包）
 - [x] 可运行参考实现 + 89 测试
 - [ ] Round 08–20：由新会话继续（去遮蔽 token 矩阵重跑 R6 校验、抓包数据接入、解密包终版复核）
+
+## Clone 附录 — 2026-12-17 23:30 (+08:00)
+
+**任务**：按用户要求「用反编译得到的东西完整还原 学新词 & 复习」→ 产出可直接运行的克隆（布局 / 按钮 / 逻辑 / 题型 / 参数）。
+
+**产物（`reconstructed/`，已入库）**
+- `reconstructed/prototype/`：**可运行 HTML 原型**（index.html + app.js/core.js/mock-api.js/questions.js/styles.css/test.js 89 通过）+ **单文件成品 `StudyThai-clone.html`**（258KB，`build_single.py` 生成）+ `README.md` + `screenshots/`；18 种 snake_case 题型全可出题+判分；UI 按用户提供的 11 张真实截图对齐（顶栏三件套/学卡/声调小卡/看答案 quiz/答对·答错 sheet/连线匹配/结算页）。
+- `reconstructed/rn/`：React Native (Expo Router) TSX 重建源码（36 文件 / ~7.7 千行 TS）：app/study/{index,session}.tsx、18 题型注册表 + 11 组件、learnFlow/reviewQueue/grading、strings 122 key、152 testID；`node tools/check_consistency.mjs` 0 错误；按钮 36/44 完全对齐 + 6 部分 + 2 未实现。
+- `reconstructed/UI_SPEC.md`（911 行）：44 条按钮清单（testID/文案/条件/行号）、18 题型实现清单、9 接口参数表、51 项验收 checklist。
+- `reconstructed/CLONE_VERIFICATION.md`：独立验收（原型 89/89 测试；51 项 checklist；P0=0；P1 已修 8 项，剩 writing_check DTW 占位 + 签名未接（能力级））；`verify_shots/c3_*.jpg` 11 张 + `verify_shots/` 23 张。
+- **A4 修复**（针对 C3 P1/P2）：Learn POST 去 `isNewWord`；`retryNonce` 不再进 query；learn 隐藏「这题先跳过」；结算页标签分支（session-complete→继续练习/返回首页，session-round-complete→重练错题/结束学习）；未注册题型不渲染不上报；设置面板加 `learnOrder`；首页按 §2 重写（背单词标题、浏览词书、fromWordlist、quotaNotice）；data-testid 对齐规格；清掉裸 i18n key/诊断串；drill 计数；pending 重试入口；退出并结算回首页。
+- 进度看板：`progress/`（`make_progress.py` + `state.json` + `index.html`，浮窗实时刷新，用户叫停后已暂停轮询）。
+- 同步 commit：`03b7717`（快照）→ 本次最终同步。

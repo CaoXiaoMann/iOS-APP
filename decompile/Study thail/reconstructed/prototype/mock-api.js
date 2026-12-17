@@ -379,10 +379,11 @@
         for (var i = 0; i < 4; i++) pick.push(WORDS[(start + i) % WORDS.length]);
         return {
           id: 'q_match_' + idx, type: type, wordId: pick[0].id,
-          pairs: pick.map(function (w, k) { return { id: 'p' + (k + 1), left: w.thai, right: w.meaning }; }),
+          pairs: pick.map(function (w, k) { return { id: 'p' + (k + 1), left: w.thai, right: w.meaning, ipa: w.ipa || '' }; }),
           leftOrder: shuffle(pick.map(function (w, k) { return 'p' + (k + 1); }), rand),
           rightOrder: shuffle(pick.map(function (w, k) { return 'p' + (k + 1); }), rand),
           solvedText: '全部配对正确',
+          bookName: '泰语 A1 · 入门',
         };
       }
       case 'word_boundary': {
@@ -642,7 +643,8 @@
       s += '&reviewMode=' + (p.reviewMode || Core.DEFAULT_REVIEW_MODE);
     }
     if (p.mode === 'learn') s += '&learnOrder=' + (p.learnOrder || Core.DEFAULT_LEARN_ORDER);
-    if (p.retryNonce) s += '&retryNonce=' + p.retryNonce; // 原型补充：真实 App 里 retryNonce 是路由参数
+    // ★ retryNonce 不进 query：规格 §5.1 的 query 表没有它，它是路由参数 / remount key。
+    //   mock 传输层仍拿 params.retryNonce 当「新会话实例」的标识（见 buildReviewSession）。
     if (!p.wordListId) s += '&currentWordListId=' + (p.currentWordListId || '');
     return sp.toString() + s;
   }
@@ -658,6 +660,8 @@
       mockDueZero: false,
       mockQuotaReached: false,
       mockLearnEmptyReason: null, // 'books_exhausted' | 'no_subscription' | 'scope_uwe_only' | 'subscription_required' | 'no_permission'
+      mockReviewEmptyReason: null, // 'no_due' | 'current_list_no_learned' | 'question_type_unavailable'
+      mockGradFail: false, // 毕业上报 POST /api/study/session 返回 500（演示 study-learn-pending / -retry-pending）
       mockLoadError: false,
       mockLearnAllTypes: false,
       reviewTypeOffset: 0,
@@ -694,8 +698,13 @@
           var r = patch.mockLearnEmptyReason;
           server.mockLearnEmptyReason = r && r !== 'off' ? String(r) : null;
         }
+        if (patch.mockReviewEmptyReason !== undefined) {
+          var rr = patch.mockReviewEmptyReason;
+          server.mockReviewEmptyReason = rr && rr !== 'off' ? String(rr) : null;
+        }
         if (patch.mockLoadError != null) server.mockLoadError = !!patch.mockLoadError;
         if (patch.mockLearnAllTypes != null) server.mockLearnAllTypes = !!patch.mockLearnAllTypes;
+        if (patch.mockGradFail != null) server.mockGradFail = !!patch.mockGradFail;
         if (patch.wordListId) server.currentWordListId = patch.wordListId;
         return server;
       },
@@ -748,6 +757,13 @@
             } else {
               data = buildLearnSession(Object.assign({}, params, { __rand: rand }), wl, server);
             }
+          } else if (server.mockReviewEmptyReason) {
+            // 复习空态（meta.reviewEmptyReason）→ 客户端按 reason 渲染 study-review-empty* 分支
+            data = {
+              session: { id: 'sess_review_empty', newWordsCount: 0, reviewWordsCount: 0 },
+              questions: [], questionMeta: {}, wordEntries: {}, vocabulary: [], audioIndex: {},
+              meta: { hasDueReview: false, reviewEmptyReason: server.mockReviewEmptyReason },
+            };
           } else {
             data = buildReviewSession(Object.assign({}, params, { __rand: rand }), wl, server);
           }
@@ -759,6 +775,9 @@
         if (path === '/api/study/session') {
           if (server.mockQuotaReached) {
             return respond('POST', path, null, body, 403, { code: 'DAILY_NEW_WORD_LIMIT_REACHED', message: '今日新词额度已用完' });
+          }
+          if (server.mockGradFail) {
+            return respond('POST', path, null, body, 500, { code: 'INTERNAL_ERROR', message: 'mock：毕业上报失败（进 pending）' });
           }
           return respond('POST', path, null, body, 200, { ok: true });
         }

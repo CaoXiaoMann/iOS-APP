@@ -48,7 +48,7 @@ body {
 .screen {
   position: absolute; inset: 0;
   overflow-y: auto;
-  padding-bottom: 104px;
+  padding-bottom: 56px;
   display: flex; flex-direction: column;
   scrollbar-width: thin;
 }
@@ -464,3 +464,356 @@ code { background: #eef4f0; padding: 1px 4px; border-radius: 4px; font-size: 11p
 /* ---------- 开始卡 ---------- */
 .start-card { display: flex; flex-direction: column; gap: 10px; align-items: stretch; text-align: center; }
 .start-card .btn-primary.big { width: 100%; }
+
+/* ============================================================================
+ * v3 视觉对齐层（Clone A2·按 11 张真实截图对齐）
+ * 参考：photo_207DFA24（学卡）/ DE8AFDDD（释义展开）/ 5F63402C（题卡）/
+ *       C7676728（答错 sheet）/ 6D1EBFD6+9F526956（答对 sheet）/
+ *       0C2658EA+23E02F14+04E8B645（连线匹配）/ D778B4F3（结算页）
+ * ========================================================================== */
+:root {
+  --bg2: #f3f4f0;
+  --hero-green: #e5efd6;
+  --hero-green-ink: #31502f;
+  --hero-peach: #fbe4d2;
+  --hero-peach-ink: #7a4a2b;
+  --cta: #2f7d52;
+  --ink3: #6f7a72;
+  --sheet-bad: #f8dcd6;
+  --sheet-bad-ink: #5a1e14;
+  --sheet-ok: #cfe9cd;
+  --sheet-ok-ink: #1d4423;
+}
+.phone { background: var(--bg2); }
+
+/* ---------- 顶栏三件套（左 ✕ / 中胶囊 / 右 ⚙ 同一行） ---------- */
+.topbar.topbar-v2 {
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+  padding: 10px 12px 8px;
+  background: rgba(243, 244, 240, 0.95);
+  border-bottom: none;
+}
+.topbar-v2 .round-btn {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  background: #fff; border: none; color: #1c1c1e; font-size: 17px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.topbar-v2 .round-btn.ghost { background: transparent; box-shadow: none; pointer-events: none; }
+.topbar-v2 .round-btn:active { transform: scale(0.96); }
+.topbar-v2 .topbar-pill {
+  flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 12px;
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border-radius: 999px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.topbar-v2 .pill-progress {
+  flex: 1 1 96px; min-width: 56px; max-width: 190px; height: 7px;
+  background: #e2e4e0; border-radius: 999px; overflow: hidden;
+}
+.topbar-v2 .pill-progress-bar { display: block; height: 100%; background: #1c1c1e; border-radius: 999px; transition: width 0.25s ease; }
+.topbar-v2 .pill-title {
+  flex: 0 0 auto; font-size: 14px; font-weight: 700; color: #1c1c1e; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-v2 .pill-title::before { content: "· "; color: #9aa19b; }
+.topbar-v2 .pill-check {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  border: none; background: #fff; color: #1c1c1e;
+  font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.topbar-v2 .pill-check:active { background: #1c1c1e; color: #fff; }
+.topbar-v2 .topbar-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
+.topbar-sub { display: flex; justify-content: flex-end; padding: 0 14px 4px; }
+.topbar-sub .sub-pill {
+  font-size: 12px; color: #3c4a3e; border: 1px solid #cdd3cc; border-radius: 999px;
+  padding: 3px 12px; background: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- 学卡：浅绿 hero ---------- */
+.hero-card {
+  position: relative; background: var(--hero-green); border-radius: 26px;
+  padding: 22px 20px 20px; min-height: 176px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.hero-card.is-revisit { background: #e8e6f0; }
+.hero-thai {
+  font-family: "Noto Sans Thai", "Thonburi", "Leelawadee UI", inherit;
+  font-size: 54px; font-weight: 700; line-height: 1.25; color: var(--hero-green-ink); letter-spacing: 0.5px;
+}
+.hero-ipa { font-size: 16px; color: #6d7c62; margin-top: 12px; letter-spacing: 0.3px; }
+.hero-star {
+  position: absolute; top: 14px; right: 16px; width: 36px; height: 36px; border-radius: 50%;
+  border: none; background: transparent; color: #4c6b3f; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.hero-star.is-on { color: #d99b12; }
+
+/* ---------- 学卡：白卡本体 ---------- */
+.study-card-v2 { background: #fff; border-radius: 26px; padding: 16px; border: none; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; gap: 12px; }
+.tone-chip {
+  width: 92px; padding: 8px 6px 6px; border-radius: 14px; border: 1.5px solid #20241f; background: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+}
+.tone-chip-label { font-size: 12px; font-weight: 700; color: #7a45b8; }
+.tone-chip-thai { font-family: "Noto Sans Thai", "Thonburi", inherit; font-size: 22px; font-weight: 700; color: #1c1c1e; line-height: 1.3; }
+.tone-chip-ipa { font-size: 11px; color: #6b7a6e; }
+.tone-chip-tags { display: flex; gap: 4px; margin-top: 2px; }
+.tag { font-size: 10px; font-weight: 700; border-radius: 999px; padding: 2px 8px; }
+.tag-class { background: #f0dcbe; color: #6b4a1d; }
+.tag-live { background: #1c1c1e; color: #fff; }
+.tone-note { font-size: 13px; color: #3f4b41; line-height: 1.5; }
+.study-card-v2 .audio-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.study-card-v2 .audio-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px;
+  background: #eceee9; border: none; color: #22271f; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.study-card-v2 .audio-btn.as-chip { cursor: default; }
+.meaning-box-v2 { background: #eef0ea; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.meaning-box-v2.is-open { background: transparent; padding: 0; gap: 0; }
+.reveal-box {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 0 2px; border: none; background: transparent;
+  font-size: 20px; font-weight: 700; color: #1c1c1e; cursor: pointer; font-family: inherit; text-align: left;
+}
+.skeleton-row { height: 13px; border-radius: 999px; background: #fff; }
+.skeleton-row.short { width: 78%; }
+.meaning-list { display: flex; flex-direction: column; }
+.sense-row {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 2px; border-bottom: 1px solid #e9ebe6;
+}
+.sense-row:last-child { border-bottom: none; }
+.sense-idx { font-size: 26px; font-weight: 300; color: #8b948c; line-height: 1; min-width: 22px; }
+.sense-pos {
+  font-size: 11px; color: #3f4b41; background: #eef0ea; border-radius: 8px; padding: 2px 7px; flex: 0 0 auto; margin-top: 4px;
+  display: none;
+}
+.sense-row .sense-pos:not(:empty) { display: inline-block; }
+.sense-mean { font-size: 19px; font-weight: 600; color: #1c1c1e; line-height: 1.4; }
+.example-block { border-top: 1px solid #eef0ea; padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.example-label { font-size: 13px; color: #6f7a72; }
+.example-thai { font-family: "Noto Sans Thai", "Thonburi", inherit; font-size: 19px; font-weight: 700; color: #1c1c1e; line-height: 1.5; }
+.example-thai.muted { color: #9aa19b; font-weight: 500; font-size: 14px; }
+.example-mean { font-size: 14px; color: #5c675e; }
+
+/* ---------- 学卡底栏（词表 / 洗脑 / 麦克风跟读 / 下一词） ---------- */
+.learn-dock {
+  position: sticky; bottom: 0; margin: 4px -16px 0; padding: 10px 14px 8px;
+  background: rgba(243, 244, 240, 0.98); backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(224, 228, 221, 0.9);
+  display: flex; flex-direction: column; gap: 8px; z-index: 4;
+}
+.dock-row { display: flex; align-items: flex-end; gap: 10px; }
+.dock-btn {
+  flex: 0 0 auto; width: 62px; height: 56px; border-radius: 16px; border: none; background: #eceee9;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 12px; font-weight: 600; color: #22271f; cursor: pointer; font-family: inherit; padding: 0;
+}
+.dock-btn .dock-ico { font-size: 17px; line-height: 1; }
+.dock-btn.is-on { background: #dcecd9; color: #1d4423; }
+.dock-mic {
+  flex: 0 0 auto; width: 62px; height: 62px; border-radius: 50%; border: none; background: #141414; color: #fff;
+  font-size: 24px; line-height: 1; cursor: pointer; display: inline-flex; flex-direction: column;
+  align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); padding: 0;
+}
+.dock-mic .dock-mic-label { font-size: 11px; font-weight: 600; margin-top: 2px; }
+.dock-main {
+  flex: 1 1 auto; height: 56px; border-radius: 16px; border: none; background: var(--cta);
+  color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; font-family: inherit;
+  box-shadow: 0 6px 16px rgba(47, 125, 82, 0.3);
+}
+.learn-dock-sub { display: flex; gap: 8px; }
+.learn-dock-sub .btn-ghost, .learn-dock-sub .btn-outline { flex: 1; padding: 9px 10px; font-size: 13px; border-radius: 12px; }
+.btn-outline { border: 1px solid #cfd6cf; background: #fff; color: #1c1c1e; font-weight: 700; cursor: pointer; font-family: inherit; }
+.learn-dock .skip-link { align-self: center; font-size: 13px; color: #6f7a72; text-decoration: none; }
+.learn-extra { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.mini-chip { font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid #dfe4dd; background: #fff; color: #5c675e; }
+.quota-line { font-size: 11px; color: #7f8a82; padding: 0 16px; }
+
+/* ---------- 题卡：绿色题干 hero + 2×2 选项 ---------- */
+.screen-body .qcard { background: transparent; border: none; box-shadow: none; padding: 0; gap: 12px; }
+.qcard .qhero {
+  background: var(--hero-green); border-radius: 24px; padding: 18px 18px 20px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.qhero-label { font-size: 14px; font-weight: 600; color: #4a5a41; }
+.qhero-title { font-size: 25px; font-weight: 800; color: #24331f; line-height: 1.3; }
+.qhero-thai { font-family: "Noto Sans Thai", "Thonburi", inherit; font-size: 46px; font-weight: 700; color: #24331f; margin-top: 18px; line-height: 1.25; }
+.qhero-audio { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.qhero-audio .audio-btn {
+  width: 54px; height: 54px; border-radius: 50%; border: none; background: #2b3a25; color: #fff;
+  font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.qhero-audio .slow-chip { font-size: 13px; font-weight: 600; color: #33402c; background: #d7e3c6; border-radius: 999px; padding: 5px 12px; }
+.qcard .qlabel { font-size: 12px; font-weight: 700; color: #6f7a72; letter-spacing: 0.2px; }
+.qcard .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.qcard .options .opt {
+  min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid #eceeea; border-radius: 18px; padding: 12px 14px;
+  font-size: 21px; font-weight: 700; color: #1c1c1e; text-align: center;
+}
+.qcard .options.options-row { grid-template-columns: 1fr 1fr; }
+.qcard .options .opt.is-selected { border-color: var(--cta); background: #e8f3ea; color: #1d4423; }
+.qcard .options .opt.is-correct { border-color: #2f7d52; background: #d9ecd6; color: #1d4423; }
+.qcard .options .opt.is-wrong { border-color: #c0442f; background: #f8dcd6; color: #7a2318; }
+.qcard .opt-th { font-family: "Noto Sans Thai", "Thonburi", inherit; }
+.qcard .prompt { align-items: center; gap: 6px; }
+.qcard .zh-big { font-size: 30px; font-weight: 800; color: #1c1c1e; }
+.qcard .thai-big { font-size: 44px; }
+.qcard .thai-sentence { font-size: 24px; }
+
+/* 底部主按钮（看答案 / 提交） */
+.screen-body > .footer-buttons { padding: 6px 0 0; }
+.footer-buttons .btn-primary {
+  width: 100%; height: 56px; border-radius: 16px; background: var(--cta); box-shadow: 0 6px 16px rgba(47, 125, 82, 0.28);
+  font-size: 17px;
+}
+.footer-buttons .btn-primary[data-disabled="1"] { background: #bfcdc3; box-shadow: none; }
+.skip-link { align-self: center; font-size: 13px; color: #6f7a72; }
+
+/* ---------- 反馈 sheet（答对 / 答错） ---------- */
+.feedback-sheet {
+  position: sticky; bottom: 0; margin: 0 -12px -12px; padding: 16px 16px 14px;
+  border-radius: 26px 26px 0 0; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12); z-index: 6;
+}
+.feedback-sheet.ok { background: var(--sheet-ok); color: var(--sheet-ok-ink); }
+.feedback-sheet.bad { background: var(--sheet-bad); color: var(--sheet-bad-ink); }
+.fb-head { display: flex; align-items: center; gap: 10px; }
+.fb-head-ico {
+  width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700;
+}
+.feedback-sheet.ok .fb-head-ico { background: #bfe0bd; color: #1d4423; }
+.feedback-sheet.bad .fb-head-ico { background: #f0c8c0; color: #7a2318; }
+.fb-head-title { font-size: 24px; font-weight: 800; }
+.fb-head-spacer { flex: 1; }
+.fb-tabs { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.45); border-radius: 999px; padding: 4px; }
+.fb-tab {
+  flex: 1; border: none; background: transparent; border-radius: 999px; padding: 9px 6px;
+  font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; color: inherit; opacity: 0.75;
+}
+.fb-tab.is-on { background: #1d4423; color: #fff; opacity: 1; }
+.feedback-sheet.bad .fb-tab.is-on { background: #5a1e14; }
+.fb-cells { display: flex; gap: 10px; }
+.fb-cell { flex: 1; background: rgba(255, 255, 255, 0.5); border-radius: 16px; padding: 10px 12px; }
+.fb-cell-label { font-size: 12px; opacity: 0.75; }
+.fb-cell-value { font-size: 20px; font-weight: 800; margin-top: 2px; }
+.fb-word { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+.fb-word-thai { font-family: "Noto Sans Thai", "Thonburi", inherit; font-size: 30px; font-weight: 700; }
+.fb-word-ipa { font-size: 14px; opacity: 0.7; }
+.fb-word-mean { font-size: 17px; font-weight: 600; }
+.fb-example { border-top: 1px solid rgba(0, 0, 0, 0.08); padding-top: 10px; }
+.fb-example-label { font-size: 12px; opacity: 0.7; }
+.fb-example-thai { font-family: "Noto Sans Thai", "Thonburi", inherit; font-size: 19px; font-weight: 700; line-height: 1.5; }
+.fb-example-mean { font-size: 14px; opacity: 0.8; }
+.fb-senses { display: flex; flex-direction: column; gap: 8px; }
+.fb-sense { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.35); font-size: 16px; font-weight: 600; }
+.fb-sense.is-this { background: rgba(255, 255, 255, 0.75); }
+.fb-sense-idx { font-weight: 400; opacity: 0.7; min-width: 16px; }
+.fb-sense-tag { margin-left: auto; font-size: 11px; font-weight: 700; background: #1d4423; color: #fff; border-radius: 999px; padding: 2px 9px; }
+.fb-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.fb-continue {
+  width: 100%; height: 54px; border-radius: 16px; border: none; background: #1d4423; color: #fff;
+  font-size: 17px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.feedback-sheet.bad .fb-continue { background: #5a1e14; }
+.fb-quick { display: flex; align-items: center; justify-content: center; gap: 6px; border: none; background: transparent; font-size: 13px; font-weight: 600; color: inherit; opacity: 0.8; cursor: pointer; font-family: inherit; padding: 6px; }
+.fb-retry { align-self: center; border: 1px solid currentColor; background: transparent; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 700; color: inherit; cursor: pointer; font-family: inherit; }
+.fb-sheet-spacer { height: 8px; }
+
+/* ---------- 连线匹配 ---------- */
+.qcard[data-type="matching"] { gap: 12px; }
+.match-hero { background: var(--hero-peach); border-radius: 24px; padding: 16px 18px 18px; position: relative; }
+.match-hero .match-label { font-size: 14px; font-weight: 600; color: var(--hero-peach-ink); }
+.match-hero .match-count { position: absolute; top: 16px; right: 18px; font-size: 14px; font-weight: 700; color: var(--hero-peach-ink); }
+.match-hero .match-title { font-size: 26px; font-weight: 800; color: #5d2f14; margin-top: 2px; line-height: 1.3; }
+.match-grid { display: flex; gap: 10px; }
+.match-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.pair-item {
+  border-radius: 20px; background: #fff; border: 1.5px solid transparent; padding: 12px 14px;
+  min-height: 84px; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  font-family: inherit; color: #1c1c1e; cursor: pointer; text-align: left; position: relative; width: 100%;
+}
+.pair-left { font-weight: 400; }
+.pair-left .pair-thai { font-family: "Noto Sans Thai", "Thonburi", inherit; font-size: 27px; font-weight: 700; line-height: 1.25; }
+.pair-left .pair-ipa { font-size: 13px; color: #6f7a72; }
+.pair-left .pair-spk {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: 50%; border: none; background: #edece9; color: #22271f;
+  font-size: 14px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.pair-right { font-size: 21px; font-weight: 700; }
+.pair-item.is-active { border-color: var(--cta); background: #fff; }
+.pair-item.is-paired { background: #cbe3c5; border-color: transparent; color: #1d4423; }
+.pair-item.is-paired .pair-spk { background: #b9d7b3; }
+.pair-item .pair-ok {
+  position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid #1d4423; color: #1d4423; font-size: 11px; display: inline-flex; align-items: center; justify-content: center;
+}
+.pair-item:disabled { cursor: default; opacity: 1; }
+.match-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; }
+.match-book { font-size: 13px; color: #6f7a72; }
+
+/* ---------- 结算页 ---------- */
+.result-card { background: transparent; border: none; box-shadow: none; padding: 8px 4px 0; text-align: left; }
+.result-face {
+  width: 58px; height: 58px; border-radius: 50%; background: #6ec46e; color: #1f5c26;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 6px;
+}
+.result-title { font-size: 34px; font-weight: 800; color: #141414; margin: 8px 0 6px; text-align: left; }
+.result-sub { font-size: 15px; color: #3f4b41; margin-bottom: 2px; text-align: left; }
+.result-motiv { font-size: 15px; color: #3f4b41; margin-bottom: 14px; text-align: left; }
+.result-score { display: flex; align-items: stretch; gap: 14px; }
+.result-acc { flex: 1; }
+.result-acc-label { font-size: 14px; color: #3f4b41; }
+.result-acc-value { font-size: 68px; font-weight: 800; color: #141414; line-height: 1; }
+.result-acc-value small { font-size: 26px; font-weight: 700; margin-left: 2px; }
+.result-side { border-left: 1.5px solid #141414; padding-left: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 132px; }
+.result-side-value { font-size: 26px; font-weight: 800; color: #141414; line-height: 1.1; }
+.result-side-label { font-size: 13px; color: #3f4b41; }
+.result-sheet {
+  position: sticky; bottom: 0; margin: 12px -12px -12px; padding: 14px 16px 18px;
+  background: #fff; border-radius: 26px 26px 0 0; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.result-sheet .btn-primary { width: 100%; height: 56px; border-radius: 16px; background: var(--cta); font-size: 17px; box-shadow: none; }
+.result-sheet .btn-ghost { width: 100%; height: 52px; border-radius: 16px; border: none; background: #eceee9; font-size: 16px; font-weight: 700; }
+.result-hint { font-size: 11px; color: #7f8a82; text-align: center; line-height: 1.5; }
+.result-pill { display: inline-flex; align-items: center; justify-content: center; padding: 8px 22px; background: #fff; border-radius: 999px; font-size: 16px; font-weight: 700; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+
+/* ---------- 首页微调 ---------- */
+.home-header { padding: 22px 16px 8px; }
+.card { box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05); border-color: #e9ece8; }
+.entry-card { border: 1px solid #e9ece8; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05); }
+.entry-learn { border-left: 5px solid var(--cta); }
+.progress-row { padding: 6px 16px 2px; }
+.progress { height: 6px; background: #e2e4e0; }
+.progress-bar { background: #1c1c1e; }
+.progress-text { color: #5c675e; }
+
+/* ===== 落地页（StudyLandingScreen §2.1）新增区块 ===== */
+.landing-header { padding: 20px 18px 6px; }
+.landing-title { font-size: 26px; font-weight: 700; color: #16351f; letter-spacing: .5px; }
+.landing-sub { margin-top: 4px; font-size: 12px; color: #7a8a80; }
+.mode-block { padding: 16px 16px 14px; margin: 12px 16px 0; border-radius: 18px; display: flex; flex-direction: column; gap: 6px; }
+.mode-review { background: linear-gradient(180deg, #eef7ef 0%, #ffffff 70%); }
+.mode-learn { background: linear-gradient(180deg, #fdf6e8 0%, #ffffff 70%); }
+.mode-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.mode-label { font-size: 15px; font-weight: 600; color: #24402c; }
+.mode-caption { font-size: 12px; color: #7a8a80; }
+.mode-value { font-size: 40px; line-height: 1.05; font-weight: 700; color: #17351f; }
+.mode-sub { font-size: 12px; color: #7a8a80; }
+.from-wordlist { font-size: 12px; color: #4c6b56; }
+.quota-notice { font-size: 12px; color: #b4552a; background: #fdf0e6; border-radius: 8px; padding: 6px 8px; }
+.btn-primary.big.is-disabled, .btn-primary[data-disabled="1"] { opacity: .45; }
+.browse-link { display: block; margin: 10px auto 0; text-align: center; }
+.btn-link.tiny { font-size: 12px; opacity: .85; }
+.pending-block { margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #fff4e5; border: 1px solid #f0d2a8; }
+.pending-title { font-weight: 600; color: #8a4b12; margin-bottom: 2px; }
+.log-note { font-size: 11px; color: #7a8a80; margin-top: 2px; }
+.result-wrap { display: block; }
+.learn-detail { display: block; }
+.settings-modal .seg { flex-wrap: wrap; }
+
+/* ===== A4 补充：落地页头部行 / 认识撤销条 ===== */
+.landing-head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.undo-bar { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #eef7ef; color: #2c5238; font-size: 12px; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.btn-link.sm { font-size: 12px; font-weight: 600; }

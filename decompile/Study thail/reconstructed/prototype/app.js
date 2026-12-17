@@ -67,6 +67,7 @@
     },
     aiExplain: { status: 'idle', text: '', key: '' },
     sheets: null, // learn 词表 / 详情 / 跟读 sheet
+    fbTab: 'basic', // 反馈 sheet 当前 tab：basic | sense | ai
     revisit: null, // 回看态（词表里点某个词）
   };
 
@@ -111,6 +112,23 @@
     }, opts && opts.duration ? opts.duration : 4200);
   }
 
+  /**
+   * contractViolation（§4.1 / §9.6）：未注册题型不渲染、不上报。
+   * 在 applyLoaded 阶段就把它们从队列剔除，于是既不会画占位、也不会进判分/上报链路。
+   */
+  function contractFilter(questions) {
+    var bad = [];
+    var kept = (questions || []).filter(function (q) {
+      if (q && Q.isRegistered(q.type)) return true;
+      bad.push((q && q.type) || '?');
+      return false;
+    });
+    if (bad.length) {
+      logLocal('warn', 'contractViolation：未注册题型 ' + bad.join(' / ') + ' → 不渲染、不上报（已从队列剔除）');
+    }
+    return kept;
+  }
+
   function questionById(data, qid) {
     for (var i = 0; i < data.questions.length; i++) if (data.questions[i].id === qid) return data.questions[i];
     return null;
@@ -149,41 +167,60 @@
     });
   }
 
+  /** 落地页（StudyLandingScreen，§2.1）：顶栏「背单词」+ 复习块 + 学新词块 + 当前词书 + 浏览词书 */
   function homeHtml() {
-    var dueText = S.due == null ? '—' : S.due + ' 个词到期待复习';
-    var dueCaption = S.due === 0 ? '今天没有要复习的' : dueText;
+    var dueValue = S.due == null ? '—' : String(S.due);
+    // 复习块 caption 三分支：未知 / 有到期 / 到期为 0
+    var dueCaption = S.due == null ? '正在读取到期数…'
+      : (S.due > 0 ? S.due + ' 个词到期待复习' : '今天没有要复习的');
+    var curName = '';
+    S.wordLists.forEach(function (w) { if (w.id === S.currentWordListId) curName = w.name; });
+    var quotaReached = S.usage.canStudy === false || S.usage.used >= S.usage.limit;
     var opts = S.wordLists.map(function (w) {
       return '<option value="' + esc(w.id) + '"' + (w.id === S.currentWordListId ? ' selected' : '') + '>' + esc(w.name) + '（到期 ' + w.dueCount + '）</option>';
     }).join('');
     return '' +
-      '<header class="home-header">' +
-      '  <div class="brand">StudyThai.ai <span class="badge-proto">HTML 原型</span></div>' +
-      '  <div class="brand-sub">学新词 / 复习 · 客户端逻辑重建（mock 数据）</div>' +
+      '<header class="landing-header" data-testid="study-landing-header">' +
+      '  <div class="landing-head-row"><div class="landing-title">背单词</div>' +
+      '    <button class="round-btn" data-action="open-settings" data-testid="study-landing-settings" aria-label="学习设置" title="学习设置">⚙</button></div>' +
+      '  <div class="landing-sub">StudyThai.ai · 客户端原型（本地 mock，非真实网络）</div>' +
       '</header>' +
+
+      // ── 复习块 ──────────────────────────────────────────────
+      '<section class="card mode-block mode-review" data-testid="study-review-block">' +
+      '  <div class="mode-head"><span class="mode-label">复习</span>' +
+      '    <span class="mode-caption">' + esc(dueCaption) + '</span></div>' +
+      '  <div class="mode-value" data-stat="due">' + esc(dueValue) + '</div>' +
+      '  <button class="btn-primary big" data-action="start-review" data-testid="study-landing-review">开始复习</button>' +
+      '  <button class="btn-link tiny" data-action="go-review-setup" data-testid="study-landing-review-settings">复习设置（原型面板 · 可看 query 预览）</button>' +
+      '</section>' +
+
+      // ── 学新词块 ────────────────────────────────────────────
+      '<section class="card mode-block mode-learn" data-testid="study-learn-block">' +
+      '  <div class="mode-head"><span class="mode-label">学新词</span>' +
+      '    <span class="mode-caption">今日新词</span></div>' +
+      '  <div class="mode-value" data-stat="used">' + S.usage.learnedToday + '</div>' +
+      '  <div class="mode-sub">今日已学 ' + S.usage.used + '/' + S.usage.limit + ' 项 · 每组 6 个新词</div>' +
+      (curName ? '<div class="from-wordlist" data-testid="study-landing-from-wordlist">来自「' + esc(curName) + '」</div>' : '') +
+      (quotaReached ? '<div class="quota-notice" data-testid="study-landing-quota-notice">今日新词额度已用完，明天再来</div>' : '') +
+      (quotaReached
+        ? '<button class="btn-primary big is-disabled" data-action="go-learn" data-testid="study-landing-learn" data-disabled="1" aria-disabled="true">开始学习</button>'
+        : '<button class="btn-primary big" data-action="go-learn" data-testid="study-landing-learn">开始学习</button>') +
+      '</section>' +
+
+      // ── 当前词书行 ──────────────────────────────────────────
       '<section class="card wordlist-card">' +
       '  <div class="field-label">当前词书</div>' +
-      '  <select id="wordListSelect" class="select">' + opts + '</select>' +
+      '  <select id="wordListSelect" class="select" data-testid="study-landing-wordbook">' + opts + '</select>' +
       '  <div class="hint">切换词书 = PUT /api/study/current-word-list，之后请求自动带上 currentWordListId</div>' +
       '</section>' +
-      '<section class="stat-row">' +
-      '  <div class="stat"><div class="stat-value" data-stat="used">' + S.usage.used + '/' + S.usage.limit + '</div><div class="stat-label">今日新词</div></div>' +
-      '  <div class="stat"><div class="stat-value" data-stat="due">' + (S.due == null ? '—' : S.due) + '</div><div class="stat-label">到期待复习</div></div>' +
-      '</section>' +
-      '<button class="entry-card entry-learn" data-action="go-learn">' +
-      '  <span class="entry-icon">📚</span>' +
-      '  <span class="entry-main"><span class="entry-title">学新词</span>' +
-      '    <span class="entry-sub">今日已学 ' + S.usage.learnedToday + ' 项 · 每组 6 个新词</span></span>' +
-      '  <span class="entry-cta">开始学习 ›</span>' +
-      '</button>' +
-      '<button class="entry-card entry-review" data-action="go-review-setup">' +
-      '  <span class="entry-icon">🔁</span>' +
-      '  <span class="entry-main"><span class="entry-title">复习</span>' +
-      '    <span class="entry-sub">' + esc(dueCaption) + '</span></span>' +
-      '  <span class="entry-cta">去复习 ›</span>' +
-      '</button>' +
+
+      '<button class="btn-link browse-link" data-action="browse-wordlists" data-testid="study-landing-browse">浏览词书</button>' +
+
       '<div class="proto-note">' +
       '  <b>原型说明</b>：所有请求都是本地 mock（没有真实网络）；右下角「日志」可看每次 ' +
       '  <code>GET /api/study/session/v3</code> / <code>POST /api/study/session</code> 的参数与响应。' +
+      '  刷新页面不会恢复上次会话（没有本地存储，Session 不落盘）。' +
       '</div>';
   }
 
@@ -219,6 +256,7 @@
         return;
       }
       var data = res.data;
+      data.questions = contractFilter(data.questions); // 未注册题型 → 不渲染、不上报
       // applyLoaded（mode==='learn'）：过滤缺 questionMeta / wordEntry 的题（L2024389–L2024416）
       var kept = data.questions.filter(function (q) {
         return data.questionMeta[q.id] !== undefined && data.wordEntries[data.questionMeta[q.id].wordId] !== undefined;
@@ -280,6 +318,7 @@
   }
 
   function resetAnswer(ST) {
+    S.fbTab = 'basic';
     ST.answer = null;
     ST._answerFor = null;
     ST.answerEpoch = (ST.answerEpoch || 0) + 1;
@@ -292,8 +331,8 @@
     var pct = opts.progress == null ? null : Math.max(3, Math.min(100, Math.round(opts.progress)));
     return '<header class="topbar topbar-v2">' +
       (opts.back ? '<button class="round-btn" data-action="' + opts.back + '" aria-label="关闭 / 返回">✕</button>' : '<span class="round-btn ghost"></span>') +
-      '<div class="topbar-pill" data-testid="session-progress">' +
-      (pct == null ? '' : '<span class="pill-progress"><span class="pill-progress-bar" style="width:' + pct + '%"></span></span>') +
+      '<div class="topbar-pill' + (pct == null ? ' no-bar' : '') + '" data-testid="progress-section-bar">' +
+      (pct == null ? '' : '<span class="pill-progress"><span class="pill-progress-bar" data-testid="progress-section-bar-fill" style="width:' + pct + '%"></span></span>') +
       '<span class="pill-title">' + esc(opts.title) + (opts.pillTitle ? ' ' + esc(opts.pillTitle) : '') + '</span>' +
       (opts.pillAction || '') +
       '</div>' +
@@ -327,8 +366,7 @@
       pillTitle: L && L.flow && L.flow.current ? '第 ' + Math.min(L.flow.items.length, Core.learnFlowIntroducedCount(L.flow)) + '/' + L.flow.items.length + ' 项' : '',
       right: right,
       back: 'exit-learn',
-      pillAction: topbarPillCheck(wordId),
-      actions: topbarGear(),
+      actions: topbarPillCheck(wordId) + topbarGear(),
       progress: pct,
     });
   }
@@ -366,12 +404,13 @@
     }).join('') || '<div class="sense-row"><span class="sense-mean">' + esc(sense.meaning) + '</span></div>';
     var skeleton = '<div class="skeleton-row"></div><div class="skeleton-row short"></div><div class="skeleton-row"></div>';
     return '' +
+      '<div class="learn-detail" data-testid="study-learn-detail">' +
       '<div class="hero-card' + (revisit ? ' is-revisit' : '') + '">' +
       '  <button class="hero-star' + (fav ? ' is-on' : '') + '" data-action="learn-favorite" data-testid="learn-favorite" aria-label="收藏">' + (fav ? '★' : '☆') + '</button>' +
       '  <div class="hero-thai" data-testid="learn-word-thai">' + esc(entry.thai) + '</div>' +
-      '  <div class="hero-ipa">[' + esc(entry.ipa || '') + ']</div>' +
+      '  <div class="hero-ipa" data-testid="learn-word-ipa">[' + esc(entry.ipa || '') + ']</div>' +
       '</div>' +
-      '<div class="card study-card-v2">' +
+      '<div class="card study-card-v2" data-testid="learn-main-card">' +
       '  <div class="tone-chip">' +
       '    <div class="tone-chip-label">' + esc(toneLabel) + '</div>' +
       '    <div class="tone-chip-thai">' + esc(entry.thai) + '</div>' +
@@ -381,42 +420,51 @@
       '    </div>' +
       '  </div>' +
       '  <div class="tone-note">' + toneNote + '</div>' +
-      '  <div class="audio-row">' +
+      '  <div class="audio-row" data-testid="learn-audio-bar">' +
       '    <button class="audio-btn" type="button" data-action="learn-play-word" data-testid="learn-play-word" data-audio="' + esc(entry.thai) + '">🔊 发音</button>' +
       '    <button class="audio-btn" type="button" data-action="learn-play-word-slow" data-testid="learn-play-word-slow">⏳ 慢速</button>' +
       '    <span class="audio-btn as-chip">👥 用户 2</span>' +
       '  </div>' +
-      '  <div class="meaning-box-v2' + (L.reveal || revisit ? ' is-open' : '') + '">' +
+      '  <div class="meaning-box-v2' + (L.reveal || revisit ? ' is-open' : '') + '" data-testid="learn-senses">' +
       (L.reveal || revisit
         ? '<div class="meaning-list">' + sensesHtml + '</div>'
         : '<button class="reveal-box" data-action="learn-reveal">👁 点击查看释义</button>' + skeleton) +
       '  </div>' +
-      '  <div class="example-block">' +
+      '  <div class="example-block" data-testid="learn-examples">' +
       '    <div class="example-label">例句</div>' +
       (entry.example && entry.example.thai
         ? '<div class="example-thai">' + esc(entry.example.thai) + '</div><div class="example-mean">' + esc(entry.example.translation || '') + '</div>'
         : '<div class="example-thai muted">（mock 未提供例句）</div>') +
       '  </div>' +
       '</div>' +
-      (revisit ? '<div class="banner-hint">回看态：正在看本组词表里的词（learn-back-to-current）</div>' : '') +
+      '</div>' +
+      (revisit ? '<div class="banner-hint" data-testid="learn-revisit-banner">只读回看 · 不计入学习</div>' : '') +
       '<div class="quota-line">今日新词 ' + S.usage.used + '/' + S.usage.limit + ' · 本组还剩 ' + remaining + ' 张新卡' +
       (L.brainwash ? ' · 🔁 洗脑中…' : '') + '</div>' +
       '<div class="learn-extra">' +
-      '  <button class="mini-chip" data-action="learn-words-sheet" data-testid="learn-session-words">☰ 词表</button>' +
-      '  <button class="mini-chip' + (L.brainwash ? ' is-on' : '') + '" data-action="learn-brainwash" data-testid="learn-brainwash">🔁 ' + (L.brainwash ? '停止' : '洗脑') + '</button>' +
       '  <button class="mini-chip' + (L.reveal ? ' is-on' : '') + '" data-action="learn-reveal" data-testid="learn-reveal-chip">👁 释义</button>' +
-      '  <button class="mini-chip" data-action="learn-shadow-sheet" data-testid="learn-shadowing-sheet">🎙 跟读</button>' +
       '  <button class="mini-chip" data-action="learn-detail-sheet" data-testid="learn-detail-sheet">ℹ 详情</button>' +
       '</div>' +
       (revisit
         ? '<div class="footer-buttons"><button class="btn-primary big" data-action="learn-back-to-current" data-testid="learn-back-to-current">返回当前词</button></div>'
-        : '<div class="footer-buttons learn-footer">' +
-          '  <button class="btn-ghost sm" data-action="learn-unknown" data-testid="learn-no-known">不认识</button>' +
-          '  <button class="btn-outline sm" data-action="learn-known" data-testid="learn-known">认识</button>' +
-          '  <button class="btn-primary big" data-action="learn-next" data-testid="feedback-continue-button">下一词</button>' +
-          '</div>' +
-          '<button class="btn-link skip-link" data-action="learn-skip" data-testid="study-skip-link">这题先跳过</button>') +
-      '<div class="hint center">认识 → markLearnStudyKnown（removed，不进测验）；不认识 / 下一词 → completeLearnStudy（进测验池）</div>';
+        : '<div class="learn-dock">' +
+          '  <div class="dock-row">' +
+          '    <button class="dock-btn" data-action="learn-words-sheet" data-testid="learn-session-words"><span class="dock-ico">☰</span><span>词表</span></button>' +
+          '    <button class="dock-btn' + (L.brainwash ? ' is-on' : '') + '" data-action="learn-brainwash" data-testid="learn-brainwash"><span class="dock-ico">↻</span><span>' + (L.brainwash ? '停止' : '洗脑') + '</span></button>' +
+          '    <button class="dock-mic" data-action="learn-shadow-sheet" data-testid="learn-shadowing-sheet" aria-label="跟读"><span>🎤</span><span class="dock-mic-label">跟读</span></button>' +
+          '    <button class="dock-main" data-action="learn-next" data-testid="feedback-continue-button">下一词</button>' +
+          '  </div>' +
+          '  <div class="learn-dock-sub">' +
+          '    <button class="btn-ghost sm" data-action="learn-unknown" data-testid="learn-no-known">不认识（进测验）</button>' +
+          '    <button class="btn-outline sm" data-action="learn-known" data-testid="learn-known">认识（本组不考）</button>' +
+          '  </div>' +
+          '</div>') +
+      (S._lastKnownItem && S.learn && S.learn.flow && S.learn.flow.removed.indexOf(S._lastKnownItem) !== -1
+        ? '<div class="undo-bar" data-testid="learn-undo-known-bar">刚把「' + esc((L.data.wordEntries[(L.data.questionMeta[S._lastKnownItem] || {}).wordId] || {}).thai || '这一个词') +
+          '」标成「认识」，本次会话不再测验。' +
+          '<button class="btn-link sm" data-action="learn-undo-known" data-testid="learn-undo-known">撤销</button></div>'
+        : '') +
+      '<div class="hint center">认识 → 本组不考（可撤销）；不认识 / 下一词 → 之后进测验</div>';
   }
 
   function questionCardHtml(ST, q, mode) {
@@ -436,15 +484,135 @@
       : '';
     var fb = '';
     if (ST.submitted && ST.result) {
-      fb = '<div class="feedback ' + (ST.result.isCorrect ? 'ok' : 'bad') + '" data-testid="feedback-drawer">' +
-        '<div class="feedback-title" data-testid="' + (ST.result.isCorrect ? 'feedback-correct' : 'feedback-incorrect') + '">' +
-        (ST.result.isCorrect ? '✓ 答对了' : '✗ 再看一眼') + '</div>' +
-        (ST.result.correctText ? '<div class="feedback-correct">正确答案：<b>' + esc(ST.result.correctText) + '</b></div>' : '') +
-        '<div class="feedback-detail">' + esc(ST.result.detail || '') + '</div>' +
-        aiExplainHtml(ST, q, mode) +
-        '</div>';
+      fb = feedbackSheetHtml(ST, q, mode);
     }
     return revealedBanner + single + card + fb;
+  }
+
+  /** 把任意题型的 answer 对象转成反馈 sheet 里「你的答案」的文字 */
+  var TONE_LABEL_MAP = {
+    mark: { none: '无调号', 'mai-ek': '่ ไม้เอก', 'mai-tho': '้ ไม้โท', 'mai-tri': '๊ ไม้ตรี', 'mai-chattawa': '๋ ไม้จัตวา' },
+    initialClass: { A: '高辅音类', B: '中辅音类', C: '低辅音类' },
+    liveDead: { live: '活音节', dead: '死音节' },
+    vowelLength: { short: '短元音', long: '长元音' },
+  };
+  var TONE_STEP_ORDER = ['mark', 'initialClass', 'liveDead', 'vowelLength'];
+
+  function yourAnswerText(q, ans) {
+    if (!ans) return '';
+    // 选择题（选项 id）
+    if (ans.selectedId && q.options) {
+      var so = q.options.filter(function (o) { return o.id === ans.selectedId; })[0];
+      if (so) return so.text || so.thai || so.label || '';
+    }
+    // 输入题
+    if (ans.input != null && ans.input !== '') return String(ans.input);
+    // chip 拼装题
+    if (ans.chosen && ans.chosen.length && q.bank) {
+      return ans.chosen.map(function (i) { return q.bank[i]; }).join(' · ');
+    }
+    // 四步定调
+    if (ans.picks && Object.keys(ans.picks).length) {
+      return TONE_STEP_ORDER.filter(function (k) { return ans.picks[k]; })
+        .map(function (k) { return (TONE_LABEL_MAP[k] || {})[ans.picks[k]] || ans.picks[k]; })
+        .join(' → ');
+    }
+    // 连线匹配
+    if (ans.pairs && Object.keys(ans.pairs).length) {
+      return '已配对 ' + Object.keys(ans.pairs).length + '/' + ((q.pairs && q.pairs.length) || '?');
+    }
+    // 断词切分
+    if (ans.splits && ans.splits.length && q.boundary) {
+      var segs = [], cur = '';
+      var cl = q.boundary.clusters || [];
+      for (var i = 0; i < cl.length; i++) {
+        cur += cl[i];
+        if (ans.splits.indexOf(i) !== -1 || i === cl.length - 1) { segs.push(cur); cur = ''; }
+      }
+      return segs.join(' / ');
+    }
+    // 跟读
+    if (ans.spoken) return String(ans.spoken);
+    // 手写
+    if (ans.strokes) return '已书写 ' + ans.strokes.length + ' 笔';
+    return '';
+  }
+
+  /** 反馈 sheet（真实 App：答对绿色 / 答错粉色，底部 sheet + tabs 基本|义项 N|AI 解析） */
+  function feedbackSheetHtml(ST, q, mode) {
+    var ok = !!ST.result.isCorrect;
+    var data = mode === 'learn' ? (S.learn && S.learn.data) : (S.review && S.review.data);
+    var meta = data && data.questionMeta ? data.questionMeta[q.id] : null;
+    var entry = meta && data.wordEntries ? data.wordEntries[meta.wordId] : null;
+    var thai = entry ? entry.thai : ((q.prompt && (q.prompt.thai || q.prompt.audioText)) || '');
+    var ipa = entry ? (entry.ipa || '') : ((q.prompt && q.prompt.ipa) || '');
+    var senses = (entry && entry.senses) || [];
+    var primary = senses.length ? senses[0].meaning : ((q.prompt && q.prompt.meaning) || '');
+    var senseIdx = 0;
+    if (entry && entry.senses && meta && meta.senseKey) {
+      for (var i = 0; i < entry.senses.length; i++) {
+        if (entry.senses[i].key === meta.senseKey || String(i + 1) === String(meta.senseKey)) { senseIdx = i; break; }
+      }
+    }
+    var tab = S.fbTab || 'basic';
+    var tabs = '<button class="fb-tab' + (tab === 'basic' ? ' is-on' : '') + '" data-action="fb-tab" data-value="basic">基本</button>' +
+      '<button class="fb-tab' + (tab === 'sense' ? ' is-on' : '') + '" data-action="fb-tab" data-value="sense">义项 ' + (senses.length > 1 ? (senseIdx + 1) + '/' + senses.length : (senses.length || 1)) + '</button>' +
+      '<button class="fb-tab' + (tab === 'ai' ? ' is-on' : '') + '" data-action="fb-tab" data-value="ai">AI 解析</button>';
+    var your = yourAnswerText(q, ST.answer);
+    var cells = your || ST.result.correctText
+      ? '<div class="fb-cells">' +
+        '<div class="fb-cell"><div class="fb-cell-label">你的答案</div><div class="fb-cell-value">' + esc(your || '—') + '</div></div>' +
+        '<div class="fb-cell"><div class="fb-cell-label">正确答案</div><div class="fb-cell-value">' + esc(ST.result.correctText || '—') + '</div></div>' +
+        '</div>'
+      : '';
+    var body = '';
+    if (tab === 'basic') {
+      body = cells +
+        (thai ? '<div class="fb-word">' +
+          '<div><div class="fb-word-thai">' + esc(thai) + '</div>' +
+          '<div class="fb-word-mean">' + esc(primary) + '</div></div>' +
+          '<span class="fb-word-ipa">' + esc(ipa) + '</span>' +
+          '<span class="fb-head-spacer"></span>' +
+          '<button class="fb-head-ico" data-audio="' + esc(thai) + '" aria-label="播放发音">🔊</button>' +
+          '</div>' : '') +
+        (entry && entry.example && entry.example.thai
+          ? '<div class="fb-example"><div class="fb-example-label">例句</div>' +
+            '<div class="fb-example-thai">' + esc(entry.example.thai) + '</div>' +
+            '<div class="fb-example-mean">' + esc(entry.example.translation || '') + '</div></div>'
+          : '<div class="fb-example"><div class="fb-example-label">判分</div><div class="fb-example-mean">' + esc(ST.result.detail || '') + '</div></div>');
+    } else if (tab === 'sense') {
+      body = '<div class="fb-senses">' + (senses.length
+        ? senses.map(function (sn, i) {
+          return '<div class="fb-sense' + (i === senseIdx ? ' is-this' : '') + '">' +
+            '<span class="fb-sense-idx">' + (i + 1) + '</span>' + esc(sn.meaning) +
+            (i === senseIdx ? '<span class="fb-sense-tag">本题</span>' : '') + '</div>';
+        }).join('')
+        : '<div class="fb-sense"><span class="fb-sense-idx">1</span>' + esc(primary) + '</div>') + '</div>';
+    } else {
+      body = aiExplainHtml(ST, q, mode);
+    }
+    var contLabel = mode === 'learn' ? '继续' : '继续';
+    var actions = '';
+    if (!ok && RETRYABLE_TYPES.indexOf(q.type) !== -1) {
+      actions += '<button class="fb-retry" data-action="' + (mode === 'learn' ? 'learn-retry' : 'review-retry') +
+        '" data-testid="course-v3-boundary-retry">再试一次</button>';
+    }
+    actions += '<button class="fb-continue" data-action="' + (mode === 'learn' ? 'learn-continue' : 'review-next') +
+      '" data-testid="feedback-continue-button">' + contLabel + ' ›</button>';
+    if (ok && mode === 'review') {
+      actions += '<button class="fb-quick" data-action="quick-drill" data-testid="feedback-quick-drill">▷ 快速刷题</button>';
+    }
+    return '<div class="feedback-sheet ' + (ok ? 'ok' : 'bad') + '" data-testid="course-v3-feedback">' +
+      '<div class="fb-head">' +
+      '<span class="fb-head-ico">' + (ok ? '✓' : '✕') + '</span>' +
+      '<span class="fb-head-title" data-testid="' + (ok ? 'feedback-correct' : 'feedback-incorrect') + '">' + (ok ? '答对了' : '再看一眼') + '</span>' +
+      '<span class="fb-head-spacer"></span>' +
+      (thai ? '<button class="fb-head-ico" data-audio="' + esc(thai) + '" aria-label="播放发音">▶</button>' : '') +
+      '</div>' +
+      '<div class="fb-tabs">' + tabs + '</div>' +
+      '<div class="fb-body">' + body + '</div>' +
+      '<div class="fb-actions">' + actions + '</div>' +
+      '</div>';
   }
 
   /** AiExplainCard（mod 8736）占位：点「解析」→ loading → result；mock 开关打开时走 error + 重试 */
@@ -479,17 +647,13 @@
   }
 
   function quizFooterHtml(ST, q, mode) {
-    var skip = '<button class="btn-link skip-link" data-action="' + (mode === 'learn' ? 'learn-skip' : 'review-skip') +
-      '" data-testid="study-skip-link">这题先跳过</button>';
+    // ★ study-skip-link 只在「非 learn 答题态」渲染（规格 §3.3/§9.3）
+    //   learn 的跳过语义由底栏「不认识（进测验）」/ 测验步「看答案」承担
+    var skip = mode === 'learn' ? '' :
+      '<button class="btn-link skip-link" data-action="review-skip" data-testid="study-skip-link">这题先跳过</button>';
     if (ST.submitted) {
-      var retry = '';
-      if (ST.result && !ST.result.isCorrect && RETRYABLE_TYPES.indexOf(q.type) !== -1) {
-        retry = '<button class="btn-ghost" data-action="' + (mode === 'learn' ? 'learn-retry' : 'review-retry') +
-          '" data-testid="course-v3-boundary-retry">再试一次</button>';
-      }
-      return '<div class="footer-buttons">' + retry +
-        '<button class="btn-primary" data-action="' + (mode === 'learn' ? 'learn-continue' : 'review-next') +
-        '" data-testid="feedback-continue-button">' + (mode === 'learn' ? '继续' : '下一题') + '</button></div>';
+      // 已提交：反馈 sheet 底部已带「继续 / 再试一次」，这里不再重复渲染按钮
+      return '';
     }
     var can = Q.canSubmit(q, ST.answer);
     var label = Q.submitLabel(q);
@@ -509,33 +673,44 @@
       return learnHeader() + '<div class="loading"><div class="spinner"></div><div>加载题目中…<br><span class="hint mono">GET /api/study/session/v3?mode=learn</span></div></div>';
     }
     if (L.error) {
-      return learnHeader() + '<div class="empty-state" data-testid="page-error">' +
-        '<div class="empty-icon">⚠️</div><div class="empty-title">加载失败</div>' +
-        '<div class="hint">GET /api/study/session/v3 返回 ' + L.status + '（' + esc((L.data && L.data.code) || '') + '）</div>' +
+      return learnHeader() + '<div class="empty-state" data-testid="study-learn-load-failed">' +
+        '<div data-testid="study-learn-load-failed-state">' +
+        '<div class="empty-icon">⚠️</div><div class="empty-title">加载学习会话失败，请稍后重试</div>' +
+        '<div class="hint">GET /api/study/session/v3 返回 ' + L.status + '（' + esc((L.data && L.data.code) || '') + '）</div></div>' +
         '<button class="btn-primary" data-action="learn-reload" data-testid="page-error-retry">重试</button>' +
         '<button class="btn-link" data-action="home">返回首页</button></div>';
     }
     if (L.blocked) {
       return learnHeader() + '<div class="empty-state" data-testid="study-learn-blocked">' +
+        '<div data-testid="study-learn-blocked-state">' +
         '<div class="empty-icon">🔒</div>' +
-        '<div class="empty-title">' + (L.reason === 'no_permission' ? '没有权限学习这本词书' : '这本词书需要订阅') + '</div>' +
-        '<div class="hint">reason = ' + esc(L.reason) + '（阻断态，不是空态）</div>' +
+        '<div class="empty-title">' + (L.reason === 'no_permission' ? '没有权限学习这本词书' : '这本词书需要订阅才能学') + '</div>' +
+        '<div class="hint">' + (L.reason === 'no_permission'
+          ? '当前账号没有这本词书的访问权限，换一本词书试试。'
+          : '这本词书属于订阅内容，订阅后就能学。') + '</div></div>' +
         '<button class="btn-primary" data-action="empty-switch-wordbook" data-testid="study-learn-blocked-switch-wordbook">切换词书</button>' +
         '<button class="btn-link" data-action="home" data-testid="study-learn-blocked-back">返回首页</button></div>';
     }
     if (L.empty) {
       var r = L.reason;
       var extra = '';
+      var msg = '这本词书暂时没有可以学的新词。';
       if (r === 'no_subscription') {
+        msg = '还没有订阅词书，先挑一本。';
         extra = '<button class="btn-primary" data-action="browse-wordlists" data-testid="study-learn-empty-browse">浏览词书</button>';
       } else if (r === 'scope_uwe_only') {
+        msg = '你现在只开了「自建释义」，要学这本词书的新词需要先去设置里打开对应的词书范围。';
         extra = '<button class="btn-primary" data-action="go-settings" data-testid="study-learn-empty-settings">去设置</button>';
       } else if (r === 'books_exhausted') {
+        msg = '当前词书的新词都学完了，换一本继续。';
         extra = '<button class="btn-primary" data-action="empty-switch-wordbook" data-testid="study-learn-empty-switch-wordbook">切换词书</button>';
+      } else if (r === 'quota_reached') {
+        msg = '今日新词额度已用完，明天再来。';
       }
       return learnHeader() + '<div class="empty-state" data-testid="study-learn-empty">' +
+        '<div data-testid="study-learn-empty-state">' +
         '<div class="empty-icon">📭</div><div class="empty-title">暂时没有新词可学</div>' +
-        '<div class="hint">learnEmptyReason = ' + esc(r || '—') + '</div>' + extra +
+        '<div class="hint" data-testid="study-learn-empty-message">' + esc(msg) + '</div></div>' + extra +
         '<button class="btn-ghost" data-action="go-review-setup">去复习</button>' +
         '<button class="btn-link" data-action="home">回首页</button></div>';
     }
@@ -610,12 +785,13 @@
     var L = S.learn;
     var sessionId = L.data.session && L.data.session.id;
     if (!sessionId) return;
+    // ★ 规格 §5.2 Learn 分支：{sessionId, globalWordId, isCorrect, timeSpent, (+可选 senseKey)}
+    //   不带 isNewWord（isNewWord:false 只出现在 review 的 POST 里）
     var body = {
       sessionId: sessionId,
       globalWordId: result.wordId,
       isCorrect: result.isCorrect,
       timeSpent: result.timeSpentMs,
-      isNewWord: true,
     };
     if (result.senseKey) body.senseKey = result.senseKey;
     var p = api.post('/api/study/session', body).then(function (res) {
@@ -675,29 +851,36 @@
     var correct = L.testStats.correct;
     var acc = total ? Math.round((correct / total) * 100) : 0;
     var xp = Math.round(((L.endTs || Date.now()) - L.startTs) / 1000);
-    return headerHtml({ title: '学新词', back: 'home', actions: topbarGear() }) +
+    var failed = (L.failedPayloads || []).length;
+    var actions = '<button class="btn-primary" data-action="learn-more" data-testid="study-learn-more">再学一组</button>' +
+      '<button class="btn-ghost" data-action="go-review-setup" data-testid="study-learn-go-review">去复习</button>' +
+      '<button class="btn-link" data-action="home" data-testid="study-learn-back-home">返回首页</button>';
+    if (failed) {
+      actions = '<button class="btn-primary" data-action="learn-retry-pending" data-testid="study-learn-retry-pending">重试储存 ' + failed + ' 项</button>' + actions;
+    }
+    // pending 区块（study-learn-pending）：只有存在没储存成功的毕业上报时才出现
+    var pendingBlock = failed
+      ? '<div class="pending-block" data-testid="study-learn-pending">' +
+        '<div class="pending-title">' + failed + ' 项没储存成功</div>' +
+        '<div class="hint">网络或服务异常，这几项还没记进学习进度，可以重试。</div></div>'
+      : '';
+    return headerHtml({ title: '学新词', back: 'home' }) +
       '<div class="screen-body">' +
-      '<div class="result-card">' +
-      '  <div class="result-emoji">🎉</div>' +
-      '  <h2 class="result-title">本组完成！</h2>' +
-      '  <div class="result-sub">本组学了 ' + learned + ' 项' + (L.quotaReached ? '（今日额度已用完）' : '') + '</div>' +
-      '  <div class="result-grid">' +
-      '    <div class="rg"><b>' + learned + '</b><span>本组学了</span></div>' +
-      '    <div class="rg"><b>' + S.usage.used + '</b><span>今日已学</span></div>' +
-      '    <div class="rg"><b>' + acc + '%</b><span>正确率（' + correct + '/' + total + '）</span></div>' +
-      '    <div class="rg"><b>' + xp + '</b><span>XP（本地秒数）</span></div>' +
-      '  </div>' +
-      (L.failedPayloads && L.failedPayloads.length
-        ? '<div class="banner-warn">' + L.failedPayloads.length + ' 项没储存成功（待重试）' +
-          '<button class="btn-link" data-action="learn-retry-pending" data-testid="study-learn-retry-pending">重试储存</button></div>'
-        : (L.pending ? '<div class="banner-warn">' + L.pending + ' 项没储存成功（待重试）</div>' : '')) +
-      '  <div class="result-actions">' +
-      '    <button class="btn-primary" data-action="learn-more" data-testid="study-learn-more">再学一组</button>' +
-      '    <button class="btn-ghost" data-action="go-review-setup" data-testid="study-learn-go-review">去复习</button>' +
-      '    <button class="btn-link" data-action="home" data-testid="study-learn-back-home">返回首页</button>' +
-      '  </div>' +
-      '  <div class="hint center">xpEarned = Math.round((now - startTs)/1000)，客户端本地算（L2031139）</div>' +
-      '</div></div>';
+      pendingBlock +
+      resultViewHtml({
+        testid: 'study-learn-complete',
+        testidResult: 'study-learn-complete-result',
+        testidScore: 'study-learn-complete-stats',
+        face: acc >= 85 ? '😌' : '🙂',
+        title: '本组完成！',
+        sub: '恭喜完成「学新词」' + (acc >= 85 ? ' · 表现优秀' : (acc >= 60 ? ' · 表现不错' : ' · 继续加油')),
+        motiv: '本组学了 ' + learned + ' 项' + (L.quotaReached ? '（今日新词额度已用完）' : '') + '，继续保持这个势头！',
+        acc: acc, correct: correct, total: total, unit: '题', xp: xp,
+        hint: '本组学了 ' + learned + ' 项 · 今日已学 ' + S.usage.used + '/' + S.usage.limit + ' 项' +
+          (failed ? ' · 待重试 ' + failed + ' 项' : '') +
+          '<br>XP 按本次会话时长（秒）在客户端本地估算。',
+        actions: actions,
+      }) + '</div>';
   }
 
   /* ------------------------------------------------------------------ *
@@ -733,7 +916,7 @@
       toast('已标记「认识」，本次不再测验这个词', {
         label: '撤销',
         action: 'learn-undo-known',
-        duration: 6000,
+        duration: 8000,
       });
     }, 50);
     S._lastKnownItem = itemId;
@@ -888,8 +1071,8 @@
       '<div class="thai-hero small">' + esc(e.thai) + '</div>' +
       '<div class="ipa">' + esc(e.ipa || '') + '</div>' +
       '<div class="zh-big">' + esc(ctx.sense.meaning || '') + '</div>' +
-      '<div class="hint mono">wordId=' + esc(e.id) + ' · audioUrl=' + esc(e.audioUrl || '—') + '</div>' +
-      '<div class="hint">senses 共 ' + ((e.senses && e.senses.length) || 0) + ' 个义项（原型只渲染第一个）</div>' +
+      '<div class="hint">这个词共有 ' + ((e.senses && e.senses.length) || 0) + ' 个义项' +
+      (((e.senses && e.senses.length) || 0) > 1 ? '，每个义项在反馈页的「义项」标签里能逐个看。' : '。') + '</div>' +
       '<div class="modal-actions"><button class="btn-ghost" data-action="modal-cancel">关闭</button></div></div></div>';
   }
 
@@ -897,12 +1080,12 @@
     var ctx = learnCurrentEntry();
     if (!ctx) return '';
     return '<div class="modal-mask"><div class="modal sheet" data-testid="learn-shadowing-sheet">' +
-      '<div class="modal-title">跟读（LearnShadowCard）</div>' +
+      '<div class="modal-title">跟读练习</div>' +
       '<div class="thai-big">' + esc(ctx.entry.thai) + '</div>' +
       '<div class="ipa">' + esc(ctx.sense.meaning || '') + '</div>' +
       '<button class="audio-btn" type="button" data-audio="' + esc(ctx.entry.thai) + '">🔊 听示范</button>' +
       '<button class="record-btn" type="button" data-action="shadow-record" data-testid="learn-shadowing-record">🎙 按住跟读（占位）</button>' +
-      '<div class="hint">跟读打分在真实 App 走 LearnShadowHoldButton + 上传；原型只记录一次占位事件</div>' +
+      '<div class="hint">按住按钮跟读并松手，松开后会给一次占位打分（原型不采集真实音频）。</div>' +
       '<div class="modal-actions"><button class="btn-ghost" data-action="modal-cancel">关闭</button></div></div></div>';
   }
 
@@ -917,6 +1100,10 @@
       return '<button class="seg-btn' + (st.reviewMode === v ? ' is-on' : '') + '" data-action="set-review-mode" data-value="' + v + '">' +
         (v === 'normal' ? '普通模式' : '刷题模式 · Pro') + '</button>';
     }).join('');
+    var orders = Core.LEARN_ORDER_OPTIONS.map(function (v) {
+      return '<button class="seg-btn' + (st.learnOrder === v ? ' is-on' : '') + '" data-action="set-learn-order" data-value="' + v + '">' +
+        (v === 'sequential' ? '按词书顺序' : '随机打乱') + '</button>';
+    }).join('');
     return '<div class="modal-mask"><div class="modal settings-modal" data-testid="study-settings-popover">' +
       '<div class="modal-title">学习设置</div>' +
       '<div class="setting-row">' +
@@ -929,6 +1116,9 @@
       '<div class="seg">' + modes + '</div></div>' +
       '<div class="setting-row col"><div class="setting-main"><div class="setting-label">每组题数</div>' +
       '<div class="hint">query 参数 reviewSize</div></div><div class="seg">' + sizes + '</div></div>' +
+      '<div class="setting-row col"><div class="setting-main"><div class="setting-label">学新词的顺序</div>' +
+      '<div class="hint">query 参数 <code>learnOrder</code>：sequential 按词书顺序抓新词，shuffle 随机打乱</div></div>' +
+      '<div class="seg" data-testid="study-settings-learn-order">' + orders + '</div></div>' +
       (S.settingsDirty
         ? '<div class="banner-hint" data-testid="settings-next-round-notice">已保存 · 下一组生效</div>'
         : '<div class="hint">修改后只影响下一组题（会话内不改已拉取的队列）</div>') +
@@ -1001,7 +1191,7 @@
       (due > 0
         ? '<button class="btn-primary big" data-action="start-review">开始复习（' + Math.min(due, Number(st.reviewSize)) + ' 题）</button>'
         : '<div class="empty-state small"><div class="empty-title">暂时没有到期的词</div>' +
-          '<div class="hint">空到期态：study-review-empty-state · review.emptyTitle</div>' +
+          '<div class="hint">今天没有到期的词：可以先学几个新词，或者换一本词书。</div>' +
           '<button class="btn-primary" data-action="go-learn">去学新词</button>' +
           '<button class="btn-link" data-action="start-review">仍然开始（mock 会返回空队列 → 空态）</button></div>') +
       '</div>';
@@ -1012,6 +1202,7 @@
     S.review = { loading: true };
     render();
     var nonce = (extra && extra.retryNonce) || Core.retryNonceNow();
+    // nonce 只当 remount key（mock 传输层用它区分「新的会话实例」），buildSessionQuery 不会把它写进 query
     var params = reviewParams({ retryNonce: nonce });
     api.get('/api/study/session/v3', params).then(function (res) {
       if (res.status !== 200) {
@@ -1021,6 +1212,7 @@
         return;
       }
       var data = res.data;
+      data.questions = contractFilter(data.questions); // 未注册题型 → 不渲染、不上报
       if (!data.questions.length) {
         S.review = { empty: true, data: data, reason: (data.meta && data.meta.reviewEmptyReason) || 'no_due' };
         S.screen = 'review-empty';
@@ -1035,7 +1227,10 @@
         answer: null,
         submitted: false,
         result: null,
-        score: { answered: 0, correct: 0 },
+        // quick-drill 重拉 session 时把已有作答统计带过来，避免结算显示 0/0
+        score: (extra && extra.carryScore)
+          ? { answered: extra.carryScore.answered, correct: extra.carryScore.correct }
+          : { answered: 0, correct: 0 },
         wrongList: [],
         retryRound: 0,
         localRetryPrompt: false,
@@ -1072,11 +1267,10 @@
     var rr = R && R.questions && R.questions.length ? (R.index + 1) + '/' + R.questions.length : '';
     return headerHtml({
       title: '复习',
-      pillTitle: rr ? '第 ' + rr + ' 题' : '',
+      pillTitle: rr ? rr : '',
       right: '已答 ' + (R && R.score ? R.score.answered : 0) + ' 题',
       back: 'review-exit',
-      pillAction: topbarPillCheck(meta ? meta.wordId : ''),
-      actions: topbarGear(),
+      actions: topbarPillCheck(meta ? meta.wordId : '') + topbarGear(),
       progress: pct,
     });
   }
@@ -1123,18 +1317,32 @@
     if (reason === 'question_type_unavailable') {
       // 专项空态（study-review-empty-change-question-type）
       return headerHtml({ title: '复习', back: 'home', actions: topbarGear() }) +
-        '<div class="empty-state" data-testid="study-review-empty-state">' +
+        '<div class="empty-state" data-testid="study-review-empty">' +
+        '<div data-testid="study-review-empty-state">' +
         '<div class="empty-icon">🎯</div>' +
         '<div class="empty-title">这个题型暂时没有可练的题</div>' +
-        '<div class="hint">reviewEmptyReason = question_type_unavailable</div>' +
+        '<div class="hint" data-testid="study-review-empty-message">当前词书里没有这个题型的可练内容，换一个题型或换本词书试试。</div></div>' +
         '<button class="btn-primary" data-action="review-change-type" data-testid="study-review-empty-change-question-type">换题型</button>' +
-        '<button class="btn-link" data-action="home">回首页</button></div>';
+        '<button class="btn-link" data-action="home" data-testid="session-empty-back">回首页</button></div>';
+    }
+    if (reason === 'current_list_no_learned') {
+      // 当前词书一个词都没学过 → study-review-empty-current-list
+      return headerHtml({ title: '复习', back: 'home', actions: topbarGear() }) +
+        '<div class="empty-state" data-testid="study-review-empty-current-list">' +
+        '<div data-testid="study-review-empty-state">' +
+        '<div class="empty-icon">📖</div>' +
+        '<div class="empty-title">这本词书还没有学过的词</div>' +
+        '<div class="hint" data-testid="study-review-empty-message">复习只安排学过的词。先学几个新词，之后这里就会有到期复习。</div></div>' +
+        '<button class="btn-primary" data-action="go-learn" data-testid="study-review-go-learn">去学新词</button>' +
+        (switchable ? '<select id="wordListSelect" class="select" data-testid="study-review-empty-switch-wordbook">' + wlOpts + '</select>' : '') +
+        '<button class="btn-link" data-action="home" data-testid="session-empty-back">回首页</button></div>';
     }
     return headerHtml({ title: '复习', back: 'home', actions: topbarGear() }) +
-      '<div class="empty-state" data-testid="study-review-empty-state">' +
+      '<div class="empty-state" data-testid="study-review-empty">' +
+      '<div data-testid="study-review-empty-state">' +
       '<div class="empty-icon">📅</div>' +
       '<div class="empty-title">暂时没有到期的词</div>' +
-      '<div class="hint">review.emptyTitle · 客户端没有「提前复习」（earlyReview 是死文案）</div>' +
+      '<div class="hint" data-testid="study-review-empty-message">今天没有需要复习的词。明天再来，或者先去学几个新词。</div></div>' +
       '<button class="btn-primary" data-action="go-learn" data-testid="study-review-go-learn">去学新词</button>' +
       (switchable ? '<select id="wordListSelect" class="select" data-testid="study-review-empty-switch-wordbook">' + wlOpts + '</select>' : '') +
       '<button class="btn-link" data-action="home" data-testid="session-empty-back">回首页</button>' +
@@ -1252,12 +1460,13 @@
     render();
     Promise.all(R.inflight)
       .then(function () {
+        // R.retryNonce 只用于 mock 侧会话实例（drillCursor / 题型轮转起点），不进 query
         return api.get('/api/study/session/v3', reviewParams({ retryNonce: R.retryNonce }));
       })
       .then(function (res) {
         var next = res.data;
         var hasMore = !!(next && next.meta && next.meta.hasDueReview && next.questions && next.questions.length > 0);
-        var chunkQs = hasMore ? next.questions : [];
+        var chunkQs = hasMore ? contractFilter(next.questions) : [];
         var r = Core.drillNextChunk(R.drillQueue, chunkQs);
         R.drillQueue = r.state;
         logLocal('drill', 'drillNextChunk(nextIds=' + chunkQs.length + ') → append=' + r.append.length + ' exhausted=' + r.state.exhausted + ' carry 清空');
@@ -1302,6 +1511,29 @@
     render();
   }
 
+  /** 结算页（StudySessionResult / StatusScaffold + NumberHero）—— 对齐 photo_D778B4F3 */
+  function resultViewHtml(o) {
+    // o.testid 外层容器（session-complete / session-round-complete / study-learn-complete）
+    // o.testidBody 主体（course-complete）；不给就沿用原结构，把 o.testid 放在卡片上
+    var card = '<div class="result-card" data-testid="' + (o.testidBody || o.testid) + '">' +
+      '<div class="result-face">' + (o.face || '😌') + '</div>' +
+      '<h2 class="result-title"' + (o.testidResult ? ' data-testid="' + o.testidResult + '"' : '') + '>' + esc(o.title) + '</h2>' +
+      '<div class="result-sub">' + o.sub + '</div>' +
+      '<div class="result-motiv">' + o.motiv + '</div>' +
+      '<div class="result-score"' + (o.testidScore ? ' data-testid="' + o.testidScore + '"' : '') + '>' +
+      '  <div class="result-acc"><div class="result-acc-label">正确率</div>' +
+      '    <div class="result-acc-value">' + o.acc + '<small>%</small></div></div>' +
+      '  <div class="result-side">' +
+      '    <div><div class="result-side-value">' + o.correct + '/' + o.total + '</div><div class="result-side-label">' + (o.unit || '题') + '</div></div>' +
+      '    <div><div class="result-side-value">+' + o.xp + '</div><div class="result-side-label">XP 获得 · 基础奖励</div></div>' +
+      '  </div>' +
+      '</div>' +
+      (o.hint ? '<div class="result-hint" style="text-align:left;margin-top:12px">' + o.hint + '</div>' : '') +
+      '</div>';
+    return (o.testidBody ? '<div class="result-wrap" data-testid="' + o.testid + '">' + card + '</div>' : card) +
+      '<div class="result-sheet">' + o.actions + '</div>';
+  }
+
   function reviewResultHtml() {
     var R = S.review;
     var answered = R.score.answered;
@@ -1309,25 +1541,34 @@
     var wrong = answered - correct;
     var acc = answered ? Math.round((correct / answered) * 100) : 0;
     var xp = Math.round(((R.endTs || Date.now()) - R.startTs) / 1000);
-    var title = R.retryRound > 0 ? '第一轮完成！' : (wrong === 0 ? '全部答对，继续保持！' : '第一轮完成！');
-    return headerHtml({ title: '复习', back: 'home', actions: topbarGear() }) +
+    var title = acc >= 85 ? '优秀!' : (acc >= 60 ? '不错!' : '继续加油!');
+    // ★ 标签切换（规格 §3.6 / §9.5#39）：
+    //   session-round-complete（重练轮）→ roundComplete.retryWrong('重练错题') + roundComplete.endStudy('结束学习')
+    //   session-complete（普通 / drill 结算）→ complete.tryAgain('继续练习') + session.backToHome('返回首页')
+    var isRound = R.retryRound > 0;
+    var retryLabel = isRound ? '重练错题' : '继续练习';
+    var contLabel = isRound ? '结束学习' : '返回首页';
+    var actions = '<button class="btn-primary" data-action="' + (isRound ? 'review-retry-local' : 'review-retry-server') +
+      '" data-testid="course-complete-retry-primary-button">' + (isRound ? '↻ ' : '') + retryLabel + '</button>' +
+      '<button class="btn-ghost" data-action="review-end" data-testid="course-complete-continue-button">' + contLabel + '</button>';
+    var modeText = R.isDrill ? '刷题模式' : '普通模式';
+    var statText = answered
+      ? modeText + ' · 答了 ' + answered + ' 题、答错 ' + wrong + ' 题' + (isRound ? ' · 重练 ' + R.retryRound + ' 轮（不上报）' : '')
+      : modeText + ' · 本次没有作答记录';
+    return headerHtml({ title: '复习', back: 'home' }) +
       '<div class="screen-body">' +
-      '<div class="result-card" data-testid="session-round-complete">' +
-      '  <div class="result-emoji">' + (wrong === 0 ? '🌟' : '🎯') + '</div>' +
-      '  <h2 class="result-title">' + esc(title) + '</h2>' +
-      '  <div class="result-grid">' +
-      '    <div class="rg"><b>' + correct + '</b><span>正确</span></div>' +
-      '    <div class="rg"><b>' + wrong + '</b><span>错误</span></div>' +
-      '    <div class="rg"><b>' + acc + '%</b><span>正确率（' + correct + '/' + answered + '）</span></div>' +
-      '    <div class="rg"><b>' + xp + '</b><span>XP（本地秒数）</span></div>' +
-      '  </div>' +
-      '  <div class="hint center">模式：' + (R.isDrill ? '刷题（drill）· 续片 ' + R.chunks + ' 次 · carry 剩余 ' + R.drillQueue.carry.length : '普通（normal）') +
-      ' · 本地重练轮 ' + R.retryRound + '/3 · 结算原因 ' + esc(R.completeReason || '') + '</div>' +
-      '  <div class="result-actions">' +
-      '    <button class="btn-primary" data-action="review-retry-server">重练错题（新 retryNonce 重拉 session）</button>' +
-      '    <button class="btn-ghost" data-action="review-end">结束学习</button>' +
-      '  </div>' +
-      '</div></div>';
+      resultViewHtml({
+        testid: isRound ? 'session-round-complete' : 'session-complete',
+        testidBody: 'course-complete',
+        testidScore: 'course-complete-score',
+        face: acc >= 85 ? '😌' : '🙂',
+        title: title,
+        sub: '恭喜完成「' + esc(isRound ? '重练' : '复习') + '」',
+        motiv: acc >= 85 ? '表现出色！继续保持这个势头！' : '每一次作答都在加固记忆，继续保持！',
+        acc: acc, correct: correct, total: answered, unit: '题', xp: xp,
+        hint: statText + '<br>XP 按本次会话时长（秒）在客户端本地估算；正确率按本次作答的题数统计。',
+        actions: actions,
+      }) + '</div>';
   }
 
   /* ==================================================================== *
@@ -1340,7 +1581,7 @@
       return '<div class="modal-mask"><div class="modal">' +
         '<div class="modal-title">标记为「认识」？</div>' +
         '<div class="modal-thai">' + esc(m.thai) + '</div>' +
-        '<div class="modal-desc">标记后这个词本次会话不再测验（removed）。可以撤销，但撤销后会回到「重学」。<span class="hint">MarkKnownConfirmDialog</span></div>' +
+        '<div class="modal-desc">标记后这个词本次会话不再测验。可以撤销（撤销后会回到「重学」队列）。</div>' +
         '<div class="modal-actions"><button class="btn-ghost" data-action="modal-cancel">取消</button>' +
         '<button class="btn-primary" data-action="modal-confirm-known">确认认识</button></div>' +
         '</div></div>';
@@ -1348,16 +1589,19 @@
     if (m.type === 'roundEnd') {
       return '<div class="modal-mask"><div class="modal">' +
         '<div class="modal-title">第一轮完成！</div>' +
-        '<div class="modal-desc">有 <b>' + m.wrongCount + '</b> 道题答错了，是否重新练习？<span class="hint">roundComplete.wrongCount</span></div>' +
+        '<div class="modal-desc">有 <b>' + m.wrongCount + '</b> 道题答错了，要不要现在重练一遍？</div>' +
         '<div class="modal-actions"><button class="btn-ghost" data-action="modal-end-study">结束学习</button>' +
         '<button class="btn-primary" data-action="modal-retry-wrong">重练错题</button></div>' +
         '</div></div>';
     }
     if (m.type === 'exit') {
       var ctx = S.screen === 'learn' ? 'learn' : 'review';
+      var pend = ctx === 'learn' && S.learn && S.learn.failedPayloads ? S.learn.failedPayloads.length : 0;
       return '<div class="modal-mask"><div class="modal" data-testid="exit-confirm-modal">' +
-        '<div class="modal-title">确认退出？</div>' +
-        '<div class="modal-desc">退出后将结束本次学习并显示结算。当前学习进度将被保存为本次成绩。<span class="hint">study:exitModal</span></div>' +
+        '<div class="modal-title">' + (pend ? pend + ' 项没储存成功' : '确认退出？') + '</div>' +
+        '<div class="modal-desc">' + (pend
+          ? '网络或服务异常，还有 ' + pend + ' 项学习进度没记下来。退出后这些项不会计入本次成绩，可以稍后在完成页重试。'
+          : '退出后将离开本次学习，已经答过的题会保存为本次成绩。') + '</div>' +
         '<div class="modal-actions"><button class="btn-ghost" data-action="modal-cancel" data-testid="exitModal.continue">继续学习</button>' +
         '<button class="btn-primary" data-action="modal-confirm-exit" data-testid="exitModal.exit" data-ctx="' + ctx + '">退出并结算</button></div>' +
         '</div></div>';
@@ -1367,7 +1611,7 @@
         '<div class="modal-title">标为已掌握？</div>' +
         '<div class="modal-thai">' + esc(m.word.thai) + '</div>' +
         '<div class="modal-desc">“' + esc(m.word.meaning) + '” 会被挂起（PUT /api/study/suspended-words/' + esc(m.word.wordId) +
-        '），之后不再出现在复习里。可以撤销。<span class="hint">suspend.markKnown / MarkKnownConfirmDialog</span></div>' +
+        '），之后不再出现在复习里。可以撤销。</div>' +
         '<div class="modal-actions"><button class="btn-ghost" data-action="modal-cancel">取消</button>' +
         '<button class="btn-primary" data-action="modal-confirm-suspend">标为已掌握</button></div>' +
         '</div></div>';
@@ -1375,7 +1619,24 @@
     if (m.type === 'words') return learnWordListHtml();
     if (m.type === 'detail') return learnDetailHtml();
     if (m.type === 'shadow') return learnShadowHtml();
+    if (m.type === 'wordlists') return wordListsSheetHtml();
     return '';
+  }
+
+  /** 「浏览词书」弹层（study-landing-browse 的落点；真实 App 是 /word-lists/public 页） */
+  function wordListsSheetHtml() {
+    var rows = S.wordLists.map(function (w) {
+      var on = w.id === S.currentWordListId;
+      return '<button class="word-row' + (on ? ' is-on' : '') + '" data-action="switch-wordlist" data-value="' + esc(w.id) + '">' +
+        '<span class="word-thai">' + esc(w.name) + '</span>' +
+        '<span class="word-mean">新词 ' + w.newWordsCount + ' · 到期 ' + w.dueCount + '</span>' +
+        '<span class="word-state">' + (on ? '当前' : '切换') + '</span></button>';
+    }).join('');
+    return '<div class="modal-mask"><div class="modal sheet" data-testid="study-wordlists-sheet">' +
+      '<div class="modal-title">浏览词书（mock）</div>' +
+      '<div class="word-list">' + rows + '</div>' +
+      '<div class="hint">选一本就切换当前词书（PUT /api/study/current-word-list）。真实 App 这里是 /word-lists/public 公开词书列表页。</div>' +
+      '<div class="modal-actions"><button class="btn-ghost" data-action="modal-cancel">关闭</button></div></div></div>';
   }
 
   function toastHtml() {
@@ -1398,7 +1659,11 @@
     else if (e.query && Object.keys(e.query).length) {
       qs = '?' + Object.keys(e.query).map(function (k) { return k + '=' + e.query[k]; }).join('&');
     }
-    var bodyHtml = e.body ? '<div class="log-body mono">body: ' + esc(JSON.stringify(e.body)) + '</div>' : '';
+    // retryNonce 是路由参数 / remount key，不进 query；这里只做备注
+    var remountNote = (e.query && e.query.retryNonce)
+      ? '<div class="log-note mono">remount key：retryNonce=' + esc(e.query.retryNonce) + '（路由参数，不进 query）</div>'
+      : '';
+    var bodyHtml = (e.body ? '<div class="log-body mono">body: ' + esc(JSON.stringify(e.body)) + '</div>' : '') + remountNote;
     var respSummary = '';
     if (e.data) {
       if (e.path === '/api/study/session/v3') {
@@ -1436,11 +1701,19 @@
       '<label class="chk"><input type="checkbox" id="chkAllTypes"' + (api.server.mockLearnAllTypes ? ' checked' : '') + '> Learn 也用全部 18 题型轮转</label>' +
       '<label class="chk"><input type="checkbox" id="chkManualStart"' + (S.mock.manualStart ? ' checked' : '') + '> 加载完先显示「开始学习」卡（study-start-button）</label>' +
       '<label class="chk"><input type="checkbox" id="chkAiFail"' + (S.mock.aiExplainFail ? ' checked' : '') + '> 模拟 AI 解析失败（AiExplainCard retry）</label>' +
+      '<label class="chk"><input type="checkbox" id="chkGradFail"' + (api.server.mockGradFail ? ' checked' : '') + '> 模拟毕业上报失败（POST 500 → study-learn-pending / -retry-pending）</label>' +
       '<div class="chk-row"><span class="chk-label">Learn 空态/阻断态：</span>' +
       '<select id="selLearnEmpty" class="mini-select">' +
       ['off', 'books_exhausted', 'no_subscription', 'scope_uwe_only', 'subscription_required', 'no_permission'].map(function (v) {
         return '<option value="' + v + '"' + ((api.server.mockLearnEmptyReason || 'off') === v ? ' selected' : '') + '>' +
           ({ off: '关闭', books_exhausted: 'books_exhausted（切换词书）', no_subscription: 'no_subscription（浏览词书）', scope_uwe_only: 'scope_uwe_only（去设置）', subscription_required: '阻断：需要订阅', no_permission: '阻断：无权限' })[v] + '</option>';
+      }).join('') +
+      '</select></div>' +
+      '<div class="chk-row"><span class="chk-label">复习空态（reviewEmptyReason）：</span>' +
+      '<select id="selReviewEmpty" class="mini-select">' +
+      ['off', 'no_due', 'current_list_no_learned', 'question_type_unavailable'].map(function (v) {
+        return '<option value="' + v + '"' + ((api.server.mockReviewEmptyReason || 'off') === v ? ' selected' : '') + '>' +
+          ({ off: '关闭', no_due: 'no_due（无到期）', current_list_no_learned: 'current_list_no_learned（换词书）', question_type_unavailable: 'question_type_unavailable（换题型）' })[v] + '</option>';
       }).join('') +
       '</select></div>' +
       '</div>' +
@@ -1539,6 +1812,15 @@
     bindCheck('chkAllTypes', function (v) { api.control({ mockLearnAllTypes: v }); render(); });
     bindCheck('chkManualStart', function (v) { S.mock.manualStart = v; render(); });
     bindCheck('chkAiFail', function (v) { S.mock.aiExplainFail = v; render(); });
+    bindCheck('chkGradFail', function (v) { api.control({ mockGradFail: v }); render(); });
+    var selReviewEmpty = document.getElementById('selReviewEmpty');
+    if (selReviewEmpty) {
+      selReviewEmpty.addEventListener('change', function () {
+        api.control({ mockReviewEmptyReason: selReviewEmpty.value });
+        logLocal('mock', 'mockReviewEmptyReason = ' + selReviewEmpty.value);
+        render();
+      });
+    }
     var selEmpty = document.getElementById('selLearnEmpty');
     if (selEmpty) {
       selEmpty.addEventListener('change', function () {
@@ -1657,7 +1939,14 @@
       case 'modal-confirm-exit':
         S.modal = null;
         if (el.getAttribute('data-ctx') === 'learn') {
-          if (S.learn) finishLearn();
+          // trackAbandoned + router.back()：learn 退出直接回首页（不伪造完成页）
+          var learnedN = S.learn ? S.learn.synced : 0;
+          logLocal('learn', 'trackAbandoned：learn 中途退出（本组已毕业 ' + learnedN + ' 项）→ 回首页，不显示完成页');
+          S.learn = null;
+          S.screen = 'home';
+          S.modal = null;
+          refreshHome();
+          toast('已退出学新词，本组已毕业 ' + learnedN + ' 项');
         } else {
           if (S.review) finishReview('exit');
         }
@@ -1746,6 +2035,17 @@
         logLocal('learn', 'learn-shadowing-record：按住跟读（占位，不采集真实音频）');
         toast('🎙 跟读已记录（占位）');
         break;
+      case 'fb-tab':
+        S.fbTab = (el && el.getAttribute('data-value')) || 'basic';
+        render();
+        break;
+      case 'quick-drill': {
+        S.settings.reviewMode = 'drill';
+        var carry = S.review && S.review.score ? { answered: S.review.score.answered, correct: S.review.score.correct } : null;
+        logLocal('review', '快速刷题（feedback-quick-drill）→ reviewMode=drill → 重拉 session（已答 ' + (carry ? carry.answered : 0) + ' 题带到新 session）');
+        startReview({ carryScore: carry });
+        break;
+      }
       case 'ai-explain': {
         var qx = S.screen === 'learn' ? learnCurrentQ() : S.screen === 'review' ? reviewCurrentQ() : null;
         var STx = S.screen === 'learn' ? S.learn : S.screen === 'review' ? S.review : null;
@@ -1808,6 +2108,25 @@
       case 'review-retry-server':
         startReview({ retryNonce: Core.retryNonceNow() });
         break;
+      case 'review-retry-local': {
+        // 重练轮结算页的「重练错题」= 本地 setQuestions(wrongList)（规格 #46 重练轮分支：不发 GET、不上报）
+        var Rr = S.review;
+        if (!Rr) break;
+        var wq = Core.filterWrongList(Rr.wrongList || [], Rr.data.questionMeta, Rr.seenWordIds);
+        if (!wq.length) { toast('这一轮没有错题了'); break; }
+        Rr.questions = wq;
+        Rr.index = 0;
+        Rr.retryRound = 0;
+        Rr.wrongList = [];
+        Rr.completed = false;
+        Rr.localRetryPrompt = false;
+        resetAnswer(Rr);
+        Rr.questionStart = Date.now();
+        S.screen = 'review';
+        logLocal('review', '结算页「重练错题」（本地重练）→ questions = 本轮错题 ' + wq.length + ' 题（不发 GET、不上报）');
+        render();
+        break;
+      }
       case 'review-end':
         S.screen = 'home';
         refreshHome();
@@ -1835,9 +2154,37 @@
           render();
         }
         break;
+      case 'set-learn-order':
+        if (Core.isLearnOrderOption(el.getAttribute('data-value'))) {
+          S.settings.learnOrder = el.getAttribute('data-value');
+          S.settingsDirty = true;
+          logLocal('settings', 'learnOrder = ' + S.settings.learnOrder + '（进 query，下一组学新词生效）');
+          render();
+        }
+        break;
       // ---- 空态 / 阻断态 ----
-      case 'empty-switch-wordbook':
-      case 'browse-wordlists': {
+      case 'browse-wordlists':
+        S.modal = { type: 'wordlists' };
+        logLocal('wordbook', '浏览词书（study-landing-browse / study-learn-empty-browse）→ 真实 App 跳 /word-lists/public；原型用弹层列出 mock 词书');
+        render();
+        break;
+      case 'switch-wordlist': {
+        var target = el.getAttribute('data-value');
+        if (!target) break;
+        S.modal = null;
+        S.currentWordListId = target;
+        api.put('/api/study/current-word-list', { wordListId: target }).then(function () {
+          api.control({ wordListId: target });
+          logLocal('wordbook', '切换词书 → ' + target + '（WordbookSwitcher.open）');
+          if (S.screen === 'home') {
+            refreshHome();
+          } else {
+            refreshHome().then(function () { startLearn(); });
+          }
+        });
+        break;
+      }
+      case 'empty-switch-wordbook': {
         var other = S.wordLists.filter(function (w) { return w.id !== S.currentWordListId; })[0];
         if (!other) {
           toast('没有可切换的词书');
@@ -1880,6 +2227,7 @@
       return;
     }
     var res = Q.grade(q, ST.answer);
+    S.fbTab = 'basic';
     ST.submitted = true;
     ST.result = res;
     if (which === 'learn') handleLearnAnswer(res.isCorrect);

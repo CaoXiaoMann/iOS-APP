@@ -263,6 +263,21 @@
     return '<button class="audio-btn" type="button" data-audio="' + esc(text) + '">🔊 ' + esc(label || '发音') + '</button>';
   }
 
+  /** 绿色题干 hero 卡：类型标签 + 大标题 + 题干（对齐 photo_5F63402C） */
+  function qhero(label, title, inner) {
+    return '<div class="qhero">' +
+      (label ? '<div class="qhero-label">' + esc(label) + '</div>' : '') +
+      (title ? '<div class="qhero-title">' + esc(title) + '</div>' : '') +
+      (inner || '') + '</div>';
+  }
+
+  function qheroAudioBtn(text, slow) {
+    return '<div class="qhero-audio">' +
+      '<button class="audio-btn" type="button" data-audio="' + esc(text) + '" aria-label="播放发音">▶</button>' +
+      (slow ? '<span class="slow-chip">⏳ ' + esc(slow) + '</span>' : '') +
+      '</div>';
+  }
+
   function optionsHtml(q, ans, submitted, result, lang, showNote) {
     return '<div class="options">' + q.options.map(function (o) {
       var cls = 'opt' + (lang === 'th' ? ' opt-th' : '');
@@ -294,29 +309,24 @@
 
   var RENDER = {
     thai_to_meaning: function (q, ans, submitted) {
-      return '<div class="prompt">' +
-        '<div class="thai-big">' + esc(q.prompt.thai) + '</div>' +
-        '<div class="ipa">' + esc(q.prompt.ipa || '') + '</div>' +
-        audioBtn(q.prompt.thai) +
-        '</div>' +
+      return qhero('看泰文选中文', '这个词是什么意思？',
+        '<div class="qhero-thai">' + esc(q.prompt.thai) + '</div>' +
+        (q.prompt.ipa ? '<div class="hero-ipa">[' + esc(q.prompt.ipa) + ']</div>' : '') +
+        qheroAudioBtn(q.prompt.thai, '0.65×')) +
         '<div class="qlabel">选择正确的中文释义</div>' +
         optionsHtml(q, ans, submitted);
     },
 
     meaning_to_thai: function (q, ans, submitted) {
-      return '<div class="prompt">' +
-        '<div class="zh-big">' + esc(q.prompt.meaning) + '</div>' +
-        '<div class="pos">' + esc(q.prompt.pos || '') + '</div>' +
-        '</div>' +
+      return qhero('看中文选泰文', '用泰文怎么说？',
+        '<div class="qhero-thai" style="font-family:inherit;font-size:32px">' + esc(q.prompt.meaning) + '</div>' +
+        (q.prompt.pos ? '<div class="hero-ipa">' + esc(q.prompt.pos) + '</div>' : '')) +
         '<div class="qlabel">选择对应的泰文单词</div>' +
         optionsHtml(q, ans, submitted, null, 'th');
     },
 
     audio_to_thai: function (q, ans, submitted) {
-      return '<div class="prompt">' +
-        '<div class="audio-hero">' + audioBtn(q.prompt.audioText, '播放发音') + '</div>' +
-        '<div class="hint">听发音，选出对应的泰文单词（自动播放为示意）</div>' +
-        '</div>' +
+      return qhero('听音选词', '你听到的是哪个词？', qheroAudioBtn(q.prompt.audioText, '0.65×')) +
         optionsHtml(q, ans, submitted, null, 'th');
     },
 
@@ -379,26 +389,35 @@
     matching: function (q, ans, submitted) {
       var byId = {};
       q.pairs.forEach(function (p) { byId[p.id] = p; });
-      function badge(pairId) {
-        var idx = q.pairs.map(function (p) { return p.id; }).indexOf(pairId);
-        return '<span class="pair-badge pc-' + (idx % 4) + '">' + (idx + 1) + '</span>';
-      }
+      var matchedCount = 0;
+      q.pairs.forEach(function (p) { if (ans.pairs[p.id] === p.id) matchedCount++; });
       var left = q.leftOrder.map(function (pid) {
         var p = byId[pid];
         var matched = ans.pairs[pid] === pid;
-        var cls = 'pair-item pair-left' + (matched ? ' is-paired' : '') + (ans.activeLeft === pid ? ' is-active' : '');
+        var active = q.leftOrder.filter(function (x) { return ans.activeLeft === x; })[0] === pid;
+        var cls = 'pair-item pair-left' + (matched ? ' is-paired' : '') + (active ? ' is-active' : '');
         return '<button type="button" class="' + cls + '" data-left="' + esc(pid) + '"' + (submitted || matched ? ' disabled' : '') + '>' +
-          (matched ? badge(pid) : '') + esc(p.left) + '</button>';
+          '<span class="pair-thai">' + esc(p.left) + '</span>' +
+          (p.ipa ? '<span class="pair-ipa">' + esc(p.ipa) + '</span>' : '') +
+          (matched
+            ? '<span class="pair-spk">✓</span>'
+            : '<span class="pair-spk" data-audio="' + esc(p.left) + '" role="button" aria-label="播放发音">🔊</span>') +
+          '</button>';
       }).join('');
       var right = q.rightOrder.map(function (pid) {
         var p = byId[pid];
         var matched = ans.pairs[pid] === pid;
         var cls = 'pair-item pair-right' + (matched ? ' is-paired' : '');
         return '<button type="button" class="' + cls + '" data-right="' + esc(pid) + '"' + (submitted || matched || !ans.activeLeft ? ' disabled' : '') + '>' +
-          (matched ? badge(pid) : '') + esc(p.right) + '</button>';
+          esc(p.right) + (matched ? '<span class="pair-ok">✓</span>' : '') + '</button>';
       }).join('');
-      return '<div class="prompt"><div class="zh-big">左右配对</div><div class="hint">先点左侧泰文，再点右侧中文；4 对全部配完自动可提交（SINGLE_ATTEMPT）</div></div>' +
-        '<div class="match-grid"><div class="match-col">' + left + '</div><div class="match-col">' + right + '</div></div>';
+      return '<div class="match-hero">' +
+          '<div class="match-label">连线匹配</div>' +
+          '<div class="match-count">已配对 ' + matchedCount + '/' + q.pairs.length + '</div>' +
+          '<div class="match-title">连一连：泰文配意思</div>' +
+        '</div>' +
+        '<div class="match-grid"><div class="match-col">' + left + '</div><div class="match-col">' + right + '</div></div>' +
+        '<div class="match-foot"><div class="match-book">📗 ' + esc(q.bookName || '泰语 A1 · 入门') + '</div></div>';
     },
 
     word_boundary: function (q, ans, submitted) {
@@ -616,12 +635,19 @@
     redraw();
   }
 
+  /** 是否已注册题型组件。未注册 → 规格要求 contractViolation：不渲染、不上报 */
+  function isRegistered(type) {
+    return !!RENDER[type];
+  }
+
   function render(q, opts) {
     var fn = RENDER[q.type];
     if (!fn) {
-      return '<div class="unsupported">未注册题型：<b>' + esc(q.type) + '</b>（真实 App 会 contractViolation：不渲染、不上报）</div>';
+      // §4.1 / §9.6：未注册题型 contractViolation —— 不渲染占位，返回空串（调用方不上报）
+      if (global.console && console.warn) console.warn('[contractViolation] 未注册题型：' + q.type);
+      return '';
     }
-    return '<div class="qcard" data-type="' + esc(q.type) + '">' + fn(q, opts.answer, !!opts.submitted) + '</div>';
+    return '<div class="qcard" data-type="' + esc(q.type) + '" data-testid="course-v3-question-' + esc(q.type) + '">' + fn(q, opts.answer, !!opts.submitted) + '</div>';
   }
 
   /* ------------------------------------------------------------------ *
@@ -710,7 +736,8 @@
 
     if (q.type === 'matching') {
       Array.prototype.forEach.call(card.querySelectorAll('[data-left]'), function (el) {
-        el.addEventListener('click', function () {
+        el.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('.pair-spk')) return; // 只播发音，不选卡
           ans.activeLeft = el.getAttribute('data-left');
           update();
         });
@@ -766,6 +793,7 @@
   var STQuestions = {
     TONE_STEPS: TONE_STEPS,
     isSingleAttempt: isSingleAttempt,
+    isRegistered: isRegistered,
     initAnswer: initAnswer,
     canSubmit: canSubmit,
     submitLabel: submitLabel,
