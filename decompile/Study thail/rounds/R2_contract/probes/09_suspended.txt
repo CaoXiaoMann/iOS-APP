@@ -1,0 +1,17 @@
+### GET https://studythai.ai/api/study/suspended-words
+### time: 2026-12-17T05:04:28Z
+### extra headers: none
+--- response ---
+HTTP/2 405 
+date: Thu, 17 Dec 2026 05:04:29 GMT
+content-length: 0
+alt-svc: h3=":443"; ma=86400
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Z2k6Qu4eKSbdCHFCkisf8c6xC45vllB%2BwdqdM0OZE9MpH9IX4WToZrvsGtPjYd9evWz%2FLvM7uY2Q4%2B7majzZ7yi7RSSdkrefXmcxUOV05UJ7FKMnnGdWtRN6Nt%2FsJ0c%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6b36326ee17dfaa-NRT
+
+

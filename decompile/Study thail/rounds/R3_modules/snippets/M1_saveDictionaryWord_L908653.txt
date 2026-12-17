@@ -1,0 +1,22 @@
+// M1 — saveDictionaryWord
+// decompiled.js L908653..L908671 (shown 19 lines)
+
+908653:             r5 = function(a0, a1) { // Original name: saveDictionaryWord, environment: r2
+908654:                 _fun30067: for(var _fun30067_ip = 0; ; ) switch(_fun30067_ip) {
+908655: case 0:
+908656:                     r5 = a0;
+908657:                     r4 = a1;
+908658:                     r0 = _closure1_slot1;
+908659:                     r3 = r0.apiClient;
+908660:                     r2 = r3.post;
+908661:                     r1 = '/api/dictionary/save';
+908662:                     if(r4) { _fun30067_ip = 40; continue _fun30067 }
+908663: case 32:
+908664:                     r0 = r2.bind(r3)(r1, r5);
+908665:                     _fun30067_ip = 47; continue _fun30067;
+908666: case 40:
+908667:                     r0 = r2.bind(r3)(r1, r5, r4);
+908668: case 47:
+908669:                     return r0;
+908670:                 }
+908671:             };

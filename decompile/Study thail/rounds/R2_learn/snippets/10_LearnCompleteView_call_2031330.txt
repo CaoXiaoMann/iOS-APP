@@ -1,0 +1,130 @@
+# 10_LearnCompleteView_call_2031330
+# decompiled.js lines 2031320-2031445
+# 完成页接线：learnedCount/pendingCount/quotaBlocked/onLearnMore → restartSession
+
+2031320:                 r4 = _closure1_slot63;
+2031321:                 r7 = r4.jsx;
+2031322:                 r4 = _closure1_slot4;
+2031323:                 r4 = r4.Stack;
+2031324:                 r6 = r4.Screen;
+2031325:                 r4 = {};
+2031326:                 r4['options'] = r14;
+2031327:                 r6 = r7.bind(r3)(r6, r4);
+2031328:                 r4 = new Array(2);
+2031329:                 r4[0] = r6;
+2031330:                 r6 = _closure1_slot63;
+2031331:                 r7 = r6.jsx;
+2031332:                 r6 = _closure1_slot76;
+2031333:                 r5 = {};
+2031334:                 r13 = r13.length;
+2031335:                 r5['learnedCount'] = r13;
+2031336:                 r12 = r12.length;
+2031337:                 r5['pendingCount'] = r12;
+2031338:                 r5['isRetryingPending'] = r11;
+2031339:                 r5['onRetryPending'] = r10;
+2031340:                 r5['quotaBlocked'] = r9;
+2031341:                 r9 = function() { // Original name: onLearnMore, environment: r8
+2031342:                     r3 = _closure2_slot27;
+2031343:                     r2 = undefined;
+2031344:                     r1 = 'learn';
+2031345:                     r0 = true;
+2031346:                     r0 = r3.bind(r2)(r1, r0);
+2031347:                     return r0;
+2031348:                 };
+2031349:                 r5['onLearnMore'] = r9;
+2031350:                 r9 = function() { // Original name: onGoReview, environment: r8
+2031351:                     r2 = _closure2_slot27;
+2031352:                     r1 = undefined;
+2031353:                     r0 = 'review';
+2031354:                     r0 = r2.bind(r1)(r0);
+2031355:                     return r0;
+2031356:                 };
+2031357:                 r5['onGoReview'] = r9;
+2031358:                 r8 = function() { // Original name: onBackHome, environment: r8
+2031359:                     r0 = _closure1_slot4;
+2031360:                     r2 = r0.router;
+2031361:                     r1 = r2.dismissTo;
+2031362:                     r0 = '/(tabs)/(home)';
+2031363:                     r0 = r1.bind(r2)(r0);
+2031364:                     return r0;
+2031365:                 };
+2031366:                 r5['onBackHome'] = r8;
+2031367:                 r5 = r7.bind(r3)(r6, r5);
+2031368:                 r4[1] = r5;
+2031369:                 r0['children'] = r4;
+2031370:                 r0 = r2.bind(r3)(r1, r0);
+2031371:                 return r0;
+2031372:             }
+2031373:         };
+2031374:         var _closure1_slot74 = r0;
+2031375:         r0 = function() { // Original name: StudySessionScreen, environment: r2
+2031376:             _fun73513: for(var _fun73513_ip = 0; ; ) switch(_fun73513_ip) {
+2031377: case 0:
+2031378:                 r0 = _closure1_slot4;
+2031379:                 r0 = r0.useLocalSearchParams;
+2031380:                 r3 = undefined;
+2031381:                 r0 = r0.bind(r3)();
+2031382:                 r13 = r0.questionType;
+2031383:                 r12 = r0.retryNonce;
+2031384:                 r11 = r0.wordListId;
+2031385:                 r10 = r0.mode;
+2031386:                 r0 = _closure1_slot43;
+2031387:                 r1 = r0.resolveStudySessionKind;
+2031388:                 r0 = {};
+2031389:                 r0['mode'] = r10;
+2031390:                 r0['questionType'] = r13;
+2031391:                 r4 = r1.bind(r3)(r0);
+2031392:                 r0 = _closure1_slot63;
+2031393:                 r2 = r0.jsx;
+2031394:                 r0 = _closure1_slot42;
+2031395:                 r1 = r0.SessionToneProvider;
+2031396:                 r0 = {};
+2031397:                 r6 = _closure1_slot43;
+2031398:                 r6 = r6.studySessionTone;
+2031399:                 r6 = r6.bind(r3)(r4);
+2031400:                 r0['tone'] = r6;
+2031401:                 r6 = _closure1_slot63;
+2031402:                 r7 = r6.jsx;
+2031403:                 r6 = _closure1_slot74;
+2031404:                 r5 = {};
+2031405:                 r5['questionType'] = r13;
+2031406:                 r5['wordListId'] = r11;
+2031407:                 r5['mode'] = r10;
+2031408:                 r5['sessionKind'] = r4;
+2031409:                 r4 = null;
+2031410:                 if(!(r13 == r4)) { _fun73513_ip = 152; continue _fun73513 }
+2031411: case 148:
+2031412:                 r13 = '';
+2031413: case 152:
+2031414:                 if(!(r11 == r4)) { _fun73513_ip = 160; continue _fun73513 }
+2031415: case 156:
+2031416:                 r11 = '';
+2031417: case 160:
+2031418:                 if(!(r10 == r4)) { _fun73513_ip = 168; continue _fun73513 }
+2031419: case 164:
+2031420:                 r10 = '';
+2031421: case 168:
+2031422:                 if(!(r12 == r4)) { _fun73513_ip = 176; continue _fun73513 }
+2031423: case 172:
+2031424:                 r12 = '';
+2031425: case 176:
+2031426:                 r4 = global;
+2031427:                 r4 = r4.HermesInternal;
+2031428:                 r9 = r4.concat;
+2031429:                 r21 = '';
+2031430:                 r4 = '|';
+2031431:                 r20 = r13;
+2031432:                 r19 = r4;
+2031433:                 r18 = r11;
+2031434:                 r17 = r4;
+2031435:                 r16 = r10;
+2031436:                 r15 = r4;
+2031437:                 r14 = r12;
+2031438:                 r4 = r21[r9](r20, r19, r18, r17, r16, r15, r14, r13);
+2031439:                 r4 = r7.bind(r3)(r6, r5, r4);
+2031440:                 r0['children'] = r4;
+2031441:                 r0 = r2.bind(r3)(r1, r0);
+2031442:                 return r0;
+2031443:             }
+2031444:         };
+2031445:         var _closure1_slot75 = r0;

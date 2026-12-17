@@ -1,0 +1,194 @@
+// ===== 结算/每组完成：testID session-round-complete vs session-complete、StudySessionResult props、roundComplete.retryWrong -> router.replace('/study/session',{...retryNonce})
+// source: decomp/A/decompiled.js lines 2031130-2031320 (StudyThai.ai 1.0.16, Hermes v96, hermes-dec 0.1.8)
+
+                    r0 = r1.back;
+                    r0 = r0.bind(r1)();
+                    return r0;
+                };
+                r32['onPress'] = r35;
+                r35 = 'session.backToHome';
+                r35 = r20.bind(r3)(r35);
+                r32['children'] = r35;
+                r31 = r34.bind(r3)(r33, r32);
+case 11254:
+                r28['primaryAction'] = r31;
+                r28 = r30.bind(r3)(r29, r28);
+                r26[1] = r28;
+                r4['children'] = r26;
+                r4 = r24.bind(r3)(r15, r4);
+                return r4;
+case 11281:
+                r15 = r16.Math;
+                r4 = r15.round;
+                r24 = r16.Date;
+                r16 = r24.now;
+                r16 = r16.bind(r24)();
+                r2 = r2.current;
+                r16 = r16 - r2;
+                r2 = 1000;
+                r2 = r16 / r2;
+                r2 = r4.bind(r15)(r2);
+                r1 = r1.length;
+                r26 = r23 - r1;
+                r24 = r0.current;
+                r0 = _closure1_slot63;
+                r2 = r0.jsxs;
+                r0 = _closure1_slot3;
+                r1 = r0.View;
+                r0 = {};
+                r4 = 'session-complete';
+                if(!r18) { _fun73318_ip = 11381; continue _fun73318 }
+case 11375:
+                r4 = 'session-round-complete';
+case 11381:
+                r0['testID'] = r4;
+                r4 = {};
+                r4['flex'] = r7;
+                r0['style'] = r4;
+                r4 = _closure1_slot63;
+                r16 = r4.jsx;
+                r4 = _closure1_slot4;
+                r4 = r4.Stack;
+                r15 = r4.Screen;
+                r4 = {};
+                r4['options'] = r17;
+                r15 = r16.bind(r3)(r15, r4);
+                r4 = new Array(2);
+                r4[0] = r15;
+                r15 = _closure1_slot63;
+                r17 = r15.jsx;
+                r15 = _closure1_slot15;
+                r16 = r15.StudySessionResult;
+                r15 = {};
+                r15['title'] = r27;
+                if(!r25) { _fun73318_ip = 11474; continue _fun73318 }
+case 11468:
+                r26 = r24.correct;
+case 11474:
+                r15['correctCount'] = r26;
+                if(!r25) { _fun73318_ip = 11488; continue _fun73318 }
+case 11482:
+                r23 = r24.answered;
+case 11488:
+                r15['totalCount'] = r23;
+                r15['xpEarned'] = r22;
+                if(r18) { _fun73318_ip = 11508; continue _fun73318 }
+case 11501:
+                r21 = function() { // Environment: r8
+                    r0 = _closure1_slot4;
+                    r1 = r0.router;
+                    r0 = r1.back;
+                    r0 = r0.bind(r1)();
+                    return r0;
+                };
+case 11508:
+                r15['onContinue'] = r21;
+                if(r18) { _fun73318_ip = 11529; continue _fun73318 }
+case 11516:
+                r21 = 'session.backToHome';
+                r21 = r20.bind(r3)(r21);
+                _fun73318_ip = 11540; continue _fun73318;
+case 11529:
+                r22 = 'roundComplete.endStudy';
+                r21 = r20.bind(r3)(r22);
+case 11540:
+                r15['continueLabel'] = r21;
+                if(r18) { _fun73318_ip = 11555; continue _fun73318 }
+case 11548:
+                r19 = function() { // Environment: r8
+                    _fun73484: for(var _fun73484_ip = 0; ; ) switch(_fun73484_ip) {
+case 0:
+                        r0 = _closure1_slot4;
+                        r2 = r0.router;
+                        r1 = r2.replace;
+                        r0 = {};
+                        r3 = '/study/session';
+                        r0['pathname'] = r3;
+                        r3 = {};
+                        r4 = _closure2_slot0;
+                        if(r4) { _fun73484_ip = 44; continue _fun73484 }
+case 40:
+                        r4 = {};
+                        _fun73484_ip = 58; continue _fun73484;
+case 44:
+                        r5 = {};
+                        r7 = _closure2_slot0;
+                        r5['questionType'] = r7;
+                        r4 = r5;
+case 58:
+                        r9 = r3;
+                        r8 = r4;
+                        r4 = copyDataProperties(r9, r8);
+                        r4 = _closure2_slot1;
+                        if(r4) { _fun73484_ip = 79; continue _fun73484 }
+case 75:
+                        r4 = {};
+                        _fun73484_ip = 93; continue _fun73484;
+case 79:
+                        r5 = {};
+                        r7 = _closure2_slot1;
+                        r5['wordListId'] = r7;
+                        r4 = r5;
+case 93:
+                        r9 = r3;
+                        r8 = r4;
+                        r4 = copyDataProperties(r9, r8);
+                        r4 = _closure2_slot2;
+                        if(r4) { _fun73484_ip = 114; continue _fun73484 }
+case 110:
+                        r4 = {};
+                        _fun73484_ip = 127; continue _fun73484;
+case 114:
+                        r5 = {};
+                        r6 = _closure2_slot2;
+                        r5['mode'] = r6;
+                        r4 = r5;
+case 127:
+                        r9 = r3;
+                        r8 = r4;
+                        r4 = copyDataProperties(r9, r8);
+                        r4 = global;
+                        r6 = r4.String;
+                        r5 = r4.Date;
+                        r4 = r5.now;
+                        r5 = r4.bind(r5)();
+                        r4 = undefined;
+                        r5 = r6.bind(r4)(r5);
+                        r4 = 'retryNonce';
+                        r3[4] = r5;
+                        r0['params'] = r3;
+                        r0 = r1.bind(r2)(r0);
+                        return r0;
+                    }
+                };
+case 11555:
+                r15['onRetry'] = r19;
+                if(r18) { _fun73318_ip = 11576; continue _fun73318 }
+case 11563:
+                r18 = 'complete.tryAgain';
+                r18 = r20.bind(r3)(r18);
+                _fun73318_ip = 11587; continue _fun73318;
+case 11576:
+                r19 = 'roundComplete.retryWrong';
+                r18 = r20.bind(r3)(r19);
+case 11587:
+                r15['retryLabel'] = r18;
+                r15 = r17.bind(r3)(r16, r15);
+                r4[1] = r15;
+                r0['children'] = r4;
+                r0 = r2.bind(r3)(r1, r0);
+                return r0;
+case 11614:
+                r0 = _closure1_slot63;
+                r2 = r0.jsxs;
+                r0 = _closure1_slot3;
+                r1 = r0.View;
+                r0 = {};
+                r4 = 'study-learn-complete';
+                r0['testID'] = r4;
+                r4 = {};
+                r4['flex'] = r7;
+                r6 = r6.appBackground;
+                r4['backgroundColor'] = r6;
+                r0['style'] = r4;
+                r4 = _closure1_slot63;

@@ -1,0 +1,1113 @@
+{
+ "./(auth)/_layout.tsx": {
+  "module": 1081,
+  "line": 369496,
+  "end": 369653,
+  "names": [
+   "get"
+  ]
+ },
+ "./(auth)/forgot-password.tsx": {
+  "module": 2447,
+  "line": 952866,
+  "end": 953513,
+  "names": [
+   "normalizeIconName",
+   "getStudyIcon",
+   "StudyIcon"
+  ]
+ },
+ "./(auth)/login-otp.tsx": {
+  "module": 7592,
+  "line": 1366343,
+  "end": 1366863,
+  "names": [
+   "OtpInput",
+   "handleChangeText",
+   "handleKeyPress",
+   "ref",
+   "get"
+  ]
+ },
+ "./(auth)/login.tsx": {
+  "module": 7597,
+  "line": 1370798,
+  "end": 1371297,
+  "names": [
+   "registerAppleAuthorizationCode",
+   "_signInWithApple",
+   "_isAppleSignInAvailable",
+   "signInWithApple",
+   "isAppleSignInAvailable",
+   "_interopNamespace",
+   "get"
+  ]
+ },
+ "./(auth)/phone-otp.tsx": {
+  "module": 7708,
+  "line": 1400769,
+  "end": 1402898,
+  "names": [
+   "_interopDefault",
+   "RegisterScreen",
+   "validateForm",
+   "handleRegister",
+   "handleGoogleRegister",
+   "handleAppleRegister",
+   "handlePhoneRegister",
+   "onSubmitEditing",
+   "onToggle",
+   "onChangeText",
+   "handleGoogleCancelHintPress",
+   "onPress",
+   "get"
+  ]
+ },
+ "./(auth)/register.tsx": {
+  "module": 7709,
+  "line": 1402899,
+  "end": 1403967,
+  "names": [
+   "_interopDefault",
+   "ResetPasswordOtpScreen",
+   "validate",
+   "submit",
+   "handleResend",
+   "onSubmitEditing",
+   "onToggle",
+   "onPress",
+   "get"
+  ]
+ },
+ "./(auth)/reset-password-otp.tsx": {
+  "module": 7710,
+  "line": 1403968,
+  "end": 1404900,
+  "names": [
+   "_interopDefault",
+   "VerifyEmailOtpScreen",
+   "submit",
+   "handleResend",
+   "onComplete",
+   "onPress",
+   "get"
+  ]
+ },
+ "./(auth)/verify-email-otp.tsx": {
+  "module": 7711,
+  "line": 1404901,
+  "end": 1404979,
+  "names": [
+   "HomeLayout",
+   "get"
+  ]
+ },
+ "./(tabs)/(home)/_layout.tsx": {
+  "module": 7712,
+  "line": 1404980,
+  "end": 1405087,
+  "names": [
+   "isIOS26OrAbove",
+   "immersiveStackHeaderOptions",
+   "nativeOpaqueHeaderOptions"
+  ]
+ },
+ "./(tabs)/(home)/index.tsx": {
+  "module": 7714,
+  "line": 1407994,
+  "end": 1408049,
+  "names": [
+   "fetchDashboard"
+  ]
+ },
+ "./(tabs)/_layout.tsx": {
+  "module": 7977,
+  "line": 1506383,
+  "end": 1506483,
+  "names": [
+   "preloadConversationChat",
+   "scheduleConversationChatPreload"
+  ]
+ },
+ "./(tabs)/course/_layout.tsx": {
+  "module": 8279,
+  "line": 1758569,
+  "end": 1759902,
+  "names": [
+   "_interopDefault",
+   "CourseSkeletonHero",
+   "CourseSkeletonSheet",
+   "CourseScreen",
+   "CourseContent",
+   "onRetry",
+   "get"
+  ]
+ },
+ "./(tabs)/course/index.tsx": {
+  "module": 8280,
+  "line": 1759903,
+  "end": 1760913,
+  "names": [
+   "isRecord",
+   "parseBootstrap",
+   "parseContentEnvelope",
+   "fetchCourseV3Bootstrap",
+   "_fetchCourseV3Bootstrap",
+   "findUnit",
+   "accessError",
+   "_openCourseV3Unit",
+   "fetchContent",
+   "writeUnitCache",
+   "_saveCourseV3Progress",
+   "_transcribeCourseV3Thai",
+   "openCourseV3Unit",
+   "saveCourseV3Progress",
+   "transcribeCourseV3Thai"
+  ]
+ },
+ "./(tabs)/dictionary.tsx": {
+  "module": 8295,
+  "line": 1767493,
+  "end": 1769400,
+  "names": [
+   "HistoryChip",
+   "DictionaryScreenContent",
+   "onSelect",
+   "onPress",
+   "onAskAi",
+   "onClose"
+  ]
+ },
+ "./(tabs)/explore/_layout.tsx": {
+  "module": 8340,
+  "line": 1795264,
+  "end": 1796803,
+  "names": [
+   "SectionHeading",
+   "SectionDivider",
+   "AiToolRow",
+   "ExploreScreen",
+   "ExploreContent",
+   "onPress",
+   "preloadTutor",
+   "get"
+  ]
+ },
+ "./(tabs)/explore/index.tsx": {
+  "module": 8341,
+  "line": 1796804,
+  "end": 1797200,
+  "names": [
+   "EntryTile",
+   "onPressIn",
+   "onPressOut",
+   "EntryTileGrid"
+  ]
+ },
+ "./(tabs)/profile.tsx": {
+  "module": 8356,
+  "line": 1802102,
+  "end": 1803220,
+  "names": [
+   "_interopDefault",
+   "ProfileHubScreen",
+   "onPress",
+   "onPressIn",
+   "onPressOut",
+   "onClose",
+   "get"
+  ]
+ },
+ "./_layout.tsx": {
+  "module": 8367,
+  "line": 1809166,
+  "end": 1809507,
+  "names": [
+   "insecureRandomValues",
+   "getRandomBase64",
+   "isRemoteDebuggingInChrome",
+   "TypeMismatchError",
+   "QuotaExceededError",
+   "getRandomValues"
+  ]
+ },
+ "./cap/entry/[entryId].tsx": {
+  "module": 8456,
+  "line": 1834008,
+  "end": 1835044,
+  "names": [
+   "_interopDefault",
+   "FocusPressable",
+   "pickTranslation",
+   "confirmDeleteCapEntry",
+   "onConfirm",
+   "CapEntryDetail",
+   "pickExampleTrans",
+   "onPress"
+  ]
+ },
+ "./cap/gallery.tsx": {
+  "module": 8463,
+  "line": 1839782,
+  "end": 1840808,
+  "names": [
+   "capEntryGloss",
+   "GridCell",
+   "style",
+   "GridSkeleton",
+   "CapGalleryGrid",
+   "refresh",
+   "onLayout",
+   "keyExtractor",
+   "onEndReached",
+   "renderItem",
+   "onPress",
+   "onDelete"
+  ]
+ },
+ "./cap/scan/[captureId].tsx": {
+  "module": 8470,
+  "line": 1843984,
+  "end": 1845472,
+  "names": [
+   "_interopDefault",
+   "ConversationCustomThemesScreen",
+   "handleCreate",
+   "handleDelete",
+   "confirmDelete",
+   "handleSelect",
+   "onPress",
+   "onConfirm",
+   "onCancel",
+   "get"
+  ]
+ },
+ "./conversation-custom-themes.tsx": {
+  "module": 8471,
+  "line": 1845473,
+  "end": 1845777,
+  "names": [
+   "SettingsScreenShell",
+   "SettingsSectionHeader"
+  ]
+ },
+ "./conversation-settings.tsx": {
+  "module": 8474,
+  "line": 1846626,
+  "end": 1846693,
+  "names": [
+   "ConversationRedirect",
+   "get"
+  ]
+ },
+ "./conversation.tsx": {
+  "module": 8475,
+  "line": 1846694,
+  "end": 1846788,
+  "names": [
+   "CourseLayout",
+   "screenLayout",
+   "get"
+  ]
+ },
+ "./course/_layout.tsx": {
+  "module": 8476,
+  "line": 1846789,
+  "end": 1847235,
+  "names": [
+   "leaveAfterPaywallDeclined",
+   "CourseV3UnitScreen",
+   "onRetry",
+   "onBack",
+   "onRefresh",
+   "onPress",
+   "get"
+  ]
+ },
+ "./course/v3/[unitId]/index.tsx": {
+  "module": 8477,
+  "line": 1847236,
+  "end": 1847340,
+  "names": [
+   "LessonLockedView"
+  ]
+ },
+ "./course/v3/[unitId]/learn/[subOrder].tsx": {
+  "module": 8495,
+  "line": 1857233,
+  "end": 1857389,
+  "names": [
+   "get"
+  ]
+ },
+ "./course/v3/[unitId]/vocabulary.tsx": {
+  "module": 8770,
+  "line": 1967175,
+  "end": 1967858,
+  "names": [
+   "UnitVocabularyBody",
+   "renderHeader",
+   "onRetry",
+   "children",
+   "onToggle"
+  ]
+ },
+ "./course/v3/_layout.tsx": {
+  "module": 8772,
+  "line": 1968035,
+  "end": 1968257,
+  "names": [
+   "GlassStackHeader",
+   "onPress",
+   "renderGlassHeader",
+   "renderHeader"
+  ]
+ },
+ "./course/v3/index.tsx": {
+  "module": 8775,
+  "line": 1968619,
+  "end": 1969573,
+  "names": [
+   "CourseV3LevelScreen",
+   "onSelect",
+   "renderFrame",
+   "SelectedUnitPane",
+   "onPress",
+   "onRetry",
+   "get"
+  ]
+ },
+ "./course/v3/level/[levelId].tsx": {
+  "module": 8776,
+  "line": 1969574,
+  "end": 1971281,
+  "names": [
+   "UnitRow",
+   "playButtonStyle",
+   "resolveLevelSelectedUnitId",
+   "LevelUnitListPane",
+   "rowState",
+   "revealSelectedRow",
+   "registerRow",
+   "onMove",
+   "children",
+   "blockRow",
+   "onPress",
+   "onFocus",
+   "onScroll",
+   "onLayout"
+  ]
+ },
+ "./course/v3/level/[levelId]/vocabulary.tsx": {
+  "module": 8778,
+  "line": 1972160,
+  "end": 1974366,
+  "names": [
+   "_interopDefault",
+   "modelShortName",
+   "matchScore",
+   "norm",
+   "AsrTestScreen",
+   "onPress",
+   "ResultCard",
+   "HistoryRow",
+   "get"
+  ]
+ },
+ "./dev/asr-test.tsx": {
+  "module": 8779,
+  "line": 1974367,
+  "end": 1976377,
+  "names": [
+   "_interopDefault",
+   "_interopNamespace",
+   "get",
+   "getReleaseChannel",
+   "reloadAppAfterBackendSwitch",
+   "_reloadAppAfterBackendSwitch",
+   "DevToolsScreen",
+   "onPress",
+   "Section",
+   "Row"
+  ]
+ },
+ "./dev/index.tsx": {
+  "module": 8780,
+  "line": 1976378,
+  "end": 1976453,
+  "names": [
+   "get",
+   "partialize",
+   "setShowWebViewConsole"
+  ]
+ },
+ "./dev/recorder-test.tsx": {
+  "module": 8782,
+  "line": 1978149,
+  "end": 1979844,
+  "names": [
+   "V3ShowcaseScreen",
+   "onChange",
+   "onPress",
+   "children",
+   "onRequestClose",
+   "onClose",
+   "onContinue",
+   "Section",
+   "TonalSwatchText",
+   "TonalBody",
+   "StaticAiContent",
+   "get"
+  ]
+ },
+ "./dev/v3-showcase.tsx": {
+  "module": 8783,
+  "line": 1979845,
+  "end": 1980206,
+  "names": [
+   "tierOf",
+   "CqBox",
+   "WideProbe",
+   "onPress",
+   "get"
+  ]
+ },
+ "./dev/wide-probe.tsx": {
+  "module": 8784,
+  "line": 1980207,
+  "end": 1980348,
+  "names": [
+   "DictionaryLayout",
+   "get"
+  ]
+ },
+ "./dictionary/_layout.tsx": {
+  "module": 8785,
+  "line": 1980349,
+  "end": 1980568,
+  "names": [
+   "DictionaryLookupScreen",
+   "PhoneLookup",
+   "onLookupLimitUpgrade",
+   "get"
+  ]
+ },
+ "./dictionary/lookup.tsx": {
+  "module": 8786,
+  "line": 1980569,
+  "end": 1984929,
+  "names": [
+   "_interopDefault",
+   "LearnedWordSenses",
+   "LearnedWordItem",
+   "onPress",
+   "LearnedPaneRow",
+   "onFocus",
+   "LearnedWordDetail",
+   "LearnedWordsScreen",
+   "toggleKnown",
+   "scrollParams",
+   "scrollEntryIntoView",
+   "onRetry",
+   "playEntry",
+   "registerPaneRow",
+   "onMove",
+   "keyExtractor",
+   "renderItem",
+   "onToggleExpand",
+   "onToggleKnown",
+   "onSelect",
+   "onScrollToIndexFailed",
+   "get",
+   "isMastered",
+   "inFilter"
+  ]
+ },
+ "./learned-words.tsx": {
+  "module": 8787,
+  "line": 1984930,
+  "end": 1985129,
+  "names": [
+   "suspendWord",
+   "unsuspendWord",
+   "suspendWords",
+   "undoSuspendWords",
+   "isWordNotSuspended",
+   "reportSuspendFailure",
+   "suspendedWordUrl"
+  ]
+ },
+ "./listen/index.tsx": {
+  "module": 8790,
+  "line": 1986687,
+  "end": 1987118,
+  "names": [
+   "IconButton",
+   "ListenControls",
+   "onPress"
+  ]
+ },
+ "./messages/index.tsx": {
+  "module": 8804,
+  "line": 1998314,
+  "end": 2001597,
+  "names": [
+   "_interopDefault",
+   "_interopNamespace",
+   "get",
+   "isNativeRoute",
+   "stripLocalePrefix",
+   "getNativeRouteForWebPath",
+   "isPricingPath",
+   "isReadingPath",
+   "withQueryParam",
+   "getOrigin",
+   "buildWebViewFetchPatchSource",
+   "buildThaiFontSyncScript",
+   "AppWebView",
+   "goBack",
+   "requestExit",
+   "onLoadEnd",
+   "onError",
+   "onHttpError"
+  ]
+ },
+ "./personal-info.tsx": {
+  "module": 8817,
+  "line": 2007748,
+  "end": 2007785,
+  "names": [
+   "QuestionShowcaseRoute",
+   "get"
+  ]
+ },
+ "./question-showcase.tsx": {
+  "module": 8818,
+  "line": 2007786,
+  "end": 2008572,
+  "names": [
+   "_interopDefault",
+   "SettingsLayout",
+   "rootPathOf",
+   "rootRouteOf",
+   "toExpandedStack",
+   "toNarrowStack",
+   "toNarrowRestoredStack",
+   "SettingsStackHost",
+   "screenLayout",
+   "get"
+  ]
+ },
+ "./settings/_layout.tsx": {
+  "module": 8819,
+  "line": 2008573,
+  "end": 2008744,
+  "names": [
+   "SettingsSplitView"
+  ]
+ },
+ "./settings/compliance.tsx": {
+  "module": 8827,
+  "line": 2013430,
+  "end": 2013671,
+  "names": [
+   "CnComplianceSection",
+   "onPress",
+   "get"
+  ]
+ },
+ "./settings/dictionary.tsx": {
+  "module": 8829,
+  "line": 2013815,
+  "end": 2014092,
+  "names": [
+   "DictionarySection"
+  ]
+ },
+ "./settings/font.tsx": {
+  "module": 8832,
+  "line": 2015208,
+  "end": 2015328,
+  "names": [
+   "SettingsGeneralScreen",
+   "onOpenThaiFont",
+   "get"
+  ]
+ },
+ "./settings/general.tsx": {
+  "module": 8833,
+  "line": 2015329,
+  "end": 2015679,
+  "names": [
+   "GeneralSettingsSections",
+   "onPress"
+  ]
+ },
+ "./settings/help.tsx": {
+  "module": 8835,
+  "line": 2015851,
+  "end": 2016550,
+  "names": [
+   "_interopDefault",
+   "_interopNamespace",
+   "get",
+   "getReleaseChannel",
+   "AboutSection",
+   "backToLegacy",
+   "openStore",
+   "onPress"
+  ]
+ },
+ "./settings/index.tsx": {
+  "module": 8839,
+  "line": 2017088,
+  "end": 2017217,
+  "names": [
+   "SettingsLearningScreen",
+   "get"
+  ]
+ },
+ "./settings/learning.tsx": {
+  "module": 8840,
+  "line": 2017218,
+  "end": 2017554,
+  "names": [
+   "RowWithFootnote",
+   "ReviewSection",
+   "onChange"
+  ]
+ },
+ "./settings/privacy.tsx": {
+  "module": 8844,
+  "line": 2018507,
+  "end": 2018682,
+  "names": [
+   "AiConsentSection"
+  ]
+ },
+ "./settings/profile.tsx": {
+  "module": 8848,
+  "line": 2021293,
+  "end": 2021390,
+  "names": [
+   "MembershipRow"
+  ]
+ },
+ "./study/_layout.tsx": {
+  "module": 8851,
+  "line": 2022236,
+  "end": 2022682,
+  "names": [
+   "FocusPracticeScreen",
+   "onSelectType",
+   "onPress",
+   "get"
+  ]
+ },
+ "./study/focus-practice.tsx": {
+  "module": 8852,
+  "line": 2022683,
+  "end": 2023624,
+  "names": [
+   "LearnNotes",
+   "StudyLandingScreen",
+   "goSession",
+   "onPress",
+   "onSwitched",
+   "get"
+  ]
+ },
+ "./study/index.tsx": {
+  "module": 8853,
+  "line": 2023625,
+  "end": 2032019,
+  "names": [
+   "_interopDefault",
+   "isDrillProExpired",
+   "isLearnWordListBlocked",
+   "learnCardKey",
+   "StudySessionScreenInner",
+   "restartSession",
+   "switchDrillToNormal",
+   "settingsQuery",
+   "fetchSession",
+   "get",
+   "applyLoaded",
+   "loadSession",
+   "playAudio",
+   "playTts",
+   "stopTts",
+   "onBeforeRecord",
+   "onRecorded",
+   "onBackPress",
+   "handleAnswer",
+   "handleLearnAnswer",
+   "advanceLearn",
+   "withoutSuspended",
+   "onPress",
+   "markWordKnown",
+   "undoMarkWordKnown",
+   "handleSuspendReviewWord",
+   "restore",
+   "handleLearnKnown",
+   "handleLearnTestDone",
+   "handleNext",
+   "continueDrill",
+   "trackAbandoned",
+   "headerTitle",
+   "unstable_headerRightItems",
+   "onConfirm",
+   "onCancel",
+   "handleStart",
+   "onSwitched",
+   "trigger",
+   "onClose",
+   "onLayout",
+   "onTrainerArtifact",
+   "onReveal",
+   "setLearnSaved",
+   "style",
+   "handleLearnStudyDone",
+   "onLearnMore",
+   "onGoReview",
+   "onBackHome",
+   "StudySessionScreen",
+   "LearnCompleteView"
+  ]
+ },
+ "./study/session.tsx": {
+  "module": 8854,
+  "line": 2032020,
+  "end": 2032228,
+  "names": [
+   "StudySessionResult"
+  ]
+ },
+ "./subscription.tsx": {
+  "module": 8864,
+  "line": 2040868,
+  "end": 2042854,
+  "names": [
+   "_interopDefault",
+   "throwIfNativeModulesNotAvailable",
+   "resolveLogicResult",
+   "createPurchaseLogicHandlers",
+   "handlePerformPurchase",
+   "handlePerformRestore",
+   "get",
+   "InternalPaywall",
+   "onPurchaseStarted",
+   "onPurchaseCompleted",
+   "onPurchaseError",
+   "onPurchaseCancelled",
+   "onRestoreStarted",
+   "onRestoreCompleted",
+   "onRestoreError",
+   "onDismiss",
+   "onPurchasePackageInitiated",
+   "resume",
+   "InternalPaywallFooterView",
+   "RevenueCatUI",
+   "presentPaywall",
+   "presentPaywallIfNeeded",
+   "presentCustomerCenter",
+   "logWarningIfPreviewAPIMode",
+   "handleSafeAreaInsetsChange",
+   "onMeasure"
+  ]
+ },
+ "./thai-debug.tsx": {
+  "module": 8870,
+  "line": 2047180,
+  "end": 2047449,
+  "names": [
+   "displayThaiLetter",
+   "TrainingLayout",
+   "get"
+  ]
+ },
+ "./training/_layout.tsx": {
+  "module": 8872,
+  "line": 2047450,
+  "end": 2048647,
+  "names": [
+   "firstParam",
+   "optionById",
+   "wordOptionById",
+   "BasicsDrillScreen",
+   "answer",
+   "advance",
+   "goNext",
+   "skip",
+   "restart",
+   "applyMode",
+   "onPress",
+   "progress",
+   "onClose",
+   "onSelectMode",
+   "onCancel",
+   "onConfirm",
+   "get"
+  ]
+ },
+ "./training/basics-drill.tsx": {
+  "module": 8873,
+  "line": 2048648,
+  "end": 2048802,
+  "names": [
+   "get"
+  ]
+ },
+ "./training/basics.tsx": {
+  "module": 8900,
+  "line": 2063536,
+  "end": 2064194,
+  "names": [
+   "LetterCell",
+   "get",
+   "ConsonantChart",
+   "focusLetter",
+   "onPress",
+   "cellRef"
+  ]
+ },
+ "./training/finals.tsx": {
+  "module": 8921,
+  "line": 2074082,
+  "end": 2074614,
+  "names": [
+   "IpaTrainingSetupScreen",
+   "groupBy",
+   "groupLabel",
+   "cellLabel",
+   "onRandomReview"
+  ]
+ },
+ "./training/initials.tsx": {
+  "module": 8927,
+  "line": 2078488,
+  "end": 2080717,
+  "names": [
+   "_interopDefault",
+   "getCardAudioText",
+   "hasVisibleExampleDetails",
+   "LetterTrainingProgress",
+   "LetterTrainingScreen",
+   "clearIfCurrent",
+   "consonantClassColor",
+   "progress",
+   "onCheck",
+   "onBack",
+   "onPress",
+   "get"
+  ]
+ },
+ "./training/letter-training.tsx": {
+  "module": 8928,
+  "line": 2080718,
+  "end": 2081287,
+  "names": [
+   "displayLetterIpa",
+   "LetterTrainingQuestion",
+   "optionLabel",
+   "onPressOverride",
+   "onPress",
+   "handleContinue"
+  ]
+ },
+ "./training/quiz.tsx": {
+  "module": 8935,
+  "line": 2083793,
+  "end": 2084963,
+  "names": [
+   "getThaiHighlightRanges",
+   "IpaFillBlank",
+   "getOptionStyle",
+   "getOptionTextColor",
+   "renderMaskedIpa",
+   "onPress"
+  ]
+ },
+ "./training/syllable-quiz.tsx": {
+  "module": 8937,
+  "line": 2086865,
+  "end": 2090276,
+  "names": [
+   "resolveSilentLetterPositions",
+   "withBase",
+   "syllableUnitMetrics",
+   "PhoneToneRow",
+   "SyllableSlicer",
+   "toneColor",
+   "onPress",
+   "onPressOverride"
+  ]
+ },
+ "./training/syllable.tsx": {
+  "module": 8943,
+  "line": 2092373,
+  "end": 2094934,
+  "names": [
+   "_interopDefault",
+   "TypingTrainingScreen",
+   "onChange",
+   "onModeChange",
+   "onStart",
+   "onClose",
+   "progress",
+   "onScrollLayout",
+   "onContentSizeChange",
+   "onLayout",
+   "onSubmit",
+   "get"
+  ]
+ },
+ "./training/typing.tsx": {
+  "module": 8944,
+  "line": 2094935,
+  "end": 2095023,
+  "names": [
+   "get",
+   "isTypingV3Level",
+   "VowelsTrainingScreen"
+  ]
+ },
+ "./training/vowels.tsx": {
+  "module": 8946,
+  "line": 2095024,
+  "end": 2095131,
+  "names": [
+   "TutorChatLayout",
+   "get"
+  ]
+ },
+ "./tutor/(chat)/_layout.tsx": {
+  "module": 8947,
+  "line": 2095132,
+  "end": 2095769,
+  "names": [
+   "firstParam",
+   "TutorRoute",
+   "onOpenManager",
+   "onOpenSettings",
+   "get"
+  ]
+ },
+ "./tutor/(chat)/index.tsx": {
+  "module": 8948,
+  "line": 2095770,
+  "end": 2097508,
+  "names": [
+   "_interopDefault",
+   "ConversationHistoryList",
+   "onPress",
+   "keyExtractor",
+   "onEndReached",
+   "renderItem",
+   "onDelete",
+   "onRetry",
+   "onClose",
+   "onDismissed",
+   "HistoryRow",
+   "renderRightActions",
+   "ConversationHistoryDrawer",
+   "onSelect",
+   "onNew",
+   "onOpenManager",
+   "onOpenSettings"
+  ]
+ },
+ "./tutor/_layout.tsx": {
+  "module": 8978,
+  "line": 2103938,
+  "end": 2103952,
+  "names": []
+ },
+ "./webview/[...slug].tsx": {
+  "module": 8982,
+  "line": 2104530,
+  "end": 2104638,
+  "names": [
+   "WebViewLayout",
+   "get"
+  ]
+ },
+ "./webview/_layout.tsx": {
+  "module": 8983,
+  "line": 2104639,
+  "end": 2112408,
+  "names": [
+   "_interopDefault",
+   "WordListDetailScreen",
+   "patch",
+   "onPress",
+   "readErrorCode",
+   "onMove",
+   "splitFrame",
+   "onRetry",
+   "toggleSelecting",
+   "knownToggleFor",
+   "onToggle",
+   "selectionFor",
+   "toggleEntrySelected",
+   "handleSelectAll",
+   "pickMenuIntent",
+   "renderPrimaryButton",
+   "rowLongPress",
+   "pickRowIntent",
+   "onClose",
+   "onImported",
+   "onConfirm",
+   "onCancel",
+   "keyExtractor",
+   "renderItem",
+   "onToggleExpand",
+   "onScrollToIndexFailed",
+   "registerPaneRow",
+   "onLayout",
+   "onPaneScroll",
+   "onSelect",
+   "focusRow",
+   "get",
+   "inFilter"
+  ]
+ },
+ "./word-lists/[id].tsx": {
+  "module": 8984,
+  "line": 2112409,
+  "end": 2112953,
+  "names": [
+   "get",
+   "_interopDefault",
+   "RenameWordListModal",
+   "handleSave",
+   "handleClose"
+  ]
+ },
+ "./word-lists/_layout.tsx": {
+  "module": 8995,
+  "line": 2121116,
+  "end": 2121166,
+  "names": [
+   "WordListsIndexRedirect",
+   "get"
+  ]
+ },
+ "./word-lists/index.tsx": {
+  "module": 8996,
+  "line": 2121167,
+  "end": 2121217,
+  "names": [
+   "PublicWordListsRedirect",
+   "get"
+  ]
+ },
+ "./word-lists/public.tsx": {
+  "module": 8997,
+  "line": 2121218,
+  "end": 2121372,
+  "names": [
+   "get"
+  ]
+ }
+}

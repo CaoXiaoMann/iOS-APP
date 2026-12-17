@@ -1,0 +1,18 @@
+### GET https://studythai.ai/api/app/version?channel=production
+### time: 2026-12-17T05:04:15Z
+### extra headers: none
+--- response ---
+HTTP/2 400 
+date: Thu, 17 Dec 2026 05:04:16 GMT
+content-type: application/json
+alt-svc: h3=":443"; ma=86400
+cache-control: private, no-store
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=lry%2F64HDiTEvcWSYVNP63YKDlDimfqF0N0RWW2%2FvHwV02duAYsp4dbrz%2BASxzTsAmOgEI4CGWoWnXPTUWjzIc1dAubhBZHYcgLUdLgmhLRzcvxYivojfH5%2BzBbJbqqM%3D"}]}
+server: cloudflare
+cf-ray: a6b362d31907b5fb-NRT
+
+{"success":false,"error":"请求参数无效","title":"请求参数无效","code":"BAD_REQUEST"}

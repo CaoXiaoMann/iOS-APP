@@ -1,0 +1,403 @@
+// M3 — _openCourseV3Unit
+// decompiled.js L1760260..L1760662 (shown 400 lines)
+
+1760260:             r5 = function() { // Original name: _openCourseV3Unit, environment: r2
+1760261:                 r4 = undefined;
+1760262:                 r0 = undefined;
+1760263:                 r2 = _closure1_slot0;
+1760264:                 r3 = r2.default;
+1760265:                 r2 = function* (a0, a1) { // Environment: r2
+1760266:                     r0 = function* (a0, a1) { // Original name: ?anon_0_, environment: r0
+1760267:                         _fun67119: for(var _fun67119_ip = 0; ; ) switch(_fun67119_ip) {
+1760268: case 0:
+1760269:                             StartGenerator();
+1760270:                             r1 = a0;
+1760271:                             r17 = a1;
+1760272:                             ResumeGenerator(result_out_reg=0, return_bool_out_reg=2);
+1760273:                             if(r2) { _fun67119_ip = 780; continue _fun67119 }
+1760274: case 18:
+1760275:                             r3 = r1;
+1760276:                             var _closure4_slot0 = r1;
+1760277:                             var _closure4_slot1 = r17;
+1760278:                             r12 = undefined;
+1760279:                             r5 = undefined;
+1760280:                             var _closure4_slot2 = r12;
+1760281:                             r4 = undefined;
+1760282:                             r6 = undefined;
+1760283:                             r8 = undefined;
+1760284:                             r9 = undefined;
+1760285:                             r13 = undefined;
+1760286:                             r1 = _closure1_slot9;
+1760287:                             r1 = r1.bind(r12)();
+1760288:                             SaveGenerator(address=62);
+1760289: case 60:
+1760290:                             return r1;
+1760291: case 62:
+1760292:                             ResumeGenerator(result_out_reg=1, return_bool_out_reg=2);
+1760293:                             if(r2) { _fun67119_ip = 777; continue _fun67119 }
+1760294: case 71:
+1760295:                             r5 = r1;
+1760296:                             r2 = r1.courseV3Enabled;
+1760297:                             if(r2) { _fun67119_ip = 135; continue _fun67119 }
+1760298: case 83:
+1760299:                             r2 = _closure1_slot2;
+1760300:                             r16 = r2.ApiError;
+1760301:                             r20 = 404;
+1760302:                             r2 = r16.prototype;
+1760303:                             r14 = Object.create(r2, {constructor: {value: r16}});
+1760304:                             r19 = {'status': 404, 'title': 'Course v3 is unavailable', 'code': 'COURSE_V3_DISABLED'};
+1760305:                             r21 = r14;
+1760306:                             r2 = new r21[r16](r20, r19, r18);
+1760307:                             r2 = r2 instanceof Object ? r2 : r14;
+1760308:                             throw r2;
+1760309: case 135:
+1760310:                             r15 = _closure1_slot11;
+1760311:                             r14 = r5;
+1760312:                             r2 = r3;
+1760313:                             r15 = r15.bind(r12)(r14, r2);
+1760314:                             r2 = null;
+1760315:                             r16 = r15 == r2;
+1760316:                             r14 = undefined;
+1760317:                             if(r16) { _fun67119_ip = 174; continue _fun67119 }
+1760318: case 162:
+1760319:                             r16 = r15.access;
+1760320:                             r14 = r16.canAccess;
+1760321: case 174:
+1760322:                             if(r14) { _fun67119_ip = 203; continue _fun67119 }
+1760323: case 177:
+1760324:                             r14 = _closure1_slot12;
+1760325:                             r16 = r15 == r2;
+1760326:                             r2 = undefined;
+1760327:                             if(r16) { _fun67119_ip = 196; continue _fun67119 }
+1760328: case 190:
+1760329:                             r2 = r15.access;
+1760330: case 196:
+1760331:                             r2 = r14.bind(r12)(r2);
+1760332:                             throw r2;
+1760333: case 203:
+1760334:                             r16 = r15.contentRevision;
+1760335:                             _closure4_slot2 = r16;
+1760336:                             r2 = _closure1_slot5;
+1760337:                             r14 = r2.readCourseV3Unit;
+1760338:                             r2 = r3;
+1760339:                             r2 = r14.bind(r12)(r17, r2, r16);
+1760340:                             SaveGenerator(address=237);
+1760341: case 235:
+1760342:                             return r2;
+1760343: case 237:
+1760344:                             ResumeGenerator(result_out_reg=2, return_bool_out_reg=14);
+1760345:                             if(r14) { _fun67119_ip = 774; continue _fun67119 }
+1760346: case 246:
+1760347:                             r4 = r2;
+1760348:                             r14 = {};
+1760349:                             r14['revision'] = r16;
+1760350:                             r16 = r15.access;
+1760351:                             r14['access'] = r16;
+1760352:                             r16 = r5;
+1760353:                             r17 = r16.progress;
+1760354:                             r16 = r3;
+1760355:                             r16 = r17[r16];
+1760356:                             r14['progress'] = r16;
+1760357:                             r16 = r15.nextUnitId;
+1760358:                             r14['nextUnitId'] = r16;
+1760359:                             r15 = r15.devRevision;
+1760360:                             r14['devRevision'] = r15;
+1760361:                             r6 = r14;
+1760362:                             if(!r2) { _fun67119_ip = 375; continue _fun67119 }
+1760363: case 316:
+1760364:                             r14 = r4;
+1760365:                             r15 = r14.audioRevision;
+1760366:                             r14 = r5;
+1760367:                             r14 = r14.assets;
+1760368:                             r14 = r14.audioRevision;
+1760369:                             if(!(r15 === r14)) { _fun67119_ip = 375; continue _fun67119 }
+1760370: case 344:
+1760371:                             r14 = r4;
+1760372:                             r15 = r14.cdnOrigin;
+1760373:                             r14 = r5;
+1760374:                             r14 = r14.assets;
+1760375:                             r14 = r14.cdnOrigin;
+1760376:                             if(!(r15 !== r14)) { _fun67119_ip = 702; continue _fun67119 }
+1760377: case 375:
+1760378:                             r14 = function() { // Environment: r11
+1760379:                                 r1 = _closure1_slot0;
+1760380:                                 r3 = r1.default;
+1760381:                                 r2 = undefined;
+1760382:                                 r1 = function* () { // Environment: r0
+1760383:                                     r0 = function* () { // Original name: ?anon_0_, environment: r0
+1760384:                                         _fun67122: for(var _fun67122_ip = 0; ; ) switch(_fun67122_ip) {
+1760385: case 0:
+1760386:                                             StartGenerator();
+1760387:                                             ResumeGenerator(result_out_reg=0, return_bool_out_reg=1);
+1760388:                                             if(r1) { _fun67122_ip = 111; continue _fun67122 }
+1760389: case 7:
+1760390:                                             r4 = _closure1_slot8;
+1760391:                                             r1 = _closure1_slot2;
+1760392:                                             r6 = r1.apiClient;
+1760393:                                             r5 = r6.get;
+1760394:                                             r1 = global;
+1760395:                                             r8 = r1.encodeURIComponent;
+1760396:                                             r7 = _closure4_slot0;
+1760397:                                             r3 = undefined;
+1760398:                                             r9 = r8.bind(r3)(r7);
+1760399:                                             r1 = r1.HermesInternal;
+1760400:                                             r8 = r1.concat;
+1760401:                                             r7 = '/api/course/v3/units/';
+1760402:                                             r1 = '/content';
+1760403:                                             r1 = r8.bind(r7)(r9, r1);
+1760404:                                             r1 = r5.bind(r6)(r1);
+1760405:                                             SaveGenerator(address=89);
+1760406: case 87:
+1760407:                                             return r1;
+1760408: case 89:
+1760409:                                             ResumeGenerator(result_out_reg=1, return_bool_out_reg=5);
+1760410:                                             if(r5) { _fun67122_ip = 108; continue _fun67122 }
+1760411: case 95:
+1760412:                                             r2 = _closure4_slot2;
+1760413:                                             r2 = r4.bind(r3)(r1, r2);
+1760414:                                             return r1;
+1760415: case 108:
+1760416:                                             return r1;
+1760417: case 111:
+1760418:                                             return r0;
+1760419:                                         }
+1760420:                                     };
+1760421:                                     return r0;
+1760422:                                 };
+1760423:                                 r1 = r3.bind(r2)(r1);
+1760424:                                 var _closure5_slot0 = r1;
+1760425:                                 r0 = function() { // Original name: fetchContent, environment: r0
+1760426:                                     r0 = undefined;
+1760427:                                     r3 = _closure5_slot0;
+1760428:                                     r2 = r3.apply;
+1760429:                                     r0 = arguments;
+1760430:                                     r1 = r0;
+1760431:                                     r0 = this;
+1760432:                                     r0 = r2.bind(r3)(r0, r1);
+1760433:                                     return r0;
+1760434:                                 };
+1760435:                                 return r0;
+1760436:                             };
+1760437:                             r8 = r14.bind(r12)();
+1760438:                             r11 = function() { // Environment: r11
+1760439:                                 r1 = _closure1_slot0;
+1760440:                                 r3 = r1.default;
+1760441:                                 r2 = undefined;
+1760442:                                 r1 = function* (a0) { // Environment: r0
+1760443:                                     r0 = function* (a0) { // Original name: ?anon_0_, environment: r0
+1760444:                                         _fun67126: for(var _fun67126_ip = 0; ; ) switch(_fun67126_ip) {
+1760445: case 0:
+1760446:                                             StartGenerator();
+1760447:                                             ResumeGenerator(result_out_reg=0, return_bool_out_reg=2);
+1760448:                                             if(r2) { _fun67126_ip = 217; continue _fun67126 }
+1760449: case 10:
+1760450:                                             r1 = a0;
+1760451: case 13: // try_start_0
+1760452:                                             r2 = _closure1_slot5;
+1760453:                                             r7 = r2.writeCourseV3Unit;
+1760454:                                             r12 = _closure4_slot1;
+1760455:                                             r11 = _closure4_slot0;
+1760456:                                             r10 = _closure4_slot2;
+1760457:                                             r2 = {};
+1760458:                                             r8 = r1.unit;
+1760459:                                             r2['unit'] = r8;
+1760460:                                             r8 = r1.audioUrls;
+1760461:                                             r2['audioUrls'] = r8;
+1760462:                                             r8 = r1.assets;
+1760463:                                             r8 = r8.audioRevision;
+1760464:                                             r2['audioRevision'] = r8;
+1760465:                                             r1 = r1.assets;
+1760466:                                             r1 = r1.cdnOrigin;
+1760467:                                             r2['cdnOrigin'] = r1;
+1760468:                                             r13 = undefined;
+1760469:                                             r9 = r2;
+1760470:                                             r1 = r13[r7](r12, r11, r10, r9, r8);
+1760471:                                             SaveGenerator(address=110);
+1760472: case 108:
+1760473:                                             return r1;
+1760474: case 110:
+1760475:                                             ResumeGenerator(result_out_reg=1, return_bool_out_reg=2);
+1760476:                                             if(r2) { _fun67126_ip = 118; continue _fun67126 }
+1760477: case 116: // try_end0
+1760478:                                             _fun67126_ip = 212; continue _fun67126;
+1760479: case 118:
+1760480:                                             return r1;
+1760481: case 121: // catch_target0
+1760482:                                             CatchBlockStart(arg_register=7);
+1760483:                                             r5 = r7;
+1760484:                                             r1 = _closure1_slot4;
+1760485:                                             r4 = r1.courseLogger;
+1760486:                                             r3 = r4.error;
+1760487:                                             r2 = {};
+1760488:                                             r1 = _closure4_slot0;
+1760489:                                             r2['unitId'] = r1;
+1760490:                                             r1 = global;
+1760491:                                             r6 = r1.Error;
+1760492:                                             r6 = r7 instanceof r6;
+1760493:                                             if(r6) { _fun67126_ip = 191; continue _fun67126 }
+1760494: case 173:
+1760495:                                             r7 = r1.String;
+1760496:                                             r6 = r5;
+1760497:                                             r1 = undefined;
+1760498:                                             r1 = r7.bind(r1)(r6);
+1760499:                                             _fun67126_ip = 196; continue _fun67126;
+1760500: case 191:
+1760501:                                             r1 = r5.message;
+1760502: case 196:
+1760503:                                             r2['error'] = r1;
+1760504:                                             r1 = 'Failed to cache Course v3 unit content';
+1760505:                                             r1 = r3.bind(r4)(r1, r2);
+1760506: case 212:
+1760507:                                             r1 = undefined;
+1760508:                                             return r1;
+1760509: case 217:
+1760510:                                             return r0;
+1760511:                                         }
+1760512:                                     };
+1760513:                                     return r0;
+1760514:                                 };
+1760515:                                 r1 = r3.bind(r2)(r1);
+1760516:                                 var _closure5_slot0 = r1;
+1760517:                                 r0 = function(a0) { // Original name: writeUnitCache, environment: r0
+1760518:                                     r0 = undefined;
+1760519:                                     r3 = _closure5_slot0;
+1760520:                                     r2 = r3.apply;
+1760521:                                     r0 = arguments;
+1760522:                                     r1 = r0;
+1760523:                                     r0 = this;
+1760524:                                     r0 = r2.bind(r3)(r0, r1);
+1760525:                                     return r0;
+1760526:                                 };
+1760527:                                 return r0;
+1760528:                             };
+1760529:                             r9 = r11.bind(r12)();
+1760530: case 397: // try_start_0
+1760531:                             r8 = r8.bind(r12)();
+1760532:                             SaveGenerator(address=405);
+1760533: case 403:
+1760534:                             return r8;
+1760535: case 405:
+1760536:                             ResumeGenerator(result_out_reg=8, return_bool_out_reg=11);
+1760537:                             if(r11) { _fun67119_ip = 510; continue _fun67119 }
+1760538: case 411:
+1760539:                             r13 = r8;
+1760540: case 414: // try_end0
+1760541:                             r11 = r9;
+1760542:                             r9 = r13;
+1760543:                             r9 = r11.bind(r12)(r9);
+1760544:                             SaveGenerator(address=429);
+1760545: case 427:
+1760546:                             return r9;
+1760547: case 429:
+1760548:                             ResumeGenerator(result_out_reg=9, return_bool_out_reg=11);
+1760549:                             if(r11) { _fun67119_ip = 507; continue _fun67119 }
+1760550: case 435:
+1760551:                             r11 = {};
+1760552:                             r19 = r6;
+1760553:                             r20 = r11;
+1760554:                             r14 = copyDataProperties(r20, r19);
+1760555:                             r15 = r13.unit;
+1760556:                             r14 = 'unit';
+1760557:                             r11[14] = r15;
+1760558:                             r15 = r13.assets;
+1760559:                             r14 = 'assets';
+1760560:                             r11[14] = r15;
+1760561:                             r14 = r13.audioUrls;
+1760562:                             r13 = 'audioUrls';
+1760563:                             r11[13] = r14;
+1760564:                             r14 = 'network';
+1760565:                             r13 = 'source';
+1760566:                             r11[13] = r14;
+1760567:                             return r11;
+1760568: case 507:
+1760569:                             return r9;
+1760570: case 510:
+1760571:                             return r8;
+1760572: case 513: // catch_target0
+1760573:                             CatchBlockStart(arg_register=10);
+1760574:                             r8 = r4;
+1760575:                             if(!r8) { _fun67119_ip = 542; continue _fun67119 }
+1760576: case 521:
+1760577:                             r8 = _closure1_slot2;
+1760578:                             r9 = r8.isNetworkFailure;
+1760579:                             r8 = r10;
+1760580:                             r8 = r9.bind(r12)(r8);
+1760581:                             if(r8) { _fun67119_ip = 547; continue _fun67119 }
+1760582: case 542:
+1760583:                             r8 = r10;
+1760584:                             throw r8;
+1760585: case 547:
+1760586:                             r7 = _closure1_slot4;
+1760587:                             r9 = r7.courseLogger;
+1760588:                             r8 = r9.warn;
+1760589:                             r7 = {};
+1760590:                             r7['unitId'] = r3;
+1760591:                             r13 = r10;
+1760592:                             r3 = global;
+1760593:                             r11 = r3.Error;
+1760594:                             r11 = r13 instanceof r11;
+1760595:                             if(r11) { _fun67119_ip = 603; continue _fun67119 }
+1760596: case 587:
+1760597:                             r11 = r3.String;
+1760598:                             r3 = r10;
+1760599:                             r3 = r11.bind(r12)(r3);
+1760600:                             _fun67119_ip = 608; continue _fun67119;
+1760601: case 603:
+1760602:                             r3 = r10.message;
+1760603: case 608:
+1760604:                             r7['error'] = r3;
+1760605:                             r3 = 'Failed to refresh Course v3 audio URLs, serving cached unit';
+1760606:                             r3 = r8.bind(r9)(r3, r7);
+1760607:                             r3 = {};
+1760608:                             r19 = r6;
+1760609:                             r20 = r3;
+1760610:                             r7 = copyDataProperties(r20, r19);
+1760611:                             r7 = r4;
+1760612:                             r9 = r7.unit;
+1760613:                             r8 = 'unit';
+1760614:                             r3[8] = r9;
+1760615:                             r8 = r5;
+1760616:                             r9 = r8.assets;
+1760617:                             r8 = 'assets';
+1760618:                             r3[8] = r9;
+1760619:                             r8 = r7.audioUrls;
+1760620:                             r7 = 'audioUrls';
+1760621:                             r3[7] = r8;
+1760622:                             r8 = 'cache';
+1760623:                             r7 = 'source';
+1760624:                             r3[7] = r8;
+1760625:                             return r3;
+1760626: case 702:
+1760627:                             r3 = {};
+1760628:                             r19 = r6;
+1760629:                             r20 = r3;
+1760630:                             r6 = copyDataProperties(r20, r19);
+1760631:                             r7 = r4.unit;
+1760632:                             r6 = 'unit';
+1760633:                             r3[6] = r7;
+1760634:                             r6 = r5.assets;
+1760635:                             r5 = 'assets';
+1760636:                             r3[5] = r6;
+1760637:                             r5 = r4.audioUrls;
+1760638:                             r4 = 'audioUrls';
+1760639:                             r3[4] = r5;
+1760640:                             r5 = 'cache';
+1760641:                             r4 = 'source';
+1760642:                             r3[4] = r5;
+1760643:                             return r3;
+1760644: case 774:
+1760645:                             return r2;
+1760646: case 777:
+1760647:                             return r1;
+1760648: case 780:
+1760649:                             return r0;
+1760650:                         }
+1760651:                     };
+1760652:                     return r0;
+1760653:                 };
+1760654:                 r3 = r3.bind(r4)(r2);
+1760655:                 _closure1_slot13 = r3;
+1760656:                 r2 = r3.apply;
+1760657:                 r0 = arguments;
+1760658:                 r1 = r0;
+1760659:                 r0 = this;

@@ -1,0 +1,16 @@
+// M2 — fetchWordListDetail
+// decompiled.js L1443193..L1443205 (shown 13 lines)
+
+1443193:             r0 = function(a0) { // Original name: fetchWordListDetail, environment: r2
+1443194:                 r0 = _closure1_slot1;
+1443195:                 r2 = r0.apiClient;
+1443196:                 r1 = r2.get;
+1443197:                 r0 = global;
+1443198:                 r0 = r0.HermesInternal;
+1443199:                 r4 = r0.concat;
+1443200:                 r3 = '/api/word-lists/';
+1443201:                 r0 = a0;
+1443202:                 r0 = r4.bind(r3)(r0);
+1443203:                 r0 = r1.bind(r2)(r0);
+1443204:                 return r0;
+1443205:             };

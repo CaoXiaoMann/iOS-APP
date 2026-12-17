@@ -1,0 +1,17 @@
+### GET https://studythai.ai/api/signature/bootstrap
+### time: 2026-12-17T05:04:34Z
+### extra headers: none
+--- response ---
+HTTP/2 405 
+date: Thu, 17 Dec 2026 05:04:34 GMT
+content-length: 0
+alt-svc: h3=":443"; ma=86400
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=OIeGbWWKEYZHmleJvboqFGsOk8NxSGXEGweTr6%2BgnIil1KRPxeKCcseGKO1O5uSnZ5vqw%2F8BeHXyr8ZfEy9nlWesD5nYH1blPcdVZ6dzORIMkzipkUBpE7snSH7MvA4%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6b363482ce5d4be-NRT
+
+

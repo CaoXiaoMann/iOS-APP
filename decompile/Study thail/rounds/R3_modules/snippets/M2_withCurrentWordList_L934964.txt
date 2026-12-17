@@ -1,0 +1,13 @@
+// M2 — withCurrentWordList
+// decompiled.js L934964..L934973 (shown 10 lines)
+
+934964:             r0 = function(a0) { // Original name: withCurrentWordList, environment: r2
+934965:                 r0 = undefined;
+934966:                 r3 = _closure1_slot7;
+934967:                 r2 = r3.apply;
+934968:                 r0 = arguments;
+934969:                 r1 = r0;
+934970:                 r0 = this;
+934971:                 r0 = r2.bind(r3)(r0, r1);
+934972:                 return r0;
+934973:             };

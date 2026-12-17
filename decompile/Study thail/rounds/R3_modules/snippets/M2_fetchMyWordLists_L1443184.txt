@@ -1,0 +1,11 @@
+// M2 — fetchMyWordLists
+// decompiled.js L1443184..L1443191 (shown 8 lines)
+
+1443184:             r0 = function() { // Original name: fetchMyWordLists, environment: r2
+1443185:                 r0 = _closure1_slot1;
+1443186:                 r2 = r0.apiClient;
+1443187:                 r1 = r2.get;
+1443188:                 r0 = '/api/word-lists';
+1443189:                 r0 = r1.bind(r2)(r0);
+1443190:                 return r0;
+1443191:             };

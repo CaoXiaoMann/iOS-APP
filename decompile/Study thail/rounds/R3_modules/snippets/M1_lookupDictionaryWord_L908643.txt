@@ -1,0 +1,12 @@
+// M1 — lookupDictionaryWord
+// decompiled.js L908643..L908651 (shown 9 lines)
+
+908643:             r5 = function(a0) { // Original name: lookupDictionaryWord, environment: r2
+908644:                 r0 = _closure1_slot1;
+908645:                 r3 = r0.apiClient;
+908646:                 r2 = r3.post;
+908647:                 r1 = '/api/dictionary/lookup-v2';
+908648:                 r0 = a0;
+908649:                 r0 = r2.bind(r3)(r1, r0);
+908650:                 return r0;
+908651:             };

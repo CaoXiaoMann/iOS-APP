@@ -1,0 +1,286 @@
+// ===== handleAnswer：本地计分(slot61.answered/correct) + drill 错题入队 + PostHog 埋点 + POST /api/study/session 上报
+// source: decomp/A/decompiled.js lines 2026188-2026470 (StudyThai.ai 1.0.16, Hermes v96, hermes-dec 0.1.8)
+
+                r17 = function(a0) { // Original name: handleAnswer, environment: r8
+                    _fun73385: for(var _fun73385_ip = 0; ; ) switch(_fun73385_ip) {
+case 0:
+                        r3 = a0;
+                        r0 = global;
+                        r1 = r0.Date;
+                        r0 = r1.now;
+                        r2 = r0.bind(r1)();
+                        r0 = _closure2_slot86;
+                        r0 = r0.current;
+                        r2 = r2 - r0;
+                        r0 = _closure2_slot48;
+                        r5 = r0.current;
+                        r0 = _closure2_slot48;
+                        r7 = true;
+                        r0['current'] = r7;
+                        r6 = _closure2_slot47;
+                        r0 = undefined;
+                        r6 = r6.bind(r0)(r7);
+                        r6 = _closure2_slot23;
+                        if(r6) { _fun73385_ip = 820; continue _fun73385 }
+case 80:
+                        r6 = _closure2_slot58;
+                        r6 = r6.current;
+                        if(!r6) { _fun73385_ip = 98; continue _fun73385 }
+case 92:
+                        if(r5) { _fun73385_ip = 818; continue _fun73385 }
+case 98:
+                        r5 = _closure2_slot91;
+                        r6 = !r5;
+                        r5 = !r6;
+                        if(r6) { _fun73385_ip = 126; continue _fun73385 }
+case 111:
+                        r6 = _closure2_slot58;
+                        r7 = r6.current;
+                        r6 = null;
+                        r5 = r7 !== r6;
+case 126:
+                        if(!r5) { _fun73385_ip = 161; continue _fun73385 }
+case 129:
+                        r6 = _closure1_slot50;
+                        r8 = r6.isDrillRetry;
+                        r6 = _closure2_slot58;
+                        r7 = r6.current;
+                        r6 = _closure2_slot91;
+                        r5 = r8.bind(r0)(r7, r6);
+case 161:
+                        r6 = _closure2_slot58;
+                        r6 = r6.current;
+                        if(!r6) { _fun73385_ip = 232; continue _fun73385 }
+case 173:
+                        if(r5) { _fun73385_ip = 232; continue _fun73385 }
+case 176:
+                        r6 = _closure2_slot61;
+                        r7 = r6.current;
+                        r6 = r7.answered;
+                        r8 = 1;
+                        r6 = r6 + r8;
+                        r7['answered'] = r6;
+                        if(!r3) { _fun73385_ip = 232; continue _fun73385 }
+case 207:
+                        r6 = _closure2_slot61;
+                        r7 = r6.current;
+                        r6 = r7.correct;
+                        r6 = r6 + r8;
+                        r7['correct'] = r6;
+case 232:
+                        if(r3) { _fun73385_ip = 314; continue _fun73385 }
+case 235:
+                        r6 = _closure2_slot91;
+                        if(!r6) { _fun73385_ip = 314; continue _fun73385 }
+case 242:
+                        r6 = _closure2_slot58;
+                        r6 = r6.current;
+                        if(r6) { _fun73385_ip = 272; continue _fun73385 }
+case 254:
+                        r7 = _closure2_slot43;
+                        r6 = function(a0) { // Environment: r4
+                            r0 = new Array(1);
+                            r4 = a0;
+                            r3 = 0;
+                            r5 = r0;
+                            r2 = arraySpread(r5, r4, r3);
+                            r1 = _closure2_slot91;
+                            r0[2] = r1;
+                            r1 = 1;
+                            r1 = r2 + r1;
+                            return r0;
+                        };
+                        r6 = r7.bind(r0)(r6);
+                        _fun73385_ip = 314; continue _fun73385;
+case 272:
+                        r7 = _closure2_slot58;
+                        r6 = _closure1_slot50;
+                        r9 = r6.drillAnswerWrong;
+                        r6 = _closure2_slot58;
+                        r8 = r6.current;
+                        r6 = _closure2_slot91;
+                        r6 = r9.bind(r0)(r8, r6);
+                        r7['current'] = r6;
+case 314:
+                        r6 = _closure2_slot91;
+                        if(!r6) { _fun73385_ip = 816; continue _fun73385 }
+case 324:
+                        r6 = _closure2_slot44;
+                        r9 = 0;
+                        if(!(r6 === r9)) { _fun73385_ip = 816; continue _fun73385 }
+case 337:
+                        if(r5) { _fun73385_ip = 816; continue _fun73385 }
+case 343:
+                        r5 = _closure2_slot31;
+                        r7 = null;
+                        r6 = r5 == r7;
+                        r10 = undefined;
+                        if(r6) { _fun73385_ip = 386; continue _fun73385 }
+case 358:
+                        r6 = r5.questionMeta;
+                        r5 = r6 == r7;
+                        r10 = undefined;
+                        if(r5) { _fun73385_ip = 386; continue _fun73385 }
+case 373:
+                        r5 = _closure2_slot91;
+                        r5 = r5.id;
+                        r10 = r6[r5];
+case 386:
+                        var _closure3_slot0 = r10;
+                        if(r10) { _fun73385_ip = 450; continue _fun73385 }
+case 393:
+                        r5 = _closure1_slot35;
+                        r11 = r5.studyLogger;
+                        r8 = r11.warn;
+                        r6 = {};
+                        r5 = _closure2_slot91;
+                        r5 = r5.id;
+                        r6['questionId'] = r5;
+                        r5 = _closure2_slot39;
+                        r6['currentIndex'] = r5;
+                        r5 = 'questionMeta not found for progress sync';
+                        r5 = r8.bind(r11)(r5, r6);
+                        return r0;
+case 450:
+                        r6 = _closure2_slot10;
+                        r5 = {};
+                        r11 = _closure2_slot31;
+                        r12 = r11 == r7;
+                        r8 = undefined;
+                        if(r12) { _fun73385_ip = 489; continue _fun73385 }
+case 469:
+                        r11 = r11.session;
+                        r12 = r11 == r7;
+                        r8 = undefined;
+                        if(r12) { _fun73385_ip = 489; continue _fun73385 }
+case 484:
+                        r8 = r11.id;
+case 489:
+                        r5['sessionId'] = r8;
+                        r8 = r10.wordId;
+                        r5['wordId'] = r8;
+                        r8 = _closure2_slot91;
+                        r8 = r8.type;
+                        r5['questionType'] = r8;
+                        r5['isCorrect'] = r3;
+                        r8 = r10.isNewWord;
+                        r5['isNewWord'] = r8;
+                        r5['responseTimeMs'] = r2;
+                        r8 = _closure2_slot24;
+                        r5['mode'] = r8;
+                        r8 = r10.appearanceCount;
+                        r5['appearanceCount'] = r8;
+                        r8 = _closure2_slot44;
+                        r8 = r8 > r9;
+                        r5['isRetryRound'] = r8;
+                        r5 = r6.bind(r0)(r5);
+                        r6 = _closure2_slot31;
+                        r8 = r6 == r7;
+                        r5 = undefined;
+                        if(r8) { _fun73385_ip = 610; continue _fun73385 }
+case 590:
+                        r6 = r6.session;
+                        r7 = r6 == r7;
+                        r5 = undefined;
+                        if(r7) { _fun73385_ip = 610; continue _fun73385 }
+case 605:
+                        r5 = r6.id;
+case 610:
+                        if(r5) { _fun73385_ip = 615; continue _fun73385 }
+case 613:
+                        return r0;
+case 615:
+                        if(!r3) { _fun73385_ip = 634; continue _fun73385 }
+case 618:
+                        r6 = _closure2_slot41;
+                        r5 = function(a0) { // Environment: r4
+                            r1 = _closure1_slot67;
+                            r0 = a0;
+                            r0 = r0 + r1;
+                            return r0;
+                        };
+                        r5 = r6.bind(r0)(r5);
+case 634:
+                        r5 = _closure1_slot8;
+                        r8 = r5.apiClient;
+                        r7 = r8.post;
+                        r6 = {};
+                        r5 = _closure2_slot31;
+                        r5 = r5.session;
+                        r5 = r5.id;
+                        r6['sessionId'] = r5;
+                        r5 = r10.wordId;
+                        r6['globalWordId'] = r5;
+                        r6['isCorrect'] = r3;
+                        r6['timeSpent'] = r2;
+                        r5 = r10.isNewWord;
+                        r6['isNewWord'] = r5;
+                        r5 = r10.senseKey;
+                        if(r5) { _fun73385_ip = 720; continue _fun73385 }
+case 716:
+                        r5 = {};
+                        _fun73385_ip = 736; continue _fun73385;
+case 720:
+                        r9 = {};
+                        r10 = r10.senseKey;
+                        r9['senseKey'] = r10;
+                        r5 = r9;
+case 736:
+                        r14 = r6;
+                        r13 = r5;
+                        r5 = copyDataProperties(r14, r13);
+                        r5 = '/api/study/session';
+                        r7 = r7.bind(r8)(r5, r6);
+                        r6 = r7.catch;
+                        r5 = function(a0) { // Environment: r4
+                            _fun73388: for(var _fun73388_ip = 0; ; ) switch(_fun73388_ip) {
+case 0:
+                                r1 = a0;
+                                r0 = _closure1_slot8;
+                                r0 = r0.ApiError;
+                                r0 = r1 instanceof r0;
+                                if(!r0) { _fun73388_ip = 72; continue _fun73388 }
+case 23:
+                                r3 = r1.status;
+                                r0 = 403;
+                                if(!(r3 === r0)) { _fun73388_ip = 72; continue _fun73388 }
+case 38:
+                                r3 = r1.problem;
+                                r0 = null;
+                                r5 = r3 == r0;
+                                r0 = undefined;
+                                r4 = undefined;
+                                if(r5) { _fun73388_ip = 62; continue _fun73388 }
+case 57:
+                                r4 = r3.code;
+case 62:
+                                r3 = 'SENSE_CARD_UNAVAILABLE';
+                                if(!(r4 !== r3)) { _fun73388_ip = 192; continue _fun73388 }
+case 72:
+                                r2 = _closure1_slot35;
+                                r6 = r2.studyLogger;
+                                r5 = r6.warn;
+                                r4 = {};
+                                r8 = _closure2_slot31;
+                                r7 = null;
+                                r9 = r8 == r7;
+                                r2 = undefined;
+                                r3 = undefined;
+                                if(r9) { _fun73388_ip = 129; continue _fun73388 }
+case 109:
+                                r8 = r8.session;
+                                r9 = r8 == r7;
+                                r3 = undefined;
+                                if(r9) { _fun73388_ip = 129; continue _fun73388 }
+case 124:
+                                r3 = r8.id;
+case 129:
+                                r4['sessionId'] = r3;
+                                r3 = _closure3_slot0;
+                                r3 = r3.wordId;
+                                r4['wordId'] = r3;
+                                r8 = r1 == r7;
+                                r3 = undefined;
+                                if(r8) { _fun73388_ip = 166; continue _fun73388 }
+case 161:
+                                r3 = r1.message;

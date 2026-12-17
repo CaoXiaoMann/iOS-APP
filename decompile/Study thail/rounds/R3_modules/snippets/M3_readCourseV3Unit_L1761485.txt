@@ -1,0 +1,13 @@
+// M3 — readCourseV3Unit
+// decompiled.js L1761485..L1761494 (shown 10 lines)
+
+1761485:             r0 = function(a0, a1, a2) { // Original name: readCourseV3Unit, environment: r2
+1761486:                 r0 = undefined;
+1761487:                 r3 = _closure1_slot8;
+1761488:                 r2 = r3.apply;
+1761489:                 r0 = arguments;
+1761490:                 r1 = r0;
+1761491:                 r0 = this;
+1761492:                 r0 = r2.bind(r3)(r0, r1);
+1761493:                 return r0;
+1761494:             };

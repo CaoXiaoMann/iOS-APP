@@ -1,0 +1,319 @@
+// ===== continueDrill：刷题模式末尾重新拉 /api/study/session/v3、meta.hasDueReview、drillNextChunk 追加
+// source: decomp/A/decompiled.js lines 2027925-2028240 (StudyThai.ai 1.0.16, Hermes v96, hermes-dec 0.1.8)
+
+                    }
+                };
+                var _closure2_slot130 = r43;
+                r45 = function() { // Environment: r8
+                    r1 = _closure1_slot0;
+                    r3 = r1.default;
+                    r2 = undefined;
+                    r1 = function* (a0) { // Environment: r0
+                        r0 = function* (a0) { // Original name: ?anon_0_, environment: r0
+                            _fun73447: for(var _fun73447_ip = 0; ; ) switch(_fun73447_ip) {
+case 0:
+                                StartGenerator();
+                                r7 = a0;
+                                ResumeGenerator(result_out_reg=0, return_bool_out_reg=1);
+                                if(r1) { _fun73447_ip = 759; continue _fun73447 }
+case 15:
+                                r1 = undefined;
+                                r6 = undefined;
+                                r5 = undefined;
+                                r13 = undefined;
+                                var _closure5_slot0 = r1;
+                                var _closure5_slot1 = r1;
+                                r4 = arguments.length;
+                                r2 = 1;
+                                r8 = r4 > r2;
+                                r4 = false;
+                                r9 = false;
+                                if(!r8) { _fun73447_ip = 62; continue _fun73447 }
+case 48:
+                                r8 = arguments[r2];
+                                r9 = false;
+                                if(!(r8 !== r1)) { _fun73447_ip = 62; continue _fun73447 }
+case 58:
+                                r9 = arguments[r2];
+case 62:
+                                r6 = _closure2_slot62;
+                                r6 = r6.current;
+                                if(!(r6 !== r7)) { _fun73447_ip = 756; continue _fun73447 }
+case 81:
+                                r6 = _closure2_slot62;
+                                r6['current'] = r7;
+                                r8 = _closure2_slot63;
+                                r7 = 'idle';
+                                r6 = r7;
+                                if(!r9) { _fun73447_ip = 109; continue _fun73447 }
+case 105:
+                                r6 = 'retrying';
+case 109:
+                                r6 = r8.bind(r1)(r6);
+                                r6 = _closure2_slot58;
+                                r6 = r6.current;
+                                r8 = null;
+                                r5 = null;
+                                r6 = r6.exhausted;
+                                if(r6) { _fun73447_ip = 484; continue _fun73447 }
+case 139:
+                                r9 = _closure1_slot37;
+                                r10 = r9.useUiStore;
+                                r9 = r10.getState;
+                                r9 = r9.bind(r10)();
+                                r10 = r9.reviewMode;
+                                r9 = 'drill';
+                                if(!(r10 === r9)) { _fun73447_ip = 484; continue _fun73447 }
+case 179: // try_start_0
+                                r9 = global;
+                                r11 = r9.Promise;
+                                r10 = r11.all;
+                                r9 = _closure2_slot64;
+                                r9 = r9.current;
+                                r9 = r10.bind(r11)(r9);
+                                SaveGenerator(address=211);
+case 209:
+                                return r9;
+case 211:
+                                ResumeGenerator(result_out_reg=9, return_bool_out_reg=10);
+                                if(r10) { _fun73447_ip = 303; continue _fun73447 }
+case 217:
+                                r10 = _closure2_slot30;
+                                r10 = r10.bind(r1)();
+                                SaveGenerator(address=229);
+case 227:
+                                return r10;
+case 229:
+                                ResumeGenerator(result_out_reg=10, return_bool_out_reg=11);
+                                if(r11) { _fun73447_ip = 300; continue _fun73447 }
+case 235:
+                                r13 = r10;
+                                r11 = r10.meta;
+                                r15 = r11 == r8;
+                                r14 = undefined;
+                                if(r15) { _fun73447_ip = 259; continue _fun73447 }
+case 253:
+                                r14 = r11.hasDueReview;
+case 259:
+                                r11 = null;
+                                if(!r14) { _fun73447_ip = 292; continue _fun73447 }
+case 264:
+                                r14 = r13;
+                                r14 = r14.questions;
+                                r15 = r14.length;
+                                r14 = 0;
+                                r14 = r15 > r14;
+                                r11 = null;
+                                if(!r14) { _fun73447_ip = 292; continue _fun73447 }
+case 289:
+                                r11 = r13;
+case 292:
+                                r5 = r11;
+case 295: // try_end0
+                                _fun73447_ip = 484; continue _fun73447;
+case 300:
+                                return r10;
+case 303:
+                                return r9;
+case 306: // catch_target0
+                                CatchBlockStart(arg_register=10);
+                                r12 = r10;
+                                r9 = _closure1_slot71;
+                                r9 = r9.bind(r1)(r10);
+                                if(r9) { _fun73447_ip = 461; continue _fun73447 }
+case 326:
+                                r9 = _closure1_slot35;
+                                r11 = r9.studyLogger;
+                                r10 = r11.warn;
+                                r9 = {};
+                                r14 = r12;
+                                r13 = global;
+                                r13 = r13.Error;
+                                r14 = r14 instanceof r13;
+                                r13 = 'Unknown';
+                                if(!r14) { _fun73447_ip = 373; continue _fun73447 }
+case 365:
+                                r14 = r12;
+                                r13 = r14.message;
+case 373:
+                                r9['error'] = r13;
+                                r13 = r12;
+                                r6 = _closure1_slot8;
+                                r6 = r6.ApiError;
+                                r13 = r13 instanceof r6;
+                                r6 = undefined;
+                                if(!r13) { _fun73447_ip = 404; continue _fun73447 }
+case 399:
+                                r6 = r12.status;
+case 404:
+                                r9['status'] = r6;
+                                r6 = 'Drill next batch load failed';
+                                r6 = r10.bind(r11)(r6, r9);
+                                r6 = _closure2_slot79;
+                                r6 = r6.current;
+                                if(r6) { _fun73447_ip = 458; continue _fun73447 }
+case 432:
+                                r6 = _closure2_slot62;
+                                r6['current'] = r8;
+                                r9 = _closure2_slot63;
+                                r6 = 'error';
+                                r6 = r9.bind(r1)(r6);
+                                return r1;
+case 458:
+                                return r1;
+case 461:
+                                r6 = _closure2_slot79;
+                                r6 = r6.current;
+                                if(r6) { _fun73447_ip = 481; continue _fun73447 }
+case 473:
+                                r6 = _closure2_slot28;
+                                r6 = r6.bind(r1)();
+case 481:
+                                return r1;
+case 484:
+                                r6 = _closure2_slot79;
+                                r6 = r6.current;
+                                if(r6) { _fun73447_ip = 753; continue _fun73447 }
+case 499:
+                                r6 = _closure2_slot63;
+                                r6 = r6.bind(r1)(r7);
+                                r6 = _closure1_slot50;
+                                r7 = r6.drillNextChunk;
+                                r6 = _closure2_slot58;
+                                r6 = r6.current;
+                                r9 = r5;
+                                r8 = null;
+                                if(!r9) { _fun73447_ip = 547; continue _fun73447 }
+case 538:
+                                r9 = r5;
+                                r8 = r9.questions;
+case 547:
+                                r6 = r7.bind(r1)(r6, r8);
+                                r7 = r6.state;
+                                r8 = r6.append;
+                                r6 = _closure2_slot58;
+                                r6['current'] = r7;
+                                r6 = r5;
+                                r7 = _closure2_slot31;
+                                r9 = r7.questionMeta;
+                                if(r6) { _fun73447_ip = 595; continue _fun73447 }
+case 590:
+                                r7 = r9;
+                                _fun73447_ip = 626; continue _fun73447;
+case 595:
+                                r6 = {};
+                                r17 = r6;
+                                r16 = r9;
+                                r9 = copyDataProperties(r17, r16);
+                                r9 = r5;
+                                r16 = r9.questionMeta;
+                                r17 = r6;
+                                r9 = copyDataProperties(r17, r16);
+                                r7 = r6;
+case 626:
+                                r6 = _closure2_slot122;
+                                r6 = r6.bind(r1)(r8, r7);
+                                _closure5_slot0 = r6;
+                                r7 = r6.length;
+                                r6 = 0;
+                                if(!(r7 !== r6)) { _fun73447_ip = 731; continue _fun73447 }
+case 651:
+                                r6 = r5;
+                                if(!r6) { _fun73447_ip = 677; continue _fun73447 }
+case 657:
+                                _closure5_slot1 = r5;
+                                r6 = _closure2_slot32;
+                                r5 = function(a0) { // Environment: r3
+                                    r2 = a0;
+                                    r0 = {};
+                                    r7 = r0;
+                                    r6 = r2;
+                                    r1 = copyDataProperties(r7, r6);
+                                    r4 = {};
+                                    r6 = r2.questionMeta;
+                                    r7 = r4;
+                                    r1 = copyDataProperties(r7, r6);
+                                    r3 = _closure5_slot1;
+                                    r6 = r3.questionMeta;
+                                    r7 = r4;
+                                    r3 = copyDataProperties(r7, r6);
+                                    r3 = 'questionMeta';
+                                    r0[3] = r4;
+                                    r4 = {};
+                                    r6 = r2.audioIndex;
+                                    r7 = r4;
+                                    r3 = copyDataProperties(r7, r6);
+                                    r3 = _closure5_slot1;
+                                    r6 = r3.audioIndex;
+                                    r7 = r4;
+                                    r3 = copyDataProperties(r7, r6);
+                                    r3 = 'audioIndex';
+                                    r0[3] = r4;
+                                    r6 = r2.vocabulary;
+                                    r3 = new Array(0);
+                                    r5 = 0;
+                                    r7 = r3;
+                                    r5 = arraySpread(r7, r6, r5);
+                                    r2 = _closure5_slot1;
+                                    r6 = r2.vocabulary;
+                                    r7 = r3;
+                                    r2 = arraySpread(r7, r6, r5);
+                                    r2 = 'vocabulary';
+                                    r0[2] = r3;
+                                    r1 = _closure5_slot1;
+                                    r2 = r1.session;
+                                    r1 = 'session';
+                                    r0[1] = r2;
+                                    return r0;
+                                };
+                                r5 = r6.bind(r1)(r5);
+case 677:
+                                r6 = _closure2_slot34;
+                                r5 = function(a0) { // Environment: r3
+                                    r0 = new Array(0);
+                                    r4 = a0;
+                                    r3 = 0;
+                                    r5 = r0;
+                                    r3 = arraySpread(r5, r4, r3);
+                                    r4 = _closure5_slot0;
+                                    r5 = r0;
+                                    r1 = arraySpread(r5, r4, r3);
+                                    return r0;
+                                };
+                                r5 = r6.bind(r1)(r5);
+                                r5 = _closure2_slot40;
+                                r3 = function(a0) { // Environment: r3
+                                    r1 = a0;
+                                    r0 = 1;
+                                    r0 = r1 + r0;
+                                    return r0;
+                                };
+                                r3 = r5.bind(r1)(r3);
+                                r3 = _closure2_slot48;
+                                r3['current'] = r4;
+                                r3 = _closure2_slot47;
+                                r3 = r3.bind(r1)(r4);
+                                return r1;
+case 731:
+                                r3 = _closure2_slot113;
+                                r3 = r3.bind(r1)();
+                                r3 = _closure2_slot49;
+                                r2 = true;
+                                r2 = r3.bind(r1)(r2);
+                                return r1;
+case 753:
+                                return r1;
+case 756:
+                                return r1;
+case 759:
+                                return r0;
+                            }
+                        };
+                        return r0;
+                    };
+                    r1 = r3.bind(r2)(r1);
+                    var _closure3_slot0 = r1;
+                    r0 = function(a0) { // Original name: continueDrill, environment: r0
+                        r0 = undefined;
+                        r3 = _closure3_slot0;
+                        r2 = r3.apply;

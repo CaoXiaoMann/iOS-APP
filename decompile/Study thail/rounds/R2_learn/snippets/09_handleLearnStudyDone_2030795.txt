@@ -1,0 +1,30 @@
+# 09_handleLearnStudyDone_2030795
+# decompiled.js lines 2030795-2030820
+# handleLearnStudyDone：study 步“下一词”→ completeLearnStudy → advanceLearn
+
+2030795:                 r69 = function() { // Original name: handleLearnStudyDone, environment: r8
+2030796:                     _fun73411: for(var _fun73411_ip = 0; ; ) switch(_fun73411_ip) {
+2030797: case 0:
+2030798:                         r1 = _closure2_slot121;
+2030799:                         r1 = r1.current;
+2030800:                         if(r1) { _fun73411_ip = 50; continue _fun73411 }
+2030801: case 15:
+2030802:                         r2 = _closure2_slot116;
+2030803:                         r1 = _closure1_slot45;
+2030804:                         r3 = r1.completeLearnStudy;
+2030805:                         r0 = _closure2_slot65;
+2030806:                         r1 = undefined;
+2030807:                         r0 = r3.bind(r1)(r0);
+2030808:                         r0 = r2.bind(r1)(r0);
+2030809:                         return r0;
+2030810: case 50:
+2030811:                         r0 = undefined;
+2030812:                         return r0;
+2030813:                     }
+2030814:                 };
+2030815:                 r65['onPress'] = r69;
+2030816:                 r65['disabled'] = r68;
+2030817:                 r68 = 'learn.next';
+2030818:                 r68 = r20.bind(r3)(r68);
+2030819:                 r65['children'] = r68;
+2030820:                 r65 = r67.bind(r3)(r66, r65);

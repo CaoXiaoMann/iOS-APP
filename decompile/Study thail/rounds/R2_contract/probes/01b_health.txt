@@ -1,0 +1,13 @@
+HTTP/2 200 
+date: Thu, 17 Dec 2026 05:21:15 GMT
+content-type: application/json
+alt-svc: h3=":443"; ma=86400
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Y%2BLBD8Iu1YDjzSWKzNMSexqTgw3WyiBFNmjKiejb2ERWW4VNd6zTwHdgyc9VWBUxtIGtFSuHXjodKLjd0ZbO1jnotEHq7u8pvo9IIXomzTM00DGHKb1gRZFulTlMHro%3D"}]}
+server: cloudflare
+cf-ray: a6b37bb85815e090-NRT
+
+{"status":"ok","timestamp":1797484875861,"version":"1.0.0"}

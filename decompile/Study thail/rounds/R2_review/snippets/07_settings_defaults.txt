@@ -1,0 +1,24 @@
+// ===== uiStore 默认值：reviewWriting=true / reviewSize=DEFAULT_REVIEW_SIZE / reviewMode=DEFAULT_REVIEW_MODE
+// source: decomp/A/decompiled.js lines 1461884-1461904 (StudyThai.ai 1.0.16, Hermes v96, hermes-dec 0.1.8)
+
+            return r0;
+        };
+        r4['partialize'] = r1;
+        r1 = function(a0, a1) { // Environment: r2
+            r0 = a0;
+            var _closure2_slot0 = r0;
+            r0 = a1;
+            var _closure2_slot1 = r0;
+            r0 = {'autoPlay': true, 'autoPlayExample': true, 'speakingShowThai': true, 'speakingShowIpa': true, 'speakingShowTranslation': true, 'focusShowThai': true, 'focusShowThaiHint': false, 'focusShowIpa': false, 'focusShowTranslation': true, 'reviewWriting': true, 'reviewSize': null, 'reviewMode': null, 'learnOrder': null, 'thaiInputMode': 'screen', 'thaiInputModeChosen': false};
+            r3 = true;
+            r2 = false;
+            r4 = _closure1_slot0;
+            r5 = r4.DEFAULT_REVIEW_SIZE;
+            r0['reviewSize'] = r5;
+            r5 = r4.DEFAULT_REVIEW_MODE;
+            r0['reviewMode'] = r5;
+            r4 = r4.DEFAULT_LEARN_ORDER;
+            r0['learnOrder'] = r4;
+            r4 = {};
+            r5 = {'ghost': true, 'keyHint': false};
+            r4['writing'] = r5;

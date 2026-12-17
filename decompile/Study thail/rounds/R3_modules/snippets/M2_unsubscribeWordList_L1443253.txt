@@ -1,0 +1,13 @@
+// M2 — unsubscribeWordList
+// decompiled.js L1443253..L1443262 (shown 10 lines)
+
+1443253:             r0 = function(a0) { // Original name: unsubscribeWordList, environment: r2
+1443254:                 r0 = undefined;
+1443255:                 r3 = _closure1_slot4;
+1443256:                 r2 = r3.apply;
+1443257:                 r0 = arguments;
+1443258:                 r1 = r0;
+1443259:                 r0 = this;
+1443260:                 r0 = r2.bind(r3)(r0, r1);
+1443261:                 return r0;
+1443262:             };

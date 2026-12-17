@@ -1,0 +1,25 @@
+// M1 — buildDictionarySaveRequest
+// decompiled.js L934751..L934772 (shown 22 lines)
+
+934751:         r0 = function(a0) { // Original name: buildDictionarySaveRequest, environment: r0
+934752:             _fun30916: for(var _fun30916_ip = 0; ; ) switch(_fun30916_ip) {
+934753: case 0:
+934754:                 r2 = a0;
+934755:                 r0 = r2.globalWordId;
+934756:                 if(r0) { _fun30916_ip = 32; continue _fun30916 }
+934757: case 12:
+934758:                 r0 = {};
+934759:                 r1 = r2.thai;
+934760:                 r0['thai'] = r1;
+934761:                 r1 = true;
+934762:                 r0['aiResult'] = r1;
+934763:                 _fun30916_ip = 48; continue _fun30916;
+934764: case 32:
+934765:                 r1 = {};
+934766:                 r2 = r2.globalWordId;
+934767:                 r1['globalWordId'] = r2;
+934768:                 r0 = r1;
+934769: case 48:
+934770:                 return r0;
+934771:             }
+934772:         };

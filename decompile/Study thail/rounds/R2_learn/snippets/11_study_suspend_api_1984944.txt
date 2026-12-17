@@ -1,0 +1,191 @@
+# 11_study_suspend_api_1984944
+# decompiled.js lines 1984944-1985130
+# 挂起 API：PUT/DELETE/GET /api/study/suspended-words/{id}、POST {action:suspend|undo}
+
+1984944:         r0 = function(a0) { // Original name: suspendWord, environment: r2
+1984945:             r1 = _closure1_slot0;
+1984946:             r2 = r1.apiClient;
+1984947:             r1 = r2.put;
+1984948:             r4 = _closure1_slot3;
+1984949:             r3 = undefined;
+1984950:             r0 = a0;
+1984951:             r0 = r4.bind(r3)(r0);
+1984952:             r0 = r1.bind(r2)(r0);
+1984953:             return r0;
+1984954:         };
+1984955:         r1['suspendWord'] = r0;
+1984956:         r0 = function(a0, a1) { // Original name: unsuspendWord, environment: r2
+1984957:             _fun72354: for(var _fun72354_ip = 0; ; ) switch(_fun72354_ip) {
+1984958: case 0:
+1984959:                 r3 = a1;
+1984960:                 r1 = _closure1_slot0;
+1984961:                 r2 = r1.apiClient;
+1984962:                 r1 = r2.delete;
+1984963:                 r5 = _closure1_slot3;
+1984964:                 r0 = undefined;
+1984965:                 r4 = a0;
+1984966:                 r5 = r5.bind(r0)(r4);
+1984967:                 r4 = null;
+1984968:                 r4 = r3 == r4;
+1984969:                 if(r4) { _fun72354_ip = 50; continue _fun72354 }
+1984970: case 44:
+1984971:                 r0 = r3.undo;
+1984972: case 50:
+1984973:                 r4 = '';
+1984974:                 r3 = r4;
+1984975:                 if(!r0) { _fun72354_ip = 66; continue _fun72354 }
+1984976: case 60:
+1984977:                 r3 = '?undo=1';
+1984978: case 66:
+1984979:                 r0 = global;
+1984980:                 r0 = r0.HermesInternal;
+1984981:                 r0 = r0.concat;
+1984982:                 r0 = r0.bind(r4)(r5, r3);
+1984983:                 r0 = r1.bind(r2)(r0);
+1984984:                 return r0;
+1984985:             }
+1984986:         };
+1984987:         r1['unsuspendWord'] = r0;
+1984988:         r0 = function(a0) { // Original name: suspendWords, environment: r2
+1984989:             r0 = _closure1_slot0;
+1984990:             r3 = r0.apiClient;
+1984991:             r2 = r3.post;
+1984992:             r1 = {};
+1984993:             r0 = 'suspend';
+1984994:             r1['action'] = r0;
+1984995:             r0 = a0;
+1984996:             r1['globalWordIds'] = r0;
+1984997:             r0 = '/api/study/suspended-words';
+1984998:             r0 = r2.bind(r3)(r0, r1);
+1984999:             return r0;
+1985000:         };
+1985001:         r1['suspendWords'] = r0;
+1985002:         r0 = function(a0) { // Original name: undoSuspendWords, environment: r2
+1985003:             r0 = _closure1_slot0;
+1985004:             r3 = r0.apiClient;
+1985005:             r2 = r3.post;
+1985006:             r1 = {};
+1985007:             r0 = 'undo';
+1985008:             r1['action'] = r0;
+1985009:             r0 = a0;
+1985010:             r1['globalWordIds'] = r0;
+1985011:             r0 = '/api/study/suspended-words';
+1985012:             r0 = r2.bind(r3)(r0, r1);
+1985013:             return r0;
+1985014:         };
+1985015:         r1['undoSuspendWords'] = r0;
+1985016:         r0 = function(a0) { // Original name: isWordNotSuspended, environment: r2
+1985017:             _fun72357: for(var _fun72357_ip = 0; ; ) switch(_fun72357_ip) {
+1985018: case 0:
+1985019:                 r1 = a0;
+1985020:                 r0 = _closure1_slot0;
+1985021:                 r0 = r0.ApiError;
+1985022:                 r0 = r1 instanceof r0;
+1985023:                 if(!r0) { _fun72357_ip = 38; continue _fun72357 }
+1985024: case 23:
+1985025:                 r3 = r1.status;
+1985026:                 r2 = 404;
+1985027:                 r0 = r3 === r2;
+1985028: case 38:
+1985029:                 if(!r0) { _fun72357_ip = 73; continue _fun72357 }
+1985030: case 41:
+1985031:                 r1 = r1.problem;
+1985032:                 r2 = null;
+1985033:                 r3 = r1 == r2;
+1985034:                 r2 = undefined;
+1985035:                 if(r3) { _fun72357_ip = 63; continue _fun72357 }
+1985036: case 58:
+1985037:                 r2 = r1.code;
+1985038: case 63:
+1985039:                 r1 = 'WORD_NOT_SUSPENDED';
+1985040:                 r0 = r2 === r1;
+1985041: case 73:
+1985042:                 return r0;
+1985043:             }
+1985044:         };
+1985045:         r1['isWordNotSuspended'] = r0;
+1985046:         r0 = function(a0, a1, a2, a3) { // Original name: reportSuspendFailure, environment: r2
+1985047:             _fun72358: for(var _fun72358_ip = 0; ; ) switch(_fun72358_ip) {
+1985048: case 0:
+1985049:                 r1 = a2;
+1985050:                 r0 = _closure1_slot1;
+1985051:                 r6 = r0.studyLogger;
+1985052:                 r5 = r6.warn;
+1985053:                 r4 = {};
+1985054:                 r0 = a1;
+1985055:                 r4['wordId'] = r0;
+1985056:                 r0 = _closure1_slot0;
+1985057:                 r0 = r0.ApiError;
+1985058:                 r7 = r1 instanceof r0;
+1985059:                 r0 = undefined;
+1985060:                 r3 = undefined;
+1985061:                 if(!r7) { _fun72358_ip = 57; continue _fun72358 }
+1985062: case 52:
+1985063:                 r3 = r1.status;
+1985064: case 57:
+1985065:                 r4['status'] = r3;
+1985066:                 r3 = global;
+1985067:                 r7 = r3.Error;
+1985068:                 r7 = r1 instanceof r7;
+1985069:                 if(r7) { _fun72358_ip = 89; continue _fun72358 }
+1985070: case 76:
+1985071:                 r3 = r3.String;
+1985072:                 r3 = r3.bind(r0)(r1);
+1985073:                 _fun72358_ip = 94; continue _fun72358;
+1985074: case 89:
+1985075:                 r3 = r1.message;
+1985076: case 94:
+1985077:                 r4['error'] = r3;
+1985078:                 r3 = a0;
+1985079:                 r3 = r5.bind(r6)(r3, r4);
+1985080:                 r3 = _closure1_slot2;
+1985081:                 r3 = r3.showToast;
+1985082:                 r2 = _closure1_slot0;
+1985083:                 r2 = r2.ApiError;
+1985084:                 r2 = r1 instanceof r2;
+1985085:                 if(r2) { _fun72358_ip = 150; continue _fun72358 }
+1985086: case 134:
+1985087:                 r4 = a3;
+1985088:                 r2 = 'study:suspend.failed';
+1985089:                 r2 = r4.bind(r0)(r2);
+1985090:                 _fun72358_ip = 156; continue _fun72358;
+1985091: case 150:
+1985092:                 r2 = r1.userMessage;
+1985093: case 156:
+1985094:                 r1 = 'error';
+1985095:                 r1 = r3.bind(r0)(r2, r1);
+1985096:                 return r0;
+1985097:             }
+1985098:         };
+1985099:         r1['reportSuspendFailure'] = r0;
+1985100:         r0 = 0;
+1985101:         r1 = r4[r0];
+1985102:         r0 = undefined;
+1985103:         r1 = r3.bind(r0)(r1);
+1985104:         var _closure1_slot0 = r1;
+1985105:         r1 = 1;
+1985106:         r1 = r4[r1];
+1985107:         r1 = r3.bind(r0)(r1);
+1985108:         var _closure1_slot1 = r1;
+1985109:         r1 = 2;
+1985110:         r1 = r4[r1];
+1985111:         r1 = r3.bind(r0)(r1);
+1985112:         var _closure1_slot2 = r1;
+1985113:         r1 = function(a0) { // Original name: suspendedWordUrl, environment: r2
+1985114:             r0 = global;
+1985115:             r3 = r0.encodeURIComponent;
+1985116:             r2 = undefined;
+1985117:             r1 = a0;
+1985118:             r2 = r3.bind(r2)(r1);
+1985119:             r0 = r0.HermesInternal;
+1985120:             r1 = r0.concat;
+1985121:             r0 = '/api/study/suspended-words/';
+1985122:             r0 = r1.bind(r0)(r2);
+1985123:             return r0;
+1985124:         };
+1985125:         var _closure1_slot3 = r1;
+1985126:         return r0;
+1985127:     };
+1985128:     r8 = 8788;
+1985129:     r7 = [2030, 2032, 2337];
+1985130:     r7 = r10.bind(r2)(r9, r8, r7);

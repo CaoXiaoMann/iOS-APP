@@ -1,0 +1,14 @@
+HTTP/2 400 
+date: Thu, 17 Dec 2026 05:21:17 GMT
+content-type: application/json
+alt-svc: h3=":443"; ma=86400
+cache-control: private, no-store
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ew6u1Doqujv6U0T%2BboVtZfo%2B0b7SilJmPVN0U4eL%2BVw3j4ltnQ7h6kcKR4hdNeHFdVZTrj%2Flcvc2nXVOruU%2FGF3VVYvQJUsWwhTVEwO3ttLqS2UwLCCgoE3WemyWIF0%3D"}]}
+server: cloudflare
+cf-ray: a6b37bc449686464-NRT
+
+{"success":false,"error":"请求参数无效","title":"请求参数无效","code":"BAD_REQUEST"}

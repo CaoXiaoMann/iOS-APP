@@ -1,0 +1,13 @@
+// M3 — writeCourseV3Unit
+// decompiled.js L1761496..L1761505 (shown 10 lines)
+
+1761496:             r0 = function(a0, a1, a2, a3) { // Original name: writeCourseV3Unit, environment: r2
+1761497:                 r0 = undefined;
+1761498:                 r3 = _closure1_slot9;
+1761499:                 r2 = r3.apply;
+1761500:                 r0 = arguments;
+1761501:                 r1 = r0;
+1761502:                 r0 = this;
+1761503:                 r0 = r2.bind(r3)(r0, r1);
+1761504:                 return r0;
+1761505:             };

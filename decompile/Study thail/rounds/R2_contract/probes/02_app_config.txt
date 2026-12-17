@@ -1,0 +1,18 @@
+### GET https://studythai.ai/api/app/config
+### time: 2026-12-17T05:04:13Z
+### extra headers: none
+--- response ---
+HTTP/2 200 
+date: Thu, 17 Dec 2026 05:04:14 GMT
+content-type: application/json
+alt-svc: h3=":443"; ma=86400
+cache-control: public, max-age=300
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=BZYOzQHBtHfbqy52h6uF1lH79tviKHOwrUYsHkEZW%2FH6tbGuB%2BSh85dfWzR832yI94SrXFNfpE9B6%2FnxtKtP%2Ff%2BlmjChRdg0UvkSyWKNDuwaKLolgNL2uexhrYfdzsM%3D"}]}
+server: cloudflare
+cf-ray: a6b362c79bd6b23f-NRT
+
+{"ios":{"minimumVersion":"0.0.0","latestVersion":"1.0.17","latestBuildNumber":277,"updateUrl":{"appstore":"https://apps.apple.com/app/studythai-ai/id6759391196","testflight":"https://testflight.apple.com/join/ZYaK7RPu"},"storeUrl":"https://testflight.apple.com/join/ZYaK7RPu","changelog":{"en":["Redesigned \"How gems work\" and \"My gems\": features grouped with per-use costs, switch between plans to compare, side-by-side layout on tablets and desktop","When the day's free AI uses run out, you can keep going with gems","Use gems to get more daily new words, new sentences, game plays and extra lives","Free users get 50 gems the first time they finish a day's new words","Bulk sentence completion now shows the estimated gem cost first","Fixed: the recording panel staying open after auto-stop; remaining uses squeezed on narrow screens in Translate","Minor improvements and bug fixes"],"zh":["「钻石怎么用」「我的钻石」重新设计：按功能分组，能看每次用多少颗，可以切换会员类型对照；平板和电脑上左右分栏","AI 功能当天的免费次数用完后，可以用钻石继续用","每日新词、新句、游戏局数、续命等用完时，可以用钻石加量","第一次学完当天的新词，送 50 颗钻石（免费用户）","批量补全句子译文前，会先显示大约要用多少颗钻石","修复：跟读录音自动停止后录音面板不收起；翻译页窄屏时剩余次数显示挤在一起","修复若干问题，优化部分体验"]}},"android":{"minimumVersion":"0.0.0","latestVersion":"1.0.17","latestBuildNumber":277,"updateUrl":{"playstore":"https://play.google.com/store/apps/details?id=ai.studythai.mobile","sideload":"https://media.studythai.ai/thai/mobile/beta/1.0.17/v1.0.17-beta.18-b277/StudyThai-v1.0.17.277.apk"},"storeUrl":"https://media.studythai.ai/thai/mobile/beta/1.0.17/v1.0.17-beta.18-b277/StudyThai-v1.0.17.277.apk","changelog":{"en":["Redesigned \"How gems work\" and \"My gems\": features grouped with per-use costs, switch between plans to compare, side-by-side layout on tablets and desktop","When the day's free AI uses run out, you can keep going with gems","Use gems to get more daily new words, new sentences, game plays and extra lives","Free users get 50 gems the first time they finish a day's new words","Bulk sentence completion now shows the estimated gem cost first","Fixed: the recording panel staying open after auto-stop; remaining uses squeezed on narrow screens in Translate","Minor improvements and bug fixes"],"zh":["「钻石怎么用」「我的钻石」重新设计：按功能分组，能看每次用多少颗，可以切换会员类型对照；平板和电脑上左右分栏","AI 功能当天的免费次数用完后，可以用钻石继续用","每日新词、新句、游戏局数、续命等用完时，可以用钻石加量","第一次学完当天的新词，送 50 颗钻石（免费用户）","批量补全句子译文前，会先显示大约要用多少颗钻石","修复：跟读录音自动停止后录音面板不收起；翻译页窄屏时剩余次数显示挤在一起","修复若干问题，优化部分体验"]}}}

@@ -1,0 +1,75 @@
+// M2 — fetchWordLists
+// decompiled.js L935047..L935118 (shown 72 lines)
+
+935047:                 r2 = function() { // Original name: fetchWordLists, environment: r1
+935048:                     _fun30928: for(var _fun30928_ip = 0; ; ) switch(_fun30928_ip) {
+935049: case 0:
+935050:                         r1 = _closure1_slot3;
+935051:                         if(!r1) { _fun30928_ip = 30; continue _fun30928 }
+935052: case 12:
+935053:                         r1 = _closure1_slot3;
+935054:                         r3 = r1.generation;
+935055:                         r1 = _closure1_slot4;
+935056:                         if(!(r3 !== r1)) { _fun30928_ip = 115; continue _fun30928 }
+935057: case 30:
+935058:                         r3 = _closure1_slot4;
+935059:                         var _closure3_slot0 = r3;
+935060:                         r1 = _closure1_slot1;
+935061:                         r5 = r1.apiClient;
+935062:                         r4 = r5.get;
+935063:                         r1 = '/api/study/word-lists';
+935064:                         r5 = r4.bind(r5)(r1);
+935065:                         r4 = r5.then;
+935066:                         r1 = function(a0) { // Environment: r2
+935067:                             _fun30929: for(var _fun30929_ip = 0; ; ) switch(_fun30929_ip) {
+935068: case 0:
+935069:                                 r0 = a0;
+935070:                                 r2 = _closure3_slot0;
+935071:                                 r1 = _closure1_slot4;
+935072:                                 if(!(r2 === r1)) { _fun30929_ip = 48; continue _fun30929 }
+935073: case 21:
+935074:                                 r3 = _closure2_slot0;
+935075:                                 r2 = {};
+935076:                                 r1 = r0.currentId;
+935077:                                 r2['currentId'] = r1;
+935078:                                 r1 = undefined;
+935079:                                 r1 = r3.bind(r1)(r2);
+935080: case 48:
+935081:                                 return r0;
+935082:                             }
+935083:                         };
+935084:                         r5 = r4.bind(r5)(r1);
+935085:                         r4 = r5.finally;
+935086:                         r1 = function() { // Environment: r2
+935087:                             _fun30930: for(var _fun30930_ip = 0; ; ) switch(_fun30930_ip) {
+935088: case 0:
+935089:                                 r3 = _closure1_slot3;
+935090:                                 r1 = null;
+935091:                                 r5 = r3 == r1;
+935092:                                 r0 = undefined;
+935093:                                 r4 = undefined;
+935094:                                 if(r5) { _fun30930_ip = 26; continue _fun30930 }
+935095: case 20:
+935096:                                 r4 = r3.request;
+935097: case 26:
+935098:                                 r3 = _closure3_slot1;
+935099:                                 if(!(r4 === r3)) { _fun30930_ip = 41; continue _fun30930 }
+935100: case 37:
+935101:                                 _closure1_slot3 = r1;
+935102: case 41:
+935103:                                 return r0;
+935104:                             }
+935105:                         };
+935106:                         r1 = r4.bind(r5)(r1);
+935107:                         var _closure3_slot1 = r1;
+935108:                         r2 = {};
+935109:                         r2['generation'] = r3;
+935110:                         r2['request'] = r1;
+935111:                         _closure1_slot3 = r2;
+935112:                         return r1;
+935113: case 115:
+935114:                         r0 = _closure1_slot3;
+935115:                         r0 = r0.request;
+935116:                         return r0;
+935117:                     }
+935118:                 };

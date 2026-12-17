@@ -1,0 +1,245 @@
+# 02_StudySessionScreenInner_fetchSession_url_2024020
+# decompiled.js lines 2024020-2024260
+# query 构造（questionType/wordListId/mode/locale + settingsQuery）+ fetchSession → GET /api/study/session/v3
+
+2024020:                 if(!r31) { _fun73318_ip = 840; continue _fun73318 }
+2024021: case 825:
+2024022:                 r2 = r1.set;
+2024023:                 r0 = 'wordListId';
+2024024:                 r0 = r2.bind(r1)(r0, r31);
+2024025: case 840:
+2024026:                 if(!r28) { _fun73318_ip = 858; continue _fun73318 }
+2024027: case 843:
+2024028:                 r2 = r1.set;
+2024029:                 r0 = 'mode';
+2024030:                 r0 = r2.bind(r1)(r0, r28);
+2024031: case 858:
+2024032:                 r2 = r1.set;
+2024033:                 r0 = 'locale';
+2024034:                 r0 = r2.bind(r1)(r0, r17);
+2024035:                 r0 = r1.toString;
+2024036:                 r2 = r0.bind(r1)();
+2024037:                 r0 = r16.HermesInternal;
+2024038:                 r1 = r0.concat;
+2024039:                 r0 = '/api/study/session/v3?';
+2024040:                 r0 = r1.bind(r0)(r2);
+2024041:                 r1 = function(a0) { // Original name: restartSession, environment: r8
+2024042:                     _fun73330: for(var _fun73330_ip = 0; ; ) switch(_fun73330_ip) {
+2024043: case 0:
+2024044:                         r7 = a0;
+2024045:                         r6 = undefined;
+2024046:                         r1 = undefined;
+2024047:                         r2 = arguments.length;
+2024048:                         r0 = 1;
+2024049:                         r2 = r2 > r0;
+2024050:                         r4 = false;
+2024051:                         if(!r2) { _fun73330_ip = 36; continue _fun73330 }
+2024052: case 22:
+2024053:                         r2 = arguments[r0];
+2024054:                         r4 = false;
+2024055:                         if(!(r2 !== r6)) { _fun73330_ip = 36; continue _fun73330 }
+2024056: case 32:
+2024057:                         r4 = arguments[r0];
+2024058: case 36:
+2024059:                         r0 = _closure1_slot4;
+2024060:                         r2 = r0.router;
+2024061:                         r1 = r2.replace;
+2024062:                         r0 = {};
+2024063:                         r3 = '/study/session';
+2024064:                         r0['pathname'] = r3;
+2024065:                         r3 = {};
+2024066:                         r3['mode'] = r7;
+2024067:                         r5 = 'review';
+2024068:                         if(!(r7 === r5)) { _fun73330_ip = 88; continue _fun73330 }
+2024069: case 78:
+2024070:                         r5 = _closure2_slot0;
+2024071:                         if(r5) { _fun73330_ip = 92; continue _fun73330 }
+2024072: case 88:
+2024073:                         r5 = {};
+2024074:                         _fun73330_ip = 106; continue _fun73330;
+2024075: case 92:
+2024076:                         r7 = {};
+2024077:                         r8 = _closure2_slot0;
+2024078:                         r7['questionType'] = r8;
+2024079:                         r5 = r7;
+2024080: case 106:
+2024081:                         r10 = r3;
+2024082:                         r9 = r5;
+2024083:                         r5 = copyDataProperties(r10, r9);
+2024084:                         if(!r4) { _fun73330_ip = 129; continue _fun73330 }
+2024085: case 119:
+2024086:                         r4 = _closure2_slot1;
+2024087:                         if(r4) { _fun73330_ip = 133; continue _fun73330 }
+2024088: case 129:
+2024089:                         r4 = {};
+2024090:                         _fun73330_ip = 147; continue _fun73330;
+2024091: case 133:
+2024092:                         r5 = {};
+2024093:                         r7 = _closure2_slot1;
+2024094:                         r5['wordListId'] = r7;
+2024095:                         r4 = r5;
+2024096: case 147:
+2024097:                         r10 = r3;
+2024098:                         r9 = r4;
+2024099:                         r4 = copyDataProperties(r10, r9);
+2024100:                         r4 = global;
+2024101:                         r5 = r4.String;
+2024102:                         r7 = r4.Date;
+2024103:                         r4 = r7.now;
+2024104:                         r4 = r4.bind(r7)();
+2024105:                         r5 = r5.bind(r6)(r4);
+2024106:                         r4 = 'retryNonce';
+2024107:                         r3[4] = r5;
+2024108:                         r0['params'] = r3;
+2024109:                         r0 = r1.bind(r2)(r0);
+2024110:                         return r0;
+2024111:                     }
+2024112:                 };
+2024113:                 var _closure2_slot27 = r1;
+2024114:                 r1 = function() { // Original name: switchDrillToNormal, environment: r8
+2024115:                     r0 = _closure1_slot37;
+2024116:                     r1 = r0.useUiStore;
+2024117:                     r0 = r1.getState;
+2024118:                     r2 = r0.bind(r1)();
+2024119:                     r1 = r2.setReviewMode;
+2024120:                     r0 = 'normal';
+2024121:                     r0 = r1.bind(r2)(r0);
+2024122:                     r5 = _closure2_slot7;
+2024123:                     r4 = r5.show;
+2024124:                     r3 = _closure2_slot3;
+2024125:                     r0 = undefined;
+2024126:                     r2 = 'settings.reviewMode.proExpired';
+2024127:                     r3 = r3.bind(r0)(r2);
+2024128:                     r2 = 'warning';
+2024129:                     r2 = r4.bind(r5)(r3, r2);
+2024130:                     r3 = _closure2_slot27;
+2024131:                     r2 = 'review';
+2024132:                     r1 = true;
+2024133:                     r1 = r3.bind(r0)(r2, r1);
+2024134:                     return r0;
+2024135:                 };
+2024136:                 var _closure2_slot28 = r1;
+2024137:                 r1 = function() { // Original name: settingsQuery, environment: r8
+2024138:                     _fun73332: for(var _fun73332_ip = 0; ; ) switch(_fun73332_ip) {
+2024139: case 0:
+2024140:                         r0 = _closure1_slot37;
+2024141:                         r1 = r0.useUiStore;
+2024142:                         r0 = r1.getState;
+2024143:                         r1 = r0.bind(r1)();
+2024144:                         r0 = r1.reviewWriting;
+2024145:                         r8 = r1.reviewSize;
+2024146:                         r7 = r1.reviewMode;
+2024147:                         r4 = r1.learnOrder;
+2024148:                         r3 = '&reviewWriting=0';
+2024149:                         if(!r0) { _fun73332_ip = 60; continue _fun73332 }
+2024150: case 56:
+2024151:                         r3 = '';
+2024152: case 60:
+2024153:                         r5 = _closure2_slot2;
+2024154:                         r1 = 'review';
+2024155:                         r2 = r3;
+2024156:                         if(!(r5 === r1)) { _fun73332_ip = 114; continue _fun73332 }
+2024157: case 78:
+2024158:                         r1 = global;
+2024159:                         r1 = r1.HermesInternal;
+2024160:                         r6 = r1.concat;
+2024161:                         r5 = '&reviewSize=';
+2024162:                         r1 = '&reviewMode=';
+2024163:                         r1 = r6.bind(r5)(r8, r1, r7);
+2024164:                         r2 = r3 + r1;
+2024165: case 114:
+2024166:                         r3 = _closure2_slot2;
+2024167:                         r1 = 'learn';
+2024168:                         r0 = r2;
+2024169:                         if(!(r3 === r1)) { _fun73332_ip = 157; continue _fun73332 }
+2024170: case 129:
+2024171:                         r1 = global;
+2024172:                         r1 = r1.HermesInternal;
+2024173:                         r3 = r1.concat;
+2024174:                         r1 = '&learnOrder=';
+2024175:                         r1 = r3.bind(r1)(r4);
+2024176:                         r0 = r2 + r1;
+2024177: case 157:
+2024178:                         return r0;
+2024179:                     }
+2024180:                 };
+2024181:                 var _closure2_slot29 = r1;
+2024182:                 r1 = function() { // Original name: fetchSession, environment: r8
+2024183:                     _fun73333: for(var _fun73333_ip = 0; ; ) switch(_fun73333_ip) {
+2024184: case 0:
+2024185:                         r2 = global;
+2024186:                         r5 = r2.URLSearchParams;
+2024187:                         r4 = _closure2_slot26;
+2024188:                         r3 = r4.toString;
+2024189:                         r7 = r3.bind(r4)();
+2024190:                         r4 = _closure2_slot29;
+2024191:                         r3 = undefined;
+2024192:                         r6 = r4.bind(r3)();
+2024193:                         r2 = r2.HermesInternal;
+2024194:                         r4 = r2.concat;
+2024195:                         r2 = '';
+2024196:                         r9 = r4.bind(r2)(r7, r6);
+2024197:                         r4 = r5.prototype;
+2024198:                         r4 = Object.create(r4, {constructor: {value: r5}});
+2024199:                         r10 = r4;
+2024200:                         r2 = new r10[r5](r9, r8);
+2024201:                         r2 = r2 instanceof Object ? r2 : r4;
+2024202:                         var _closure3_slot0 = r2;
+2024203:                         r2 = function(a0) { // Original name: get, environment: r1
+2024204:                             _fun73334: for(var _fun73334_ip = 0; ; ) switch(_fun73334_ip) {
+2024205: case 0:
+2024206:                                 r1 = _closure1_slot8;
+2024207:                                 r3 = r1.apiClient;
+2024208:                                 r2 = r3.get;
+2024209:                                 r0 = _closure1_slot38;
+2024210:                                 r6 = r0.currentWordListPath;
+2024211:                                 r5 = _closure3_slot0;
+2024212:                                 r4 = undefined;
+2024213:                                 r1 = '/api/study/session/v3';
+2024214:                                 r0 = a0;
+2024215:                                 r1 = r6.bind(r4)(r1, r5, r0);
+2024216:                                 r0 = {};
+2024217:                                 r5 = _closure2_slot2;
+2024218:                                 r4 = 'learn';
+2024219:                                 r4 = r5 === r4;
+2024220:                                 if(r4) { _fun73334_ip = 101; continue _fun73334 }
+2024221: case 73:
+2024222:                                 r7 = _closure2_slot2;
+2024223:                                 r5 = 'review';
+2024224:                                 r5 = r7 === r5;
+2024225:                                 if(!r5) { _fun73334_ip = 98; continue _fun73334 }
+2024226: case 88:
+2024227:                                 r6 = _closure2_slot0;
+2024228:                                 r6 = !r6;
+2024229:                                 r5 = !r6;
+2024230: case 98:
+2024231:                                 r4 = r5;
+2024232: case 101:
+2024233:                                 r0['suppressPaymentRequired'] = r4;
+2024234:                                 r0 = r2.bind(r3)(r1, r0);
+2024235:                                 return r0;
+2024236:                             }
+2024237:                         };
+2024238:                         r0 = _closure2_slot1;
+2024239:                         if(r0) { _fun73333_ip = 115; continue _fun73333 }
+2024240: case 95:
+2024241:                         r0 = _closure1_slot38;
+2024242:                         r0 = r0.withCurrentWordList;
+2024243:                         r0 = r0.bind(r3)(r2);
+2024244:                         _fun73333_ip = 122; continue _fun73333;
+2024245: case 115:
+2024246:                         r1 = null;
+2024247:                         r0 = r2.bind(r3)(r1);
+2024248: case 122:
+2024249:                         return r0;
+2024250:                     }
+2024251:                 };
+2024252:                 var _closure2_slot30 = r1;
+2024253:                 r1 = _closure1_slot2;
+2024254:                 r1 = r1.useState;
+2024255:                 r2 = r1.bind(r3)(r46);
+2024256:                 r1 = _closure1_slot1;
+2024257:                 r1 = r1.default;
+2024258:                 r44 = 2;
+2024259:                 r1 = r1.bind(r3)(r2, r44);
+2024260:                 r71 = 0;

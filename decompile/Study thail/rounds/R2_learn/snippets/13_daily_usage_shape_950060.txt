@@ -1,0 +1,75 @@
+# 13_daily_usage_shape_950060
+# decompiled.js lines 950060-950130
+# daily-usage 响应字段 used/limit/remaining/canStudy/isPro/learnedToday（缺省 30/30/true/false/0）
+
+950060:                         r0 = {};
+950061:                         r0['data'] = r4;
+950062:                         r0['isLoading'] = r6;
+950063:                         r0['refresh'] = r5;
+950064:                         r6 = r4 == r3;
+950065:                         r5 = undefined;
+950066:                         if(r6) { _fun31591_ip = 226; continue _fun31591 }
+950067: case 220:
+950068:                         r5 = r4.used;
+950069: case 226:
+950070:                         if(!(r5 == r3)) { _fun31591_ip = 232; continue _fun31591 }
+950071: case 230:
+950072:                         r5 = 0;
+950073: case 232:
+950074:                         r0['used'] = r5;
+950075:                         r6 = r4 == r3;
+950076:                         r5 = undefined;
+950077:                         if(r6) { _fun31591_ip = 252; continue _fun31591 }
+950078: case 246:
+950079:                         r5 = r4.limit;
+950080: case 252:
+950081:                         if(!(r5 == r3)) { _fun31591_ip = 259; continue _fun31591 }
+950082: case 256:
+950083:                         r5 = 30;
+950084: case 259:
+950085:                         r0['limit'] = r5;
+950086:                         r6 = r4 == r3;
+950087:                         r5 = undefined;
+950088:                         if(r6) { _fun31591_ip = 279; continue _fun31591 }
+950089: case 273:
+950090:                         r5 = r4.remaining;
+950091: case 279:
+950092:                         if(!(r5 == r3)) { _fun31591_ip = 286; continue _fun31591 }
+950093: case 283:
+950094:                         r5 = 30;
+950095: case 286:
+950096:                         r0['remaining'] = r5;
+950097:                         r6 = r4 == r3;
+950098:                         r5 = undefined;
+950099:                         if(r6) { _fun31591_ip = 306; continue _fun31591 }
+950100: case 300:
+950101:                         r5 = r4.canStudy;
+950102: case 306:
+950103:                         if(!(r5 == r3)) { _fun31591_ip = 312; continue _fun31591 }
+950104: case 310:
+950105:                         r5 = true;
+950106: case 312:
+950107:                         r0['canStudy'] = r5;
+950108:                         r6 = r4 == r3;
+950109:                         r5 = undefined;
+950110:                         if(r6) { _fun31591_ip = 332; continue _fun31591 }
+950111: case 326:
+950112:                         r5 = r4.isPro;
+950113: case 332:
+950114:                         if(!(r5 == r3)) { _fun31591_ip = 338; continue _fun31591 }
+950115: case 336:
+950116:                         r5 = false;
+950117: case 338:
+950118:                         r0['isPro'] = r5;
+950119:                         r5 = r4 == r3;
+950120:                         r1 = undefined;
+950121:                         if(r5) { _fun31591_ip = 358; continue _fun31591 }
+950122: case 352:
+950123:                         r1 = r4.learnedToday;
+950124: case 358:
+950125:                         if(!(r1 == r3)) { _fun31591_ip = 364; continue _fun31591 }
+950126: case 362:
+950127:                         r1 = 0;
+950128: case 364:
+950129:                         r0['learnedToday'] = r1;
+950130:                         return r0;

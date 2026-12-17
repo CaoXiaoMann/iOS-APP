@@ -1,0 +1,675 @@
+# 01_learnFlow_module_createLearnFlow_advance_2032330
+# decompiled.js lines 2032330-2033000
+# learnFlow 纯状态机模块（module 8857）：randomInt/sample/withTestBlock/advance + createLearnFlow/learnFlowIntroducedCount/completeLearnStudy/markLearnStudyKnown/unmarkLearnStudyKnown/completeLearnTest
+
+2032330:             r0 = r2.bind(r3)(r0);
+2032331:             r0 = r1 + r0;
+2032332:             return r0;
+2032333:         };
+2032334:         var _closure1_slot3 = r0;
+2032335:         r0 = function(a0, a1, a2) { // Original name: sample, environment: r1
+2032336:             _fun73525: for(var _fun73525_ip = 0; ; ) switch(_fun73525_ip) {
+2032337: case 0:
+2032338:                 r8 = a1;
+2032339:                 r7 = a2;
+2032340:                 r6 = new Array(0);
+2032341:                 r15 = a0;
+2032342:                 r5 = 0;
+2032343:                 r16 = r6;
+2032344:                 r14 = 0;
+2032345:                 r0 = arraySpread(r16, r15, r14);
+2032346:                 r0 = new Array(0);
+2032347:                 r1 = r0.length;
+2032348:                 if(!(r1 < r8)) { _fun73525_ip = 127; continue _fun73525 }
+2032349: case 37:
+2032350:                 r1 = r6.length;
+2032351:                 r4 = global;
+2032352:                 r3 = undefined;
+2032353:                 r2 = 1;
+2032354:                 if(!(r1 > r5)) { _fun73525_ip = 127; continue _fun73525 }
+2032355: case 53:
+2032356:                 r9 = r0.push;
+2032357:                 r10 = r6.splice;
+2032358:                 r12 = r4.Math;
+2032359:                 r11 = r12.floor;
+2032360:                 r13 = r7.bind(r3)();
+2032361:                 r1 = r6.length;
+2032362:                 r1 = r13 * r1;
+2032363:                 r1 = r11.bind(r12)(r1);
+2032364:                 r1 = r10.bind(r6)(r1, r2);
+2032365:                 r1 = r1[r5];
+2032366:                 r1 = r9.bind(r0)(r1);
+2032367:                 r1 = r0.length;
+2032368:                 if(!(r1 < r8)) { _fun73525_ip = 127; continue _fun73525 }
+2032369: case 118:
+2032370:                 r1 = r6.length;
+2032371:                 if(r1 > r5) { _fun73525_ip = 53; continue _fun73525 }
+2032372: case 127:
+2032373:                 return r0;
+2032374:             }
+2032375:         };
+2032376:         var _closure1_slot4 = r0;
+2032377:         r0 = function(a0, a1) { // Original name: withTestBlock, environment: r1
+2032378:             r7 = a0;
+2032379:             r4 = a1;
+2032380:             r8 = _closure1_slot4;
+2032381:             r6 = r7.awaitingTest;
+2032382:             r3 = _closure1_slot3;
+2032383:             r0 = _closure1_slot1;
+2032384:             r2 = undefined;
+2032385:             r0 = r3.bind(r2)(r0, r4);
+2032386:             r10 = r8.bind(r2)(r6, r0, r4);
+2032387:             var _closure2_slot0 = r10;
+2032388:             r0 = {};
+2032389:             r13 = r0;
+2032390:             r12 = r7;
+2032391:             r6 = copyDataProperties(r13, r12);
+2032392:             r9 = {};
+2032393:             r6 = 'test';
+2032394:             r9['kind'] = r6;
+2032395:             r6 = 0;
+2032396:             r8 = r10[r6];
+2032397:             r9['itemId'] = r8;
+2032398:             r8 = 'current';
+2032399:             r0[8] = r9;
+2032400:             r9 = r10.slice;
+2032401:             r8 = 1;
+2032402:             r9 = r9.bind(r10)(r8);
+2032403:             r8 = 'testQueue';
+2032404:             r0[8] = r9;
+2032405:             r8 = r7.awaitingTest;
+2032406:             r7 = r8.filter;
+2032407:             r5 = function(a0) { // Environment: r5
+2032408:                 r2 = _closure2_slot0;
+2032409:                 r1 = r2.includes;
+2032410:                 r0 = a0;
+2032411:                 r0 = r1.bind(r2)(r0);
+2032412:                 r0 = !r0;
+2032413:                 return r0;
+2032414:             };
+2032415:             r7 = r7.bind(r8)(r5);
+2032416:             r5 = 'awaitingTest';
+2032417:             r0[5] = r7;
+2032418:             r5 = 'studiedSinceTest';
+2032419:             r0[5] = r6;
+2032420:             r1 = _closure1_slot0;
+2032421:             r2 = r3.bind(r2)(r1, r4);
+2032422:             r1 = 'studyGap';
+2032423:             r0[1] = r2;
+2032424:             return r0;
+2032425:         };
+2032426:         var _closure1_slot5 = r0;
+2032427:         r0 = function(a0, a1) { // Original name: advance, environment: r1
+2032428:             _fun73528: for(var _fun73528_ip = 0; ; ) switch(_fun73528_ip) {
+2032429: case 0:
+2032430:                 r1 = a0;
+2032431:                 r3 = a1;
+2032432:                 r0 = r1.testQueue;
+2032433:                 r0 = r0.length;
+2032434:                 r4 = 0;
+2032435:                 if(!(!(r0 > r4))) { _fun73528_ip = 323; continue _fun73528 }
+2032436: case 26:
+2032437:                 r2 = r1.studiedSinceTest;
+2032438:                 r0 = r1.studyGap;
+2032439:                 if(!(r2 >= r0)) { _fun73528_ip = 60; continue _fun73528 }
+2032440: case 42:
+2032441:                 r0 = r1.awaitingTest;
+2032442:                 r0 = r0.length;
+2032443:                 if(!(!(r0 > r4))) { _fun73528_ip = 306; continue _fun73528 }
+2032444: case 60:
+2032445:                 r0 = r1.relearn;
+2032446:                 r0 = r0.length;
+2032447:                 if(!(!(r0 > r4))) { _fun73528_ip = 230; continue _fun73528 }
+2032448: case 78:
+2032449:                 r2 = r1.nextNewIndex;
+2032450:                 r0 = r1.items;
+2032451:                 r0 = r0.length;
+2032452:                 if(!(!(r2 < r0))) { _fun73528_ip = 155; continue _fun73528 }
+2032453: case 98:
+2032454:                 r0 = r1.awaitingTest;
+2032455:                 r0 = r0.length;
+2032456:                 if(!(!(r0 > r4))) { _fun73528_ip = 138; continue _fun73528 }
+2032457: case 113:
+2032458:                 r0 = {};
+2032459:                 r8 = r0;
+2032460:                 r7 = r1;
+2032461:                 r2 = copyDataProperties(r8, r7);
+2032462:                 r5 = null;
+2032463:                 r2 = 'current';
+2032464:                 r0[2] = r5;
+2032465:                 return r0;
+2032466: case 138:
+2032467:                 r2 = _closure1_slot5;
+2032468:                 r0 = undefined;
+2032469:                 r0 = r2.bind(r0)(r1, r3);
+2032470:                 return r0;
+2032471: case 155:
+2032472:                 r0 = {};
+2032473:                 r8 = r0;
+2032474:                 r7 = r1;
+2032475:                 r2 = copyDataProperties(r8, r7);
+2032476:                 r5 = {};
+2032477:                 r2 = 'study';
+2032478:                 r5['kind'] = r2;
+2032479:                 r6 = r1.items;
+2032480:                 r2 = r1.nextNewIndex;
+2032481:                 r2 = r6[r2];
+2032482:                 r5['itemId'] = r2;
+2032483:                 r2 = 'current';
+2032484:                 r0[2] = r5;
+2032485:                 r5 = r1.nextNewIndex;
+2032486:                 r2 = 1;
+2032487:                 r5 = r5 + r2;
+2032488:                 r2 = 'nextNewIndex';
+2032489:                 r0[2] = r5;
+2032490:                 return r0;
+2032491: case 230:
+2032492:                 r0 = {};
+2032493:                 r8 = r0;
+2032494:                 r7 = r1;
+2032495:                 r2 = copyDataProperties(r8, r7);
+2032496:                 r5 = {};
+2032497:                 r2 = 'study';
+2032498:                 r5['kind'] = r2;
+2032499:                 r2 = r1.relearn;
+2032500:                 r2 = r2[r4];
+2032501:                 r5['itemId'] = r2;
+2032502:                 r2 = 'current';
+2032503:                 r0[2] = r5;
+2032504:                 r6 = r1.relearn;
+2032505:                 r5 = r6.slice;
+2032506:                 r2 = 1;
+2032507:                 r5 = r5.bind(r6)(r2);
+2032508:                 r2 = 'relearn';
+2032509:                 r0[2] = r5;
+2032510:                 return r0;
+2032511: case 306:
+2032512:                 r2 = _closure1_slot5;
+2032513:                 r0 = undefined;
+2032514:                 r0 = r2.bind(r0)(r1, r3);
+2032515:                 return r0;
+2032516: case 323:
+2032517:                 r0 = {};
+2032518:                 r8 = r0;
+2032519:                 r7 = r1;
+2032520:                 r2 = copyDataProperties(r8, r7);
+2032521:                 r3 = {};
+2032522:                 r2 = 'test';
+2032523:                 r3['kind'] = r2;
+2032524:                 r2 = r1.testQueue;
+2032525:                 r2 = r2[r4];
+2032526:                 r3['itemId'] = r2;
+2032527:                 r2 = 'current';
+2032528:                 r0[2] = r3;
+2032529:                 r3 = r1.testQueue;
+2032530:                 r2 = r3.slice;
+2032531:                 r1 = 1;
+2032532:                 r2 = r2.bind(r3)(r1);
+2032533:                 r1 = 'testQueue';
+2032534:                 r0[1] = r2;
+2032535:                 return r0;
+2032536:             }
+2032537:         };
+2032538:         var _closure1_slot6 = r0;
+2032539:         r3 = global;
+2032540:         r7 = r3.Object;
+2032541:         r6 = r7.defineProperty;
+2032542:         r5 = {};
+2032543:         r0 = true;
+2032544:         r5['value'] = r0;
+2032545:         r4 = '__esModule';
+2032546:         r4 = r6.bind(r7)(r2, r4, r5);
+2032547:         r7 = r3.Object;
+2032548:         r6 = r7.defineProperty;
+2032549:         r5 = {};
+2032550:         r5['enumerable'] = r0;
+2032551:         r4 = function() { // Original name: get, environment: r1
+2032552:             r0 = _closure1_slot0;
+2032553:             return r0;
+2032554:         };
+2032555:         r5['get'] = r4;
+2032556:         r4 = 'LEARN_STUDY_BEFORE_TEST';
+2032557:         r4 = r6.bind(r7)(r2, r4, r5);
+2032558:         r7 = r3.Object;
+2032559:         r6 = r7.defineProperty;
+2032560:         r5 = {};
+2032561:         r5['enumerable'] = r0;
+2032562:         r4 = function() { // Original name: get, environment: r1
+2032563:             r0 = _closure1_slot1;
+2032564:             return r0;
+2032565:         };
+2032566:         r5['get'] = r4;
+2032567:         r4 = 'LEARN_TEST_BLOCK';
+2032568:         r4 = r6.bind(r7)(r2, r4, r5);
+2032569:         r5 = r3.Object;
+2032570:         r4 = r5.defineProperty;
+2032571:         r3 = {};
+2032572:         r3['enumerable'] = r0;
+2032573:         r0 = function() { // Original name: get, environment: r1
+2032574:             r0 = _closure1_slot2;
+2032575:             return r0;
+2032576:         };
+2032577:         r3['get'] = r0;
+2032578:         r0 = 'LEARN_MAX_WRONG';
+2032579:         r0 = r4.bind(r5)(r2, r0, r3);
+2032580:         r0 = function(a0) { // Original name: createLearnFlow, environment: r1
+2032581:             _fun73529: for(var _fun73529_ip = 0; ; ) switch(_fun73529_ip) {
+2032582: case 0:
+2032583:                 r3 = undefined;
+2032584:                 r1 = undefined;
+2032585:                 r2 = arguments.length;
+2032586:                 r0 = 1;
+2032587:                 if(!(r2 > r0)) { _fun73529_ip = 22; continue _fun73529 }
+2032588: case 14:
+2032589:                 r2 = arguments[r0];
+2032590:                 if(!(r2 === r3)) { _fun73529_ip = 38; continue _fun73529 }
+2032591: case 22:
+2032592:                 r2 = global;
+2032593:                 r2 = r2.Math;
+2032594:                 r2 = r2.random;
+2032595:                 _fun73529_ip = 42; continue _fun73529;
+2032596: case 38:
+2032597:                 r2 = arguments[r0];
+2032598: case 42:
+2032599:                 r1 = _closure1_slot6;
+2032600:                 r0 = {'items': null, 'nextNewIndex': 0, 'current': null};
+2032601:                 r5 = a0;
+2032602:                 r0['items'] = r5;
+2032603:                 r5 = 0;
+2032604:                 r6 = new Array(0);
+2032605:                 r0['studied'] = r6;
+2032606:                 r6 = new Array(0);
+2032607:                 r0['awaitingTest'] = r6;
+2032608:                 r6 = new Array(0);
+2032609:                 r0['relearn'] = r6;
+2032610:                 r6 = new Array(0);
+2032611:                 r0['testQueue'] = r6;
+2032612:                 r6 = new Array(0);
+2032613:                 r0['passed'] = r6;
+2032614:                 r6 = new Array(0);
+2032615:                 r0['removed'] = r6;
+2032616:                 r6 = {};
+2032617:                 r0['wrongCount'] = r6;
+2032618:                 r0['studiedSinceTest'] = r5;
+2032619:                 r5 = _closure1_slot3;
+2032620:                 r4 = _closure1_slot0;
+2032621:                 r4 = r5.bind(r3)(r4, r2);
+2032622:                 r0['studyGap'] = r4;
+2032623:                 r0 = r1.bind(r3)(r0, r2);
+2032624:                 return r0;
+2032625:             }
+2032626:         };
+2032627:         r2['createLearnFlow'] = r0;
+2032628:         r0 = function(a0) { // Original name: learnFlowIntroducedCount, environment: r1
+2032629:             _fun73530: for(var _fun73530_ip = 0; ; ) switch(_fun73530_ip) {
+2032630: case 0:
+2032631:                 r0 = a0;
+2032632:                 r1 = r0.current;
+2032633:                 r2 = null;
+2032634:                 r2 = r1 == r2;
+2032635:                 r3 = undefined;
+2032636:                 if(r2) { _fun73530_ip = 24; continue _fun73530 }
+2032637: case 19:
+2032638:                 r3 = r1.kind;
+2032639: case 24:
+2032640:                 r2 = 'study';
+2032641:                 r2 = r3 === r2;
+2032642:                 if(!r2) { _fun73530_ip = 60; continue _fun73530 }
+2032643: case 35:
+2032644:                 r4 = r0.studied;
+2032645:                 r3 = r4.includes;
+2032646:                 r1 = r1.itemId;
+2032647:                 r1 = r3.bind(r4)(r1);
+2032648:                 r2 = !r1;
+2032649: case 60:
+2032650:                 r0 = r0.studied;
+2032651:                 r1 = r0.length;
+2032652:                 r0 = 0;
+2032653:                 if(!r2) { _fun73530_ip = 79; continue _fun73530 }
+2032654: case 76:
+2032655:                 r0 = 1;
+2032656: case 79:
+2032657:                 r0 = r1 + r0;
+2032658:                 return r0;
+2032659:             }
+2032660:         };
+2032661:         r2['learnFlowIntroducedCount'] = r0;
+2032662:         r0 = function(a0) { // Original name: completeLearnStudy, environment: r1
+2032663:             _fun73531: for(var _fun73531_ip = 0; ; ) switch(_fun73531_ip) {
+2032664: case 0:
+2032665:                 r4 = a0;
+2032666:                 r3 = undefined;
+2032667:                 r0 = undefined;
+2032668:                 r1 = arguments.length;
+2032669:                 r5 = 1;
+2032670:                 if(!(r1 > r5)) { _fun73531_ip = 25; continue _fun73531 }
+2032671: case 17:
+2032672:                 r1 = arguments[r5];
+2032673:                 if(!(r1 === r3)) { _fun73531_ip = 41; continue _fun73531 }
+2032674: case 25:
+2032675:                 r1 = global;
+2032676:                 r1 = r1.Math;
+2032677:                 r2 = r1.random;
+2032678:                 _fun73531_ip = 45; continue _fun73531;
+2032679: case 41:
+2032680:                 r2 = arguments[r5];
+2032681: case 45:
+2032682:                 r8 = r4.current;
+2032683:                 r0 = null;
+2032684:                 r0 = r8 == r0;
+2032685:                 r1 = undefined;
+2032686:                 if(r0) { _fun73531_ip = 66; continue _fun73531 }
+2032687: case 61:
+2032688:                 r1 = r8.kind;
+2032689: case 66:
+2032690:                 r0 = 'study';
+2032691:                 if(!(r1 === r0)) { _fun73531_ip = 242; continue _fun73531 }
+2032692: case 77:
+2032693:                 r1 = _closure1_slot6;
+2032694:                 r0 = {};
+2032695:                 r13 = r0;
+2032696:                 r12 = r4;
+2032697:                 r6 = copyDataProperties(r13, r12);
+2032698:                 r9 = r4.studied;
+2032699:                 r7 = r9.includes;
+2032700:                 r6 = r8.itemId;
+2032701:                 r7 = r7.bind(r9)(r6);
+2032702:                 r6 = r4.studied;
+2032703:                 if(r7) { _fun73531_ip = 160; continue _fun73531 }
+2032704: case 127:
+2032705:                 r7 = new Array(1);
+2032706:                 r11 = 0;
+2032707:                 r13 = r7;
+2032708:                 r12 = r6;
+2032709:                 r9 = arraySpread(r13, r12, r11);
+2032710:                 r10 = r8.itemId;
+2032711:                 r7[9] = r10;
+2032712:                 r9 = r9 + r5;
+2032713:                 _fun73531_ip = 163; continue _fun73531;
+2032714: case 160:
+2032715:                 r7 = r6;
+2032716: case 163:
+2032717:                 r6 = 'studied';
+2032718:                 r0[6] = r7;
+2032719:                 r12 = r4.awaitingTest;
+2032720:                 r7 = new Array(1);
+2032721:                 r11 = 0;
+2032722:                 r13 = r7;
+2032723:                 r6 = arraySpread(r13, r12, r11);
+2032724:                 r8 = r8.itemId;
+2032725:                 r7[6] = r8;
+2032726:                 r6 = r6 + r5;
+2032727:                 r6 = 'awaitingTest';
+2032728:                 r0[6] = r7;
+2032729:                 r4 = r4.studiedSinceTest;
+2032730:                 r5 = r4 + r5;
+2032731:                 r4 = 'studiedSinceTest';
+2032732:                 r0[4] = r5;
+2032733:                 r0 = r1.bind(r3)(r0, r2);
+2032734:                 return r0;
+2032735: case 242:
+2032736:                 r0 = global;
+2032737:                 r2 = r0.Error;
+2032738:                 r0 = r2.prototype;
+2032739:                 r1 = Object.create(r0, {constructor: {value: r2}});
+2032740:                 r13 = 'completeLearnStudy: current step is not a study card';
+2032741:                 r14 = r1;
+2032742:                 r0 = new r14[r2](r13, r12);
+2032743:                 r0 = r0 instanceof Object ? r0 : r1;
+2032744:                 throw r0;
+2032745:             }
+2032746:         };
+2032747:         r2['completeLearnStudy'] = r0;
+2032748:         r0 = function(a0) { // Original name: markLearnStudyKnown, environment: r1
+2032749:             _fun73532: for(var _fun73532_ip = 0; ; ) switch(_fun73532_ip) {
+2032750: case 0:
+2032751:                 r4 = a0;
+2032752:                 r3 = undefined;
+2032753:                 r0 = undefined;
+2032754:                 r1 = arguments.length;
+2032755:                 r6 = 1;
+2032756:                 if(!(r1 > r6)) { _fun73532_ip = 25; continue _fun73532 }
+2032757: case 17:
+2032758:                 r1 = arguments[r6];
+2032759:                 if(!(r1 === r3)) { _fun73532_ip = 41; continue _fun73532 }
+2032760: case 25:
+2032761:                 r1 = global;
+2032762:                 r1 = r1.Math;
+2032763:                 r2 = r1.random;
+2032764:                 _fun73532_ip = 45; continue _fun73532;
+2032765: case 41:
+2032766:                 r2 = arguments[r6];
+2032767: case 45:
+2032768:                 r7 = r4.current;
+2032769:                 r0 = null;
+2032770:                 r0 = r7 == r0;
+2032771:                 r1 = undefined;
+2032772:                 if(r0) { _fun73532_ip = 66; continue _fun73532 }
+2032773: case 61:
+2032774:                 r1 = r7.kind;
+2032775: case 66:
+2032776:                 r0 = 'study';
+2032777:                 if(!(r1 === r0)) { _fun73532_ip = 223; continue _fun73532 }
+2032778: case 77:
+2032779:                 r1 = _closure1_slot6;
+2032780:                 r0 = {};
+2032781:                 r13 = r0;
+2032782:                 r12 = r4;
+2032783:                 r5 = copyDataProperties(r13, r12);
+2032784:                 r9 = r4.studied;
+2032785:                 r8 = r9.includes;
+2032786:                 r5 = r7.itemId;
+2032787:                 r8 = r8.bind(r9)(r5);
+2032788:                 r5 = r4.studied;
+2032789:                 if(r8) { _fun73532_ip = 160; continue _fun73532 }
+2032790: case 127:
+2032791:                 r8 = new Array(1);
+2032792:                 r11 = 0;
+2032793:                 r13 = r8;
+2032794:                 r12 = r5;
+2032795:                 r9 = arraySpread(r13, r12, r11);
+2032796:                 r10 = r7.itemId;
+2032797:                 r8[9] = r10;
+2032798:                 r9 = r9 + r6;
+2032799:                 _fun73532_ip = 163; continue _fun73532;
+2032800: case 160:
+2032801:                 r8 = r5;
+2032802: case 163:
+2032803:                 r5 = 'studied';
+2032804:                 r0[5] = r8;
+2032805:                 r12 = r4.removed;
+2032806:                 r5 = new Array(1);
+2032807:                 r11 = 0;
+2032808:                 r13 = r5;
+2032809:                 r4 = arraySpread(r13, r12, r11);
+2032810:                 r7 = r7.itemId;
+2032811:                 r5[4] = r7;
+2032812:                 r4 = r4 + r6;
+2032813:                 r4 = 'removed';
+2032814:                 r0[4] = r5;
+2032815:                 r0 = r1.bind(r3)(r0, r2);
+2032816:                 return r0;
+2032817: case 223:
+2032818:                 r0 = global;
+2032819:                 r2 = r0.Error;
+2032820:                 r0 = r2.prototype;
+2032821:                 r1 = Object.create(r0, {constructor: {value: r2}});
+2032822:                 r13 = 'markLearnStudyKnown: current step is not a study card';
+2032823:                 r14 = r1;
+2032824:                 r0 = new r14[r2](r13, r12);
+2032825:                 r0 = r0 instanceof Object ? r0 : r1;
+2032826:                 throw r0;
+2032827:             }
+2032828:         };
+2032829:         r2['markLearnStudyKnown'] = r0;
+2032830:         r0 = function(a0, a1) { // Original name: unmarkLearnStudyKnown, environment: r1
+2032831:             _fun73533: for(var _fun73533_ip = 0; ; ) switch(_fun73533_ip) {
+2032832: case 0:
+2032833:                 r0 = a0;
+2032834:                 r2 = a1;
+2032835:                 var _closure2_slot0 = r2;
+2032836:                 r4 = r0.current;
+2032837:                 r1 = null;
+2032838:                 if(!(r4 !== r1)) { _fun73533_ip = 128; continue _fun73533 }
+2032839: case 23:
+2032840:                 r4 = r0.removed;
+2032841:                 r1 = r4.includes;
+2032842:                 r1 = r1.bind(r4)(r2);
+2032843:                 if(!r1) { _fun73533_ip = 128; continue _fun73533 }
+2032844: case 42:
+2032845:                 r1 = {};
+2032846:                 r8 = r1;
+2032847:                 r7 = r0;
+2032848:                 r4 = copyDataProperties(r8, r7);
+2032849:                 r5 = r0.removed;
+2032850:                 r4 = r5.filter;
+2032851:                 r3 = function(a0) { // Environment: r3
+2032852:                     r1 = _closure2_slot0;
+2032853:                     r0 = a0;
+2032854:                     r0 = r0 !== r1;
+2032855:                     return r0;
+2032856:                 };
+2032857:                 r4 = r4.bind(r5)(r3);
+2032858:                 r3 = 'removed';
+2032859:                 r1[3] = r4;
+2032860:                 r7 = r0.relearn;
+2032861:                 r3 = new Array(1);
+2032862:                 r6 = 0;
+2032863:                 r8 = r3;
+2032864:                 r4 = arraySpread(r8, r7, r6);
+2032865:                 r3[4] = r2;
+2032866:                 r2 = 1;
+2032867:                 r2 = r4 + r2;
+2032868:                 r2 = 'relearn';
+2032869:                 r1[2] = r3;
+2032870:                 return r1;
+2032871: case 128:
+2032872:                 return r0;
+2032873:             }
+2032874:         };
+2032875:         r2['unmarkLearnStudyKnown'] = r0;
+2032876:         r0 = function(a0, a1) { // Original name: completeLearnTest, environment: r1
+2032877:             _fun73535: for(var _fun73535_ip = 0; ; ) switch(_fun73535_ip) {
+2032878: case 0:
+2032879:                 r5 = a0;
+2032880:                 r3 = undefined;
+2032881:                 r1 = undefined;
+2032882:                 r2 = arguments.length;
+2032883:                 r0 = 2;
+2032884:                 if(!(r2 > r0)) { _fun73535_ip = 25; continue _fun73535 }
+2032885: case 17:
+2032886:                 r2 = arguments[r0];
+2032887:                 if(!(r2 === r3)) { _fun73535_ip = 41; continue _fun73535 }
+2032888: case 25:
+2032889:                 r2 = global;
+2032890:                 r2 = r2.Math;
+2032891:                 r2 = r2.random;
+2032892:                 _fun73535_ip = 45; continue _fun73535;
+2032893: case 41:
+2032894:                 r2 = arguments[r0];
+2032895: case 45:
+2032896:                 r0 = r5.current;
+2032897:                 r1 = null;
+2032898:                 r4 = r0 == r1;
+2032899:                 r6 = undefined;
+2032900:                 if(r4) { _fun73535_ip = 66; continue _fun73535 }
+2032901: case 61:
+2032902:                 r6 = r0.kind;
+2032903: case 66:
+2032904:                 r4 = 'test';
+2032905:                 if(!(r6 === r4)) { _fun73535_ip = 353; continue _fun73535 }
+2032906: case 77:
+2032907:                 r4 = r0.itemId;
+2032908:                 r0 = a1;
+2032909:                 if(r0) { _fun73535_ip = 286; continue _fun73535 }
+2032910: case 92:
+2032911:                 r0 = r5.wrongCount;
+2032912:                 r0 = r0[r4];
+2032913:                 if(!(r0 == r1)) { _fun73535_ip = 108; continue _fun73535 }
+2032914: case 106:
+2032915:                 r0 = 0;
+2032916: case 108:
+2032917:                 r8 = 1;
+2032918:                 r6 = r0 + r8;
+2032919:                 r7 = {};
+2032920:                 r13 = r5.wrongCount;
+2032921:                 r14 = r7;
+2032922:                 r0 = copyDataProperties(r14, r13);
+2032923:                 r7[4] = r6;
+2032924:                 r1 = _closure1_slot2;
+2032925:                 if(!(!(r6 >= r1))) { _fun73535_ip = 216; continue _fun73535 }
+2032926: case 146:
+2032927:                 r6 = _closure1_slot6;
+2032928:                 r1 = {};
+2032929:                 r14 = r1;
+2032930:                 r13 = r5;
+2032931:                 r9 = copyDataProperties(r14, r13);
+2032932:                 r9 = 'wrongCount';
+2032933:                 r1[9] = r7;
+2032934:                 r13 = r5.relearn;
+2032935:                 r10 = new Array(1);
+2032936:                 r12 = 0;
+2032937:                 r14 = r10;
+2032938:                 r9 = arraySpread(r14, r13, r12);
+2032939:                 r10[9] = r4;
+2032940:                 r9 = r9 + r8;
+2032941:                 r9 = 'relearn';
+2032942:                 r1[9] = r10;
+2032943:                 r1 = r6.bind(r3)(r1, r2);
+2032944:                 return r1;
+2032945: case 216:
+2032946:                 r1 = _closure1_slot6;
+2032947:                 r0 = {};
+2032948:                 r14 = r0;
+2032949:                 r13 = r5;
+2032950:                 r6 = copyDataProperties(r14, r13);
+2032951:                 r6 = 'wrongCount';
+2032952:                 r0[6] = r7;
+2032953:                 r13 = r5.removed;
+2032954:                 r7 = new Array(1);
+2032955:                 r12 = 0;
+2032956:                 r14 = r7;
+2032957:                 r6 = arraySpread(r14, r13, r12);
+2032958:                 r7[6] = r4;
+2032959:                 r6 = r6 + r8;
+2032960:                 r6 = 'removed';
+2032961:                 r0[6] = r7;
+2032962:                 r0 = r1.bind(r3)(r0, r2);
+2032963:                 return r0;
+2032964: case 286:
+2032965:                 r1 = _closure1_slot6;
+2032966:                 r0 = {};
+2032967:                 r14 = r0;
+2032968:                 r13 = r5;
+2032969:                 r6 = copyDataProperties(r14, r13);
+2032970:                 r13 = r5.passed;
+2032971:                 r5 = new Array(1);
+2032972:                 r12 = 0;
+2032973:                 r14 = r5;
+2032974:                 r6 = arraySpread(r14, r13, r12);
+2032975:                 r5[6] = r4;
+2032976:                 r4 = 1;
+2032977:                 r4 = r6 + r4;
+2032978:                 r4 = 'passed';
+2032979:                 r0[4] = r5;
+2032980:                 r0 = r1.bind(r3)(r0, r2);
+2032981:                 return r0;
+2032982: case 353:
+2032983:                 r0 = global;
+2032984:                 r2 = r0.Error;
+2032985:                 r0 = r2.prototype;
+2032986:                 r1 = Object.create(r0, {constructor: {value: r2}});
+2032987:                 r14 = 'completeLearnTest: current step is not a test';
+2032988:                 r15 = r1;
+2032989:                 r0 = new r15[r2](r14, r13);
+2032990:                 r0 = r0 instanceof Object ? r0 : r1;
+2032991:                 throw r0;
+2032992:             }
+2032993:         };
+2032994:         r2['completeLearnTest'] = r0;
+2032995:         r0 = 3;
+2032996:         r2 = {'min': 2, 'max': 3};
+2032997:         var _closure1_slot0 = r2;
+2032998:         r2 = {'min': 1, 'max': 2};
+2032999:         var _closure1_slot1 = r2;
+2033000:         var _closure1_slot2 = r0;

@@ -1,0 +1,135 @@
+# 08_handleLearnTestDone_2027640
+# decompiled.js lines 2027640-2027770
+# handleLearnTestDone：test 步判分 → syncLearnGraduation + completeLearnTest → advanceLearn
+
+2027640:                     r1 = _closure1_slot0;
+2027641:                     r3 = r1.default;
+2027642:                     r2 = undefined;
+2027643:                     r1 = function* () { // Environment: r0
+2027644:                         r0 = function* () { // Original name: ?anon_0_, environment: r0
+2027645:                             _fun73434: for(var _fun73434_ip = 0; ; ) switch(_fun73434_ip) {
+2027646: case 0:
+2027647:                                 StartGenerator();
+2027648:                                 ResumeGenerator(result_out_reg=0, return_bool_out_reg=1);
+2027649:                                 if(r1) { _fun73434_ip = 327; continue _fun73434 }
+2027650: case 12:
+2027651:                                 r2 = undefined;
+2027652:                                 var _closure5_slot0 = r2;
+2027653:                                 var _closure5_slot1 = r2;
+2027654:                                 var _closure5_slot2 = r2;
+2027655:                                 r5 = _closure2_slot65;
+2027656:                                 r6 = r5.current;
+2027657:                                 r1 = _closure2_slot69;
+2027658:                                 r1 = r1.current;
+2027659:                                 r7 = r1.correct;
+2027660:                                 if(!r7) { _fun73434_ip = 277; continue _fun73434 }
+2027661: case 59:
+2027662:                                 r7 = _closure2_slot31;
+2027663:                                 r8 = r7.questionMeta;
+2027664:                                 r7 = r6.itemId;
+2027665:                                 r9 = r8[r7];
+2027666:                                 r7 = _closure1_slot73;
+2027667:                                 r8 = r7.bind(r2)(r9);
+2027668:                                 _closure5_slot0 = r8;
+2027669:                                 r7 = {};
+2027670:                                 r10 = r9.wordId;
+2027671:                                 r7['wordId'] = r10;
+2027672:                                 r9 = r9.senseKey;
+2027673:                                 r7['senseKey'] = r9;
+2027674:                                 r9 = r5.wrongCount;
+2027675:                                 r6 = r6.itemId;
+2027676:                                 r9 = r9[r6];
+2027677:                                 r6 = null;
+2027678:                                 if(!(r9 == r6)) { _fun73434_ip = 143; continue _fun73434 }
+2027679: case 141:
+2027680:                                 r9 = 0;
+2027681: case 143:
+2027682:                                 r6 = 0;
+2027683:                                 r6 = r9 === r6;
+2027684:                                 r7['isCorrect'] = r6;
+2027685:                                 r6 = r1.timeSpentMs;
+2027686:                                 r7['timeSpentMs'] = r6;
+2027687:                                 _closure5_slot1 = r7;
+2027688:                                 r9 = _closure2_slot71;
+2027689:                                 r6 = function(a0) { // Environment: r4
+2027690:                                     r0 = {};
+2027691:                                     r3 = a0;
+2027692:                                     r4 = r0;
+2027693:                                     r1 = copyDataProperties(r4, r3);
+2027694:                                     r2 = _closure5_slot0;
+2027695:                                     r1 = _closure5_slot1;
+2027696:                                     r0[2] = r1;
+2027697:                                     return r0;
+2027698:                                 };
+2027699:                                 r6 = r9.bind(r2)(r6);
+2027700:                                 r6 = _closure2_slot77;
+2027701:                                 r9 = r6.current;
+2027702:                                 r6 = r9.has;
+2027703:                                 r6 = r6.bind(r9)(r8);
+2027704:                                 if(r6) { _fun73434_ip = 277; continue _fun73434 }
+2027705: case 207:
+2027706:                                 r6 = _closure2_slot77;
+2027707:                                 r9 = r6.current;
+2027708:                                 r6 = r9.add;
+2027709:                                 r6 = r6.bind(r9)(r8);
+2027710:                                 r6 = _closure2_slot114;
+2027711:                                 r7 = r6.bind(r2)(r8, r7);
+2027712:                                 _closure5_slot2 = r7;
+2027713:                                 r6 = _closure2_slot78;
+2027714:                                 r8 = r6.current;
+2027715:                                 r6 = r8.add;
+2027716:                                 r6 = r6.bind(r8)(r7);
+2027717:                                 r6 = r7.finally;
+2027718:                                 r4 = function() { // Environment: r4
+2027719:                                     r0 = _closure2_slot78;
+2027720:                                     r2 = r0.current;
+2027721:                                     r1 = r2.delete;
+2027722:                                     r0 = _closure5_slot2;
+2027723:                                     r0 = r1.bind(r2)(r0);
+2027724:                                     return r0;
+2027725:                                 };
+2027726:                                 r4 = r6.bind(r7)(r4);
+2027727: case 277:
+2027728:                                 r3 = _closure2_slot116;
+2027729:                                 r4 = _closure1_slot45;
+2027730:                                 r4 = r4.completeLearnTest;
+2027731:                                 r1 = r1.correct;
+2027732:                                 r1 = r4.bind(r2)(r5, r1);
+2027733:                                 r1 = r3.bind(r2)(r1);
+2027734:                                 SaveGenerator(address=315);
+2027735: case 313:
+2027736:                                 return r1;
+2027737: case 315:
+2027738:                                 ResumeGenerator(result_out_reg=1, return_bool_out_reg=3);
+2027739:                                 if(r3) { _fun73434_ip = 324; continue _fun73434 }
+2027740: case 321:
+2027741:                                 return r2;
+2027742: case 324:
+2027743:                                 return r1;
+2027744: case 327:
+2027745:                                 return r0;
+2027746:                             }
+2027747:                         };
+2027748:                         return r0;
+2027749:                     };
+2027750:                     r1 = r3.bind(r2)(r1);
+2027751:                     var _closure3_slot0 = r1;
+2027752:                     r0 = function() { // Original name: handleLearnTestDone, environment: r0
+2027753:                         r0 = undefined;
+2027754:                         r3 = _closure3_slot0;
+2027755:                         r2 = r3.apply;
+2027756:                         r0 = arguments;
+2027757:                         r1 = r0;
+2027758:                         r0 = this;
+2027759:                         r0 = r2.bind(r3)(r0, r1);
+2027760:                         return r0;
+2027761:                     };
+2027762:                     return r0;
+2027763:                 };
+2027764:                 r19 = r19.bind(r3)();
+2027765:                 var _closure2_slot128 = r19;
+2027766:                 r19 = _closure1_slot2;
+2027767:                 r43 = r19.useCallback;
+2027768:                 r21 = new Array(2);
+2027769:                 r21[0] = r30;
+2027770:                 r21[1] = r17;

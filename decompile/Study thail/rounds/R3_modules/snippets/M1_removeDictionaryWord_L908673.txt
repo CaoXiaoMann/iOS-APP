@@ -1,0 +1,19 @@
+// M1 — removeDictionaryWord
+// decompiled.js L908673..L908688 (shown 16 lines)
+
+908673:             r5 = function(a0, a1) { // Original name: removeDictionaryWord, environment: r2
+908674:                 r0 = _closure1_slot1;
+908675:                 r3 = r0.apiClient;
+908676:                 r2 = r3.delete;
+908677:                 r1 = {};
+908678:                 r0 = {};
+908679:                 r4 = a0;
+908680:                 r0['thai'] = r4;
+908681:                 r1['body'] = r0;
+908682:                 r5 = a1;
+908683:                 r6 = r1;
+908684:                 r0 = copyDataProperties(r6, r5);
+908685:                 r0 = '/api/dictionary/save';
+908686:                 r0 = r2.bind(r3)(r0, r1);
+908687:                 return r0;
+908688:             };

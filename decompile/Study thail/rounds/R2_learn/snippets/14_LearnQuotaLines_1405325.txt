@@ -1,0 +1,63 @@
+# 14_LearnQuotaLines_1405325
+# decompiled.js lines 1405325-1405383
+# LearnQuotaLines({usage, notice}) 渲染“今日新词”一行
+
+1405325:         r0 = function(a0) { // Original name: LearnQuotaLines, environment: r2
+1405326:             _fun56319: for(var _fun56319_ip = 0; ; ) switch(_fun56319_ip) {
+1405327: case 0:
+1405328:                 r0 = a0;
+1405329:                 r8 = r0.usage;
+1405330:                 r9 = r0.notice;
+1405331:                 r0 = _closure1_slot38;
+1405332:                 r0 = r0.useTonal;
+1405333:                 r3 = undefined;
+1405334:                 r0 = r0.bind(r3)();
+1405335:                 r11 = r0.on;
+1405336:                 r0 = _closure1_slot62;
+1405337:                 r2 = r0.jsxs;
+1405338:                 r0 = _closure1_slot62;
+1405339:                 r1 = r0.Fragment;
+1405340:                 r0 = {};
+1405341:                 r4 = _closure1_slot62;
+1405342:                 r7 = r4.jsx;
+1405343:                 r4 = _closure1_slot9;
+1405344:                 r5 = r4.Text;
+1405345:                 r4 = {};
+1405346:                 r10 = 'dashboard-stat-new-words';
+1405347:                 r4['testID'] = r10;
+1405348:                 r10 = {};
+1405349:                 r12 = 12;
+1405350:                 r10['fontSize'] = r12;
+1405351:                 r12 = _closure1_slot36;
+1405352:                 r13 = r12.hexToRgba;
+1405353:                 r12 = _closure1_slot38;
+1405354:                 r12 = r12.ON_ALPHA;
+1405355:                 r12 = r12.secondary;
+1405356:                 r12 = r13.bind(r3)(r11, r12);
+1405357:                 r10['color'] = r12;
+1405358:                 r4['style'] = r10;
+1405359:                 r4['children'] = r8;
+1405360:                 r5 = r7.bind(r3)(r5, r4);
+1405361:                 r4 = new Array(2);
+1405362:                 r4[0] = r5;
+1405363:                 r5 = null;
+1405364:                 if(!r9) { _fun56319_ip = 210; continue _fun56319 }
+1405365: case 162:
+1405366:                 r7 = _closure1_slot62;
+1405367:                 r8 = r7.jsx;
+1405368:                 r6 = _closure1_slot9;
+1405369:                 r7 = r6.Text;
+1405370:                 r6 = {};
+1405371:                 r10 = {'fontSize': 12, 'fontWeight': '600'};
+1405372:                 r10['color'] = r11;
+1405373:                 r6['style'] = r10;
+1405374:                 r6['children'] = r9;
+1405375:                 r5 = r8.bind(r3)(r7, r6);
+1405376: case 210:
+1405377:                 r4[1] = r5;
+1405378:                 r0['children'] = r4;
+1405379:                 r0 = r2.bind(r3)(r1, r0);
+1405380:                 return r0;
+1405381:             }
+1405382:         };
+1405383:         var _closure1_slot66 = r0;

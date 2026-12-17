@@ -1,0 +1,161 @@
+// ===== 纯函数：createDrillQueue / isDrillRetry / drillAnswerWrong / drillNextChunk + 选项常量(REVIEW_SIZE_OPTIONS / DEFAULT_REVIEW_SIZE / REVIEW_MODE_OPTIONS / DEFAULT_REVIEW_MODE / DRILL_MAX_RETRIES=3)
+// source: decomp/A/decompiled.js lines 1462405-1462562 (StudyThai.ai 1.0.16, Hermes v96, hermes-dec 0.1.8)
+
+        r3 = {};
+        r3['enumerable'] = r0;
+        r0 = function() { // Original name: get, environment: r1
+            r0 = _closure1_slot6;
+            return r0;
+        };
+        r3['get'] = r0;
+        r0 = 'DRILL_MAX_RETRIES';
+        r0 = r4.bind(r5)(r2, r0, r3);
+        r0 = function() { // Original name: createDrillQueue, environment: r1
+            r0 = {};
+            r1 = new Array(0);
+            r0['carry'] = r1;
+            r1 = global;
+            r1 = r1.Map;
+            r2 = r1.prototype;
+            r2 = Object.create(r2, {constructor: {value: r1}});
+            r3 = r2;
+            r1 = new r3[r1](r2);
+            r1 = r1 instanceof Object ? r1 : r2;
+            r0['retries'] = r1;
+            r1 = false;
+            r0['exhausted'] = r1;
+            return r0;
+        };
+        r2['createDrillQueue'] = r0;
+        r0 = function(a0, a1) { // Original name: isDrillRetry, environment: r1
+            r0 = a0;
+            r2 = r0.retries;
+            r1 = r2.has;
+            r0 = a1;
+            r0 = r1.bind(r2)(r0);
+            return r0;
+        };
+        r2['isDrillRetry'] = r0;
+        r0 = function(a0, a1) { // Original name: drillAnswerWrong, environment: r1
+            _fun58000: for(var _fun58000_ip = 0; ; ) switch(_fun58000_ip) {
+case 0:
+                r0 = a0;
+                r6 = a1;
+                r2 = r0.retries;
+                r1 = r2.get;
+                r1 = r1.bind(r2)(r6);
+                r2 = null;
+                if(!(r1 == r2)) { _fun58000_ip = 30; continue _fun58000 }
+case 28:
+                r1 = 0;
+case 30:
+                r2 = _closure1_slot6;
+                if(!(!(r1 >= r2))) { _fun58000_ip = 153; continue _fun58000 }
+case 41:
+                r2 = global;
+                r4 = r2.Map;
+                r10 = r0.retries;
+                r3 = r4.prototype;
+                r3 = Object.create(r3, {constructor: {value: r4}});
+                r11 = r3;
+                r2 = new r11[r4](r10, r9);
+                r3 = r2 instanceof Object ? r2 : r3;
+                r2 = r3.set;
+                r5 = 1;
+                r1 = r1 + r5;
+                r1 = r2.bind(r3)(r6, r1);
+                r1 = {};
+                r10 = r1;
+                r9 = r0;
+                r2 = copyDataProperties(r10, r9);
+                r9 = r0.carry;
+                r4 = new Array(1);
+                r8 = 0;
+                r10 = r4;
+                r2 = arraySpread(r10, r9, r8);
+                r4[2] = r6;
+                r2 = r2 + r5;
+                r2 = 'carry';
+                r1[2] = r4;
+                r2 = 'retries';
+                r1[2] = r3;
+                return r1;
+case 153:
+                return r0;
+            }
+        };
+        r2['drillAnswerWrong'] = r0;
+        r0 = function(a0, a1) { // Original name: drillNextChunk, environment: r1
+            _fun58001: for(var _fun58001_ip = 0; ; ) switch(_fun58001_ip) {
+case 0:
+                r2 = a0;
+                r4 = a1;
+                if(!r4) { _fun58001_ip = 20; continue _fun58001 }
+case 9:
+                r0 = r4.length;
+                r3 = 0;
+                if(!(!(r0 > r3))) { _fun58001_ip = 88; continue _fun58001 }
+case 20:
+                r0 = {};
+                r1 = {};
+                r9 = r1;
+                r8 = r2;
+                r5 = copyDataProperties(r9, r8);
+                r6 = new Array(0);
+                r5 = 'carry';
+                r1[5] = r6;
+                r6 = true;
+                r5 = 'exhausted';
+                r1[5] = r6;
+                r0['state'] = r1;
+                r8 = r2.carry;
+                r1 = new Array(0);
+                r7 = 0;
+                r9 = r1;
+                r5 = arraySpread(r9, r8, r7);
+                r0['append'] = r1;
+                return r0;
+case 88:
+                r0 = {};
+                r1 = {};
+                r9 = r1;
+                r8 = r2;
+                r5 = copyDataProperties(r9, r8);
+                r6 = new Array(0);
+                r5 = 'carry';
+                r1[5] = r6;
+                r0['state'] = r1;
+                r1 = new Array(0);
+                r9 = r1;
+                r8 = r4;
+                r7 = 0;
+                r7 = arraySpread(r9, r8, r7);
+                r8 = r2.carry;
+                r9 = r1;
+                r2 = arraySpread(r9, r8, r7);
+                r0['append'] = r1;
+                return r0;
+            }
+        };
+        r2['drillNextChunk'] = r0;
+        r0 = ['10', '15', '20'];
+        var _closure1_slot0 = r0;
+        r0 = '10';
+        var _closure1_slot1 = r0;
+        r0 = ['normal', 'drill'];
+        var _closure1_slot2 = r0;
+        r0 = 'normal';
+        var _closure1_slot3 = r0;
+        r0 = ['sequential', 'shuffle'];
+        var _closure1_slot4 = r0;
+        r0 = 'sequential';
+        var _closure1_slot5 = r0;
+        r0 = 3;
+        var _closure1_slot6 = r0;
+        r0 = undefined;
+        return r0;
+    };
+    r8 = 7883;
+    r7 = new Array(0);
+    r7 = r10.bind(r2)(r9, r8, r7);
+    r10 = r0.__d;

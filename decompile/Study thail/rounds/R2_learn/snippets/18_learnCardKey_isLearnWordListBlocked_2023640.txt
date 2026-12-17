@@ -1,0 +1,115 @@
+# 18_learnCardKey_isLearnWordListBlocked_2023640
+# decompiled.js lines 2023640-2023750
+# learnCardKey(meta)= wordId 或 wordId:senseKey；isLearnWordListBlocked
+
+2023640: case 17:
+2023641:                 r1 = {};
+2023642:                 r1['default'] = r2;
+2023643:                 r0 = r1;
+2023644: case 26:
+2023645:                 return r0;
+2023646:             }
+2023647:         };
+2023648:         r0 = function(a0) { // Original name: isDrillProExpired, environment: r2
+2023649:             _fun73315: for(var _fun73315_ip = 0; ; ) switch(_fun73315_ip) {
+2023650: case 0:
+2023651:                 r1 = a0;
+2023652:                 r0 = _closure1_slot8;
+2023653:                 r0 = r0.ApiError;
+2023654:                 r0 = r1 instanceof r0;
+2023655:                 if(!r0) { _fun73315_ip = 38; continue _fun73315 }
+2023656: case 23:
+2023657:                 r3 = r1.status;
+2023658:                 r2 = 403;
+2023659:                 r0 = r3 === r2;
+2023660: case 38:
+2023661:                 if(!r0) { _fun73315_ip = 73; continue _fun73315 }
+2023662: case 41:
+2023663:                 r1 = r1.problem;
+2023664:                 r2 = null;
+2023665:                 r3 = r1 == r2;
+2023666:                 r2 = undefined;
+2023667:                 if(r3) { _fun73315_ip = 63; continue _fun73315 }
+2023668: case 58:
+2023669:                 r2 = r1.code;
+2023670: case 63:
+2023671:                 r1 = 'REVIEW_DRILL_PRO_REQUIRED';
+2023672:                 r0 = r2 === r1;
+2023673: case 73:
+2023674:                 return r0;
+2023675:             }
+2023676:         };
+2023677:         var _closure1_slot71 = r0;
+2023678:         r0 = function(a0) { // Original name: isLearnWordListBlocked, environment: r2
+2023679:             _fun73316: for(var _fun73316_ip = 0; ; ) switch(_fun73316_ip) {
+2023680: case 0:
+2023681:                 r4 = a0;
+2023682:                 r0 = _closure1_slot8;
+2023683:                 r0 = r0.ApiError;
+2023684:                 r0 = r4 instanceof r0;
+2023685:                 if(!r0) { _fun73316_ip = 38; continue _fun73316 }
+2023686: case 23:
+2023687:                 r3 = r4.status;
+2023688:                 r1 = 403;
+2023689:                 r0 = r3 === r1;
+2023690: case 38:
+2023691:                 if(!r0) { _fun73316_ip = 127; continue _fun73316 }
+2023692: case 41:
+2023693:                 r1 = r4.problem;
+2023694:                 r6 = null;
+2023695:                 r7 = r1 == r6;
+2023696:                 r3 = undefined;
+2023697:                 r5 = undefined;
+2023698:                 if(r7) { _fun73316_ip = 65; continue _fun73316 }
+2023699: case 60:
+2023700:                 r5 = r1.code;
+2023701: case 65:
+2023702:                 r1 = 'WORD_LIST_PRO_REQUIRED';
+2023703:                 r1 = r5 === r1;
+2023704:                 if(r1) { _fun73316_ip = 106; continue _fun73316 }
+2023705: case 76:
+2023706:                 r5 = r4.problem;
+2023707:                 r7 = r5 == r6;
+2023708:                 r6 = undefined;
+2023709:                 if(r7) { _fun73316_ip = 96; continue _fun73316 }
+2023710: case 91:
+2023711:                 r6 = r5.code;
+2023712: case 96:
+2023713:                 r5 = 'ACCESS_DENIED';
+2023714:                 r1 = r6 === r5;
+2023715: case 106:
+2023716:                 if(r1) { _fun73316_ip = 124; continue _fun73316 }
+2023717: case 109:
+2023718:                 r2 = _closure1_slot38;
+2023719:                 r2 = r2.isCurrentWordListNotSubscribed;
+2023720:                 r1 = r2.bind(r3)(r4);
+2023721: case 124:
+2023722:                 r0 = r1;
+2023723: case 127:
+2023724:                 return r0;
+2023725:             }
+2023726:         };
+2023727:         var _closure1_slot72 = r0;
+2023728:         r0 = function(a0) { // Original name: learnCardKey, environment: r2
+2023729:             _fun73317: for(var _fun73317_ip = 0; ; ) switch(_fun73317_ip) {
+2023730: case 0:
+2023731:                 r1 = a0;
+2023732:                 r0 = r1.senseKey;
+2023733:                 r5 = r1.wordId;
+2023734:                 if(r0) { _fun73317_ip = 23; continue _fun73317 }
+2023735: case 18:
+2023736:                 r0 = r5;
+2023737:                 _fun73317_ip = 57; continue _fun73317;
+2023738: case 23:
+2023739:                 r4 = r1.senseKey;
+2023740:                 r1 = global;
+2023741:                 r1 = r1.HermesInternal;
+2023742:                 r3 = r1.concat;
+2023743:                 r2 = '';
+2023744:                 r1 = ':';
+2023745:                 r0 = r3.bind(r2)(r5, r1, r4);
+2023746: case 57:
+2023747:                 return r0;
+2023748:             }
+2023749:         };
+2023750:         var _closure1_slot73 = r0;

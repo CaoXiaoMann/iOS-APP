@@ -1,0 +1,42 @@
+// M4 — fetchListenCounts
+// decompiled.js L1443540..L1443578 (shown 39 lines)
+
+1443540:         r0 = function(a0) { // Original name: fetchListenCounts, environment: r2
+1443541:             r4 = _closure1_slot11;
+1443542:             r2 = undefined;
+1443543:             r3 = a0;
+1443544:             r6 = r4.bind(r2)(r3);
+1443545:             var _closure2_slot0 = r6;
+1443546:             r5 = r6.set;
+1443547:             r4 = 'countsOnly';
+1443548:             r3 = '1';
+1443549:             r3 = r5.bind(r6)(r4, r3);
+1443550:             r1 = _closure1_slot9;
+1443551:             r0 = function() { // Environment: r0
+1443552:                 r0 = _closure1_slot6;
+1443553:                 r3 = r0.apiClient;
+1443554:                 r2 = r3.get;
+1443555:                 r1 = _closure2_slot0;
+1443556:                 r0 = r1.toString;
+1443557:                 r4 = r0.bind(r1)();
+1443558:                 r0 = global;
+1443559:                 r0 = r0.HermesInternal;
+1443560:                 r1 = r0.concat;
+1443561:                 r0 = '/api/listen/queue?';
+1443562:                 r1 = r1.bind(r0)(r4);
+1443563:                 r0 = {};
+1443564:                 r4 = true;
+1443565:                 r0['suppressPaymentRequired'] = r4;
+1443566:                 r2 = r2.bind(r3)(r1, r0);
+1443567:                 r1 = r2.then;
+1443568:                 r0 = function(a0) { // Environment: r0
+1443569:                     r0 = a0;
+1443570:                     r0 = r0.counts;
+1443571:                     return r0;
+1443572:                 };
+1443573:                 r0 = r1.bind(r2)(r0);
+1443574:                 return r0;
+1443575:             };
+1443576:             r0 = r1.bind(r2)(r0);
+1443577:             return r0;
+1443578:         };

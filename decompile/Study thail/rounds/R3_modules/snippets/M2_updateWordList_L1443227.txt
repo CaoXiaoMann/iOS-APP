@@ -1,0 +1,17 @@
+// M2 — updateWordList
+// decompiled.js L1443227..L1443240 (shown 14 lines)
+
+1443227:             r0 = function(a0, a1) { // Original name: updateWordList, environment: r2
+1443228:                 r0 = _closure1_slot1;
+1443229:                 r3 = r0.apiClient;
+1443230:                 r2 = r3.put;
+1443231:                 r0 = global;
+1443232:                 r0 = r0.HermesInternal;
+1443233:                 r4 = r0.concat;
+1443234:                 r1 = '/api/word-lists/';
+1443235:                 r0 = a0;
+1443236:                 r1 = r4.bind(r1)(r0);
+1443237:                 r0 = a1;
+1443238:                 r0 = r2.bind(r3)(r1, r0);
+1443239:                 return r0;
+1443240:             };

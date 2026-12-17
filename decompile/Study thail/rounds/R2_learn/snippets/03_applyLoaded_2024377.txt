@@ -1,0 +1,159 @@
+# 03_applyLoaded_2024377
+# decompiled.js lines 2024377-2024531
+# applyLoaded：learn 模式过滤无 questionMeta/wordEntry 的题 → createLearnFlow(questionIds)
+
+2024377:                                     r8 = function(a0) { // Original name: applyLoaded, environment: r2
+2024378:                                         _fun73341: for(var _fun73341_ip = 0; ; ) switch(_fun73341_ip) {
+2024379: case 0:
+2024380:                                             r4 = a0;
+2024381:                                             var _closure7_slot0 = r4;
+2024382:                                             r0 = _closure2_slot2;
+2024383:                                             r6 = 'learn';
+2024384:                                             r7 = r4;
+2024385:                                             if(!(r0 === r6)) { _fun73341_ip = 227; continue _fun73341 }
+2024386: case 30:
+2024387:                                             r5 = r4.questions;
+2024388:                                             r2 = r5.filter;
+2024389:                                             r0 = function(a0) { // Environment: r3
+2024390:                                                 _fun73342: for(var _fun73342_ip = 0; ; ) switch(_fun73342_ip) {
+2024391: case 0:
+2024392:                                                     r0 = _closure7_slot0;
+2024393:                                                     r2 = r0.questionMeta;
+2024394:                                                     r0 = a0;
+2024395:                                                     r0 = r0.id;
+2024396:                                                     r3 = r2[r0];
+2024397:                                                     r2 = undefined;
+2024398:                                                     r0 = r3 !== r2;
+2024399:                                                     if(!r0) { _fun73342_ip = 69; continue _fun73342 }
+2024400: case 34:
+2024401:                                                     r1 = _closure7_slot0;
+2024402:                                                     r4 = r1.wordEntries;
+2024403:                                                     r1 = null;
+2024404:                                                     r5 = r4 == r1;
+2024405:                                                     r1 = undefined;
+2024406:                                                     if(r5) { _fun73342_ip = 65; continue _fun73342 }
+2024407: case 55:
+2024408:                                                     r3 = r3.wordId;
+2024409:                                                     r1 = r4[r3];
+2024410: case 65:
+2024411:                                                     r0 = r1 !== r2;
+2024412: case 69:
+2024413:                                                     return r0;
+2024414:                                                 }
+2024415:                                             };
+2024416:                                             r5 = r2.bind(r5)(r0);
+2024417:                                             var _closure7_slot1 = r5;
+2024418:                                             r2 = r5.length;
+2024419:                                             r0 = r4.questions;
+2024420:                                             r0 = r0.length;
+2024421:                                             r7 = r4;
+2024422:                                             if(!(r2 < r0)) { _fun73341_ip = 227; continue _fun73341 }
+2024423: case 83:
+2024424:                                             r0 = _closure1_slot35;
+2024425:                                             r10 = r0.studyLogger;
+2024426:                                             r9 = r10.warn;
+2024427:                                             r8 = {};
+2024428:                                             r11 = r4.session;
+2024429:                                             r0 = null;
+2024430:                                             r12 = r11 == r0;
+2024431:                                             r0 = undefined;
+2024432:                                             r2 = undefined;
+2024433:                                             if(r12) { _fun73341_ip = 127; continue _fun73341 }
+2024434: case 122:
+2024435:                                             r2 = r11.id;
+2024436: case 127:
+2024437:                                             r8['sessionId'] = r2;
+2024438:                                             r12 = r4.questions;
+2024439:                                             r11 = r12.filter;
+2024440:                                             r2 = function(a0) { // Environment: r3
+2024441:                                                 r2 = _closure7_slot1;
+2024442:                                                 r1 = r2.includes;
+2024443:                                                 r0 = a0;
+2024444:                                                 r0 = r1.bind(r2)(r0);
+2024445:                                                 r0 = !r0;
+2024446:                                                 return r0;
+2024447:                                             };
+2024448:                                             r12 = r11.bind(r12)(r2);
+2024449:                                             r11 = r12.map;
+2024450:                                             r2 = function(a0) { // Environment: r3
+2024451:                                                 r0 = a0;
+2024452:                                                 r0 = r0.id;
+2024453:                                                 return r0;
+2024454:                                             };
+2024455:                                             r2 = r11.bind(r12)(r2);
+2024456:                                             r8['questionIds'] = r2;
+2024457:                                             r2 = 'Learn items missing questionMeta / wordEntry, skipped';
+2024458:                                             r2 = r9.bind(r10)(r2, r8);
+2024459:                                             r8 = r5.length;
+2024460:                                             r2 = 0;
+2024461:                                             if(!(r8 !== r2)) { _fun73341_ip = 417; continue _fun73341 }
+2024462: case 203:
+2024463:                                             r2 = {};
+2024464:                                             r14 = r2;
+2024465:                                             r13 = r4;
+2024466:                                             r4 = copyDataProperties(r14, r13);
+2024467:                                             r4 = 'questions';
+2024468:                                             r2[4] = r5;
+2024469:                                             r7 = r2;
+2024470: case 227:
+2024471:                                             r4 = _closure2_slot2;
+2024472:                                             r2 = 'review';
+2024473:                                             r4 = r4 === r2;
+2024474:                                             if(!r4) { _fun73341_ip = 279; continue _fun73341 }
+2024475: case 242:
+2024476:                                             r2 = _closure1_slot37;
+2024477:                                             r5 = r2.useUiStore;
+2024478:                                             r2 = r5.getState;
+2024479:                                             r2 = r2.bind(r5)();
+2024480:                                             r5 = r2.reviewMode;
+2024481:                                             r2 = 'drill';
+2024482:                                             r4 = r5 === r2;
+2024483: case 279:
+2024484:                                             r5 = _closure2_slot32;
+2024485:                                             r2 = undefined;
+2024486:                                             r5 = r5.bind(r2)(r7);
+2024487:                                             r8 = _closure2_slot34;
+2024488:                                             r5 = r7.questions;
+2024489:                                             r5 = r8.bind(r2)(r5);
+2024490:                                             r5 = _closure2_slot2;
+2024491:                                             if(!(r5 === r6)) { _fun73341_ip = 363; continue _fun73341 }
+2024492: case 313:
+2024493:                                             r5 = _closure2_slot66;
+2024494:                                             r6 = _closure1_slot45;
+2024495:                                             r6 = r6.createLearnFlow;
+2024496:                                             r8 = r7.questions;
+2024497:                                             r7 = r8.map;
+2024498:                                             r3 = function(a0) { // Environment: r3
+2024499:                                                 r0 = a0;
+2024500:                                                 r0 = r0.id;
+2024501:                                                 return r0;
+2024502:                                             };
+2024503:                                             r3 = r7.bind(r8)(r3);
+2024504:                                             r3 = r6.bind(r2)(r3);
+2024505:                                             r3 = r5.bind(r2)(r3);
+2024506: case 363:
+2024507:                                             r5 = _closure2_slot58;
+2024508:                                             r3 = null;
+2024509:                                             if(!r4) { _fun73341_ip = 389; continue _fun73341 }
+2024510: case 372:
+2024511:                                             r6 = _closure1_slot50;
+2024512:                                             r6 = r6.createDrillQueue;
+2024513:                                             r3 = r6.bind(r2)();
+2024514: case 389:
+2024515:                                             r5['current'] = r3;
+2024516:                                             r3 = _closure2_slot60;
+2024517:                                             r3 = r3.bind(r2)(r4);
+2024518:                                             r4 = _closure2_slot36;
+2024519:                                             r3 = false;
+2024520:                                             r3 = r4.bind(r2)(r3);
+2024521:                                             return r2;
+2024522: case 417:
+2024523:                                             r3 = _closure2_slot38;
+2024524:                                             r2 = true;
+2024525:                                             r2 = r3.bind(r0)(r2);
+2024526:                                             r2 = _closure2_slot36;
+2024527:                                             r1 = false;
+2024528:                                             r1 = r2.bind(r0)(r1);
+2024529:                                             return r0;
+2024530:                                         }
+2024531:                                     };

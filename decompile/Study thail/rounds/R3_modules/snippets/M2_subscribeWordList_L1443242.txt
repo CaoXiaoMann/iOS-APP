@@ -1,0 +1,13 @@
+// M2 — subscribeWordList
+// decompiled.js L1443242..L1443251 (shown 10 lines)
+
+1443242:             r0 = function(a0) { // Original name: subscribeWordList, environment: r2
+1443243:                 r0 = undefined;
+1443244:                 r3 = _closure1_slot3;
+1443245:                 r2 = r3.apply;
+1443246:                 r0 = arguments;
+1443247:                 r1 = r0;
+1443248:                 r0 = this;
+1443249:                 r0 = r2.bind(r3)(r0, r1);
+1443250:                 return r0;
+1443251:             };

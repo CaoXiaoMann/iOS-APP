@@ -1,0 +1,160 @@
+# 06_handleLearnAnswer_advanceLearn_2027082
+# decompiled.js lines 2027060-2027215
+# handleLearnAnswer(仅 test 步) + advanceLearn（切换 current、清答案、重置计时）
+
+2027060: case 89:
+2027061:                             r5 = _closure2_slot75;
+2027062:                             r3 = false;
+2027063:                             r3 = r5.bind(r4)(r3);
+2027064:                             return r1;
+2027065: case 103: // catch_target0
+2027066:                             CatchBlockStart(arg_register=1);
+2027067:                             r3 = _closure2_slot75;
+2027068:                             r2 = false;
+2027069:                             r2 = r3.bind(r4)(r2);
+2027070:                             throw r1;
+2027071: case 118:
+2027072:                             return r0;
+2027073:                         }
+2027074:                     };
+2027075:                     return r0;
+2027076:                 };
+2027077:                 r19 = r19.bind(r3)(r10);
+2027078:                 r10 = new Array(2);
+2027079:                 r10[0] = r12;
+2027080:                 r10[1] = r29;
+2027081:                 r10 = r21.bind(r3)(r19, r10);
+2027082:                 r19 = function(a0, a1) { // Original name: handleLearnAnswer, environment: r8
+2027083:                     _fun73405: for(var _fun73405_ip = 0; ; ) switch(_fun73405_ip) {
+2027084: case 0:
+2027085:                         r2 = _closure2_slot65;
+2027086:                         r4 = null;
+2027087:                         r5 = r2 == r4;
+2027088:                         r0 = undefined;
+2027089:                         r3 = undefined;
+2027090:                         if(r5) { _fun73405_ip = 39; continue _fun73405 }
+2027091: case 20:
+2027092:                         r2 = r2.current;
+2027093:                         r4 = r2 == r4;
+2027094:                         r3 = undefined;
+2027095:                         if(r4) { _fun73405_ip = 39; continue _fun73405 }
+2027096: case 34:
+2027097:                         r3 = r2.kind;
+2027098: case 39:
+2027099:                         r2 = 'test';
+2027100:                         if(!(r3 === r2)) { _fun73405_ip = 77; continue _fun73405 }
+2027101: case 47:
+2027102:                         r2 = _closure2_slot69;
+2027103:                         r1 = {};
+2027104:                         r3 = a0;
+2027105:                         r1['correct'] = r3;
+2027106:                         r3 = a1;
+2027107:                         r1['timeSpentMs'] = r3;
+2027108:                         r2['current'] = r1;
+2027109:                         return r0;
+2027110: case 77:
+2027111:                         return r0;
+2027112:                     }
+2027113:                 };
+2027114:                 var _closure2_slot115 = r19;
+2027115:                 r19 = function() { // Environment: r8
+2027116:                     r1 = _closure1_slot0;
+2027117:                     r3 = r1.default;
+2027118:                     r2 = undefined;
+2027119:                     r1 = function* (a0) { // Environment: r0
+2027120:                         r0 = function* (a0) { // Original name: ?anon_0_, environment: r0
+2027121:                             _fun73408: for(var _fun73408_ip = 0; ; ) switch(_fun73408_ip) {
+2027122: case 0:
+2027123:                                 StartGenerator();
+2027124:                                 r5 = a0;
+2027125:                                 ResumeGenerator(result_out_reg=0, return_bool_out_reg=1);
+2027126:                                 if(r1) { _fun73408_ip = 228; continue _fun73408 }
+2027127: case 13:
+2027128:                                 r2 = _closure2_slot102;
+2027129:                                 r1 = r2.stop;
+2027130:                                 r1 = r1.bind(r2)();
+2027131:                                 r1 = _closure2_slot100;
+2027132:                                 r2 = undefined;
+2027133:                                 r4 = null;
+2027134:                                 r1 = r1.bind(r2)(r4);
+2027135:                                 r1 = r5.current;
+2027136:                                 if(!(r1 !== r4)) { _fun73408_ip = 150; continue _fun73408 }
+2027137: case 52:
+2027138:                                 r1 = _closure2_slot67;
+2027139:                                 r1['current'] = r5;
+2027140:                                 r1 = _closure2_slot66;
+2027141:                                 r1 = r1.bind(r2)(r5);
+2027142:                                 r5 = _closure2_slot68;
+2027143:                                 r1 = function(a0) { // Environment: r1
+2027144:                                     r1 = a0;
+2027145:                                     r0 = 1;
+2027146:                                     r0 = r1 + r0;
+2027147:                                     return r0;
+2027148:                                 };
+2027149:                                 r1 = r5.bind(r2)(r1);
+2027150:                                 r1 = _closure2_slot48;
+2027151:                                 r5 = false;
+2027152:                                 r1['current'] = r5;
+2027153:                                 r1 = _closure2_slot47;
+2027154:                                 r1 = r1.bind(r2)(r5);
+2027155:                                 r1 = _closure2_slot69;
+2027156:                                 r1['current'] = r4;
+2027157:                                 r4 = _closure2_slot86;
+2027158:                                 r1 = global;
+2027159:                                 r5 = r1.Date;
+2027160:                                 r1 = r5.now;
+2027161:                                 r1 = r1.bind(r5)();
+2027162:                                 r4['current'] = r1;
+2027163:                                 return r2;
+2027164: case 150:
+2027165:                                 r1 = global;
+2027166:                                 r5 = r1.Promise;
+2027167:                                 r4 = r5.all;
+2027168:                                 r1 = _closure2_slot78;
+2027169:                                 r1 = r1.current;
+2027170:                                 r1 = r4.bind(r5)(r1);
+2027171:                                 SaveGenerator(address=182);
+2027172: case 180:
+2027173:                                 return r1;
+2027174: case 182:
+2027175:                                 ResumeGenerator(result_out_reg=1, return_bool_out_reg=4);
+2027176:                                 if(r4) { _fun73408_ip = 225; continue _fun73408 }
+2027177: case 188:
+2027178:                                 r4 = _closure2_slot79;
+2027179:                                 r4 = r4.current;
+2027180:                                 if(r4) { _fun73408_ip = 222; continue _fun73408 }
+2027181: case 200:
+2027182:                                 r4 = _closure2_slot113;
+2027183:                                 r4 = r4.bind(r2)();
+2027184:                                 r4 = _closure2_slot49;
+2027185:                                 r3 = true;
+2027186:                                 r3 = r4.bind(r2)(r3);
+2027187:                                 return r2;
+2027188: case 222:
+2027189:                                 return r2;
+2027190: case 225:
+2027191:                                 return r1;
+2027192: case 228:
+2027193:                                 return r0;
+2027194:                             }
+2027195:                         };
+2027196:                         return r0;
+2027197:                     };
+2027198:                     r1 = r3.bind(r2)(r1);
+2027199:                     var _closure3_slot0 = r1;
+2027200:                     r0 = function(a0) { // Original name: advanceLearn, environment: r0
+2027201:                         r0 = undefined;
+2027202:                         r3 = _closure3_slot0;
+2027203:                         r2 = r3.apply;
+2027204:                         r0 = arguments;
+2027205:                         r1 = r0;
+2027206:                         r0 = this;
+2027207:                         r0 = r2.bind(r3)(r0, r1);
+2027208:                         return r0;
+2027209:                     };
+2027210:                     return r0;
+2027211:                 };
+2027212:                 r19 = r19.bind(r3)();
+2027213:                 var _closure2_slot116 = r19;
+2027214:                 r19 = _closure1_slot2;
+2027215:                 r21 = r19.useState;

@@ -1,0 +1,18 @@
+### GET https://studythai.ai/api/study/session/v3?mode=learn&locale=zh&currentWordListId=test
+### time: 2026-12-17T05:04:38Z
+### extra headers: none
+--- response ---
+HTTP/2 403 
+date: Thu, 17 Dec 2026 05:04:39 GMT
+content-type: application/json
+alt-svc: h3=":443"; ma=86400
+cache-control: private, no-store
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=5gB8dnvzl0rpwwrCDssCKVvjnV8AXOcUysc3cHZ2yxmWTWDibgssSMoHJCJGa186ihKCzkNo1DfqKuGt2BcfuY0pA9puwUNQJN91oXz5aCvNxrAa2Ve4niFfc%2BauiQk%3D"}]}
+server: cloudflare
+cf-ray: a6b363634d9b4789-NRT
+
+{"error":"MISSING_SIGNATURE_HEADERS","code":"MISSING_SIGNATURE_HEADERS"}

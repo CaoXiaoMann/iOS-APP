@@ -1,0 +1,22 @@
+// M2 — createWordList
+// decompiled.js L1443207..L1443225 (shown 19 lines)
+
+1443207:             r0 = function(a0, a1) { // Original name: createWordList, environment: r2
+1443208:                 _fun57438: for(var _fun57438_ip = 0; ; ) switch(_fun57438_ip) {
+1443209: case 0:
+1443210:                     r5 = a0;
+1443211:                     r4 = a1;
+1443212:                     r0 = _closure1_slot1;
+1443213:                     r3 = r0.apiClient;
+1443214:                     r2 = r3.post;
+1443215:                     r1 = '/api/word-lists';
+1443216:                     if(r4) { _fun57438_ip = 42; continue _fun57438 }
+1443217: case 34:
+1443218:                     r0 = r2.bind(r3)(r1, r5);
+1443219:                     _fun57438_ip = 49; continue _fun57438;
+1443220: case 42:
+1443221:                     r0 = r2.bind(r3)(r1, r5, r4);
+1443222: case 49:
+1443223:                     return r0;
+1443224:                 }
+1443225:             };

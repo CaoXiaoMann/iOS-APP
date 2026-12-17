@@ -1,0 +1,27 @@
+// ===== i18n zh: study.earlyReview / study.review / dashboard.today.review（注意：earlyReview.* 在代码中 0 引用 = 死文案）
+// source: decomp/A/decompiled.js 701875-701910, 701964-701975
+
+        r0 = {'title': '第一轮完成！', 'correct': '正确', 'wrong': '错误', 'wrongCount': '有 {count} 道题答错了，是否重新练习？', 'allCorrect': '全部答对，继续保持！', 'endStudy': '结束学习', 'retryWrong': '重练错题'};
+        r1['roundComplete'] = r0;
+        r0 = {'title': '太棒了！暂无到期复习', 'nextReviewTime': '最近复习时间：{time}', 'backToWordList': '返回词书', 'backToHome': '返回首页', 'startEarlyReview': '提前复习 {count} 个词', 'timeNow': '现在', 'timeLater': '稍后', 'timeMinutes': '{minutes} 分钟后', 'timeHours': '{hours} 小时后', 'timeDays': '{days} 天后'};
+        r1['earlyReview'] = r0;
+        r0 = {'loadFailed': '加载学习会话失败，请稍后重试', 'noVocabulary': '暂无可学习的词汇', 'proRequired': '专项练习是 Pro 专属功能', 'hint': '提示', 'studyComplete': '学习完成', 'browsePublic': '浏览公开词书', 'backToHome': '返回主页'};
+        r1['errors'] = r0;
+        r0['pending'] = r2;
+        r1['learn'] = r0;
+        r0 = {'title': '复习', 'sourceCourse': '课程 · L{level} U{unit}', 'emptyTitle': '暂时没有到期的词', 'goLearn': '去学新词'};
+        r1['review'] = r0;
+        r0 = {'sheetTitle': '切换词书', 'sheetDescription': '选一本，新词、复习和游戏都只来自这本（课程词照常复习）；选「全部词书」则用所有订阅词书。', 'switch': '切换', 'none': '还没有选词书', 'all': '全部词书', 'allDescription': '从所有已订阅的词书里学新词', 'browse': '去词书库添加', 'switched': '已切换到「{name}」', 'switchFailed': '切换失败，请稍后重试', 'loadFailed': '词书加载失败', 'switchAnother': '换一本词书', 'setCurrentAndStart': '设为当前词书并开始', 'noLearnedInCurrent': '这本词书还没有学过的词', 'noLearnedInCurrentHint': '可以切换到其他词书或全部词书', 'switchWordbook': '切换词书'};
+        r1['wordbook'] = r0;
+        r0 = {'title': '本周学习', 'learnedWordsLabel': '已学词汇', 'wordsUnit_one': '词', 'wordsUnit_other': '词'};
+        r2 = {'sun': '日', 'mon': '一', 'tue': '二', 'wed': '三', 'thu': '四', 'fri': '五', 'sat': '六'};
+        r0['weekdays'] = r2;
+        r1['weeklyStudy'] = r0;
+        r0 = {'title': '练习', 'basics': '基本功'};
+        r1['practice'] = r0;
+        r0 = {'title': '今日任务', 'valueUnavailable': '暂无数据'};
+        r2 = {'dueCaption_one': '个词到期待复习', 'dueCaption_other': '个词到期待复习', 'empty': '今天没有要复习的', 'cta': '去复习'};
+        r0['review'] = r2;
+        r2 = {'usage': '已用 {used} / {limit} · 免费额度', 'cta': '开始学习'};
+        r0['learn'] = r2;
+        r1['today'] = r0;

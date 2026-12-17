@@ -1,0 +1,50 @@
+# 12_daily_usage_hook_949649
+# decompiled.js lines 949649-949694
+# useDailyWordUsage：GET /api/study/daily-usage
+
+949649:         r3 = r1.createDailyWordUsageHook;
+949650:         r1 = {};
+949651:         r4 = function() { // Original name: fetcher, environment: r2
+949652:             r0 = _closure1_slot0;
+949653:             r2 = r0.apiClient;
+949654:             r1 = r2.get;
+949655:             r0 = '/api/study/daily-usage';
+949656:             r0 = r1.bind(r2)(r0);
+949657:             return r0;
+949658:         };
+949659:         r1['fetcher'] = r4;
+949660:         r4 = function(a0) { // Original name: onError, environment: r2
+949661:             _fun31579: for(var _fun31579_ip = 0; ; ) switch(_fun31579_ip) {
+949662: case 0:
+949663:                 r4 = a0;
+949664:                 r0 = _closure1_slot1;
+949665:                 r3 = r0.studyLogger;
+949666:                 r2 = r3.warn;
+949667:                 r1 = {};
+949668:                 r0 = global;
+949669:                 r5 = r0.Error;
+949670:                 r5 = r4 instanceof r5;
+949671:                 if(r5) { _fun31579_ip = 53; continue _fun31579 }
+949672: case 38:
+949673:                 r5 = r0.String;
+949674:                 r0 = undefined;
+949675:                 r0 = r5.bind(r0)(r4);
+949676:                 _fun31579_ip = 58; continue _fun31579;
+949677: case 53:
+949678:                 r0 = r4.message;
+949679: case 58:
+949680:                 r1['error'] = r0;
+949681:                 r0 = 'Failed to load daily word usage';
+949682:                 r0 = r2.bind(r3)(r0, r1);
+949683:                 return r0;
+949684:             }
+949685:         };
+949686:         r1['onError'] = r4;
+949687:         r1 = r3.bind(r0)(r1);
+949688:         r3 = r1.useDailyWordUsage;
+949689:         var _closure1_slot2 = r3;
+949690:         r1 = r1.invalidateDailyWordCache;
+949691:         var _closure1_slot3 = r1;
+949692:         return r0;
+949693:     };
+949694:     r8 = 2436;

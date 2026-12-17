@@ -1,0 +1,97 @@
+# 07_handleLearnKnown_2027548
+# decompiled.js lines 2027548-2027640
+# handleLearnKnown（认识）：useMarkKnownConfirm 确认 → markLearnStudyKnown → advanceLearn；restore=unmarkLearnStudyKnown
+
+2027548:                 r19 = function() { // Environment: r8
+2027549:                     r1 = _closure1_slot0;
+2027550:                     r3 = r1.default;
+2027551:                     r2 = undefined;
+2027552:                     r1 = function* () { // Environment: r0
+2027553:                         r0 = function* () { // Original name: ?anon_0_, environment: r0
+2027554:                             _fun73429: for(var _fun73429_ip = 0; ; ) switch(_fun73429_ip) {
+2027555: case 0:
+2027556:                                 StartGenerator();
+2027557:                                 ResumeGenerator(result_out_reg=0, return_bool_out_reg=2);
+2027558:                                 if(r2) { _fun73429_ip = 153; continue _fun73429 }
+2027559: case 12:
+2027560:                                 r3 = undefined;
+2027561:                                 var _closure5_slot0 = r3;
+2027562:                                 r4 = _closure2_slot67;
+2027563:                                 r4 = r4.current;
+2027564:                                 r4 = r4.current;
+2027565:                                 r6 = r4.itemId;
+2027566:                                 _closure5_slot0 = r6;
+2027567:                                 r5 = _closure2_slot123;
+2027568:                                 r4 = _closure2_slot31;
+2027569:                                 r4 = r4.questionMeta;
+2027570:                                 r4 = r4[r6];
+2027571:                                 r4 = r4.wordId;
+2027572:                                 r1 = function() { // Original name: restore, environment: r1
+2027573:                                     r0 = _closure1_slot45;
+2027574:                                     r4 = r0.unmarkLearnStudyKnown;
+2027575:                                     r0 = _closure2_slot67;
+2027576:                                     r3 = r0.current;
+2027577:                                     r2 = _closure5_slot0;
+2027578:                                     r0 = undefined;
+2027579:                                     r2 = r4.bind(r0)(r3, r2);
+2027580:                                     r3 = _closure2_slot67;
+2027581:                                     r3['current'] = r2;
+2027582:                                     r1 = _closure2_slot66;
+2027583:                                     r1 = r1.bind(r0)(r2);
+2027584:                                     return r0;
+2027585:                                 };
+2027586:                                 r1 = r5.bind(r3)(r4, r1);
+2027587:                                 SaveGenerator(address=86);
+2027588: case 84:
+2027589:                                 return r1;
+2027590: case 86:
+2027591:                                 ResumeGenerator(result_out_reg=1, return_bool_out_reg=4);
+2027592:                                 if(r4) { _fun73429_ip = 150; continue _fun73429 }
+2027593: case 92:
+2027594:                                 if(r1) { _fun73429_ip = 98; continue _fun73429 }
+2027595: case 95:
+2027596:                                 return r3;
+2027597: case 98:
+2027598:                                 r4 = _closure2_slot116;
+2027599:                                 r5 = _closure1_slot45;
+2027600:                                 r5 = r5.markLearnStudyKnown;
+2027601:                                 r2 = _closure2_slot67;
+2027602:                                 r2 = r2.current;
+2027603:                                 r2 = r5.bind(r3)(r2);
+2027604:                                 r2 = r4.bind(r3)(r2);
+2027605:                                 SaveGenerator(address=138);
+2027606: case 136:
+2027607:                                 return r2;
+2027608: case 138:
+2027609:                                 ResumeGenerator(result_out_reg=2, return_bool_out_reg=4);
+2027610:                                 if(r4) { _fun73429_ip = 147; continue _fun73429 }
+2027611: case 144:
+2027612:                                 return r3;
+2027613: case 147:
+2027614:                                 return r2;
+2027615: case 150:
+2027616:                                 return r1;
+2027617: case 153:
+2027618:                                 return r0;
+2027619:                             }
+2027620:                         };
+2027621:                         return r0;
+2027622:                     };
+2027623:                     r1 = r3.bind(r2)(r1);
+2027624:                     var _closure3_slot0 = r1;
+2027625:                     r0 = function() { // Original name: handleLearnKnown, environment: r0
+2027626:                         r0 = undefined;
+2027627:                         r3 = _closure3_slot0;
+2027628:                         r2 = r3.apply;
+2027629:                         r0 = arguments;
+2027630:                         r1 = r0;
+2027631:                         r0 = this;
+2027632:                         r0 = r2.bind(r3)(r0, r1);
+2027633:                         return r0;
+2027634:                     };
+2027635:                     return r0;
+2027636:                 };
+2027637:                 r19 = r19.bind(r3)();
+2027638:                 var _closure2_slot127 = r19;
+2027639:                 r19 = function() { // Environment: r8
+2027640:                     r1 = _closure1_slot0;

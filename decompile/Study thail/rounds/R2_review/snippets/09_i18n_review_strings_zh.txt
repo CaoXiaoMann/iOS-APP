@@ -1,0 +1,44 @@
+// ===== i18n zh：study.settings.reviewWriting / reviewMode / reviewSize 文案
+// source: decomp/A/decompiled.js lines 701805-701845 (StudyThai.ai 1.0.16, Hermes v96, hermes-dec 0.1.8)
+
+    r9 = function(a0, a1, a2, a3, a4, a5, a6) { // Environment: r3
+        r1 = {'settings': null, 'title': '复习', 'optionLabel': '选项 {number}', 'checkButton': '检查'};
+        r0 = {'title': '学习设置', 'description': '调整本次练习的偏好'};
+        r2 = {'label': '自动播报', 'description': '学习时自动朗读泰语发音'};
+        r0['autoPlay'] = r2;
+        r2 = {'label': '例句自动播报', 'description': '课程词汇卡播放完单词后自动朗读例句'};
+        r0['autoPlayExample'] = r2;
+        r2 = {'title': '口语显示', 'description': '调整练习卡片上显示的提示，至少保留一项。'};
+        r3 = {'label': '显示泰文', 'description': '显示要跟读的泰语句子或单词'};
+        r2['thai'] = r3;
+        r3 = {'label': '显示 IPA', 'description': '显示 IPA 发音提示'};
+        r2['ipa'] = r3;
+        r3 = {'label': '显示翻译', 'description': '显示当前练习内容的含义'};
+        r2['translation'] = r3;
+        r0['speakingDisplay'] = r2;
+        r2 = {'title': '题目显示', 'description': '调整专项练习题卡上显示的提示。'};
+        r3 = {'label': '显示泰文', 'description': '显示题目中的泰语单词'};
+        r2['thai'] = r3;
+        r3 = {'label': '显示泰文', 'description': '显示泰文答案供对照（默认关闭）'};
+        r2['thaiHint'] = r3;
+        r3 = {'label': '显示 IPA', 'description': '显示 IPA 发音提示'};
+        r2['ipa'] = r3;
+        r3 = {'label': '显示中文', 'description': '显示题目中的中文释义'};
+        r2['translation'] = r3;
+        r0['focusDisplay'] = r2;
+        r2 = '打开学习设置';
+        r0['openButtonLabel'] = r2;
+        r2 = {'label': '显示 IPA', 'description': '答题前在题干显示音标（泰中选择、中泰选择、听音选泰文、拼词）。连线题始终显示、书写题答后显示，不受此开关影响。'};
+        r0['studyIpa'] = r2;
+        r2 = {'label': '复习包含书写题', 'description': '复习时会出看释义、用键盘打泰文的题。关闭后书写只在专项练习里练。修改从下一组题开始生效。'};
+        r0['reviewWriting'] = r2;
+        r2 = {'label': '复习模式', 'description': '普通模式：每组做完先练错题、看结算，再手动进下一组。刷题模式（Pro）：把到期的词一口气连续复习完，中途不停，错题穿插在后面再出。修改从下一组题开始生效。', 'normal': '普通模式', 'drill': '刷题模式 · Pro', 'normalShort': '普通', 'drillShort': '刷题', 'proExpired': '刷题模式需要 Pro，已切回普通模式'};
+        r0['reviewMode'] = r2;
+        r2 = {'label': '每组题数', 'description': '每组复习出多少题，两种模式都按这个数。修改从下一组题开始生效。'};
+        r0['reviewSize'] = r2;
+        r2 = {'label': '新词顺序', 'description': '学新词时按词书的顺序出，还是打乱顺序出。乱序对每个人是固定的一套顺序，中途退出再进不会变。修改从下一组新词开始生效。', 'sequential': '顺序', 'shuffle': '乱序'};
+        r0['learnOrder'] = r2;
+        r2 = {};
+        r3 = '输入提示';
+        r2['title'] = r3;
+        r3 = {};

@@ -1,0 +1,66 @@
+// M3 — accessError
+// decompiled.js L1760196..L1760258 (shown 63 lines)
+
+1760196:             r5 = function(a0) { // Original name: accessError, environment: r2
+1760197:                 _fun67115: for(var _fun67115_ip = 0; ; ) switch(_fun67115_ip) {
+1760198: case 0:
+1760199:                     r4 = a0;
+1760200:                     r5 = null;
+1760201:                     r0 = r4 == r5;
+1760202:                     r1 = undefined;
+1760203:                     r6 = undefined;
+1760204:                     if(r0) { _fun67115_ip = 22; continue _fun67115 }
+1760205: case 16:
+1760206:                     r6 = r4.reason;
+1760207: case 22:
+1760208:                     if(!(r6 == r5)) { _fun67115_ip = 30; continue _fun67115 }
+1760209: case 26:
+1760210:                     r6 = 'not_found';
+1760211: case 30:
+1760212:                     r2 = _closure1_slot1;
+1760213:                     r3 = r2.courseV3AccessErrorCode;
+1760214:                     r7 = r4 == r5;
+1760215:                     r2 = undefined;
+1760216:                     if(r7) { _fun67115_ip = 58; continue _fun67115 }
+1760217: case 52:
+1760218:                     r2 = r4.reason;
+1760219: case 58:
+1760220:                     r7 = r3.bind(r1)(r2);
+1760221:                     if(!(r7 == r5)) { _fun67115_ip = 73; continue _fun67115 }
+1760222: case 67:
+1760223:                     r7 = 'COURSE_V3_UNIT_NOT_FOUND';
+1760224: case 73:
+1760225:                     r3 = 404;
+1760226:                     if(!r4) { _fun67115_ip = 88; continue _fun67115 }
+1760227: case 82:
+1760228:                     r3 = 403;
+1760229: case 88:
+1760230:                     r0 = _closure1_slot2;
+1760231:                     r2 = r0.ApiError;
+1760232:                     r0 = {};
+1760233:                     r0['status'] = r3;
+1760234:                     r8 = 'Course unit not found';
+1760235:                     if(!r4) { _fun67115_ip = 119; continue _fun67115 }
+1760236: case 113:
+1760237:                     r8 = 'Course unit is locked';
+1760238: case 119:
+1760239:                     r0['title'] = r8;
+1760240:                     r0['code'] = r7;
+1760241:                     r0['reason'] = r6;
+1760242:                     r5 = r4 == r5;
+1760243:                     r1 = undefined;
+1760244:                     if(r5) { _fun67115_ip = 147; continue _fun67115 }
+1760245: case 141:
+1760246:                     r1 = r4.requiredUnitId;
+1760247: case 147:
+1760248:                     r0['requiredUnitId'] = r1;
+1760249:                     r1 = r2.prototype;
+1760250:                     r1 = Object.create(r1, {constructor: {value: r2}});
+1760251:                     r12 = r1;
+1760252:                     r11 = r3;
+1760253:                     r10 = r0;
+1760254:                     r0 = new r12[r2](r11, r10, r9);
+1760255:                     r0 = r0 instanceof Object ? r0 : r1;
+1760256:                     return r0;
+1760257:                 }
+1760258:             };

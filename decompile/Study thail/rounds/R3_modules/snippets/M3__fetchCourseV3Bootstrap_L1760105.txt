@@ -1,0 +1,49 @@
+// M3 — _fetchCourseV3Bootstrap
+// decompiled.js L1760105..L1760150 (shown 46 lines)
+
+1760105:             r5 = function() { // Original name: _fetchCourseV3Bootstrap, environment: r2
+1760106:                 r4 = undefined;
+1760107:                 r0 = undefined;
+1760108:                 r2 = _closure1_slot0;
+1760109:                 r3 = r2.default;
+1760110:                 r2 = function* () { // Environment: r2
+1760111:                     r0 = function* () { // Original name: ?anon_0_, environment: r0
+1760112:                         _fun67112: for(var _fun67112_ip = 0; ; ) switch(_fun67112_ip) {
+1760113: case 0:
+1760114:                             StartGenerator();
+1760115:                             ResumeGenerator(result_out_reg=0, return_bool_out_reg=1);
+1760116:                             if(r1) { _fun67112_ip = 63; continue _fun67112 }
+1760117: case 7:
+1760118:                             r3 = _closure1_slot7;
+1760119:                             r1 = _closure1_slot2;
+1760120:                             r4 = r1.apiClient;
+1760121:                             r2 = r4.get;
+1760122:                             r1 = '/api/course/v3/progress';
+1760123:                             r1 = r2.bind(r4)(r1);
+1760124:                             SaveGenerator(address=44);
+1760125: case 42:
+1760126:                             return r1;
+1760127: case 44:
+1760128:                             ResumeGenerator(result_out_reg=1, return_bool_out_reg=2);
+1760129:                             if(r2) { _fun67112_ip = 60; continue _fun67112 }
+1760130: case 50:
+1760131:                             r2 = undefined;
+1760132:                             r2 = r3.bind(r2)(r1);
+1760133:                             return r1;
+1760134: case 60:
+1760135:                             return r1;
+1760136: case 63:
+1760137:                             return r0;
+1760138:                         }
+1760139:                     };
+1760140:                     return r0;
+1760141:                 };
+1760142:                 r3 = r3.bind(r4)(r2);
+1760143:                 _closure1_slot10 = r3;
+1760144:                 r2 = r3.apply;
+1760145:                 r0 = arguments;
+1760146:                 r1 = r0;
+1760147:                 r0 = this;
+1760148:                 r0 = r2.bind(r3)(r0, r1);
+1760149:                 return r0;
+1760150:             };

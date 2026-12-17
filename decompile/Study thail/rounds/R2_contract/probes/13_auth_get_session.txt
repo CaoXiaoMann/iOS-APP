@@ -1,0 +1,17 @@
+### GET https://studythai.ai/api/auth/get-session
+### time: 2026-12-17T05:04:36Z
+### extra headers: none
+--- response ---
+HTTP/2 200 
+date: Thu, 17 Dec 2026 05:04:37 GMT
+content-type: application/json
+alt-svc: h3=":443"; ma=86400
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=6P84bP42a89Vj6JhkoGN%2B9HSAUu8Ok1tKLnCpbd6lTFrOkdjeTVzZb5viN4EoBBHrkzKUnxUCiMXPmItLZbrS0dsVFq05%2F4GXQb7NpFuaZYmHw%2FNIKg8mXq7PWzLnb8%3D"}]}
+server: cloudflare
+cf-ray: a6b36356cb4fe361-NRT
+
+null

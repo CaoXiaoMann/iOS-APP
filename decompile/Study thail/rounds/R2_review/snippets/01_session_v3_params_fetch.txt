@@ -1,0 +1,354 @@
+// ===== 复习 session 请求构造：URLSearchParams(questionType/wordListId/mode/locale) + settingsQuery(reviewWriting/reviewSize/reviewMode/learnOrder) + fetchSession(GET /api/study/session/v3)
+// source: decomp/A/decompiled.js lines 2023900-2024250 (StudyThai.ai 1.0.16, Hermes v96, hermes-dec 0.1.8)
+
+                r9[1] = r47;
+                r9[2] = r12;
+                r9[3] = r2;
+                r2 = function() { // Environment: r8
+                    _fun73327: for(var _fun73327_ip = 0; ; ) switch(_fun73327_ip) {
+case 0:
+                        r1 = _closure2_slot18;
+                        r2 = undefined;
+                        if(r1) { _fun73327_ip = 14; continue _fun73327 }
+case 12:
+                        return r2;
+case 14:
+                        r1 = _closure2_slot19;
+                        r0 = _closure2_slot0;
+                        r0 = r1.bind(r2)(r0);
+                        r0 = function() { // Environment: r0
+                            r1 = _closure2_slot20;
+                            r0 = undefined;
+                            r0 = r1.bind(r0)();
+                            return r0;
+                        };
+                        return r0;
+                    }
+                };
+                r2 = r11.bind(r3)(r2, r9);
+                r46 = null;
+                r2 = null;
+                if(r4) { _fun73318_ip = 570; continue _fun73318 }
+case 548:
+                if(!(r7 == r46)) { _fun73318_ip = 567; continue _fun73318 }
+case 552:
+                r9 = _closure1_slot39;
+                r9 = r9.defaultFocusDisplayFor;
+                r7 = r9.bind(r3)(r47);
+case 567:
+                r2 = r7;
+case 570:
+                var _closure2_slot21 = r2;
+                r2 = _closure1_slot37;
+                r7 = r2.useUiStore;
+                r2 = function(a0) { // Environment: r8
+                    r0 = a0;
+                    r0 = r0.focusShowIpa;
+                    return r0;
+                };
+                r2 = r7.bind(r3)(r2);
+                r0 = !r0;
+                if(!r4) { _fun73318_ip = 605; continue _fun73318 }
+case 602:
+                r0 = r2;
+case 605:
+                var _closure2_slot22 = r0;
+                r0 = 'learn';
+                r55 = r28 === r0;
+                var _closure2_slot23 = r55;
+                if(r55) { _fun73318_ip = 634; continue _fun73318 }
+case 624:
+                r0 = 'review';
+                r74 = undefined;
+                if(!(r28 === r0)) { _fun73318_ip = 637; continue _fun73318 }
+case 634:
+                r74 = r28;
+case 637:
+                var _closure2_slot24 = r74;
+                r0 = 'focus';
+                if(!(r1 === r0)) { _fun73318_ip = 663; continue _fun73318 }
+case 649:
+                if(!r47) { _fun73318_ip = 663; continue _fun73318 }
+case 652:
+                r0 = _closure1_slot66;
+                r0 = r0[r47];
+                if(r0) { _fun73318_ip = 734; continue _fun73318 }
+case 663:
+                if(r55) { _fun73318_ip = 714; continue _fun73318 }
+case 666:
+                r0 = 'review';
+                if(!(r28 !== r0)) { _fun73318_ip = 694; continue _fun73318 }
+case 674:
+                r0 = 'session.dailyReview';
+                r0 = r20.bind(r3)(r0);
+                var _closure2_slot25 = r0;
+                r27 = r0;
+                _fun73318_ip = 772; continue _fun73318;
+case 694:
+                r0 = 'review.title';
+                r0 = r20.bind(r3)(r0);
+                _closure2_slot25 = r0;
+                r27 = r0;
+                _fun73318_ip = 772; continue _fun73318;
+case 714:
+                r0 = 'learn.title';
+                r0 = r20.bind(r3)(r0);
+                _closure2_slot25 = r0;
+                r27 = r0;
+                _fun73318_ip = 772; continue _fun73318;
+case 734:
+                r1 = {};
+                r0 = _closure1_slot66;
+                r0 = r0[r47];
+                r0 = r20.bind(r3)(r0);
+                r1['type'] = r0;
+                r0 = 'header.specialPractice';
+                r0 = r20.bind(r3)(r0, r1);
+                _closure2_slot25 = r0;
+                r27 = r0;
+case 772:
+                r16 = global;
+                r0 = r16.URLSearchParams;
+                r1 = r0.prototype;
+                r1 = Object.create(r1, {constructor: {value: r0}});
+                r95 = r1;
+                r0 = new r95[r0](r94);
+                r1 = r0 instanceof Object ? r0 : r1;
+                var _closure2_slot26 = r1;
+                if(!r47) { _fun73318_ip = 822; continue _fun73318 }
+case 807:
+                r2 = r1.set;
+                r0 = 'questionType';
+                r0 = r2.bind(r1)(r0, r47);
+case 822:
+                if(!r31) { _fun73318_ip = 840; continue _fun73318 }
+case 825:
+                r2 = r1.set;
+                r0 = 'wordListId';
+                r0 = r2.bind(r1)(r0, r31);
+case 840:
+                if(!r28) { _fun73318_ip = 858; continue _fun73318 }
+case 843:
+                r2 = r1.set;
+                r0 = 'mode';
+                r0 = r2.bind(r1)(r0, r28);
+case 858:
+                r2 = r1.set;
+                r0 = 'locale';
+                r0 = r2.bind(r1)(r0, r17);
+                r0 = r1.toString;
+                r2 = r0.bind(r1)();
+                r0 = r16.HermesInternal;
+                r1 = r0.concat;
+                r0 = '/api/study/session/v3?';
+                r0 = r1.bind(r0)(r2);
+                r1 = function(a0) { // Original name: restartSession, environment: r8
+                    _fun73330: for(var _fun73330_ip = 0; ; ) switch(_fun73330_ip) {
+case 0:
+                        r7 = a0;
+                        r6 = undefined;
+                        r1 = undefined;
+                        r2 = arguments.length;
+                        r0 = 1;
+                        r2 = r2 > r0;
+                        r4 = false;
+                        if(!r2) { _fun73330_ip = 36; continue _fun73330 }
+case 22:
+                        r2 = arguments[r0];
+                        r4 = false;
+                        if(!(r2 !== r6)) { _fun73330_ip = 36; continue _fun73330 }
+case 32:
+                        r4 = arguments[r0];
+case 36:
+                        r0 = _closure1_slot4;
+                        r2 = r0.router;
+                        r1 = r2.replace;
+                        r0 = {};
+                        r3 = '/study/session';
+                        r0['pathname'] = r3;
+                        r3 = {};
+                        r3['mode'] = r7;
+                        r5 = 'review';
+                        if(!(r7 === r5)) { _fun73330_ip = 88; continue _fun73330 }
+case 78:
+                        r5 = _closure2_slot0;
+                        if(r5) { _fun73330_ip = 92; continue _fun73330 }
+case 88:
+                        r5 = {};
+                        _fun73330_ip = 106; continue _fun73330;
+case 92:
+                        r7 = {};
+                        r8 = _closure2_slot0;
+                        r7['questionType'] = r8;
+                        r5 = r7;
+case 106:
+                        r10 = r3;
+                        r9 = r5;
+                        r5 = copyDataProperties(r10, r9);
+                        if(!r4) { _fun73330_ip = 129; continue _fun73330 }
+case 119:
+                        r4 = _closure2_slot1;
+                        if(r4) { _fun73330_ip = 133; continue _fun73330 }
+case 129:
+                        r4 = {};
+                        _fun73330_ip = 147; continue _fun73330;
+case 133:
+                        r5 = {};
+                        r7 = _closure2_slot1;
+                        r5['wordListId'] = r7;
+                        r4 = r5;
+case 147:
+                        r10 = r3;
+                        r9 = r4;
+                        r4 = copyDataProperties(r10, r9);
+                        r4 = global;
+                        r5 = r4.String;
+                        r7 = r4.Date;
+                        r4 = r7.now;
+                        r4 = r4.bind(r7)();
+                        r5 = r5.bind(r6)(r4);
+                        r4 = 'retryNonce';
+                        r3[4] = r5;
+                        r0['params'] = r3;
+                        r0 = r1.bind(r2)(r0);
+                        return r0;
+                    }
+                };
+                var _closure2_slot27 = r1;
+                r1 = function() { // Original name: switchDrillToNormal, environment: r8
+                    r0 = _closure1_slot37;
+                    r1 = r0.useUiStore;
+                    r0 = r1.getState;
+                    r2 = r0.bind(r1)();
+                    r1 = r2.setReviewMode;
+                    r0 = 'normal';
+                    r0 = r1.bind(r2)(r0);
+                    r5 = _closure2_slot7;
+                    r4 = r5.show;
+                    r3 = _closure2_slot3;
+                    r0 = undefined;
+                    r2 = 'settings.reviewMode.proExpired';
+                    r3 = r3.bind(r0)(r2);
+                    r2 = 'warning';
+                    r2 = r4.bind(r5)(r3, r2);
+                    r3 = _closure2_slot27;
+                    r2 = 'review';
+                    r1 = true;
+                    r1 = r3.bind(r0)(r2, r1);
+                    return r0;
+                };
+                var _closure2_slot28 = r1;
+                r1 = function() { // Original name: settingsQuery, environment: r8
+                    _fun73332: for(var _fun73332_ip = 0; ; ) switch(_fun73332_ip) {
+case 0:
+                        r0 = _closure1_slot37;
+                        r1 = r0.useUiStore;
+                        r0 = r1.getState;
+                        r1 = r0.bind(r1)();
+                        r0 = r1.reviewWriting;
+                        r8 = r1.reviewSize;
+                        r7 = r1.reviewMode;
+                        r4 = r1.learnOrder;
+                        r3 = '&reviewWriting=0';
+                        if(!r0) { _fun73332_ip = 60; continue _fun73332 }
+case 56:
+                        r3 = '';
+case 60:
+                        r5 = _closure2_slot2;
+                        r1 = 'review';
+                        r2 = r3;
+                        if(!(r5 === r1)) { _fun73332_ip = 114; continue _fun73332 }
+case 78:
+                        r1 = global;
+                        r1 = r1.HermesInternal;
+                        r6 = r1.concat;
+                        r5 = '&reviewSize=';
+                        r1 = '&reviewMode=';
+                        r1 = r6.bind(r5)(r8, r1, r7);
+                        r2 = r3 + r1;
+case 114:
+                        r3 = _closure2_slot2;
+                        r1 = 'learn';
+                        r0 = r2;
+                        if(!(r3 === r1)) { _fun73332_ip = 157; continue _fun73332 }
+case 129:
+                        r1 = global;
+                        r1 = r1.HermesInternal;
+                        r3 = r1.concat;
+                        r1 = '&learnOrder=';
+                        r1 = r3.bind(r1)(r4);
+                        r0 = r2 + r1;
+case 157:
+                        return r0;
+                    }
+                };
+                var _closure2_slot29 = r1;
+                r1 = function() { // Original name: fetchSession, environment: r8
+                    _fun73333: for(var _fun73333_ip = 0; ; ) switch(_fun73333_ip) {
+case 0:
+                        r2 = global;
+                        r5 = r2.URLSearchParams;
+                        r4 = _closure2_slot26;
+                        r3 = r4.toString;
+                        r7 = r3.bind(r4)();
+                        r4 = _closure2_slot29;
+                        r3 = undefined;
+                        r6 = r4.bind(r3)();
+                        r2 = r2.HermesInternal;
+                        r4 = r2.concat;
+                        r2 = '';
+                        r9 = r4.bind(r2)(r7, r6);
+                        r4 = r5.prototype;
+                        r4 = Object.create(r4, {constructor: {value: r5}});
+                        r10 = r4;
+                        r2 = new r10[r5](r9, r8);
+                        r2 = r2 instanceof Object ? r2 : r4;
+                        var _closure3_slot0 = r2;
+                        r2 = function(a0) { // Original name: get, environment: r1
+                            _fun73334: for(var _fun73334_ip = 0; ; ) switch(_fun73334_ip) {
+case 0:
+                                r1 = _closure1_slot8;
+                                r3 = r1.apiClient;
+                                r2 = r3.get;
+                                r0 = _closure1_slot38;
+                                r6 = r0.currentWordListPath;
+                                r5 = _closure3_slot0;
+                                r4 = undefined;
+                                r1 = '/api/study/session/v3';
+                                r0 = a0;
+                                r1 = r6.bind(r4)(r1, r5, r0);
+                                r0 = {};
+                                r5 = _closure2_slot2;
+                                r4 = 'learn';
+                                r4 = r5 === r4;
+                                if(r4) { _fun73334_ip = 101; continue _fun73334 }
+case 73:
+                                r7 = _closure2_slot2;
+                                r5 = 'review';
+                                r5 = r7 === r5;
+                                if(!r5) { _fun73334_ip = 98; continue _fun73334 }
+case 88:
+                                r6 = _closure2_slot0;
+                                r6 = !r6;
+                                r5 = !r6;
+case 98:
+                                r4 = r5;
+case 101:
+                                r0['suppressPaymentRequired'] = r4;
+                                r0 = r2.bind(r3)(r1, r0);
+                                return r0;
+                            }
+                        };
+                        r0 = _closure2_slot1;
+                        if(r0) { _fun73333_ip = 115; continue _fun73333 }
+case 95:
+                        r0 = _closure1_slot38;
+                        r0 = r0.withCurrentWordList;
+                        r0 = r0.bind(r3)(r2);
+                        _fun73333_ip = 122; continue _fun73333;
+case 115:
+                        r1 = null;
+                        r0 = r2.bind(r3)(r1);
+case 122:
+                        return r0;
+                    }

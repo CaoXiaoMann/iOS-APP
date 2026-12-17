@@ -1,0 +1,125 @@
+# 17_gradeAnswer_createDrillScore_2050151
+# decompiled.js lines 2050140-2050260
+# gradeAnswer(a0,a1)=a0.answerId===a1；createDrillScore；summarizeDrill
+
+2050140:                     if(!(r0 == r5)) { _fun73987_ip = 234; continue _fun73987 }
+2050141: case 220:
+2050142:                     r5 = global;
+2050143:                     r5 = r5.Math;
+2050144:                     r0 = r5.random;
+2050145: case 234:
+2050146:                     r0 = r2.bind(r4)(r1, r3, r0);
+2050147:                     return r0;
+2050148:                 }
+2050149:             };
+2050150:             r1['buildDrillSession'] = r0;
+2050151:             r0 = function(a0, a1) { // Original name: gradeAnswer, environment: r2
+2050152:                 r0 = a0;
+2050153:                 r1 = r0.answerId;
+2050154:                 r0 = a1;
+2050155:                 r0 = r1 === r0;
+2050156:                 return r0;
+2050157:             };
+2050158:             r1['gradeAnswer'] = r0;
+2050159:             r0 = function() { // Original name: createDrillScore, environment: r2
+2050160:                 r0 = {};
+2050161:                 r1 = {};
+2050162:                 r0['answers'] = r1;
+2050163:                 r1 = new Array(0);
+2050164:                 r0['skipped'] = r1;
+2050165:                 return r0;
+2050166:             };
+2050167:             r1['createDrillScore'] = r0;
+2050168:             r0 = function(a0, a1, a2) { // Original name: recordAnswer, environment: r2
+2050169:                 _fun73990: for(var _fun73990_ip = 0; ; ) switch(_fun73990_ip) {
+2050170: case 0:
+2050171:                     r1 = a0;
+2050172:                     r4 = a1;
+2050173:                     r5 = a2;
+2050174:                     r0 = r1.answers;
+2050175:                     r7 = r0[r4];
+2050176:                     r0 = {};
+2050177:                     r2 = {};
+2050178:                     r9 = r1.answers;
+2050179:                     r10 = r2;
+2050180:                     r3 = copyDataProperties(r10, r9);
+2050181:                     r3 = {};
+2050182:                     r8 = undefined;
+2050183:                     r6 = r5;
+2050184:                     if(!(r7 !== r8)) { _fun73990_ip = 53; continue _fun73990 }
+2050185: case 47:
+2050186:                     r6 = r7.firstCorrect;
+2050187: case 53:
+2050188:                     r3['firstCorrect'] = r6;
+2050189:                     r3['correct'] = r5;
+2050190:                     r2[4] = r3;
+2050191:                     r0['answers'] = r2;
+2050192:                     r1 = r1.skipped;
+2050193:                     r0['skipped'] = r1;
+2050194:                     return r0;
+2050195:                 }
+2050196:             };
+2050197:             r1['recordAnswer'] = r0;
+2050198:             r0 = function(a0, a1) { // Original name: recordSkip, environment: r2
+2050199:                 _fun73991: for(var _fun73991_ip = 0; ; ) switch(_fun73991_ip) {
+2050200: case 0:
+2050201:                     r1 = a0;
+2050202:                     r4 = a1;
+2050203:                     r0 = r1.answers;
+2050204:                     r2 = r0[r4];
+2050205:                     r0 = undefined;
+2050206:                     if(!(r2 === r0)) { _fun73991_ip = 73; continue _fun73991 }
+2050207: case 22:
+2050208:                     r0 = {};
+2050209:                     r2 = r1.answers;
+2050210:                     r0['answers'] = r2;
+2050211:                     r6 = r1.skipped;
+2050212:                     r1 = new Array(1);
+2050213:                     r5 = 0;
+2050214:                     r7 = r1;
+2050215:                     r3 = arraySpread(r7, r6, r5);
+2050216:                     r1[3] = r4;
+2050217:                     r2 = 1;
+2050218:                     r2 = r3 + r2;
+2050219:                     r0['skipped'] = r1;
+2050220:                     return r0;
+2050221: case 73:
+2050222:                     r0 = global;
+2050223:                     r2 = r0.Error;
+2050224:                     r0 = r0.HermesInternal;
+2050225:                     r3 = r0.concat;
+2050226:                     r1 = '';
+2050227:                     r0 = ' 已经作答，不能算跳过';
+2050228:                     r7 = r3.bind(r1)(r4, r0);
+2050229:                     r1 = r2.prototype;
+2050230:                     r1 = Object.create(r1, {constructor: {value: r2}});
+2050231:                     r8 = r1;
+2050232:                     r0 = new r8[r2](r7, r6);
+2050233:                     r0 = r0 instanceof Object ? r0 : r1;
+2050234:                     throw r0;
+2050235:                 }
+2050236:             };
+2050237:             r1['recordSkip'] = r0;
+2050238:             r0 = function(a0, a1, a2) { // Original name: summarizeDrill, environment: r2
+2050239:                 _fun73992: for(var _fun73992_ip = 0; ; ) switch(_fun73992_ip) {
+2050240: case 0:
+2050241:                     r0 = global;
+2050242:                     r3 = r0.Object;
+2050243:                     r2 = r3.values;
+2050244:                     r0 = a0;
+2050245:                     r0 = r0.answers;
+2050246:                     r2 = r2.bind(r3)(r0);
+2050247:                     r3 = r2.filter;
+2050248:                     r0 = function(a0) { // Environment: r1
+2050249:                         r0 = a0;
+2050250:                         r0 = r0.correct;
+2050251:                         return r0;
+2050252:                     };
+2050253:                     r0 = r3.bind(r2)(r0);
+2050254:                     r3 = r0.length;
+2050255:                     r0 = {};
+2050256:                     r4 = r2.length;
+2050257:                     r0['answered'] = r4;
+2050258:                     r0['correct'] = r3;
+2050259:                     r4 = r2.filter;
+2050260:                     r1 = function(a0) { // Environment: r1

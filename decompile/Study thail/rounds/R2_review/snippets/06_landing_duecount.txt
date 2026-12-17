@@ -1,0 +1,118 @@
+// ===== StudyLandingScreen：/api/study/due-count -> count、fetchWordListDetail -> dueReviewCount
+// source: decomp/A/decompiled.js lines 2022846-2022960 (StudyThai.ai 1.0.16, Hermes v96, hermes-dec 0.1.8)
+
+                    r22 = _closure1_slot1;
+                    r24 = r22.useCallback;
+                    r22 = new Array(1);
+                    r22[0] = r19;
+                    r19 = function() { // Environment: r17
+                        r1 = _closure2_slot2;
+                        r0 = undefined;
+                        r3 = r1.bind(r0)();
+                        r2 = r3.catch;
+                        r1 = function(a0) { // Environment: r1
+                            _fun73296: for(var _fun73296_ip = 0; ; ) switch(_fun73296_ip) {
+case 0:
+                                r4 = a0;
+                                r0 = _closure1_slot22;
+                                r3 = r0.studyLogger;
+                                r2 = r3.warn;
+                                r1 = {};
+                                r0 = global;
+                                r0 = r0.Error;
+                                r5 = r4 instanceof r0;
+                                r0 = 'Unknown';
+                                if(!r5) { _fun73296_ip = 47; continue _fun73296 }
+case 42:
+                                r0 = r4.message;
+case 47:
+                                r1['error'] = r0;
+                                r0 = 'Daily usage refresh failed';
+                                r0 = r2.bind(r3)(r0, r1);
+                                r0 = undefined;
+                                return r0;
+                            }
+                        };
+                        r1 = r2.bind(r3)(r1);
+                        return r0;
+                    };
+                    r19 = r24.bind(r3)(r19, r22);
+                    r19 = r20.bind(r3)(r19);
+                    r19 = _closure1_slot5;
+                    r19 = r19.useFocusEffect;
+                    r20 = _closure1_slot1;
+                    r22 = r20.useCallback;
+                    r20 = new Array(2);
+                    r20[0] = r15;
+                    r20[1] = r10;
+                    r10 = function() { // Environment: r17
+                        _fun73297: for(var _fun73297_ip = 0; ; ) switch(_fun73297_ip) {
+case 0:
+                            r1 = _closure2_slot0;
+                            if(r1) { _fun73297_ip = 88; continue _fun73297 }
+case 12:
+                            r1 = false;
+                            var _closure3_slot0 = r1;
+                            r1 = _closure1_slot21;
+                            r3 = r1.withCurrentWordList;
+                            r2 = undefined;
+                            r1 = function(a0) { // Environment: r0
+                                r1 = _closure1_slot16;
+                                r2 = r1.apiClient;
+                                r1 = r2.get;
+                                r0 = _closure1_slot21;
+                                r5 = r0.currentWordListPath;
+                                r4 = undefined;
+                                r3 = '/api/study/due-count';
+                                r0 = a0;
+                                r0 = r5.bind(r4)(r3, r4, r0);
+                                r0 = r1.bind(r2)(r0);
+                                return r0;
+                            };
+                            r3 = r3.bind(r2)(r1);
+                            r2 = r3.then;
+                            r1 = function(a0) { // Environment: r0
+                                _fun73299: for(var _fun73299_ip = 0; ; ) switch(_fun73299_ip) {
+case 0:
+                                    r0 = _closure3_slot0;
+                                    if(r0) { _fun73299_ip = 33; continue _fun73299 }
+case 10:
+                                    r2 = _closure2_slot3;
+                                    r0 = a0;
+                                    r1 = r0.count;
+                                    r0 = undefined;
+                                    r0 = r2.bind(r0)(r1);
+case 33:
+                                    r0 = undefined;
+                                    return r0;
+                                }
+                            };
+                            r3 = r2.bind(r3)(r1);
+                            r2 = r3.catch;
+                            r1 = function(a0) { // Environment: r0
+                                _fun73300: for(var _fun73300_ip = 0; ; ) switch(_fun73300_ip) {
+case 0:
+                                    r4 = a0;
+                                    r0 = _closure1_slot22;
+                                    r3 = r0.studyLogger;
+                                    r2 = r3.warn;
+                                    r1 = {};
+                                    r0 = global;
+                                    r0 = r0.Error;
+                                    r5 = r4 instanceof r0;
+                                    r0 = 'Unknown';
+                                    if(!r5) { _fun73300_ip = 47; continue _fun73300 }
+case 42:
+                                    r0 = r4.message;
+case 47:
+                                    r1['error'] = r0;
+                                    r0 = 'Due count load failed';
+                                    r0 = r2.bind(r3)(r0, r1);
+                                    r0 = undefined;
+                                    return r0;
+                                }
+                            };
+                            r1 = r2.bind(r3)(r1);
+                            r0 = function() { // Environment: r0
+                                r0 = true;
+                                _closure3_slot0 = r0;

@@ -1,0 +1,22 @@
+# 15_mastery_isMastered_masteryLevelOf_1984883
+# decompiled.js lines 1984883-1984900
+# isMastered：suspendedAt!=null 或 mastery>=80；masteryLevelOf 阈值 20/50/80 另见 2077208
+
+1984883:         r1 = function(a0) { // Original name: isMastered, environment: r2
+1984884:             _fun72350: for(var _fun72350_ip = 0; ; ) switch(_fun72350_ip) {
+1984885: case 0:
+1984886:                 r1 = a0;
+1984887:                 r2 = r1.suspendedAt;
+1984888:                 r0 = null;
+1984889:                 r0 = r2 != r0;
+1984890:                 if(r0) { _fun72350_ip = 31; continue _fun72350 }
+1984891: case 18:
+1984892:                 r2 = r1.mastery;
+1984893:                 r1 = 80;
+1984894:                 r0 = r2 >= r1;
+1984895: case 31:
+1984896:                 return r0;
+1984897:             }
+1984898:         };
+1984899:         var _closure1_slot38 = r1;
+1984900:         r1 = function(a0, a1) { // Original name: inFilter, environment: r2

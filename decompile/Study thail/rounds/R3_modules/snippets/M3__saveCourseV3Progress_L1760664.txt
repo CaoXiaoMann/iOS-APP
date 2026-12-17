@@ -1,0 +1,102 @@
+// M3 — _saveCourseV3Progress
+// decompiled.js L1760664..L1760762 (shown 99 lines)
+
+1760664:             r5 = function() { // Original name: _saveCourseV3Progress, environment: r2
+1760665:                 r4 = undefined;
+1760666:                 r0 = undefined;
+1760667:                 r2 = _closure1_slot0;
+1760668:                 r3 = r2.default;
+1760669:                 r2 = function* (a0) { // Environment: r2
+1760670:                     r0 = function* (a0) { // Original name: ?anon_0_, environment: r0
+1760671:                         _fun67131: for(var _fun67131_ip = 0; ; ) switch(_fun67131_ip) {
+1760672: case 0:
+1760673:                             StartGenerator();
+1760674:                             ResumeGenerator(result_out_reg=0, return_bool_out_reg=1);
+1760675:                             if(r1) { _fun67131_ip = 250; continue _fun67131 }
+1760676: case 10:
+1760677:                             r1 = _closure1_slot2;
+1760678:                             r5 = r1.apiClient;
+1760679:                             r4 = r5.post;
+1760680:                             r3 = '/api/course/v3/progress';
+1760681:                             r1 = a0;
+1760682:                             r1 = r4.bind(r5)(r3, r1);
+1760683:                             SaveGenerator(address=48);
+1760684: case 46:
+1760685:                             return r1;
+1760686: case 48:
+1760687:                             ResumeGenerator(result_out_reg=1, return_bool_out_reg=3);
+1760688:                             if(r3) { _fun67131_ip = 247; continue _fun67131 }
+1760689: case 57:
+1760690:                             r3 = _closure1_slot6;
+1760691:                             r4 = undefined;
+1760692:                             r3 = r3.bind(r4)(r1);
+1760693:                             if(!r3) { _fun67131_ip = 211; continue _fun67131 }
+1760694: case 74:
+1760695:                             r5 = r1.success;
+1760696:                             r3 = true;
+1760697:                             if(!(r5 === r3)) { _fun67131_ip = 211; continue _fun67131 }
+1760698: case 88:
+1760699:                             r3 = r1.passed;
+1760700:                             r3 = typeof r3;
+1760701:                             r5 = 'boolean';
+1760702:                             if(!(r3 === r5)) { _fun67131_ip = 211; continue _fun67131 }
+1760703: case 105:
+1760704:                             r6 = r1.score;
+1760705:                             r3 = null;
+1760706:                             if(!(r6 !== r3)) { _fun67131_ip = 134; continue _fun67131 }
+1760707: case 117:
+1760708:                             r3 = r1.score;
+1760709:                             r6 = typeof r3;
+1760710:                             r3 = 'number';
+1760711:                             if(!(r6 === r3)) { _fun67131_ip = 211; continue _fun67131 }
+1760712: case 134:
+1760713:                             r3 = r1.isUnitComplete;
+1760714:                             r3 = typeof r3;
+1760715:                             if(!(r3 === r5)) { _fun67131_ip = 211; continue _fun67131 }
+1760716: case 147:
+1760717:                             r3 = r1.unitJustCompleted;
+1760718:                             r3 = typeof r3;
+1760719:                             if(!(r3 === r5)) { _fun67131_ip = 211; continue _fun67131 }
+1760720: case 160:
+1760721:                             r3 = r1.xpAwarded;
+1760722:                             r3 = typeof r3;
+1760723:                             r5 = 'number';
+1760724:                             if(!(r3 === r5)) { _fun67131_ip = 211; continue _fun67131 }
+1760725: case 177:
+1760726:                             r3 = r1.vocabularyUpdated;
+1760727:                             r3 = typeof r3;
+1760728:                             if(!(r3 === r5)) { _fun67131_ip = 211; continue _fun67131 }
+1760729: case 190:
+1760730:                             r3 = _closure1_slot6;
+1760731:                             r2 = r1.progress;
+1760732:                             r2 = r3.bind(r4)(r2);
+1760733:                             if(!r2) { _fun67131_ip = 211; continue _fun67131 }
+1760734: case 208:
+1760735:                             return r1;
+1760736: case 211:
+1760737:                             r2 = global;
+1760738:                             r4 = r2.Error;
+1760739:                             r2 = r4.prototype;
+1760740:                             r3 = Object.create(r2, {constructor: {value: r4}});
+1760741:                             r8 = 'Invalid Course v3 progress response';
+1760742:                             r9 = r3;
+1760743:                             r2 = new r9[r4](r8, r7);
+1760744:                             r2 = r2 instanceof Object ? r2 : r3;
+1760745:                             throw r2;
+1760746: case 247:
+1760747:                             return r1;
+1760748: case 250:
+1760749:                             return r0;
+1760750:                         }
+1760751:                     };
+1760752:                     return r0;
+1760753:                 };
+1760754:                 r3 = r3.bind(r4)(r2);
+1760755:                 _closure1_slot14 = r3;
+1760756:                 r2 = r3.apply;
+1760757:                 r0 = arguments;
+1760758:                 r1 = r0;
+1760759:                 r0 = this;
+1760760:                 r0 = r2.bind(r3)(r0, r1);
+1760761:                 return r0;
+1760762:             };
