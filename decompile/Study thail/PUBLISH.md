@@ -26,7 +26,7 @@
 | 文件总数 | **402** |
 | 目录总体积 | **65.9 MB** |
 | gzip 产物 | 14 个 `.gz`（>512 KB 自动压缩） |
-| 顶层文档 | 8 个 md + `SHA256SUMS.txt`（400 行，无 `#` 表头；busybox/GNU `sha256sum -c` 均可直接校验） |
+| 顶层文档 | 8 个 md + `SHA256SUMS.txt`（无 `#` 表头，busybox/GNU `sha256sum -c` 均可直接校验；行数 = 目录内除 README/ROUNDS/PUBLISH/SHA256SUMS* 外的全部文件，现场生成） |
 
 | 子目录 | 文件数 | 体积 | 内容 |
 |---|---:|---:|---|
@@ -55,7 +55,7 @@
 | `artifacts/disasm.hasm.gz` | `844029cb6fcc105296a66761ff24f44d068fdce94906a243b9c6b464d0ca93f4` | 20,604,177 |
 | `artifacts/strings.tsv.gz` | `a7f17a4e8ddae37a747d705a99350731c97b6441fb575a65ee2fffd74fe19389` | 2,763,386 |
 
-> `SHA256SUMS.txt` 覆盖本目录全部 400 个文件（排除 `README.md`/`ROUNDS.md`/`PUBLISH.md`/`SHA256SUMS*` 自身）。`PUBLISH.md` 与 `SHA256SUMS.txt` 是自指的，故意不入清单 → 用 `git hash-object` 或 `git ls-tree` 取它们的绑定值。
+> `SHA256SUMS.txt` 覆盖本目录除 `README.md`/`ROUNDS.md`/`PUBLISH.md`/`SHA256SUMS*` 外的全部文件（排除 `README.md`/`ROUNDS.md`/`PUBLISH.md`/`SHA256SUMS*` 自身）。`PUBLISH.md` 与 `SHA256SUMS.txt` 是自指的，故意不入清单 → 用 `git hash-object` 或 `git ls-tree` 取它们的绑定值。
 
 **终版 zip 独立复核（本轮重跑）**
 ```
@@ -106,7 +106,7 @@ sha256         ff658c07…5f80  == FINAL_DELIVERY.md §2 / SHA256SUMS.txt 一致
 | R6 | `decomp/R6_{closure,types,publish}/` | `rounds/R6_closure/`、`rounds/R6_types/`、`rounds/R6_publish/PUBLISH.md` |
 | 共享摘要 | `decomp/shared/*.md` | `reports/`（`R6_publish.md` = 本轮摘要、`R5_sig.md` = 签名报告、`R6_closure.md`） |
 | 索引/勘误 | `decomp/R6_publish/{README.md,ROUNDS.md,ERRATA.md,PUBLISH.md}` | `README.md`、`ROUNDS.md`、`ERRATA.md`、`PUBLISH.md` |
-| 校验清单 | 由同步脚本现场生成 | `SHA256SUMS.txt`（400 行） |
+| 校验清单 | 由同步脚本现场生成 | `SHA256SUMS.txt` |
 
 ---
 
@@ -122,7 +122,7 @@ sha256         ff658c07…5f80  == FINAL_DELIVERY.md §2 / SHA256SUMS.txt 一致
 - [x] 大文件策略生效：14 个 `.gz`，无 raw/gz 双份，`modules/` 与未压缩大文件不入库（README §2.1 有表）
 - [x] 数字口径统一：zip 四代、行号 F1–F3、摘要计数差异全部登记在 `ERRATA.md` 并指定权威来源
 - [x] `ROUNDS.md` 覆盖 Round 01–06，含各轮 commit 与遗留项
-- [x] 校验可复现：`sha256sum -c SHA256SUMS.txt`（在 `decompile/Study thail/` 下执行）400/400 OK、无 FAILED（已去掉 `#` 表头，避免 busybox 把注释当文件）
+- [x] 校验可复现：`sha256sum -c SHA256SUMS.txt`（在 `decompile/Study thail/` 下执行）全部 OK、无 FAILED（已去掉 `#` 表头，避免 busybox 把注释当文件）
 - [x] 本地工作区与仓库一致：`sync_to_repo.sh` v2 为唯一同步入口（幂等、清空重建）
 
 **如何复查这份发布**

@@ -392,7 +392,7 @@ cb834ece19d290b17ddbbf53cc625645db943c6f88ba67b32975e479c941c199  ./rounds/R5_si
 742d1bd4822dca72ef58c2073936d347705f0dead55167e83a227c5139dce5c7  ./rounds/R6_closure/citations.tsv.gz
 f01c85da3ba8e5b96f7d1ab1d28dbf4a99dd80406ca836d06d9caa8f1ce9a354  ./rounds/R6_closure/verify_citations.py
 a0b6b81656ec0ced4dbbd24f74d82abc2d01a6721bf12b50120ad0e8e4140220  ./rounds/R6_closure/verify_report.json
-9c21347716ab5c0d20f4a71ec284ab127c022770ff10b3853092a80fb281c357  ./rounds/R6_publish/ERRATA.md
 cb89e70a9fd674f513d79ef20e408f4127e391bbd0366f4c15e16adce8405799  ./rounds/R6_types/QUESTION_TYPES.md
 ad91e7b08b4a6981e9b656abb9c571b72b9d2bc386c91f4a3b10b94c08fa63ca  ./rounds/R6_types/_modq.json.gz
+204dd8a1313edf4edfbaed32d4cb898acbcd291367d8790da6d774d0bf0d66bf  ./rounds/R6_types/extract.py
 f5cd200ee91dcd474fdef9294e759a2b6d30da39a9d956ca13b23842eb96ef39  ./rounds/R6_types/modq.py

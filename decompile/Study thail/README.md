@@ -167,9 +167,9 @@ python3 -c "import zipfile;z=zipfile.ZipFile('decrypted/StudyThai.ai_1.0.16_decr
 | 仓库 | `https://github.com/CaoXiaoMann/iOS-APP`（分支 `main`） |
 | 路径 | `decompile/Study thail/` |
 | 最近一次发布 | 第 6 轮 C6「仓库最终一致性与发布」→ 见 `PUBLISH.md`（含 commit hash 列表） |
-| 入库轮次 | R1（A/B/C）→ R2 → R3 → R4 → R5 → R6（共 6 轮，全量入库） |
+| 入库轮次 | R1（A/B/C）→ R2 → R3 → R4 → R5 → R6（共 6 轮，全量入库；`rounds/` 15 个子目录） |
 | 同步脚本 | `/var/minis/workspace/StudyThai/sync_to_repo.sh`（幂等：每轮目录清空重建，>512 KB 自动 gzip，push 最多重试 5 次） |
-| 本目录体积 | 约 66 MB / ~400 文件（其中 13 个 .gz） |
+| 本目录体积 | 约 66 MB / ~405 文件（其中 14 个 .gz） |
 
 > 更新产物后只需重跑：`bash /var/minis/workspace/StudyThai/sync_to_repo.sh "commit message"`。
 > 顶层 `FINAL_REPORT.md` / `EVIDENCE_CLOSURE.md` / `FINAL_DELIVERY.md` 由脚本自动从 `decomp/R5_report` `decomp/R6_closure` `decomp/R5_pkg` 覆盖，勿手改副本。
