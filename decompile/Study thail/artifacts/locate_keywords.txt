@@ -1,0 +1,452 @@
+=== keyword hit locations in decompiled.js (line | enclosing fn name | fn decl line) ===
+
+
+########## 背单词 : 10 hits
+  (anon)                       (fn@701422) x3  lines: 701446,701558,701580
+  (anon)                       (fn@701646) x1  lines: 701655
+  (anon)                       (fn@701805) x1  lines: 701891
+  (anon)                       (fn@701985) x1  lines: 701986
+  (anon)                       (fn@702017) x1  lines: 702028
+  (anon)                       (fn@702098) x1  lines: 702138
+  (anon)                       (fn@2025747) x1  lines: 2025754
+  resolveStudySessionKind      (fn@2032241) x1  lines: 2032265
+  total distinct enclosing functions: 8
+
+########## 复习 : 71 hits
+  (anon)                       (fn@702378) x16  lines: 702382,702388,702394,702410,702438,702442,702446,702450,702498,702500,702504,702508 ...
+  (anon)                       (fn@701805) x12  lines: 701806,701834,701836,701838,701861,701877,701881,701894,701898,701907,701909,701911
+  (anon)                       (fn@701922) x6  lines: 701926,701930,701942,701956,701958,701971
+  (anon)                       (fn@702212) x6  lines: 702232,702242,702244,702246,702248,702283
+  (anon)                       (fn@702098) x5  lines: 702114,702118,702140,702144,702148
+  (anon)                       (fn@701422) x4  lines: 701446,701559,701576,701583
+  (anon)                       (fn@701646) x4  lines: 701655,701758,701780,701781
+  vowelPositionBadge           (fn@1763717) x3  lines: 1763735,1763737,1763739
+  (anon)                       (fn@702572) x2  lines: 702603,702629
+  (anon)                       (fn@702705) x2  lines: 702715,702739
+  get                          (fn@696173) x1  lines: 696180
+  (anon)                       (fn@701985) x1  lines: 701989
+  (anon)                       (fn@702017) x1  lines: 702028
+  (anon)                       (fn@702760) x1  lines: 702770
+  (anon)                       (fn@702990) x1  lines: 702994
+  i18nPick                     (fn@1763588) x1  lines: 1763633
+  continueSubLesson            (fn@1764001) x1  lines: 1764012
+  onChange                     (fn@1978359) x1  lines: 1978406
+  onPress                      (fn@1978430) x1  lines: 1978574
+  onRequestClose               (fn@1979331) x1  lines: 1979339
+  TonalBody                    (fn@1979585) x1  lines: 1979628
+  total distinct enclosing functions: 21
+
+########## 单词 : 52 hits
+  (anon)                       (fn@701805) x8  lines: 701810,701813,701821,701865,701871,701889,701891,701911
+  (anon)                       (fn@702098) x6  lines: 702114,702118,702126,702134,702136,702138
+  (anon)                       (fn@701422) x5  lines: 701436,701446,701554,701558,701580
+  (anon)                       (fn@702017) x5  lines: 702028,702038,702062,702064,702068
+  (anon)                       (fn@702212) x4  lines: 702215,702219,702240,702246
+  (anon)                       (fn@702990) x3  lines: 702996,703001,703008
+  (anon)                       (fn@701646) x2  lines: 701655,701692
+  (anon)                       (fn@702378) x2  lines: 702402,702514
+  (anon)                       (fn@702572) x2  lines: 702670,702671
+  (anon)                       (fn@702705) x2  lines: 702715,702731
+  (anon)                       (fn@702867) x2  lines: 702883,702887
+  (anon)                       (fn@1446294) x2  lines: 1446339,1446341
+  (anon)                       (fn@701391) x1  lines: 701393
+  (anon)                       (fn@701985) x1  lines: 701986
+  (anon)                       (fn@702297) x1  lines: 702341
+  (anon)                       (fn@702898) x1  lines: 702903
+  newSenseBadge                (fn@1763693) x1  lines: 1763713
+  expandUnit                   (fn@1993860) x1  lines: 1993875
+  (anon)                       (fn@2025747) x1  lines: 2025754
+  resolveStudySessionKind      (fn@2032241) x1  lines: 2032265
+  buildTutorWordPrompt         (fn@2103650) x1  lines: 2103676
+  total distinct enclosing functions: 21
+
+########## 记忆 : 20 hits
+  (anon)                       (fn@702378) x6  lines: 702388,702394,702402,702404,702514,702534
+  (anon)                       (fn@702212) x4  lines: 702217,702227,702248,702282
+  (anon)                       (fn@702017) x2  lines: 702040,702060
+  get                          (fn@696173) x1  lines: 696180
+  (anon)                       (fn@701646) x1  lines: 701692
+  (anon)                       (fn@701922) x1  lines: 701956
+  (anon)                       (fn@701985) x1  lines: 701986
+  (anon)                       (fn@702098) x1  lines: 702134
+  (anon)                       (fn@702898) x1  lines: 702953
+  (anon)                       (fn@1446294) x1  lines: 1446337
+  onPress                      (fn@1846223) x1  lines: 1846384
+  total distinct enclosing functions: 11
+
+########## 遗忘 : 3 hits
+  (anon)                       (fn@702378) x2  lines: 702388,702404
+  get                          (fn@696173) x1  lines: 696180
+  total distinct enclosing functions: 2
+
+########## 艾宾浩斯 : 4 hits
+  (anon)                       (fn@702378) x4  lines: 702382,702388,702404,702502
+  total distinct enclosing functions: 1
+
+########## 学习 : 161 hits
+  (anon)                       (fn@702378) x30  lines: 702380,702382,702388,702392,702402,702406,702410,702429,702432,702437,702438,702442 ...
+  (anon)                       (fn@701646) x23  lines: 701647,701650,701652,701653,701660,701684,701686,701688,701690,701700,701702,701704 ...
+  (anon)                       (fn@701805) x14  lines: 701807,701808,701830,701861,701863,701867,701869,701873,701875,701879,701892,701897 ...
+  (anon)                       (fn@703152) x10  lines: 703162,703163,703332,703513,703517,703739,703742,703743,703748,703755
+  (anon)                       (fn@701422) x9  lines: 701424,701432,701436,701446,701462,701522,701552,701554,701583
+  (anon)                       (fn@702572) x9  lines: 702577,702579,702583,702603,702609,702615,702652,702662,702671
+  (anon)                       (fn@701922) x8  lines: 701923,701928,701938,701950,701954,701956,701964,701973
+  (anon)                       (fn@702898) x7  lines: 702900,702907,702944,702949,702953,702958,702968
+  (anon)                       (fn@702017) x6  lines: 702018,702019,702021,702080,702082,702084
+  (anon)                       (fn@701599) x5  lines: 701600,701605,701607,701631,701633
+  (anon)                       (fn@702705) x5  lines: 702706,702713,702715,702717,702719
+  (anon)                       (fn@702867) x5  lines: 702877,702878,702881,702883,702887
+  (anon)                       (fn@701391) x4  lines: 701393,701397,701401,701405
+  (anon)                       (fn@702212) x4  lines: 702244,702252,702258,702283
+  (anon)                       (fn@702297) x3  lines: 702325,702331,702336
+  (anon)                       (fn@701985) x2  lines: 701986,701989
+  vowelPositionBadge           (fn@1763717) x2  lines: 1763733,1763735
+  onPress                      (fn@1978430) x2  lines: 1978454,1978459
+  get                          (fn@696173) x1  lines: 696180
+  (anon)                       (fn@702098) x1  lines: 702100
+  (anon)                       (fn@702990) x1  lines: 702998
+  getRandomCustomExample       (fn@1482122) x1  lines: 1482357
+  i18nPick                     (fn@1763588) x1  lines: 1763633
+  newSenseBadge                (fn@1763693) x1  lines: 1763711
+  phraseJoinedWords            (fn@1763890) x1  lines: 1763907
+  continueSubLesson            (fn@1764001) x1  lines: 1764044
+  onPress                      (fn@1846223) x1  lines: 1846390
+  onChange                     (fn@1978359) x1  lines: 1978391
+  onPress                      (fn@1978784) x1  lines: 1978950
+  onPress                      (fn@1979098) x1  lines: 1979108
+  total distinct enclosing functions: 31
+
+########## 认识 : 4 hits
+  (anon)                       (fn@701646) x1  lines: 701730
+  (anon)                       (fn@702098) x1  lines: 702138
+  (anon)                       (fn@703021) x1  lines: 703096
+  fillKindsFor                 (fn@2049674) x1  lines: 2049726
+  total distinct enclosing functions: 4
+
+########## 不认识 : 3 hits
+  (anon)                       (fn@701646) x1  lines: 701730
+  (anon)                       (fn@703021) x1  lines: 703096
+  fillKindsFor                 (fn@2049674) x1  lines: 2049726
+  total distinct enclosing functions: 3
+
+########## 掌握 : 70 hits
+  (anon)                       (fn@697435) x8  lines: 697442,697463,697465,697467,697471,697475,697481,697506
+  (anon)                       (fn@702212) x8  lines: 702219,702240,702242,702244,702248,702252,702258,702283
+  (anon)                       (fn@697601) x7  lines: 697605,697629,697633,697721,697733,697735,697757
+  (anon)                       (fn@702378) x7  lines: 702382,702406,702410,702498,702510,702512,702534
+  (anon)                       (fn@698375) x6  lines: 698385,698386,698965,698971,698978,698985
+  (anon)                       (fn@703152) x6  lines: 703162,703163,703742,703748,703755,703762
+  (anon)                       (fn@696645) x3  lines: 696660,696670,696805
+  (anon)                       (fn@696869) x3  lines: 696892,696915,696923
+  (anon)                       (fn@697928) x3  lines: 697940,697942,697972
+  (anon)                       (fn@701422) x3  lines: 701436,701446,701582
+  (anon)                       (fn@701646) x3  lines: 701669,701692,701700
+  (anon)                       (fn@702705) x3  lines: 702717,702719,702749
+  (anon)                       (fn@697321) x2  lines: 697337,697351
+  (anon)                       (fn@702098) x2  lines: 702114,702128
+  (anon)                       (fn@697028) x1  lines: 697134
+  (anon)                       (fn@697240) x1  lines: 697259
+  (anon)                       (fn@698090) x1  lines: 698106
+  (anon)                       (fn@701805) x1  lines: 701911
+  (anon)                       (fn@702017) x1  lines: 702036
+  (anon)                       (fn@702867) x1  lines: 702883
+  total distinct enclosing functions: 20
+
+########## 熟练 : 5 hits
+  (anon)                       (fn@701422) x2  lines: 701563,701576
+  (anon)                       (fn@702378) x2  lines: 702508,702522
+  (anon)                       (fn@702212) x1  lines: 702250
+  total distinct enclosing functions: 3
+
+########## 生词本 : 13 hits
+  (anon)                       (fn@702760) x5  lines: 702762,702770,702813,702817,702836
+  (anon)                       (fn@702297) x3  lines: 702307,702308,702329
+  (anon)                       (fn@701422) x2  lines: 701436,701554
+  (anon)                       (fn@701805) x1  lines: 701897
+  ?anon_0_                     (fn@1805130) x1  lines: 1805178
+  run                          (fn@1805264) x1  lines: 1805337
+  total distinct enclosing functions: 6
+
+########## 拼写 : 6 hits
+  (anon)                       (fn@702098) x2  lines: 702118,702148
+  get                          (fn@2053773) x2  lines: 2053841,2053851
+  (anon)                       (fn@702212) x1  lines: 702227
+  (anon)                       (fn@702378) x1  lines: 702404
+  total distinct enclosing functions: 4
+
+########## 听写 : 0 hits
+  total distinct enclosing functions: 0
+
+########## 测验 : 4 hits
+  (anon)                       (fn@701646) x3  lines: 701648,701671,701684
+  get                          (fn@696173) x1  lines: 696180
+  total distinct enclosing functions: 2
+
+########## 间隔重复 : 10 hits
+  (anon)                       (fn@702378) x8  lines: 702382,702388,702404,702438,702498,702502,702524,702535
+  (anon)                       (fn@702017) x1  lines: 702028
+  (anon)                       (fn@702572) x1  lines: 702652
+  total distinct enclosing functions: 3
+
+########## SRS : 16 hits
+  (anon)                       (fn@699257) x2  lines: 699266,699392
+  get                          (fn@1388277) x2  lines: 1388279,1388283
+  (anon)                       (fn@696869) x1  lines: 697004
+  (anon)                       (fn@697601) x1  lines: 697739
+  (anon)                       (fn@697983) x1  lines: 697993
+  (anon)                       (fn@699989) x1  lines: 700127
+  (anon)                       (fn@700371) x1  lines: 700381
+  (anon)                       (fn@701646) x1  lines: 701781
+  (anon)                       (fn@702378) x1  lines: 702516
+  (anon)                       (fn@702760) x1  lines: 702770
+  $bdb11010cef70236$export$f680877a34711e37 (fn@1387613) x1  lines: 1387636
+  $b5e257d569688ac6$var$useLegacySSRSafeId (fn@1388549) x1  lines: 1388549
+  $b5e257d569688ac6$var$useModernSSRSafeId (fn@1388579) x1  lines: 1388579
+  get                          (fn@1388702) x1  lines: 1388707
+  total distinct enclosing functions: 14
+
+########## srs : 4 hits
+  (anon)                       (fn@697983) x1  lines: 697993
+  (anon)                       (fn@700371) x1  lines: 700381
+  (anon)                       (fn@702760) x1  lines: 702770
+  (anon)                       (fn@1456938) x1  lines: 1456976
+  total distinct enclosing functions: 4
+
+########## ease : 622 hits
+  get                          (fn@2052870) x28  lines: 2052910,2052914,2052918,2052922,2052926,2052930,2052934,2052938,2052942,2052946,2052950,2052954 ...
+  inc                          (fn@170216) x26  lines: 170280,170283,170320,170324,170332,170339,170352,170361,170377,170392,170397,170401 ...
+  (anon)                       (fn@700183) x14  lines: 700208,700211,700212,700216,700222,700234,700242,700250,700252,700284,700287,700290 ...
+  (anon)                       (fn@699033) x13  lines: 699041,699043,699047,699048,699051,699057,699117,699125,699137,699157,699161,699163 ...
+  (anon)                       (fn@699210) x12  lines: 699212,699216,699218,699220,699222,699224,699229,699231,699237,699242,699244,699246
+  comparePre                   (fn@170045) x9  lines: 170064,170068,170075,170079,170086,170092,170099,170101,170105
+  ?anon_0_                     (fn@1576185) x9  lines: 1576323,1576359,1576365,1576380,1576385,1576391,1576408,1576413,1576419
+  (anon)                       (fn@700371) x8  lines: 700423,700434,700436,700438,700446,700448,700454,700455
+  keyboardTimingEasing         (fn@930439) x7  lines: 930443,930446,930449,930460,930474,930483,930492
+  releaseLock                  (fn@9990) x6  lines: 9990,10000,10014,10044,10058,10059
+  (anon)                       (fn@699908) x6  lines: 699909,699919,699926,699952,699954,699956
+  releaseLock                  (fn@11549) x5  lines: 11549,11559,11573,11602,11614
+  SemVer                       (fn@169628) x5  lines: 169668,169669,169688,169691,169763
+  getVersionString             (fn@344018) x5  lines: 344025,344032,344070,344078,344079
+  (anon)                       (fn@699257) x5  lines: 699278,699280,699295,699361,699404
+  (anon)                       (fn@699416) x5  lines: 699490,699498,699508,699520,699522
+  getUserFriendlyErrorMessage  (fn@942323) x5  lines: 942446,942464,942467,942491,942497
+  (anon)                       (fn@1410340) x5  lines: 1410365,1410390,1410394,1410434,1410438
+  releaseKeepAlive             (fn@1993592) x5  lines: 1993592,1993596,1993602,1993605,1993621
+  (anon)                       (fn@700510) x4  lines: 700544,700548,700570,700574
+  getPublicMessage             (fn@875686) x4  lines: 875695,875698,875728,875746
+  capitalize                   (fn@880038) x4  lines: 880092,880105,880151,880242
+  get                          (fn@1461637) x4  lines: 1461687,1461688,1461693,1461694
+  replaceSlot                  (fn@1764354) x4  lines: 1764373,1764374,1764377,1764378
+  (anon)                       (fn@1993568) x4  lines: 1993571,1993572,1993580,1993590
+  onChange                     (fn@1997336) x4  lines: 1997383,1997385,1997386,1997388
+  completeWork                 (fn@66209) x3  lines: 66890,66944,67152
+  extractEvents                (fn@74732) x3  lines: 74997,75065,75269
+  completeWork                 (fn@94578) x3  lines: 95274,95313,95516
+  extractEvents                (fn@103728) x3  lines: 103993,104061,104265
+  total distinct enclosing functions: 324
+
+########## interval : 23 hits
+  unregisterInterval           (fn@211981) x3  lines: 211985,211991,211994
+  newtonRaphsonIterate         (fn@195613) x2  lines: 195664,195670
+  register                     (fn@197367) x2  lines: 197376,197382
+  useAnimatedSensor            (fn@219158) x2  lines: 219191,219197
+  get                          (fn@150773) x1  lines: 150781
+  get                          (fn@211845) x1  lines: 211861
+  registerInterval             (fn@211967) x1  lines: 211977
+  (anon)                       (fn@219231) x1  lines: 219232
+  getSizing                    (fn@633905) x1  lines: 633930
+  getSizing                    (fn@635824) x1  lines: 635849
+  getSizing                    (fn@643696) x1  lines: 643721
+  parsedType                   (fn@1618756) x1  lines: 1618811
+  parsedType                   (fn@1620558) x1  lines: 1620613
+  parsedType                   (fn@1630754) x1  lines: 1630809
+  parsedType                   (fn@1698509) x1  lines: 1698564
+  parsedType                   (fn@1699971) x1  lines: 1700026
+  parsedType                   (fn@1708308) x1  lines: 1708363
+  get                          (fn@2054400) x1  lines: 2055047
+  total distinct enclosing functions: 18
+
+########## mastered : 73 hits
+  (anon)                       (fn@699823) x7  lines: 699851,699853,699855,699857,699859,699863,699894
+  (anon)                       (fn@697435) x4  lines: 697465,697467,697475,697506
+  (anon)                       (fn@702212) x4  lines: 702242,702244,702252,702283
+  (anon)                       (fn@699033) x3  lines: 699047,699057,699193
+  (anon)                       (fn@700316) x3  lines: 700328,700330,700360
+  (anon)                       (fn@2074136) x3  lines: 2074158,2074159,2074165
+  (anon)                       (fn@2079560) x3  lines: 2079566,2079571,2079573
+  (anon)                       (fn@696645) x2  lines: 696670,696805
+  (anon)                       (fn@697928) x2  lines: 697940,697942
+  (anon)                       (fn@699709) x2  lines: 699725,699739
+  (anon)                       (fn@701422) x2  lines: 701446,701582
+  (anon)                       (fn@702705) x2  lines: 702717,702719
+  (anon)                       (fn@1982731) x2  lines: 1982755,1982784
+  (anon)                       (fn@2074181) x2  lines: 2074237,2074243
+  progress                     (fn@2079869) x2  lines: 2079877,2079878
+  submitAnswer                 (fn@2082523) x2  lines: 2082568,2082582
+  (anon)                       (fn@2092220) x2  lines: 2092236,2092237
+  (anon)                       (fn@2093746) x2  lines: 2093778,2093779
+  WordListDetailHeader         (fn@2119074) x2  lines: 2119268,2119270
+  (anon)                       (fn@697321) x1  lines: 697351
+  (anon)                       (fn@699257) x1  lines: 699311
+  (anon)                       (fn@699416) x1  lines: 699522
+  (anon)                       (fn@700479) x1  lines: 700495
+  (anon)                       (fn@702098) x1  lines: 702128
+  onPressOut                   (fn@1802656) x1  lines: 1802802
+  LearnedWordItem              (fn@1980726) x1  lines: 1980738
+  LearnedPaneRow               (fn@1981137) x1  lines: 1981151
+  LearnedWordDetail            (fn@1981498) x1  lines: 1981507
+  (anon)                       (fn@1983534) x1  lines: 1983562
+  (anon)                       (fn@1983925) x1  lines: 1984037
+  total distinct enclosing functions: 41
+
+########## 新词 : 26 hits
+  (anon)                       (fn@701805) x11  lines: 701840,701861,701863,701881,701889,701892,701897,701901,701907,701909,701911
+  (anon)                       (fn@701422) x3  lines: 701446,701563,701576
+  (anon)                       (fn@702098) x3  lines: 702101,702116,702138
+  (anon)                       (fn@701922) x2  lines: 701956,701958
+  (anon)                       (fn@702705) x2  lines: 702731,702747
+  (anon)                       (fn@702297) x1  lines: 702308
+  (anon)                       (fn@702378) x1  lines: 702516
+  (anon)                       (fn@702867) x1  lines: 702878
+  (anon)                       (fn@702898) x1  lines: 702946
+  onChange                     (fn@1978359) x1  lines: 1978403
+  total distinct enclosing functions: 10
+
+########## 词书 : 30 hits
+  (anon)                       (fn@702705) x14  lines: 702706,702707,702709,702713,702715,702723,702728,702731,702733,702735,702737,702739 ...
+  (anon)                       (fn@701805) x6  lines: 701840,701877,701879,701891,701892,701909
+  (anon)                       (fn@701422) x2  lines: 701436,701576
+  (anon)                       (fn@701985) x2  lines: 701986,701987
+  (anon)                       (fn@702098) x2  lines: 702116,702138
+  (anon)                       (fn@702297) x2  lines: 702307,702308
+  (anon)                       (fn@702017) x1  lines: 702078
+  (anon)                       (fn@702990) x1  lines: 702998
+  total distinct enclosing functions: 8
+
+########## 义项 : 24 hits
+  (anon)                       (fn@701422) x9  lines: 701558,701561,701563,701565,701567,701571,701573,701575,701576
+  (anon)                       (fn@701805) x4  lines: 701859,701871,701892,701897
+  (anon)                       (fn@702297) x3  lines: 702333,702339,702343
+  (anon)                       (fn@702098) x2  lines: 702103,702116
+  (anon)                       (fn@702705) x1  lines: 702731
+  (anon)                       (fn@702760) x1  lines: 702836
+  senseBadge                   (fn@1763681) x1  lines: 1763685
+  newSenseBadge                (fn@1763693) x1  lines: 1763697
+  vocabAssetId                 (fn@1853116) x1  lines: 1853141
+  onPress                      (fn@1978784) x1  lines: 1978840
+  total distinct enclosing functions: 10
+
+########## 音节训练 : 5 hits
+  (anon)                       (fn@701422) x1  lines: 701558
+  (anon)                       (fn@701646) x1  lines: 701692
+  (anon)                       (fn@701985) x1  lines: 701986
+  (anon)                       (fn@702017) x1  lines: 702038
+  (anon)                       (fn@702212) x1  lines: 702219
+  total distinct enclosing functions: 5
+
+########## 声调 : 76 hits
+  (anon)                       (fn@703152) x25  lines: 703160,703162,703163,703170,703173,703175,703176,703182,703189,703236,703239,703332 ...
+  (anon)                       (fn@702378) x14  lines: 702385,702388,702400,702412,702416,702432,702433,702502,702504,702510,702512,702524 ...
+  (anon)                       (fn@703021) x12  lines: 703026,703030,703032,703048,703054,703056,703096,703106,703109,703116,703128,703137
+  continueSubLesson            (fn@1764001) x4  lines: 1764051,1764053,1764055,1764057
+  (anon)                       (fn@701646) x3  lines: 701658,701660,701716
+  (anon)                       (fn@701805) x2  lines: 701871,701887
+  (anon)                       (fn@702212) x2  lines: 702272,702274
+  (anon)                       (fn@702297) x2  lines: 702354,702362
+  newSenseBadge                (fn@1763693) x2  lines: 1763711,1763713
+  (anon)                       (fn@1446294) x1  lines: 1446367
+  get                          (fn@1505736) x1  lines: 1505748
+  i18nPick                     (fn@1763588) x1  lines: 1763633
+  strokeDemoAria               (fn@1763941) x1  lines: 1763952
+  getConsonantAudioText        (fn@1852762) x1  lines: 1852811
+  toneDecisionStrings          (fn@1939274) x1  lines: 1939294
+  get                          (fn@2052304) x1  lines: 2052477
+  get                          (fn@2054400) x1  lines: 2055942
+  lowTone                      (fn@2068558) x1  lines: 2068576
+  (anon)                       (fn@2069454) x1  lines: 2069475
+  total distinct enclosing functions: 19
+
+########## 词典 : 34 hits
+  (anon)                       (fn@702297) x12  lines: 702298,702301,702303,702305,702311,702313,702327,702329,702333,702339,702347,702362
+  (anon)                       (fn@702378) x9  lines: 702383,702388,702396,702442,702446,702450,702498,702516,702539
+  (anon)                       (fn@701422) x4  lines: 701424,701554,701561,701576
+  (anon)                       (fn@702572) x2  lines: 702584,702670
+  (anon)                       (fn@701391) x1  lines: 701403
+  (anon)                       (fn@701646) x1  lines: 701655
+  (anon)                       (fn@701985) x1  lines: 701986
+  (anon)                       (fn@702705) x1  lines: 702733
+  (anon)                       (fn@702760) x1  lines: 702836
+  (anon)                       (fn@702867) x1  lines: 702887
+  (anon)                       (fn@703021) x1  lines: 703096
+  total distinct enclosing functions: 11
+
+########## 熟词 : 0 hits
+  total distinct enclosing functions: 0
+
+########## 正确率 : 7 hits
+  (anon)                       (fn@701422) x1  lines: 701583
+  (anon)                       (fn@701646) x1  lines: 701671
+  (anon)                       (fn@701805) x1  lines: 701873
+  (anon)                       (fn@702098) x1  lines: 702128
+  (anon)                       (fn@702212) x1  lines: 702240
+  (anon)                       (fn@702572) x1  lines: 702577
+  (anon)                       (fn@703021) x1  lines: 703139
+  total distinct enclosing functions: 7
+
+########## 熟练度 : 4 hits
+  (anon)                       (fn@702378) x2  lines: 702508,702522
+  (anon)                       (fn@701422) x1  lines: 701576
+  (anon)                       (fn@702212) x1  lines: 702250
+  total distinct enclosing functions: 3
+
+########## reviewLog : 0 hits
+  total distinct enclosing functions: 0
+
+########## repetition : 10 hits
+  (anon)                       (fn@699989) x6  lines: 699993,699999,700015,700109,700113,700135
+  expandGroupDelimiters        (fn@675177) x1  lines: 675241
+  (anon)                       (fn@699628) x1  lines: 699639
+  (anon)                       (fn@700183) x1  lines: 700263
+  checkRuleRepetition          (fn@1911641) x1  lines: 1911658
+  total distinct enclosing functions: 5
+
+########## lapse : 60 hits
+  getNumberAndArbitrary        (fn@915583) x3  lines: 915861,917205,917209
+  scaleTranslate               (fn@921150) x3  lines: 921401,923112,923116
+  get                          (fn@1757473) x3  lines: 1757496,1757498,1757513
+  consoleGroupCollapsedPolyfill (fn@2121) x2  lines: 2121,2138
+  $7d2416ea0959daaa$var$isStyleVisible (fn@1397147) x2  lines: 1397178,1397197
+  assert                       (fn@1760) x1  lines: 1784
+  get                          (fn@33241) x1  lines: 33246
+  cutOffTailIfNeeded           (fn@66061) x1  lines: 66069
+  cutOffTailIfNeeded           (fn@94430) x1  lines: 94438
+  get                          (fn@246755) x1  lines: 246770
+  serialize                    (fn@268544) x1  lines: 268563
+  computeWindowedRenderLimits  (fn@286666) x1  lines: 286793
+  serialize                    (fn@431101) x1  lines: 431120
+  getPathWithConventionsCollapsed (fn@452219) x1  lines: 452219
+  (anon)                       (fn@452426) x1  lines: 452444
+  (anon)                       (fn@458699) x1  lines: 458918
+  warn                         (fn@548762) x1  lines: 548784
+  (anon)                       (fn@697028) x1  lines: 697082
+  (anon)                       (fn@697928) x1  lines: 697954
+  (anon)                       (fn@698213) x1  lines: 698221
+  (anon)                       (fn@699416) x1  lines: 699470
+  (anon)                       (fn@700316) x1  lines: 700342
+  (anon)                       (fn@700602) x1  lines: 700610
+  (anon)                       (fn@700764) x1  lines: 701210
+  (anon)                       (fn@701805) x1  lines: 701859
+  (anon)                       (fn@702705) x1  lines: 702731
+  (anon)                       (fn@702990) x1  lines: 702998
+  (anon)                       (fn@854903) x1  lines: 854918
+  close                        (fn@884787) x1  lines: 884818
+  get                          (fn@963660) x1  lines: 963666
+  total distinct enclosing functions: 52
+
+########## 记忆曲线 : 2 hits
+  (anon)                       (fn@702378) x2  lines: 702404,702534
+  total distinct enclosing functions: 1
+
+########## 遗忘曲线 : 2 hits
+  (anon)                       (fn@702378) x2  lines: 702388,702404
+  total distinct enclosing functions: 1

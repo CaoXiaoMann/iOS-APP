@@ -1,0 +1,3822 @@
+{
+ "背单词": {
+  "count": 10,
+  "functions": [
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 3,
+    "first_line": 848268
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 1,
+    "first_line": 848483
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 1,
+    "first_line": 848722
+   },
+   {
+    "func": 22449,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 848818,
+    "hit_lines": 1,
+    "first_line": 848823
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 1,
+    "first_line": 848871
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 1,
+    "first_line": 848984
+   },
+   {
+    "func": 73366,
+    "func_name": "",
+    "func_size": 95,
+    "func_line": 2488727,
+    "hit_lines": 1,
+    "first_line": 2488736
+   },
+   {
+    "func": 73521,
+    "func_name": "resolveStudySessionKind",
+    "func_size": 122,
+    "func_line": 2493796,
+    "hit_lines": 1,
+    "first_line": 2493818
+   }
+  ],
+  "total_funcs": 8
+ },
+ "复习": {
+  "count": 71,
+  "functions": [
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 16,
+    "first_line": 849240
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 12,
+    "first_line": 848637
+   },
+   {
+    "func": 22448,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 848752,
+    "hit_lines": 6,
+    "first_line": 848760
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 6,
+    "first_line": 849084
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 5,
+    "first_line": 848960
+   },
+   {
+    "func": 67212,
+    "func_name": "",
+    "func_size": 3328,
+    "func_line": 2198097,
+    "hit_lines": 5,
+    "first_line": 2198137
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 4,
+    "first_line": 848268
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 4,
+    "first_line": 848483
+   },
+   {
+    "func": 72194,
+    "func_name": "V3ShowcaseScreen",
+    "func_size": 4905,
+    "func_line": 2433782,
+    "hit_lines": 3,
+    "first_line": 2434002
+   },
+   {
+    "func": 22458,
+    "func_name": "",
+    "func_size": 897,
+    "func_line": 849432,
+    "hit_lines": 2,
+    "first_line": 849467
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 2,
+    "first_line": 849582
+   },
+   {
+    "func": 22378,
+    "func_name": "",
+    "func_size": 86,
+    "func_line": 842732,
+    "hit_lines": 1,
+    "first_line": 842755
+   },
+   {
+    "func": 22449,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 848818,
+    "hit_lines": 1,
+    "first_line": 848826
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 1,
+    "first_line": 848871
+   },
+   {
+    "func": 22460,
+    "func_name": "",
+    "func_size": 521,
+    "func_line": 849626,
+    "hit_lines": 1,
+    "first_line": 849640
+   },
+   {
+    "func": 22465,
+    "func_name": "",
+    "func_size": 160,
+    "func_line": 849871,
+    "hit_lines": 1,
+    "first_line": 849879
+   },
+   {
+    "func": 72232,
+    "func_name": "TonalBody",
+    "func_size": 230,
+    "func_line": 2435498,
+    "hit_lines": 1,
+    "first_line": 2435546
+   }
+  ],
+  "total_funcs": 17
+ },
+ "单词": {
+  "count": 52,
+  "functions": [
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 8,
+    "first_line": 848641
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 6,
+    "first_line": 848960
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 5,
+    "first_line": 848258
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 5,
+    "first_line": 848871
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 4,
+    "first_line": 849067
+   },
+   {
+    "func": 22465,
+    "func_name": "",
+    "func_size": 160,
+    "func_line": 849871,
+    "hit_lines": 3,
+    "first_line": 849881
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 2,
+    "first_line": 848483
+   },
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 2,
+    "first_line": 849260
+   },
+   {
+    "func": 22458,
+    "func_name": "",
+    "func_size": 897,
+    "func_line": 849432,
+    "hit_lines": 2,
+    "first_line": 849534
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 2,
+    "first_line": 849582
+   },
+   {
+    "func": 22462,
+    "func_name": "",
+    "func_size": 144,
+    "func_line": 849739,
+    "hit_lines": 2,
+    "first_line": 849759
+   },
+   {
+    "func": 57522,
+    "func_name": "",
+    "func_size": 718,
+    "func_line": 1834535,
+    "hit_lines": 2,
+    "first_line": 1834576
+   },
+   {
+    "func": 22443,
+    "func_name": "",
+    "func_size": 177,
+    "func_line": 848206,
+    "hit_lines": 1,
+    "first_line": 848212
+   },
+   {
+    "func": 22449,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 848818,
+    "hit_lines": 1,
+    "first_line": 848823
+   },
+   {
+    "func": 22455,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 849148,
+    "hit_lines": 1,
+    "first_line": 849196
+   },
+   {
+    "func": 22463,
+    "func_name": "",
+    "func_size": 503,
+    "func_line": 849773,
+    "hit_lines": 1,
+    "first_line": 849782
+   },
+   {
+    "func": 67212,
+    "func_name": "",
+    "func_size": 3328,
+    "func_line": 2198097,
+    "hit_lines": 1,
+    "first_line": 2198161
+   },
+   {
+    "func": 72615,
+    "func_name": "expandUnit",
+    "func_size": 423,
+    "func_line": 2451477,
+    "hit_lines": 1,
+    "first_line": 2451492
+   },
+   {
+    "func": 73366,
+    "func_name": "",
+    "func_size": 95,
+    "func_line": 2488727,
+    "hit_lines": 1,
+    "first_line": 2488736
+   },
+   {
+    "func": 73521,
+    "func_name": "resolveStudySessionKind",
+    "func_size": 122,
+    "func_line": 2493796,
+    "hit_lines": 1,
+    "first_line": 2493818
+   },
+   {
+    "func": 75229,
+    "func_name": "buildTutorWordPrompt",
+    "func_size": 364,
+    "func_line": 2573999,
+    "hit_lines": 1,
+    "first_line": 2574024
+   }
+  ],
+  "total_funcs": 21
+ },
+ "记忆": {
+  "count": 20,
+  "functions": [
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 6,
+    "first_line": 849246
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 4,
+    "first_line": 849069
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 2,
+    "first_line": 848883
+   },
+   {
+    "func": 22378,
+    "func_name": "",
+    "func_size": 86,
+    "func_line": 842732,
+    "hit_lines": 1,
+    "first_line": 842755
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 1,
+    "first_line": 848520
+   },
+   {
+    "func": 22448,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 848752,
+    "hit_lines": 1,
+    "first_line": 848790
+   },
+   {
+    "func": 22449,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 848818,
+    "hit_lines": 1,
+    "first_line": 848823
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 1,
+    "first_line": 848980
+   },
+   {
+    "func": 22463,
+    "func_name": "",
+    "func_size": 503,
+    "func_line": 849773,
+    "hit_lines": 1,
+    "first_line": 849832
+   },
+   {
+    "func": 57522,
+    "func_name": "",
+    "func_size": 718,
+    "func_line": 1834535,
+    "hit_lines": 1,
+    "first_line": 1834574
+   },
+   {
+    "func": 69033,
+    "func_name": "ConversationSettingsScreen",
+    "func_size": 1638,
+    "func_line": 2288872,
+    "hit_lines": 1,
+    "first_line": 2289136
+   }
+  ],
+  "total_funcs": 11
+ },
+ "遗忘": {
+  "count": 3,
+  "functions": [
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 2,
+    "first_line": 849246
+   },
+   {
+    "func": 22378,
+    "func_name": "",
+    "func_size": 86,
+    "func_line": 842732,
+    "hit_lines": 1,
+    "first_line": 842755
+   }
+  ],
+  "total_funcs": 2
+ },
+ "艾宾浩斯": {
+  "count": 4,
+  "functions": [
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 4,
+    "first_line": 849240
+   }
+  ],
+  "total_funcs": 1
+ },
+ "学习": {
+  "count": 161,
+  "functions": [
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 30,
+    "first_line": 849238
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 23,
+    "first_line": 848475
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 14,
+    "first_line": 848638
+   },
+   {
+    "func": 22467,
+    "func_name": "",
+    "func_size": 3390,
+    "func_line": 850039,
+    "hit_lines": 10,
+    "first_line": 850053
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 9,
+    "first_line": 848246
+   },
+   {
+    "func": 22458,
+    "func_name": "",
+    "func_size": 897,
+    "func_line": 849432,
+    "hit_lines": 9,
+    "first_line": 849441
+   },
+   {
+    "func": 22448,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 848752,
+    "hit_lines": 8,
+    "first_line": 848757
+   },
+   {
+    "func": 22463,
+    "func_name": "",
+    "func_size": 503,
+    "func_line": 849773,
+    "hit_lines": 7,
+    "first_line": 849779
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 6,
+    "first_line": 848861
+   },
+   {
+    "func": 67212,
+    "func_name": "",
+    "func_size": 3328,
+    "func_line": 2198097,
+    "hit_lines": 6,
+    "first_line": 2198137
+   },
+   {
+    "func": 22445,
+    "func_name": "",
+    "func_size": 295,
+    "func_line": 848420,
+    "hit_lines": 5,
+    "first_line": 848425
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 5,
+    "first_line": 849573
+   },
+   {
+    "func": 22462,
+    "func_name": "",
+    "func_size": 144,
+    "func_line": 849739,
+    "hit_lines": 5,
+    "first_line": 849753
+   },
+   {
+    "func": 22443,
+    "func_name": "",
+    "func_size": 177,
+    "func_line": 848206,
+    "hit_lines": 4,
+    "first_line": 848212
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 4,
+    "first_line": 849096
+   },
+   {
+    "func": 72194,
+    "func_name": "V3ShowcaseScreen",
+    "func_size": 4905,
+    "func_line": 2433782,
+    "hit_lines": 4,
+    "first_line": 2433987
+   },
+   {
+    "func": 22455,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 849148,
+    "hit_lines": 3,
+    "first_line": 849180
+   },
+   {
+    "func": 22449,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 848818,
+    "hit_lines": 2,
+    "first_line": 848823
+   },
+   {
+    "func": 22378,
+    "func_name": "",
+    "func_size": 86,
+    "func_line": 842732,
+    "hit_lines": 1,
+    "first_line": 842755
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 1,
+    "first_line": 848946
+   },
+   {
+    "func": 22465,
+    "func_name": "",
+    "func_size": 160,
+    "func_line": 849871,
+    "hit_lines": 1,
+    "first_line": 849883
+   },
+   {
+    "func": 58455,
+    "func_name": "",
+    "func_size": 2213,
+    "func_line": 1874508,
+    "hit_lines": 1,
+    "first_line": 1874885
+   },
+   {
+    "func": 69033,
+    "func_name": "ConversationSettingsScreen",
+    "func_size": 1638,
+    "func_line": 2288872,
+    "hit_lines": 1,
+    "first_line": 2289142
+   },
+   {
+    "func": 72211,
+    "func_name": "children",
+    "func_size": 405,
+    "func_line": 2435060,
+    "hit_lines": 1,
+    "first_line": 2435153
+   },
+   {
+    "func": 75229,
+    "func_name": "buildTutorWordPrompt",
+    "func_size": 364,
+    "func_line": 2573999,
+    "hit_lines": 1,
+    "first_line": 2574024
+   }
+  ],
+  "total_funcs": 25
+ },
+ "认识": {
+  "count": 4,
+  "functions": [
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 1,
+    "first_line": 848558
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 1,
+    "first_line": 848984
+   },
+   {
+    "func": 22466,
+    "func_name": "",
+    "func_size": 815,
+    "func_line": 849905,
+    "hit_lines": 1,
+    "first_line": 849984
+   },
+   {
+    "func": 73975,
+    "func_name": "fillKindsFor",
+    "func_size": 180,
+    "func_line": 2513842,
+    "hit_lines": 1,
+    "first_line": 2513883
+   }
+  ],
+  "total_funcs": 4
+ },
+ "不认识": {
+  "count": 3,
+  "functions": [
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 1,
+    "first_line": 848558
+   },
+   {
+    "func": 22466,
+    "func_name": "",
+    "func_size": 815,
+    "func_line": 849905,
+    "hit_lines": 1,
+    "first_line": 849984
+   },
+   {
+    "func": 73975,
+    "func_name": "fillKindsFor",
+    "func_size": 180,
+    "func_line": 2513842,
+    "hit_lines": 1,
+    "first_line": 2513883
+   }
+  ],
+  "total_funcs": 3
+ },
+ "掌握": {
+  "count": 70,
+  "functions": [
+   {
+    "func": 22404,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 844133,
+    "hit_lines": 8,
+    "first_line": 844144
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 8,
+    "first_line": 849071
+   },
+   {
+    "func": 22406,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 844305,
+    "hit_lines": 7,
+    "first_line": 844313
+   },
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 7,
+    "first_line": 849240
+   },
+   {
+    "func": 22417,
+    "func_name": "",
+    "func_size": 3390,
+    "func_line": 845112,
+    "hit_lines": 6,
+    "first_line": 845126
+   },
+   {
+    "func": 22467,
+    "func_name": "",
+    "func_size": 3390,
+    "func_line": 850039,
+    "hit_lines": 6,
+    "first_line": 850053
+   },
+   {
+    "func": 22394,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 843313,
+    "hit_lines": 3,
+    "first_line": 843332
+   },
+   {
+    "func": 22396,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 843543,
+    "hit_lines": 3,
+    "first_line": 843570
+   },
+   {
+    "func": 22409,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 844641,
+    "hit_lines": 3,
+    "first_line": 844657
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 3,
+    "first_line": 848258
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 3,
+    "first_line": 848497
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 3,
+    "first_line": 849584
+   },
+   {
+    "func": 22402,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 844013,
+    "hit_lines": 2,
+    "first_line": 844033
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 2,
+    "first_line": 848960
+   },
+   {
+    "func": 22397,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 843705,
+    "hit_lines": 1,
+    "first_line": 843815
+   },
+   {
+    "func": 22401,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 843929,
+    "hit_lines": 1,
+    "first_line": 843952
+   },
+   {
+    "func": 22412,
+    "func_name": "",
+    "func_size": 144,
+    "func_line": 844812,
+    "hit_lines": 1,
+    "first_line": 844832
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 1,
+    "first_line": 848742
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 1,
+    "first_line": 848879
+   },
+   {
+    "func": 22462,
+    "func_name": "",
+    "func_size": 144,
+    "func_line": 849739,
+    "hit_lines": 1,
+    "first_line": 849759
+   }
+  ],
+  "total_funcs": 20
+ },
+ "熟练": {
+  "count": 5,
+  "functions": [
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 2,
+    "first_line": 848385
+   },
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 2,
+    "first_line": 849366
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 1,
+    "first_line": 849102
+   }
+  ],
+  "total_funcs": 3
+ },
+ "生词本": {
+  "count": 13,
+  "functions": [
+   {
+    "func": 22460,
+    "func_name": "",
+    "func_size": 521,
+    "func_line": 849626,
+    "hit_lines": 5,
+    "first_line": 849632
+   },
+   {
+    "func": 22455,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 849148,
+    "hit_lines": 3,
+    "first_line": 849162
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 2,
+    "first_line": 848258
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 1,
+    "first_line": 848728
+   },
+   {
+    "func": 68124,
+    "func_name": "",
+    "func_size": 254,
+    "func_line": 2243538,
+    "hit_lines": 1,
+    "first_line": 2243599
+   },
+   {
+    "func": 68134,
+    "func_name": "?anon_0_",
+    "func_size": 417,
+    "func_line": 2243809,
+    "hit_lines": 1,
+    "first_line": 2243852
+   }
+  ],
+  "total_funcs": 6
+ },
+ "拼写": {
+  "count": 6,
+  "functions": [
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 2,
+    "first_line": 848964
+   },
+   {
+    "func": 74116,
+    "func_name": "",
+    "func_size": 819,
+    "func_line": 2518578,
+    "hit_lines": 2,
+    "first_line": 2518670
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 1,
+    "first_line": 849079
+   },
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 1,
+    "first_line": 849262
+   }
+  ],
+  "total_funcs": 4
+ },
+ "听写": {
+  "count": 0
+ },
+ "测验": {
+  "count": 4,
+  "functions": [
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 3,
+    "first_line": 848476
+   },
+   {
+    "func": 22378,
+    "func_name": "",
+    "func_size": 86,
+    "func_line": 842732,
+    "hit_lines": 1,
+    "first_line": 842755
+   }
+  ],
+  "total_funcs": 2
+ },
+ "间隔重复": {
+  "count": 10,
+  "functions": [
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 8,
+    "first_line": 849240
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 1,
+    "first_line": 848871
+   },
+   {
+    "func": 22458,
+    "func_name": "",
+    "func_size": 897,
+    "func_line": 849432,
+    "hit_lines": 1,
+    "first_line": 849516
+   }
+  ],
+  "total_funcs": 3
+ },
+ "SRS": {
+  "count": 16,
+  "functions": [
+   {
+    "func": 55765,
+    "func_name": "",
+    "func_size": 518,
+    "func_line": 1768803,
+    "hit_lines": 3,
+    "first_line": 1768819
+   },
+   {
+    "func": 22421,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 846006,
+    "hit_lines": 2,
+    "first_line": 846019
+   },
+   {
+    "func": 22396,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 843543,
+    "hit_lines": 1,
+    "first_line": 843682
+   },
+   {
+    "func": 22406,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 844305,
+    "hit_lines": 1,
+    "first_line": 844447
+   },
+   {
+    "func": 22410,
+    "func_name": "",
+    "func_size": 521,
+    "func_line": 844699,
+    "hit_lines": 1,
+    "first_line": 844713
+   },
+   {
+    "func": 22431,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 846768,
+    "hit_lines": 1,
+    "first_line": 846910
+   },
+   {
+    "func": 22435,
+    "func_name": "",
+    "func_size": 525,
+    "func_line": 847162,
+    "hit_lines": 1,
+    "first_line": 847176
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 1,
+    "first_line": 848609
+   },
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 1,
+    "first_line": 849374
+   },
+   {
+    "func": 22460,
+    "func_name": "",
+    "func_size": 521,
+    "func_line": 849626,
+    "hit_lines": 1,
+    "first_line": 849640
+   },
+   {
+    "func": 55735,
+    "func_name": "$bdb11010cef70236$export$f680877a34711e37",
+    "func_size": 261,
+    "func_line": 1768055,
+    "hit_lines": 1,
+    "first_line": 1768082
+   },
+   {
+    "func": 55761,
+    "func_name": "",
+    "func_size": 173,
+    "func_line": 1768713,
+    "hit_lines": 1,
+    "first_line": 1768742
+   },
+   {
+    "func": 55763,
+    "func_name": "get",
+    "func_size": 15,
+    "func_line": 1768777,
+    "hit_lines": 1,
+    "first_line": 1768784
+   }
+  ],
+  "total_funcs": 13
+ },
+ "flashcard": {
+  "count": 0
+ },
+ "review": {
+  "count": 555,
+  "functions": [
+   {
+    "func": 73182,
+    "func_name": "ReviewSection",
+    "func_size": 970,
+    "func_line": 2477434,
+    "hit_lines": 18,
+    "first_line": 2477457
+   },
+   {
+    "func": 73318,
+    "func_name": "StudySessionScreenInner",
+    "func_size": 11817,
+    "func_line": 2484708,
+    "hit_lines": 18,
+    "first_line": 2484848
+   },
+   {
+    "func": 22422,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 846168,
+    "hit_lines": 17,
+    "first_line": 846201
+   },
+   {
+    "func": 67984,
+    "func_name": "useStudySettingsSections",
+    "func_size": 1993,
+    "func_line": 2237869,
+    "hit_lines": 17,
+    "first_line": 2238065
+   },
+   {
+    "func": 14785,
+    "func_name": "",
+    "func_size": 378,
+    "func_line": 570313,
+    "hit_lines": 15,
+    "first_line": 570335
+   },
+   {
+    "func": 15768,
+    "func_name": "LinkWithPreview",
+    "func_size": 952,
+    "func_line": 607158,
+    "hit_lines": 15,
+    "first_line": 607178
+   },
+   {
+    "func": 57516,
+    "func_name": "renderBody",
+    "func_size": 1444,
+    "func_line": 1834053,
+    "hit_lines": 13,
+    "first_line": 1834104
+   },
+   {
+    "func": 31704,
+    "func_name": "",
+    "func_size": 605092,
+    "func_line": 1152196,
+    "hit_lines": 12,
+    "first_line": 1166980
+   },
+   {
+    "func": 22431,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 846768,
+    "hit_lines": 9,
+    "first_line": 846776
+   },
+   {
+    "func": 56321,
+    "func_name": "DashboardContent",
+    "func_size": 5608,
+    "func_line": 1788485,
+    "hit_lines": 9,
+    "first_line": 1788664
+   },
+   {
+    "func": 67327,
+    "func_name": "CourseV3UnitPreviewPanel",
+    "func_size": 1074,
+    "func_line": 2201537,
+    "hit_lines": 9,
+    "first_line": 2201613
+   },
+   {
+    "func": 22421,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 846006,
+    "hit_lines": 8,
+    "first_line": 846019
+   },
+   {
+    "func": 22423,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 846288,
+    "hit_lines": 8,
+    "first_line": 846300
+   },
+   {
+    "func": 22397,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 843705,
+    "hit_lines": 7,
+    "first_line": 843739
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 7,
+    "first_line": 848666
+   },
+   {
+    "func": 57887,
+    "func_name": "?anon_0_",
+    "func_size": 1873,
+    "func_line": 1849909,
+    "hit_lines": 7,
+    "first_line": 1850053
+   },
+   {
+    "func": 69111,
+    "func_name": "UnitDetailBody",
+    "func_size": 1973,
+    "func_line": 2292115,
+    "hit_lines": 7,
+    "first_line": 2292195
+   },
+   {
+    "func": 73332,
+    "func_name": "settingsQuery",
+    "func_size": 159,
+    "func_line": 2487549,
+    "hit_lines": 7,
+    "first_line": 2487559
+   },
+   {
+    "func": 14320,
+    "func_name": "",
+    "func_size": 115,
+    "func_line": 554651,
+    "hit_lines": 6,
+    "first_line": 554659
+   },
+   {
+    "func": 22419,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 845776,
+    "hit_lines": 6,
+    "first_line": 845804
+   },
+   {
+    "func": 22433,
+    "func_name": "",
+    "func_size": 897,
+    "func_line": 846968,
+    "hit_lines": 6,
+    "first_line": 846983
+   },
+   {
+    "func": 57993,
+    "func_name": "partialize",
+    "func_size": 161,
+    "func_line": 1852938,
+    "hit_lines": 6,
+    "first_line": 1852957
+   },
+   {
+    "func": 73293,
+    "func_name": "StudyLandingScreen",
+    "func_size": 2079,
+    "func_line": 2483430,
+    "hit_lines": 6,
+    "first_line": 2483560
+   },
+   {
+    "func": 15953,
+    "func_name": "",
+    "func_size": 142,
+    "func_line": 613767,
+    "hit_lines": 5,
+    "first_line": 613794
+   },
+   {
+    "func": 22396,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 843543,
+    "hit_lines": 5,
+    "first_line": 843578
+   },
+   {
+    "func": 22434,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 847104,
+    "hit_lines": 5,
+    "first_line": 847112
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 5,
+    "first_line": 848505
+   },
+   {
+    "func": 30763,
+    "func_name": "",
+    "func_size": 75,
+    "func_line": 1123279,
+    "hit_lines": 5,
+    "first_line": 1123287
+   },
+   {
+    "func": 67212,
+    "func_name": "",
+    "func_size": 3328,
+    "func_line": 2198097,
+    "hit_lines": 5,
+    "first_line": 2198298
+   },
+   {
+    "func": 73831,
+    "func_name": "",
+    "func_size": 508,
+    "func_line": 2506210,
+    "hit_lines": 5,
+    "first_line": 2506233
+   },
+   {
+    "func": 75491,
+    "func_name": "renderPreviewRow",
+    "func_size": 1853,
+    "func_line": 2586041,
+    "hit_lines": 5,
+    "first_line": 2586057
+   },
+   {
+    "func": 75506,
+    "func_name": "renderFooter",
+    "func_size": 957,
+    "func_line": 2587476,
+    "hit_lines": 5,
+    "first_line": 2587505
+   },
+   {
+    "func": 75555,
+    "func_name": "postImportPreview",
+    "func_size": 121,
+    "func_line": 2589937,
+    "hit_lines": 5,
+    "first_line": 2589958
+   },
+   {
+    "func": 15794,
+    "func_name": "LinkPreview",
+    "func_size": 234,
+    "func_line": 608182,
+    "hit_lines": 4,
+    "first_line": 608194
+   },
+   {
+    "func": 15808,
+    "func_name": "",
+    "func_size": 548,
+    "func_line": 608641,
+    "hit_lines": 4,
+    "first_line": 608650
+   },
+   {
+    "func": 57515,
+    "func_name": "renderMeRow",
+    "func_size": 496,
+    "func_line": 1833944,
+    "hit_lines": 4,
+    "first_line": 1833956
+   },
+   {
+    "func": 73834,
+    "func_name": "PreviewPaywall",
+    "func_size": 636,
+    "func_line": 2506323,
+    "hit_lines": 4,
+    "first_line": 2506368
+   },
+   {
+    "func": 73836,
+    "func_name": "PreviewCustomerCenter",
+    "func_size": 578,
+    "func_line": 2506496,
+    "hit_lines": 4,
+    "first_line": 2506533
+   },
+   {
+    "func": 75496,
+    "func_name": "renderForm",
+    "func_size": 2323,
+    "func_line": 2586630,
+    "hit_lines": 4,
+    "first_line": 2586892
+   },
+   {
+    "func": 15677,
+    "func_name": "ExpoLinkImpl",
+    "func_size": 294,
+    "func_line": 603963,
+    "hit_lines": 3,
+    "first_line": 603971
+   }
+  ],
+  "total_funcs": 216
+ },
+ "mastered": {
+  "count": 73,
+  "functions": [
+   {
+    "func": 22429,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 846596,
+    "hit_lines": 7,
+    "first_line": 846628
+   },
+   {
+    "func": 74505,
+    "func_name": "IpaTrainingSetupScreen",
+    "func_size": 1106,
+    "func_line": 2541258,
+    "hit_lines": 6,
+    "first_line": 2541315
+   },
+   {
+    "func": 22404,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 844133,
+    "hit_lines": 4,
+    "first_line": 844167
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 4,
+    "first_line": 849094
+   },
+   {
+    "func": 22419,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 845776,
+    "hit_lines": 3,
+    "first_line": 845794
+   },
+   {
+    "func": 22434,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 847104,
+    "hit_lines": 3,
+    "first_line": 847120
+   },
+   {
+    "func": 72264,
+    "func_name": "LearnedWordsScreen",
+    "func_size": 4298,
+    "func_line": 2437818,
+    "hit_lines": 3,
+    "first_line": 2438223
+   },
+   {
+    "func": 74632,
+    "func_name": "",
+    "func_size": 61,
+    "func_line": 2547795,
+    "hit_lines": 3,
+    "first_line": 2547803
+   },
+   {
+    "func": 22394,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 843313,
+    "hit_lines": 2,
+    "first_line": 843342
+   },
+   {
+    "func": 22409,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 844641,
+    "hit_lines": 2,
+    "first_line": 844657
+   },
+   {
+    "func": 22427,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 846476,
+    "hit_lines": 2,
+    "first_line": 846496
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 2,
+    "first_line": 848268
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 2,
+    "first_line": 849584
+   },
+   {
+    "func": 72290,
+    "func_name": "",
+    "func_size": 154,
+    "func_line": 2439543,
+    "hit_lines": 2,
+    "first_line": 2439565
+   },
+   {
+    "func": 72342,
+    "func_name": "renderItem",
+    "func_size": 423,
+    "func_line": 2440991,
+    "hit_lines": 2,
+    "first_line": 2441026
+   },
+   {
+    "func": 74581,
+    "func_name": "TrainingSetupBody",
+    "func_size": 3363,
+    "func_line": 2544874,
+    "hit_lines": 2,
+    "first_line": 2545168
+   },
+   {
+    "func": 74640,
+    "func_name": "progress",
+    "func_size": 78,
+    "func_line": 2548291,
+    "hit_lines": 2,
+    "first_line": 2548305
+   },
+   {
+    "func": 74700,
+    "func_name": "submitAnswer",
+    "func_size": 234,
+    "func_line": 2550409,
+    "hit_lines": 2,
+    "first_line": 2550453
+   },
+   {
+    "func": 74895,
+    "func_name": "SyllableTrainingScreen",
+    "func_size": 508,
+    "func_line": 2560719,
+    "hit_lines": 2,
+    "first_line": 2560804
+   },
+   {
+    "func": 74903,
+    "func_name": "TypingTrainingScreen",
+    "func_size": 5051,
+    "func_line": 2561179,
+    "hit_lines": 2,
+    "first_line": 2561632
+   },
+   {
+    "func": 75562,
+    "func_name": "",
+    "func_size": 415,
+    "func_line": 2590212,
+    "hit_lines": 2,
+    "first_line": 2590308
+   },
+   {
+    "func": 22402,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 844013,
+    "hit_lines": 1,
+    "first_line": 844047
+   },
+   {
+    "func": 22421,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 846006,
+    "hit_lines": 1,
+    "first_line": 846064
+   },
+   {
+    "func": 22422,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 846168,
+    "hit_lines": 1,
+    "first_line": 846278
+   },
+   {
+    "func": 22437,
+    "func_name": "",
+    "func_size": 144,
+    "func_line": 847276,
+    "hit_lines": 1,
+    "first_line": 847296
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 1,
+    "first_line": 848974
+   },
+   {
+    "func": 68069,
+    "func_name": "ProfileHubScreen",
+    "func_size": 3308,
+    "func_line": 2240614,
+    "hit_lines": 1,
+    "first_line": 2241122
+   },
+   {
+    "func": 72257,
+    "func_name": "LearnedWordItem",
+    "func_size": 1493,
+    "func_line": 2436782,
+    "hit_lines": 1,
+    "first_line": 2436797
+   },
+   {
+    "func": 72259,
+    "func_name": "LearnedPaneRow",
+    "func_size": 1322,
+    "func_line": 2437156,
+    "hit_lines": 1,
+    "first_line": 2437173
+   },
+   {
+    "func": 72262,
+    "func_name": "LearnedWordDetail",
+    "func_size": 1347,
+    "func_line": 2437502,
+    "hit_lines": 1,
+    "first_line": 2437514
+   },
+   {
+    "func": 72351,
+    "func_name": "inFilter",
+    "func_size": 57,
+    "func_line": 2441228,
+    "hit_lines": 1,
+    "first_line": 2441245
+   },
+   {
+    "func": 74555,
+    "func_name": "",
+    "func_size": 345,
+    "func_line": 2543532,
+    "hit_lines": 1,
+    "first_line": 2543611
+   },
+   {
+    "func": 74557,
+    "func_name": "MasteryGrid",
+    "func_size": 963,
+    "func_line": 2543644,
+    "hit_lines": 1,
+    "first_line": 2543700
+   },
+   {
+    "func": 74597,
+    "func_name": "LetterTrainingProgress",
+    "func_size": 264,
+    "func_line": 2546181,
+    "hit_lines": 1,
+    "first_line": 2546188
+   },
+   {
+    "func": 74694,
+    "func_name": "buildSession",
+    "func_size": 192,
+    "func_line": 2550245,
+    "hit_lines": 1,
+    "first_line": 2550292
+   }
+  ],
+  "total_funcs": 35
+ },
+ "ease": {
+  "count": 622,
+  "functions": [
+   {
+    "func": 74081,
+    "func_name": "",
+    "func_size": 1907,
+    "func_line": 2517363,
+    "hit_lines": 28,
+    "first_line": 2517475
+   },
+   {
+    "func": 5375,
+    "func_name": "inc",
+    "func_size": 1288,
+    "func_line": 237360,
+    "hit_lines": 26,
+    "first_line": 237414
+   },
+   {
+    "func": 22433,
+    "func_name": "",
+    "func_size": 897,
+    "func_line": 846968,
+    "hit_lines": 14,
+    "first_line": 846997
+   },
+   {
+    "func": 22419,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 845776,
+    "hit_lines": 13,
+    "first_line": 845788
+   },
+   {
+    "func": 26544,
+    "func_name": "",
+    "func_size": 21463,
+    "func_line": 979722,
+    "hit_lines": 13,
+    "first_line": 981726
+   },
+   {
+    "func": 22420,
+    "func_name": "",
+    "func_size": 295,
+    "func_line": 845956,
+    "hit_lines": 12,
+    "first_line": 845962
+   },
+   {
+    "func": 31704,
+    "func_name": "",
+    "func_size": 605092,
+    "func_line": 1152196,
+    "hit_lines": 12,
+    "first_line": 1172324
+   },
+   {
+    "func": 5373,
+    "func_name": "comparePre",
+    "func_size": 268,
+    "func_line": 237221,
+    "hit_lines": 9,
+    "first_line": 237241
+   },
+   {
+    "func": 61223,
+    "func_name": "?anon_0_",
+    "func_size": 767,
+    "func_line": 1983679,
+    "hit_lines": 9,
+    "first_line": 1983804
+   },
+   {
+    "func": 91,
+    "func_name": "",
+    "func_size": 5007,
+    "func_line": 48195,
+    "hit_lines": 8,
+    "first_line": 48618
+   },
+   {
+    "func": 22435,
+    "func_name": "",
+    "func_size": 525,
+    "func_line": 847162,
+    "hit_lines": 8,
+    "first_line": 847218
+   },
+   {
+    "func": 67212,
+    "func_name": "",
+    "func_size": 3328,
+    "func_line": 2198097,
+    "hit_lines": 8,
+    "first_line": 2198214
+   },
+   {
+    "func": 1801,
+    "func_name": "",
+    "func_size": 7144,
+    "func_line": 103748,
+    "hit_lines": 7,
+    "first_line": 103785
+   },
+   {
+    "func": 2294,
+    "func_name": "",
+    "func_size": 7102,
+    "func_line": 130807,
+    "hit_lines": 7,
+    "first_line": 130844
+   },
+   {
+    "func": 30773,
+    "func_name": "keyboardTimingEasing",
+    "func_size": 230,
+    "func_line": 1123552,
+    "hit_lines": 7,
+    "first_line": 1123558
+   },
+   {
+    "func": 5367,
+    "func_name": "SemVer",
+    "func_size": 774,
+    "func_line": 236853,
+    "hit_lines": 6,
+    "first_line": 236893
+   },
+   {
+    "func": 22430,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 846684,
+    "hit_lines": 6,
+    "first_line": 846689
+   },
+   {
+    "func": 9717,
+    "func_name": "",
+    "func_size": 497,
+    "func_line": 391678,
+    "hit_lines": 5,
+    "first_line": 391738
+   },
+   {
+    "func": 22421,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 846006,
+    "hit_lines": 5,
+    "first_line": 846031
+   },
+   {
+    "func": 22422,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 846168,
+    "hit_lines": 5,
+    "first_line": 846246
+   },
+   {
+    "func": 31295,
+    "func_name": "getUserFriendlyErrorMessage",
+    "func_size": 607,
+    "func_line": 1138715,
+    "hit_lines": 5,
+    "first_line": 1138815
+   },
+   {
+    "func": 56399,
+    "func_name": "",
+    "func_size": 1010,
+    "func_line": 1793270,
+    "hit_lines": 5,
+    "first_line": 1793299
+   },
+   {
+    "func": 5295,
+    "func_name": "Range",
+    "func_size": 586,
+    "func_line": 233209,
+    "hit_lines": 4,
+    "first_line": 233239
+   },
+   {
+    "func": 21986,
+    "func_name": "",
+    "func_size": 573,
+    "func_line": 829733,
+    "hit_lines": 4,
+    "first_line": 829747
+   },
+   {
+    "func": 22438,
+    "func_name": "",
+    "func_size": 504,
+    "func_line": 847310,
+    "hit_lines": 4,
+    "first_line": 847348
+   },
+   {
+    "func": 29003,
+    "func_name": "getPublicMessage",
+    "func_size": 199,
+    "func_line": 1061944,
+    "hit_lines": 4,
+    "first_line": 1061952
+   },
+   {
+    "func": 30459,
+    "func_name": "getDefaultConfig",
+    "func_size": 11615,
+    "func_line": 1111863,
+    "hit_lines": 4,
+    "first_line": 1111927
+   },
+   {
+    "func": 57948,
+    "func_name": "",
+    "func_size": 478,
+    "func_line": 1851923,
+    "hit_lines": 4,
+    "first_line": 1852005
+   },
+   {
+    "func": 72430,
+    "func_name": "",
+    "func_size": 1547,
+    "func_line": 2444328,
+    "hit_lines": 4,
+    "first_line": 2444686
+   },
+   {
+    "func": 72605,
+    "func_name": "releaseKeepAlive",
+    "func_size": 147,
+    "func_line": 2451162,
+    "hit_lines": 4,
+    "first_line": 2451168
+   },
+   {
+    "func": 72607,
+    "func_name": "teardown",
+    "func_size": 430,
+    "func_line": 2451229,
+    "hit_lines": 4,
+    "first_line": 2451253
+   },
+   {
+    "func": 72700,
+    "func_name": "ListenSettingsSheet",
+    "func_size": 1718,
+    "func_line": 2454910,
+    "hit_lines": 4,
+    "first_line": 2455144
+   },
+   {
+    "func": 2098,
+    "func_name": "completeWork",
+    "func_size": 3238,
+    "func_line": 120073,
+    "hit_lines": 3,
+    "first_line": 120625
+   },
+   {
+    "func": 2210,
+    "func_name": "extractEvents",
+    "func_size": 1752,
+    "func_line": 127678,
+    "hit_lines": 3,
+    "first_line": 127893
+   },
+   {
+    "func": 2600,
+    "func_name": "completeWork",
+    "func_size": 3215,
+    "func_line": 147590,
+    "hit_lines": 3,
+    "first_line": 148155
+   },
+   {
+    "func": 2710,
+    "func_name": "extractEvents",
+    "func_size": 1752,
+    "func_line": 155711,
+    "hit_lines": 3,
+    "first_line": 155926
+   },
+   {
+    "func": 5290,
+    "func_name": "validateVersion",
+    "func_size": 525,
+    "func_line": 232845,
+    "hit_lines": 3,
+    "first_line": 232939
+   },
+   {
+    "func": 5335,
+    "func_name": "testSet",
+    "func_size": 291,
+    "func_line": 234977,
+    "hit_lines": 3,
+    "first_line": 234999
+   },
+   {
+    "func": 6251,
+    "func_name": "",
+    "func_size": 988,
+    "func_line": 266288,
+    "hit_lines": 3,
+    "first_line": 266347
+   },
+   {
+    "func": 10864,
+    "func_name": "TextImplLegacy",
+    "func_size": 1723,
+    "func_line": 428401,
+    "hit_lines": 3,
+    "first_line": 428437
+   }
+  ],
+  "total_funcs": 297
+ },
+ "interval": {
+  "count": 23,
+  "functions": [
+   {
+    "func": 6839,
+    "func_name": "unregisterInterval",
+    "func_size": 46,
+    "func_line": 287239,
+    "hit_lines": 3,
+    "first_line": 287245
+   },
+   {
+    "func": 6302,
+    "func_name": "",
+    "func_size": 498,
+    "func_line": 267644,
+    "hit_lines": 2,
+    "first_line": 267742
+   },
+   {
+    "func": 6393,
+    "func_name": "register",
+    "func_size": 102,
+    "func_line": 270313,
+    "hit_lines": 2,
+    "first_line": 270325
+   },
+   {
+    "func": 7105,
+    "func_name": "useAnimatedSensor",
+    "func_size": 319,
+    "func_line": 295912,
+    "hit_lines": 2,
+    "first_line": 295943
+   },
+   {
+    "func": 4681,
+    "func_name": "",
+    "func_size": 109,
+    "func_line": 214014,
+    "hit_lines": 1,
+    "first_line": 214038
+   },
+   {
+    "func": 6830,
+    "func_name": "",
+    "func_size": 229,
+    "func_line": 286985,
+    "hit_lines": 1,
+    "first_line": 287023
+   },
+   {
+    "func": 6838,
+    "func_name": "registerInterval",
+    "func_size": 50,
+    "func_line": 287219,
+    "hit_lines": 1,
+    "first_line": 287233
+   },
+   {
+    "func": 7106,
+    "func_name": "",
+    "func_size": 55,
+    "func_line": 296001,
+    "hit_lines": 1,
+    "first_line": 296006
+   },
+   {
+    "func": 20300,
+    "func_name": "error",
+    "func_size": 108,
+    "func_line": 770295,
+    "hit_lines": 1,
+    "first_line": 770313
+   },
+   {
+    "func": 20338,
+    "func_name": "error",
+    "func_size": 108,
+    "func_line": 772262,
+    "hit_lines": 1,
+    "first_line": 772280
+   },
+   {
+    "func": 20488,
+    "func_name": "error",
+    "func_size": 108,
+    "func_line": 780237,
+    "hit_lines": 1,
+    "first_line": 780255
+   },
+   {
+    "func": 62456,
+    "func_name": "error",
+    "func_size": 103,
+    "func_line": 2029844,
+    "hit_lines": 1,
+    "first_line": 2029864
+   },
+   {
+    "func": 62492,
+    "func_name": "error",
+    "func_size": 103,
+    "func_line": 2031601,
+    "hit_lines": 1,
+    "first_line": 2031621
+   },
+   {
+    "func": 62691,
+    "func_name": "error",
+    "func_size": 103,
+    "func_line": 2041508,
+    "hit_lines": 1,
+    "first_line": 2041528
+   },
+   {
+    "func": 65007,
+    "func_name": "error",
+    "func_size": 103,
+    "func_line": 2121720,
+    "hit_lines": 1,
+    "first_line": 2121740
+   },
+   {
+    "func": 65038,
+    "func_name": "error",
+    "func_size": 103,
+    "func_line": 2123211,
+    "hit_lines": 1,
+    "first_line": 2123231
+   },
+   {
+    "func": 65207,
+    "func_name": "error",
+    "func_size": 103,
+    "func_line": 2131634,
+    "hit_lines": 1,
+    "first_line": 2131654
+   },
+   {
+    "func": 74123,
+    "func_name": "",
+    "func_size": 24106,
+    "func_line": 2519253,
+    "hit_lines": 1,
+    "first_line": 2519924
+   }
+  ],
+  "total_funcs": 18
+ },
+ "due": {
+  "count": 92,
+  "functions": [
+   {
+    "func": 26544,
+    "func_name": "",
+    "func_size": 21463,
+    "func_line": 979722,
+    "hit_lines": 36,
+    "first_line": 981595
+   },
+   {
+    "func": 22422,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 846168,
+    "hit_lines": 4,
+    "first_line": 846203
+   },
+   {
+    "func": 74903,
+    "func_name": "TypingTrainingScreen",
+    "func_size": 5051,
+    "func_line": 2561179,
+    "hit_lines": 4,
+    "first_line": 2561636
+   },
+   {
+    "func": 22404,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 844133,
+    "hit_lines": 3,
+    "first_line": 844167
+   },
+   {
+    "func": 22429,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 846596,
+    "hit_lines": 3,
+    "first_line": 846630
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 3,
+    "first_line": 849094
+   },
+   {
+    "func": 74581,
+    "func_name": "TrainingSetupBody",
+    "func_size": 3363,
+    "func_line": 2544874,
+    "hit_lines": 3,
+    "first_line": 2545302
+   },
+   {
+    "func": 75567,
+    "func_name": "ListHero",
+    "func_size": 1081,
+    "func_line": 2590667,
+    "hit_lines": 3,
+    "first_line": 2590719
+   },
+   {
+    "func": 74505,
+    "func_name": "IpaTrainingSetupScreen",
+    "func_size": 1106,
+    "func_line": 2541258,
+    "hit_lines": 2,
+    "first_line": 2541312
+   },
+   {
+    "func": 74895,
+    "func_name": "SyllableTrainingScreen",
+    "func_size": 508,
+    "func_line": 2560719,
+    "hit_lines": 2,
+    "first_line": 2560802
+   },
+   {
+    "func": 75288,
+    "func_name": "",
+    "func_size": 77,
+    "func_line": 2578751,
+    "hit_lines": 2,
+    "first_line": 2578771
+   },
+   {
+    "func": 3794,
+    "func_name": "runApplication",
+    "func_size": 202,
+    "func_line": 190374,
+    "hit_lines": 1,
+    "first_line": 190408
+   },
+   {
+    "func": 3795,
+    "func_name": "setSurfaceProps",
+    "func_size": 182,
+    "func_line": 190430,
+    "hit_lines": 1,
+    "first_line": 190467
+   },
+   {
+    "func": 11995,
+    "func_name": "AppEntryNotFound",
+    "func_size": 159,
+    "func_line": 468104,
+    "hit_lines": 1,
+    "first_line": 468140
+   },
+   {
+    "func": 20270,
+    "func_name": "",
+    "func_size": 1223,
+    "func_line": 768337,
+    "hit_lines": 1,
+    "first_line": 768580
+   },
+   {
+    "func": 21679,
+    "func_name": "getResponse",
+    "func_size": 400,
+    "func_line": 817402,
+    "hit_lines": 1,
+    "first_line": 817425
+   },
+   {
+    "func": 22397,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 843705,
+    "hit_lines": 1,
+    "first_line": 843798
+   },
+   {
+    "func": 22398,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 843825,
+    "hit_lines": 1,
+    "first_line": 843878
+   },
+   {
+    "func": 22409,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 844641,
+    "hit_lines": 1,
+    "first_line": 844655
+   },
+   {
+    "func": 22420,
+    "func_name": "",
+    "func_size": 295,
+    "func_line": 845956,
+    "hit_lines": 1,
+    "first_line": 845979
+   },
+   {
+    "func": 22423,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 846288,
+    "hit_lines": 1,
+    "first_line": 846341
+   },
+   {
+    "func": 22427,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 846476,
+    "hit_lines": 1,
+    "first_line": 846498
+   },
+   {
+    "func": 22434,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 847104,
+    "hit_lines": 1,
+    "first_line": 847118
+   },
+   {
+    "func": 22440,
+    "func_name": "",
+    "func_size": 160,
+    "func_line": 847408,
+    "hit_lines": 1,
+    "first_line": 847420
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 1,
+    "first_line": 848725
+   },
+   {
+    "func": 22448,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 848752,
+    "hit_lines": 1,
+    "first_line": 848805
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 1,
+    "first_line": 849582
+   },
+   {
+    "func": 24412,
+    "func_name": "getNextSurveyStep",
+    "func_size": 703,
+    "func_line": 911767,
+    "hit_lines": 1,
+    "first_line": 911921
+   },
+   {
+    "func": 29431,
+    "func_name": "",
+    "func_size": 214,
+    "func_line": 1076114,
+    "hit_lines": 1,
+    "first_line": 1076138
+   },
+   {
+    "func": 56321,
+    "func_name": "DashboardContent",
+    "func_size": 5608,
+    "func_line": 1788485,
+    "hit_lines": 1,
+    "first_line": 1788664
+   },
+   {
+    "func": 62418,
+    "func_name": "",
+    "func_size": 1110,
+    "func_line": 2027586,
+    "hit_lines": 1,
+    "first_line": 2027829
+   },
+   {
+    "func": 64975,
+    "func_name": "",
+    "func_size": 1110,
+    "func_line": 2119747,
+    "hit_lines": 1,
+    "first_line": 2119990
+   },
+   {
+    "func": 73293,
+    "func_name": "StudyLandingScreen",
+    "func_size": 2079,
+    "func_line": 2483430,
+    "hit_lines": 1,
+    "first_line": 2483566
+   },
+   {
+    "func": 73298,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 2483967,
+    "hit_lines": 1,
+    "first_line": 2483979
+   },
+   {
+    "func": 73303,
+    "func_name": "",
+    "func_size": 98,
+    "func_line": 2484078,
+    "hit_lines": 1,
+    "first_line": 2484104
+   },
+   {
+    "func": 74564,
+    "func_name": "renderCell",
+    "func_size": 472,
+    "func_line": 2544041,
+    "hit_lines": 1,
+    "first_line": 2544144
+   },
+   {
+    "func": 74885,
+    "func_name": "",
+    "func_size": 280,
+    "func_line": 2560407,
+    "hit_lines": 1,
+    "first_line": 2560452
+   },
+   {
+    "func": 75563,
+    "func_name": "WordListDetailHeader",
+    "func_size": 470,
+    "func_line": 2590321,
+    "hit_lines": 1,
+    "first_line": 2590403
+   }
+  ],
+  "total_funcs": 38
+ },
+ "streak": {
+  "count": 40,
+  "functions": [
+   {
+    "func": 58999,
+    "func_name": "WeeklyStudyCard",
+    "func_size": 770,
+    "func_line": 1895793,
+    "hit_lines": 3,
+    "first_line": 1895800
+   },
+   {
+    "func": 22398,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 843825,
+    "hit_lines": 2,
+    "first_line": 843836
+   },
+   {
+    "func": 22423,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 846288,
+    "hit_lines": 2,
+    "first_line": 846299
+   },
+   {
+    "func": 22427,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 846476,
+    "hit_lines": 2,
+    "first_line": 846522
+   },
+   {
+    "func": 22448,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 848752,
+    "hit_lines": 2,
+    "first_line": 848763
+   },
+   {
+    "func": 56317,
+    "func_name": "computeMission",
+    "func_size": 423,
+    "func_line": 1788251,
+    "hit_lines": 2,
+    "first_line": 1788287
+   },
+   {
+    "func": 56321,
+    "func_name": "DashboardContent",
+    "func_size": 5608,
+    "func_line": 1788485,
+    "hit_lines": 2,
+    "first_line": 1788669
+   },
+   {
+    "func": 74517,
+    "func_name": "getStatsAfterAnswer",
+    "func_size": 104,
+    "func_line": 2541814,
+    "hit_lines": 2,
+    "first_line": 2541823
+   },
+   {
+    "func": 74766,
+    "func_name": "",
+    "func_size": 112,
+    "func_line": 2554579,
+    "hit_lines": 2,
+    "first_line": 2554589
+   },
+   {
+    "func": 74903,
+    "func_name": "TypingTrainingScreen",
+    "func_size": 5051,
+    "func_line": 2561179,
+    "hit_lines": 2,
+    "first_line": 2561320
+   },
+   {
+    "func": 74929,
+    "func_name": "",
+    "func_size": 131,
+    "func_line": 2562999,
+    "hit_lines": 2,
+    "first_line": 2563009
+   },
+   {
+    "func": 22393,
+    "func_name": "",
+    "func_size": 177,
+    "func_line": 843279,
+    "hit_lines": 1,
+    "first_line": 843285
+   },
+   {
+    "func": 22402,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 844013,
+    "hit_lines": 1,
+    "first_line": 844059
+   },
+   {
+    "func": 22404,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 844133,
+    "hit_lines": 1,
+    "first_line": 844165
+   },
+   {
+    "func": 22418,
+    "func_name": "",
+    "func_size": 177,
+    "func_line": 845742,
+    "hit_lines": 1,
+    "first_line": 845748
+   },
+   {
+    "func": 22421,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 846006,
+    "hit_lines": 1,
+    "first_line": 846145
+   },
+   {
+    "func": 22429,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 846596,
+    "hit_lines": 1,
+    "first_line": 846628
+   },
+   {
+    "func": 22443,
+    "func_name": "",
+    "func_size": 177,
+    "func_line": 848206,
+    "hit_lines": 1,
+    "first_line": 848212
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 1,
+    "first_line": 848986
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 1,
+    "first_line": 849092
+   },
+   {
+    "func": 74518,
+    "func_name": "getStatsAfterSkip",
+    "func_size": 54,
+    "func_line": 2541849,
+    "hit_lines": 1,
+    "first_line": 2541863
+   },
+   {
+    "func": 74521,
+    "func_name": "useIpaTraining",
+    "func_size": 1727,
+    "func_line": 2541943,
+    "hit_lines": 1,
+    "first_line": 2541991
+   },
+   {
+    "func": 74532,
+    "func_name": "?anon_0_",
+    "func_size": 418,
+    "func_line": 2542673,
+    "hit_lines": 1,
+    "first_line": 2542759
+   },
+   {
+    "func": 74750,
+    "func_name": "SyllableQuizScreen",
+    "func_size": 3744,
+    "func_line": 2553222,
+    "hit_lines": 1,
+    "first_line": 2553336
+   },
+   {
+    "func": 74772,
+    "func_name": "",
+    "func_size": 54,
+    "func_line": 2554753,
+    "hit_lines": 1,
+    "first_line": 2554767
+   },
+   {
+    "func": 74778,
+    "func_name": "onRestart",
+    "func_size": 136,
+    "func_line": 2554864,
+    "hit_lines": 1,
+    "first_line": 2554875
+   },
+   {
+    "func": 74923,
+    "func_name": "?anon_0_",
+    "func_size": 416,
+    "func_line": 2562681,
+    "hit_lines": 1,
+    "first_line": 2562730
+   },
+   {
+    "func": 74938,
+    "func_name": "",
+    "func_size": 50,
+    "func_line": 2563240,
+    "hit_lines": 1,
+    "first_line": 2563256
+   }
+  ],
+  "total_funcs": 28
+ },
+ "熟词": {
+  "count": 0
+ },
+ "义项": {
+  "count": 24,
+  "functions": [
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 9,
+    "first_line": 848380
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 4,
+    "first_line": 848690
+   },
+   {
+    "func": 22455,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 849148,
+    "hit_lines": 3,
+    "first_line": 849188
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 2,
+    "first_line": 848949
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 1,
+    "first_line": 849598
+   },
+   {
+    "func": 22460,
+    "func_name": "",
+    "func_size": 521,
+    "func_line": 849626,
+    "hit_lines": 1,
+    "first_line": 849706
+   },
+   {
+    "func": 67221,
+    "func_name": "senseBadge",
+    "func_size": 38,
+    "func_line": 2198910,
+    "hit_lines": 1,
+    "first_line": 2198918
+   },
+   {
+    "func": 67222,
+    "func_name": "newSenseBadge",
+    "func_size": 38,
+    "func_line": 2198928,
+    "hit_lines": 1,
+    "first_line": 2198936
+   },
+   {
+    "func": 69232,
+    "func_name": "vocabAssetId",
+    "func_size": 129,
+    "func_line": 2297104,
+    "hit_lines": 1,
+    "first_line": 2297129
+   },
+   {
+    "func": 72194,
+    "func_name": "V3ShowcaseScreen",
+    "func_size": 4905,
+    "func_line": 2433782,
+    "hit_lines": 1,
+    "first_line": 2434313
+   }
+  ],
+  "total_funcs": 10
+ },
+ "音节训练": {
+  "count": 5,
+  "functions": [
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 1,
+    "first_line": 848380
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 1,
+    "first_line": 848520
+   },
+   {
+    "func": 22449,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 848818,
+    "hit_lines": 1,
+    "first_line": 848823
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 1,
+    "first_line": 848881
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 1,
+    "first_line": 849071
+   }
+  ],
+  "total_funcs": 5
+ },
+ "声调": {
+  "count": 76,
+  "functions": [
+   {
+    "func": 22467,
+    "func_name": "",
+    "func_size": 3390,
+    "func_line": 850039,
+    "hit_lines": 25,
+    "first_line": 850051
+   },
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 14,
+    "first_line": 849243
+   },
+   {
+    "func": 22466,
+    "func_name": "",
+    "func_size": 815,
+    "func_line": 849905,
+    "hit_lines": 12,
+    "first_line": 849914
+   },
+   {
+    "func": 67212,
+    "func_name": "",
+    "func_size": 3328,
+    "func_line": 2198097,
+    "hit_lines": 8,
+    "first_line": 2198137
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 3,
+    "first_line": 848486
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 2,
+    "first_line": 848702
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 2,
+    "first_line": 849124
+   },
+   {
+    "func": 22455,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 849148,
+    "hit_lines": 2,
+    "first_line": 849209
+   },
+   {
+    "func": 57522,
+    "func_name": "",
+    "func_size": 718,
+    "func_line": 1834535,
+    "hit_lines": 1,
+    "first_line": 1834604
+   },
+   {
+    "func": 59155,
+    "func_name": "",
+    "func_size": 322,
+    "func_line": 1901826,
+    "hit_lines": 1,
+    "first_line": 1901868
+   },
+   {
+    "func": 69220,
+    "func_name": "",
+    "func_size": 1022,
+    "func_line": 2296634,
+    "hit_lines": 1,
+    "first_line": 2296695
+   },
+   {
+    "func": 71439,
+    "func_name": "",
+    "func_size": 491,
+    "func_line": 2391968,
+    "hit_lines": 1,
+    "first_line": 2392008
+   },
+   {
+    "func": 74053,
+    "func_name": "",
+    "func_size": 2572,
+    "func_line": 2516537,
+    "hit_lines": 1,
+    "first_line": 2516819
+   },
+   {
+    "func": 74123,
+    "func_name": "",
+    "func_size": 24106,
+    "func_line": 2519253,
+    "hit_lines": 1,
+    "first_line": 2520819
+   },
+   {
+    "func": 74377,
+    "func_name": "lowTone",
+    "func_size": 102,
+    "func_line": 2534972,
+    "hit_lines": 1,
+    "first_line": 2534990
+   },
+   {
+    "func": 74398,
+    "func_name": "",
+    "func_size": 193,
+    "func_line": 2536143,
+    "hit_lines": 1,
+    "first_line": 2536167
+   }
+  ],
+  "total_funcs": 16
+ },
+ "词典": {
+  "count": 34,
+  "functions": [
+   {
+    "func": 22455,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 849148,
+    "hit_lines": 12,
+    "first_line": 849153
+   },
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 9,
+    "first_line": 849241
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 4,
+    "first_line": 848246
+   },
+   {
+    "func": 22458,
+    "func_name": "",
+    "func_size": 897,
+    "func_line": 849432,
+    "hit_lines": 2,
+    "first_line": 849448
+   },
+   {
+    "func": 22443,
+    "func_name": "",
+    "func_size": 177,
+    "func_line": 848206,
+    "hit_lines": 1,
+    "first_line": 848222
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 1,
+    "first_line": 848483
+   },
+   {
+    "func": 22449,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 848818,
+    "hit_lines": 1,
+    "first_line": 848823
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 1,
+    "first_line": 849600
+   },
+   {
+    "func": 22460,
+    "func_name": "",
+    "func_size": 521,
+    "func_line": 849626,
+    "hit_lines": 1,
+    "first_line": 849706
+   },
+   {
+    "func": 22462,
+    "func_name": "",
+    "func_size": 144,
+    "func_line": 849739,
+    "hit_lines": 1,
+    "first_line": 849763
+   },
+   {
+    "func": 22466,
+    "func_name": "",
+    "func_size": 815,
+    "func_line": 849905,
+    "hit_lines": 1,
+    "first_line": 849984
+   }
+  ],
+  "total_funcs": 11
+ },
+ "词书": {
+  "count": 30,
+  "functions": [
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 14,
+    "first_line": 849573
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 6,
+    "first_line": 848671
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 2,
+    "first_line": 848258
+   },
+   {
+    "func": 22449,
+    "func_name": "",
+    "func_size": 53,
+    "func_line": 848818,
+    "hit_lines": 2,
+    "first_line": 848823
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 2,
+    "first_line": 848962
+   },
+   {
+    "func": 22455,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 849148,
+    "hit_lines": 2,
+    "first_line": 849162
+   },
+   {
+    "func": 22451,
+    "func_name": "",
+    "func_size": 445,
+    "func_line": 848856,
+    "hit_lines": 1,
+    "first_line": 848921
+   },
+   {
+    "func": 22465,
+    "func_name": "",
+    "func_size": 160,
+    "func_line": 849871,
+    "hit_lines": 1,
+    "first_line": 849883
+   }
+  ],
+  "total_funcs": 8
+ },
+ "Grade": {
+  "count": 0
+ },
+ "Switch": {
+  "count": 116,
+  "functions": [
+   {
+    "func": 73318,
+    "func_name": "StudySessionScreenInner",
+    "func_size": 11817,
+    "func_line": 2484708,
+    "hit_lines": 9,
+    "first_line": 2486161
+   },
+   {
+    "func": 31704,
+    "func_name": "",
+    "func_size": 605092,
+    "func_line": 1152196,
+    "hit_lines": 8,
+    "first_line": 1170204
+   },
+   {
+    "func": 14154,
+    "func_name": "",
+    "func_size": 151,
+    "func_line": 548647,
+    "hit_lines": 3,
+    "first_line": 548665
+   },
+   {
+    "func": 30763,
+    "func_name": "",
+    "func_size": 75,
+    "func_line": 1123279,
+    "hit_lines": 3,
+    "first_line": 1123287
+   },
+   {
+    "func": 60056,
+    "func_name": "publish",
+    "func_size": 415,
+    "func_line": 1942519,
+    "hit_lines": 3,
+    "first_line": 1942530
+   },
+   {
+    "func": 3843,
+    "func_name": "",
+    "func_size": 1383,
+    "func_line": 191786,
+    "hit_lines": 2,
+    "first_line": 191863
+   },
+   {
+    "func": 4511,
+    "func_name": "",
+    "func_size": 1291,
+    "func_line": 210068,
+    "hit_lines": 2,
+    "first_line": 210104
+   },
+   {
+    "func": 4630,
+    "func_name": "",
+    "func_size": 209,
+    "func_line": 212764,
+    "hit_lines": 2,
+    "first_line": 212795
+   },
+   {
+    "func": 12386,
+    "func_name": "",
+    "func_size": 131,
+    "func_line": 478924,
+    "hit_lines": 2,
+    "first_line": 478941
+   },
+   {
+    "func": 13458,
+    "func_name": "",
+    "func_size": 1291,
+    "func_line": 516830,
+    "hit_lines": 2,
+    "first_line": 516866
+   },
+   {
+    "func": 30769,
+    "func_name": "partialize",
+    "func_size": 27,
+    "func_line": 1123407,
+    "hit_lines": 2,
+    "first_line": 1123416
+   },
+   {
+    "func": 56518,
+    "func_name": "",
+    "func_size": 105,
+    "func_line": 1798662,
+    "hit_lines": 2,
+    "first_line": 1798679
+   },
+   {
+    "func": 57201,
+    "func_name": "",
+    "func_size": 631,
+    "func_line": 1821670,
+    "hit_lines": 2,
+    "first_line": 1821714
+   },
+   {
+    "func": 57491,
+    "func_name": "",
+    "func_size": 413,
+    "func_line": 1832461,
+    "hit_lines": 2,
+    "first_line": 1832471
+   },
+   {
+    "func": 57506,
+    "func_name": "CurrentWordbookRow",
+    "func_size": 103,
+    "func_line": 1833262,
+    "hit_lines": 2,
+    "first_line": 1833269
+   },
+   {
+    "func": 60055,
+    "func_name": "transform",
+    "func_size": 576,
+    "func_line": 1942384,
+    "hit_lines": 2,
+    "first_line": 1942419
+   },
+   {
+    "func": 68710,
+    "func_name": "",
+    "func_size": 249,
+    "func_line": 2267204,
+    "hit_lines": 2,
+    "first_line": 2267221
+   },
+   {
+    "func": 69033,
+    "func_name": "ConversationSettingsScreen",
+    "func_size": 1638,
+    "func_line": 2288872,
+    "hit_lines": 2,
+    "first_line": 2288965
+   },
+   {
+    "func": 72114,
+    "func_name": "",
+    "func_size": 1060,
+    "func_line": 2429380,
+    "hit_lines": 2,
+    "first_line": 2429393
+   },
+   {
+    "func": 72124,
+    "func_name": "DevToolsScreen",
+    "func_size": 4030,
+    "func_line": 2429792,
+    "hit_lines": 2,
+    "first_line": 2430112
+   },
+   {
+    "func": 72134,
+    "func_name": "?anon_0_",
+    "func_size": 298,
+    "func_line": 2430832,
+    "hit_lines": 2,
+    "first_line": 2430892
+   },
+   {
+    "func": 73293,
+    "func_name": "StudyLandingScreen",
+    "func_size": 2079,
+    "func_line": 2483430,
+    "hit_lines": 2,
+    "first_line": 2483824
+   },
+   {
+    "func": 74750,
+    "func_name": "SyllableQuizScreen",
+    "func_size": 3744,
+    "func_line": 2553222,
+    "hit_lines": 2,
+    "first_line": 2553986
+   },
+   {
+    "func": 1808,
+    "func_name": "describeFiber",
+    "func_size": 249,
+    "func_line": 105721,
+    "hit_lines": 1,
+    "first_line": 105729
+   },
+   {
+    "func": 2089,
+    "func_name": "attemptEarlyBailoutIfNoScheduledUpdate",
+    "func_size": 638,
+    "func_line": 118804,
+    "hit_lines": 1,
+    "first_line": 118813
+   },
+   {
+    "func": 2090,
+    "func_name": "beginWork",
+    "func_size": 2557,
+    "func_line": 118967,
+    "hit_lines": 1,
+    "first_line": 119014
+   },
+   {
+    "func": 2098,
+    "func_name": "completeWork",
+    "func_size": 3238,
+    "func_line": 120073,
+    "hit_lines": 1,
+    "first_line": 120083
+   },
+   {
+    "func": 2099,
+    "func_name": "unwindWork",
+    "func_size": 587,
+    "func_line": 120854,
+    "hit_lines": 1,
+    "first_line": 120861
+   },
+   {
+    "func": 2100,
+    "func_name": "unwindInterruptedWork",
+    "func_size": 259,
+    "func_line": 121016,
+    "hit_lines": 1,
+    "first_line": 121023
+   },
+   {
+    "func": 2109,
+    "func_name": "commitBeforeMutationEffects",
+    "func_size": 493,
+    "func_line": 121460,
+    "hit_lines": 1,
+    "first_line": 121497
+   },
+   {
+    "func": 2110,
+    "func_name": "commitLayoutEffectOnFiber",
+    "func_size": 1101,
+    "func_line": 121590,
+    "hit_lines": 1,
+    "first_line": 121605
+   },
+   {
+    "func": 2113,
+    "func_name": "commitDeletionEffectsOnFiber",
+    "func_size": 471,
+    "func_line": 121928,
+    "hit_lines": 1,
+    "first_line": 121954
+   },
+   {
+    "func": 2118,
+    "func_name": "commitMutationEffectsOnFiber",
+    "func_size": 1464,
+    "func_line": 122204,
+    "hit_lines": 1,
+    "first_line": 122218
+   },
+   {
+    "func": 2121,
+    "func_name": "recursivelyTraverseDisappearLayoutEffects",
+    "func_size": 270,
+    "func_line": 122616,
+    "hit_lines": 1,
+    "first_line": 122633
+   },
+   {
+    "func": 2122,
+    "func_name": "recursivelyTraverseReappearLayoutEffects",
+    "func_size": 602,
+    "func_line": 122684,
+    "hit_lines": 1,
+    "first_line": 122717
+   },
+   {
+    "func": 2126,
+    "func_name": "commitPassiveMountOnFiber",
+    "func_size": 967,
+    "func_line": 122943,
+    "hit_lines": 1,
+    "first_line": 122960
+   },
+   {
+    "func": 2301,
+    "func_name": "describeFiber",
+    "func_size": 249,
+    "func_line": 132776,
+    "hit_lines": 1,
+    "first_line": 132784
+   },
+   {
+    "func": 2595,
+    "func_name": "attemptEarlyBailoutIfNoScheduledUpdate",
+    "func_size": 639,
+    "func_line": 146622,
+    "hit_lines": 1,
+    "first_line": 146631
+   },
+   {
+    "func": 2596,
+    "func_name": "beginWork",
+    "func_size": 2558,
+    "func_line": 146785,
+    "hit_lines": 1,
+    "first_line": 146832
+   },
+   {
+    "func": 2600,
+    "func_name": "completeWork",
+    "func_size": 3215,
+    "func_line": 147590,
+    "hit_lines": 1,
+    "first_line": 147600
+   }
+  ],
+  "total_funcs": 77
+ },
+ "新词": {
+  "count": 26,
+  "functions": [
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 11,
+    "first_line": 848671
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 3,
+    "first_line": 848268
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 3,
+    "first_line": 848947
+   },
+   {
+    "func": 22448,
+    "func_name": "",
+    "func_size": 359,
+    "func_line": 848752,
+    "hit_lines": 2,
+    "first_line": 848790
+   },
+   {
+    "func": 22459,
+    "func_name": "",
+    "func_size": 321,
+    "func_line": 849568,
+    "hit_lines": 2,
+    "first_line": 849598
+   },
+   {
+    "func": 22455,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 849148,
+    "hit_lines": 1,
+    "first_line": 849163
+   },
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 1,
+    "first_line": 849374
+   },
+   {
+    "func": 22462,
+    "func_name": "",
+    "func_size": 144,
+    "func_line": 849739,
+    "hit_lines": 1,
+    "first_line": 849754
+   },
+   {
+    "func": 22463,
+    "func_name": "",
+    "func_size": 503,
+    "func_line": 849773,
+    "hit_lines": 1,
+    "first_line": 849825
+   },
+   {
+    "func": 72194,
+    "func_name": "V3ShowcaseScreen",
+    "func_size": 4905,
+    "func_line": 2433782,
+    "hit_lines": 1,
+    "first_line": 2433999
+   }
+  ],
+  "total_funcs": 10
+ },
+ "复习计划": {
+  "count": 0
+ },
+ "正确率": {
+  "count": 7,
+  "functions": [
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 1,
+    "first_line": 848405
+   },
+   {
+    "func": 22446,
+    "func_name": "",
+    "func_size": 1002,
+    "func_line": 848470,
+    "hit_lines": 1,
+    "first_line": 848499
+   },
+   {
+    "func": 22447,
+    "func_name": "",
+    "func_size": 738,
+    "func_line": 848632,
+    "hit_lines": 1,
+    "first_line": 848704
+   },
+   {
+    "func": 22452,
+    "func_name": "",
+    "func_size": 505,
+    "func_line": 848940,
+    "hit_lines": 1,
+    "first_line": 848974
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 1,
+    "first_line": 849092
+   },
+   {
+    "func": 22458,
+    "func_name": "",
+    "func_size": 897,
+    "func_line": 849432,
+    "hit_lines": 1,
+    "first_line": 849441
+   },
+   {
+    "func": 22466,
+    "func_name": "",
+    "func_size": 815,
+    "func_line": 849905,
+    "hit_lines": 1,
+    "first_line": 850027
+   }
+  ],
+  "total_funcs": 7
+ },
+ "熟练度": {
+  "count": 4,
+  "functions": [
+   {
+    "func": 22456,
+    "func_name": "",
+    "func_size": 1183,
+    "func_line": 849232,
+    "hit_lines": 2,
+    "first_line": 849366
+   },
+   {
+    "func": 22444,
+    "func_name": "",
+    "func_size": 1047,
+    "func_line": 848240,
+    "hit_lines": 1,
+    "first_line": 848398
+   },
+   {
+    "func": 22454,
+    "func_name": "",
+    "func_size": 563,
+    "func_line": 849060,
+    "hit_lines": 1,
+    "first_line": 849102
+   }
+  ],
+  "total_funcs": 3
+ },
+ "掌握度": {
+  "count": 0
+ }
+}
