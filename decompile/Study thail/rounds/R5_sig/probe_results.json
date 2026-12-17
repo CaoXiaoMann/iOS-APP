@@ -1,10 +1,50 @@
 [
   {
-    "variant": "C",
+    "variant": "A",
+    "method": "GET",
+    "url": "https://studythai.ai/api/study/due-count?currentWordListId=test",
     "status": "403",
-    "code": "INVALID_SIGNATURE",
     "body": "{\"error\":\"INVALID_SIGNATURE\",\"code\":\"INVALID_SIGNATURE\"}",
-    "signature": "C5bX1bObyP7+GVMxllmnrsomTqVt4q9mqSVo2MARoeQ=",
-    "canonical": "v1\nGET\n/api/study/due-count\ncurrentWordListId=test\n1797491909712\n8a9b4acb6dc4ce476907c771\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nios\n1.0.16\n258\nios:v1"
+    "probe_file": "probes/r5_probe_api_study_due-count_A.txt"
+  },
+  {
+    "variant": "B",
+    "method": "GET",
+    "url": "https://studythai.ai/api/study/due-count?currentWordListId=test",
+    "status": "200",
+    "body": "{\"count\":0}",
+    "probe_file": "probes/r5_probe_api_study_due-count_B.txt"
+  },
+  {
+    "variant": "C",
+    "method": "GET",
+    "url": "https://studythai.ai/api/study/due-count?currentWordListId=test",
+    "status": "403",
+    "body": "{\"error\":\"INVALID_SIGNATURE\",\"code\":\"INVALID_SIGNATURE\"}",
+    "probe_file": "probes/r5_probe_api_study_due-count_C.txt"
+  },
+  {
+    "variant": "B",
+    "method": "GET",
+    "url": "https://studythai.ai/api/study/session/v3?currentWordListId=test&locale=zh&mode=learn",
+    "status": "401",
+    "body": "{\"error\":\"请先登录\"}",
+    "probe_file": "probes/r5_probe_api_study_session_v3_B.txt"
+  },
+  {
+    "variant": "A",
+    "method": "GET",
+    "url": "https://studythai.ai/api/study/word-lists",
+    "status": "403",
+    "body": "{\"error\":\"INVALID_SIGNATURE\",\"code\":\"INVALID_SIGNATURE\"}",
+    "probe_file": "probes/r5_probe_api_study_word-lists_A.txt"
+  },
+  {
+    "variant": "B",
+    "method": "GET",
+    "url": "https://studythai.ai/api/study/word-lists",
+    "status": "401",
+    "body": "{\"error\":\"请先登录\",\"code\":\"UNAUTHORIZED\"}",
+    "probe_file": "probes/r5_probe_api_study_word-lists_B.txt"
   }
 ]

@@ -16,6 +16,8 @@ def load_cmds():
 CMDS = load_cmds()
 FIX_CACHE = {}
 
+IMAGE_BASE = 0x100000000
+
 def parse_fixups():
     if FIX_CACHE: return FIX_CACHE
     c = [x for x in CMDS if x[0] == 0x80000034]
@@ -25,27 +27,21 @@ def parse_fixups():
     base = dataoff
     ver, starts_off, imports_off, symbols_off, nimports, ifmt, sfmt = struct.unpack_from('<7I', DATA, base)
     imports = []
+    def symname(noff):
+        e = DATA.find(b'\0', base + symbols_off + noff)
+        return DATA[base + symbols_off + noff:e].decode('utf-8', 'replace')
     for i in range(nimports):
         if ifmt == 1:
             v = struct.unpack_from('<I', DATA, base + imports_off + i*4)[0]
             nameoff = (v >> 9) & 0x7fffff
-        elif ifmt == 3:  # DYLD_CHAINED_IMPORT_ADDEND64
-            v = struct.unpack_from('<Q', DATA, base + imports_off + i*8)[0]
+        elif ifmt == 3:  # DYLD_CHAINED_IMPORT_ADDEND64 (16 bytes each)
+            v = struct.unpack_from('<Q', DATA, base + imports_off + i*16)[0]
             nameoff = (v >> 32) & 0xffffffff
         elif ifmt == 2:  # DYLD_CHAINED_IMPORT_ADDEND
             v = struct.unpack_from('<I', DATA, base + imports_off + i*4)[0]
             nameoff = (v >> 9) & 0x7fffff
         else:
             raise SystemExit('unsupported imports_format %d' % ifmt)
-        imports.append(symname(nameoff))
-    def symname(noff):
-        e = DATA.find(b'\0', base + symbols_off + noff)
-        return DATA[base + symbols_off + noff:e].decode('utf-8', 'replace')
-    imports = []
-    for i in range(nimports):
-        v = struct.unpack_from('<I', DATA, base + imports_off + i*4)[0]
-        libord = v & 0xff
-        nameoff = (v >> 9) & 0x7fffff
         imports.append(symname(nameoff))
     # segment info
     img = base + starts_off
@@ -59,7 +55,7 @@ def parse_fixups():
         pages = struct.unpack_from('<%dH' % page_count, DATA, si + 22)
         for pg, start in enumerate(pages):
             if start == 0xFFFF: continue
-            addr = seg_offset + pg * page_size + start
+            addr = IMAGE_BASE + seg_offset + pg * page_size + start
             while True:
                 fo = va_to_off(addr)
                 if fo is None: break

@@ -110,7 +110,10 @@ cp1 "$D/R5_pkg/assemble_v3.sh"  "$OUT/artifacts/scripts/R5pkg_assemble_v3.sh"
 cp1 "$D/R5_pkg/verify_zip.py"   "$OUT/artifacts/scripts/R5pkg_verify_zip.py"
 cp1 "$ROOT/decrypted/build_zip.sh" "$OUT/artifacts/scripts/R5pkg_build_zip.sh"
 for f in "$D"/R5_sig/tools/*.py; do [ -f "$f" ] && cp1 "$f" "$OUT/artifacts/scripts/R5sig_$(basename "$f")"; done
-for f in "$D"/R5_sig/*.md;       do [ -f "$f" ] && cp1 "$f" "$OUT/artifacts/scripts/R5sig_$(basename "$f")"; done
+for f in "$D"/R5_sig/*.py;       do [ -f "$f" ] && cp1 "$f" "$OUT/artifacts/scripts/R5sig_$(basename "$f")"; done
+for f in "$D"/R5_sig/probes/*.txt; do [ -f "$f" ] && cp1 "$f" "$OUT/artifacts/probes/$(basename "$f")"; done
+for f in "$D"/R5_sig/*.json;     do [ -f "$f" ] && cp1 "$f" "$OUT/artifacts/audit/$(basename "$f")"; done
+for f in "$D"/R5_sig/*.md;       do [ -f "$f" ] && cp1 "$f" "$OUT/reports/R5_SIG_$(basename "$f")"; done
 [ -f "$D/R5_sig/EVIDENCE.md" ] && cp1 "$D/R5_sig/EVIDENCE.md" "$OUT/reports/EVIDENCE_R5_sig.md"
 
 # ---------- slices/ ----------
