@@ -1,5 +1,5 @@
 # StudyThai.ai 1.0.16 decompile artifacts SHA256
-# generated: 2026-12-17T05:40:58Z
+# generated: 2026-12-17T05:46:06Z
 2e16c4ff92e988ada833a387f29920ad856d2f9b2ad5c4d87eb7904bdabc1250  ./artifacts/api_endpoints.txt
 40405fafd8de65f9160bf868aff87f2e85455a2d49692c95680183419d6f749f  ./artifacts/decompile.log
 0ab67e98d6639f799e4a32fe102403e172c934c675315adfc3d6ab353e762399  ./artifacts/decompiled.js.gz
@@ -211,4 +211,5 @@ a1d84a230a38111c358e523b1d2ebc70c6ee40bd61c7c315772e4b8754990ad8  ./reports/B_RE
 f0dd2de2035e7d55500bd2ebfb752db40b1e7ae32abc46fa6f71f7fa00f2d05f  ./reports/C_REPORT.md
 86a65f2b0226cd25ee81cf652baa955e41e9911f61b9636016ee6490e378f8c8  ./reports/C_summary.md
 f887c2835f3f074dfcdedc62e668cead87b6c7487b08edb6382c8110bafc7bd9  ./reports/R2_contract.md
+64ceb11bfe05a22fd02486c006c1084c0bc490d09b9c5a8ec71164fce6d91d80  ./reports/R2_learn.md
 3d7cb284c866abb828cb94e1a203f115e55a43b797afd9c88f3318e346934cf6  ./reports/R2_review.md
