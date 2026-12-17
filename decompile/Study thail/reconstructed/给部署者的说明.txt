@@ -1,0 +1,28 @@
+【StudyThai 学新词 & 复习 克隆 — 给部署同学的说明】
+
+代码仓库（GitHub）
+https://github.com/CaoXiaoMann/iOS-APP/tree/main/decompile/Study%20thail/reconstructed
+
+① 只想看效果（零依赖网页）
+· 单文件：https://raw.githubusercontent.com/CaoXiaoMann/iOS-APP/main/decompile/Study%20thail/reconstructed/prototype/StudyThai-clone.html
+· 下载后双击即可打开（手机浏览器也能开）
+
+② 部署网页
+· 把 prototype/ 整个目录放进任意静态托管（Vercel / Netlify / GitHub Pages / nginx）
+· 本地预览：node test.js（应 89 通过）+ python3 -m http.server 8080
+
+③ 做成 App（React Native / Expo）
+git clone https://github.com/CaoXiaoMann/iOS-APP.git
+cd "iOS-APP/decompile/Study thail/reconstructed/rn"
+然后按 DEPLOYMENT.md §4：
+npx create-expo-app@latest studythai-clone --template tabs
+cp -R rn/app/. studythai-clone/app/
+cp -R rn/src ./studythai-clone/src
+cd studythai-clone && npx expo start
+
+④ 说明书
+· 部署说明：https://github.com/CaoXiaoMann/iOS-APP/blob/main/decompile/Study%20thail/reconstructed/DEPLOYMENT.md
+· 界面/按钮/参数/题型规格：https://github.com/CaoXiaoMann/iOS-APP/blob/main/decompile/Study%20thail/reconstructed/UI_SPEC.md
+· 验收报告：https://github.com/CaoXiaoMann/iOS-APP/blob/main/decompile/Study%20thail/reconstructed/CLONE_VERIFICATION.md
+
+说明：这是根据反编译证据做的等价重写（非原始源码）。数据默认是本地 mock；接真实服务端需补请求签名与登录（见 DEPLOYMENT.md §4 B5）。
