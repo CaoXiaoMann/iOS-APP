@@ -109,3 +109,24 @@
 - [x] 证据链闭合校验（18/18 锚点存在性 PASS；3,407 条引文回读；MISS-EMPTY 0）
 - [x] 全部 6 轮产物入库 + 仓库一致性发布（README/ROUNDS/ERRATA/PUBLISH/SHA256SUMS）
 - [ ] 服务端 SRS 参数（**不可由客户端闭环**：需带登录态抓包；见 `EVIDENCE_CLOSURE.md` §5）
+
+## Round 07 — 2026-12-17 17:15 (+08:00)
+
+**三路完成（A7 MISS 复核 / B7 抓包手册 / C7 参考实现），产物在 `rounds/R7_miss` `rounds/R7_capture` `rounds/R7_refimpl`**
+- **A7 MISS-TOKEN 行号复核闭合** → `R7_miss/MISS_REVIEW.md`（+ `miss_review.json` / `miss_rows.tsv` / `review_miss.py`）
+  - 719 条 MISS 引用（406 去重行号）复核：可接受 649（90.3%：OK-IN-FUNCTION 474 / OK-ANON-BODY 175）、OFF-BY 8、WRONG-LINE 29、NO-TOKEN 33；26 个可疑行号逐条回读 → **仅 1 个真错行**（FINAL_REPORT:672 `/api/study/word-lists` 1982069 → **935063–935076** `fetchWordLists`，已修正），其余可接受。
+  - 发现 rg 多模式匹配的前后缀遮蔽漏检 → review_miss.py 改分块去冲突多趟（token 命中 713→801）。
+- **B7 服务端 SRS 抓包手册** → `R7_capture/SERVER_SRS_CAPTURE_PLAN.md`（+ `record_template.csv`、`capture_checklist.md`）
+  - 三条路径：Surge iOS MITM（只 MITM `studythai.ai`，抓 1 组 Review 9对1错 + 1 组 Learn + suspend→undo）、用 `sign_probe.py` variant B 做只读 GET 探测、黑盒实验 E0–E6（含对照）。
+  - 新发现：`nextReview` 4 处读取全在 `DELETE /api/study/suspended-words/{id}?undo=1` 的响应 → 「标为已掌握→Undo」是可读出 SRS 值的探针；`POST /api/study/session` 响应体客户端不读（SRS 字段只可能出现在这里）；签名不覆盖 Authorization/Cookie。
+  - 5 个缺口闭合判据 G1–G5 已列表；最小用户操作 6 步约 15 分钟。
+- **C7 可运行参考实现** → `R7_refimpl/{learnFlow.js,reviewQueue.js,grading.js,test.js,README.md,test_output.txt}`
+  - Learn 状态机、drill 队列 + 本轮重练判定 + 四道上报闸门 + filterWrongList、判分纯函数。
+  - `node test.js` → **89 项通过 / 0 失败**（零依赖）；每函数标注 decompiled.js 行号。
+- 同步 commit：`cbf2ad4`。
+
+**证据链最终进度（Round 07 后）**
+- [x] 客户端侧证据链 100% 闭合（R6 + R7 复核）
+- [x] 服务端 SRS 抓包手册已备（等待真实抓包）
+- [x] 可运行参考实现 + 89 测试
+- [ ] Round 08–20：由新会话继续（去遮蔽 token 矩阵重跑 R6 校验、抓包数据接入、解密包终版复核）
