@@ -1,5 +1,5 @@
 # StudyThai.ai 1.0.16 decompile artifacts SHA256
-# generated: 2026-12-17T07:05:13Z
+# generated: 2026-12-17T07:08:48Z
 2e16c4ff92e988ada833a387f29920ad856d2f9b2ad5c4d87eb7904bdabc1250  ./artifacts/api_endpoints.txt
 40405fafd8de65f9160bf868aff87f2e85455a2d49692c95680183419d6f749f  ./artifacts/decompile.log
 0ab67e98d6639f799e4a32fe102403e172c934c675315adfc3d6ab353e762399  ./artifacts/decompiled.js.gz
@@ -216,6 +216,7 @@ f887c2835f3f074dfcdedc62e668cead87b6c7487b08edb6382c8110bafc7bd9  ./reports/R2_c
 f488a2efdcb69b6b80331c1d87d6f1bc0a7fa30390e0ae70fd3a05d98216ec6e  ./reports/R3_map.md
 3f40957f7f321fcb374b9ab4b38b7474a3a0207e50f6d0ff01686ed6ba0672be  ./reports/R3_modules.md
 704bd8f0daffa04eb6d05d962a46fe8a9ff206bed89686fe40c79427b074dcc2  ./reports/R3_split.md
+a0f3dc462dffb22cefe7a078dd5abd03ab236f786b6b318eaa30a88ac955ef86  ./reports/R4_audit.md
 e048929aef34852469859aac02d4b5f835adc0d88263426e440236fe5fa20f5c  ./reports/R4_logic.md
 d17c93debb82f34cec770fa93b481cecb80e0f18cc1b20b3f4e97684970d205b  ./reports/R4_package.md
 50a5eeaaca5c2204e060a913993f743766ce9f31a71acb73237fbfbc8b719874  ./rounds/R2_contract/EVIDENCE.md
@@ -359,4 +360,5 @@ f3c425bf9500002c8a29d6bcf7c59ab67f4c44ef18168da5628aa34b100a4811  ./rounds/R4_lo
 55c63dd7415ca1f4ec53ea3bc5d92e470b5157ef1c2b32f70e0d3fd19dd6f7b0  ./rounds/R4_logic/PSEUDOCODE_REVIEW.md
 4db50b20de6303ef8c0e1b9acba35fd137585bcb03a78fbc800f11a06e273c99  ./rounds/R4_package/PACKAGING.md
 f88d7841da328177fddffab9cd1acd15a93660de2e8a653161aba116a65ae40f  ./rounds/R4_package/assemble.sh
-0f27e7c277751126c11961ee3b73dd26f3af5c33a92d1f51a7138a70bf6042f5  ./rounds/R5_report/FINAL_REPORT.md
+1a884c45606a20af6271e5d63c88c84062650924b3c0e693962e1de01068e5e3  ./rounds/R5_report/FINAL_REPORT.md
+dcec8766337588042daa1114ba23ea5370523dce3d88e8ce0bf6add75e0cca85  ./rounds/R5_sig/tools/macho_symtab.py
