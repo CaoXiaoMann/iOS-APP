@@ -1,0 +1,24 @@
+// M4 — defaultListenSource
+// decompiled.js L1443903..L1443923 (shown 21 lines)
+
+1443903:         r3 = function(a0) { // Original name: defaultListenSource, environment: r1
+1443904:             _fun57480: for(var _fun57480_ip = 0; ; ) switch(_fun57480_ip) {
+1443905: case 0:
+1443906:                 r0 = a0;
+1443907:                 r2 = r0.review;
+1443908:                 r1 = 0;
+1443909:                 if(!(!(r2 > r1))) { _fun57480_ip = 37; continue _fun57480 }
+1443910: case 15:
+1443911:                 r0 = r0.learned;
+1443912:                 if(!(!(r0 > r1))) { _fun57480_ip = 31; continue _fun57480 }
+1443913: case 25:
+1443914:                 r0 = 'new';
+1443915:                 return r0;
+1443916: case 31:
+1443917:                 r0 = 'learned';
+1443918:                 return r0;
+1443919: case 37:
+1443920:                 r0 = 'review';
+1443921:                 return r0;
+1443922:             }
+1443923:         };

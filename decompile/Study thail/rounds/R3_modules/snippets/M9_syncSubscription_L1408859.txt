@@ -1,0 +1,11 @@
+// M9 — syncSubscription
+// decompiled.js L1408859..L1408866 (shown 8 lines)
+
+1408859:         r1 = function() { // Original name: syncSubscription, environment: r2
+1408860:             r0 = _closure1_slot0;
+1408861:             r2 = r0.apiClient;
+1408862:             r1 = r2.post;
+1408863:             r0 = '/api/subscription/sync';
+1408864:             r0 = r1.bind(r2)(r0);
+1408865:             return r0;
+1408866:         };

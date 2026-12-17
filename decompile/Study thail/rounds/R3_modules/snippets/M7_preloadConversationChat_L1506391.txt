@@ -1,0 +1,33 @@
+// M7 — preloadConversationChat
+// decompiled.js L1506391..L1506420 (shown 30 lines)
+
+1506391:         r0 = function() { // Original name: preloadConversationChat, environment: r1
+1506392:             _fun59175: for(var _fun59175_ip = 0; ; ) switch(_fun59175_ip) {
+1506393: case 0:
+1506394:                 r1 = _closure1_slot2;
+1506395:                 if(r1) { _fun59175_ip = 71; continue _fun59175 }
+1506396: case 10:
+1506397:                 r3 = _closure1_slot0;
+1506398:                 r1 = _closure1_slot1;
+1506399:                 r2 = 1;
+1506400:                 r2 = r1[r2];
+1506401:                 r4 = undefined;
+1506402:                 r3 = r3.bind(r4)(r2);
+1506403:                 r2 = 0;
+1506404:                 r2 = r1[r2];
+1506405:                 r1 = r1.paths;
+1506406:                 r3 = r3.bind(r4)(r2, r1);
+1506407:                 r2 = r3.catch;
+1506408:                 r1 = function(a0) { // Environment: r1
+1506409:                     r0 = null;
+1506410:                     _closure1_slot2 = r0;
+1506411:                     r0 = a0;
+1506412:                     throw r0;
+1506413:                 };
+1506414:                 r1 = r2.bind(r3)(r1);
+1506415:                 _closure1_slot2 = r1;
+1506416: case 71:
+1506417:                 r0 = _closure1_slot2;
+1506418:                 return r0;
+1506419:             }
+1506420:         };

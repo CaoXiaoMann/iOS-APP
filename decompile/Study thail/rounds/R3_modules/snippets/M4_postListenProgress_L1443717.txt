@@ -1,0 +1,30 @@
+// M4 — postListenProgress
+// decompiled.js L1443717..L1443743 (shown 27 lines)
+
+1443717:         r0 = function(a0) { // Original name: postListenProgress, environment: r2
+1443718:             r1 = a0;
+1443719:             var _closure2_slot0 = r1;
+1443720:             r2 = _closure1_slot9;
+1443721:             r1 = undefined;
+1443722:             r0 = function() { // Environment: r0
+1443723:                 r0 = _closure1_slot6;
+1443724:                 r4 = r0.apiClient;
+1443725:                 r3 = r4.post;
+1443726:                 r2 = _closure2_slot0;
+1443727:                 r1 = {};
+1443728:                 r0 = true;
+1443729:                 r1['suppressPaymentRequired'] = r0;
+1443730:                 r0 = '/api/listen/progress';
+1443731:                 r2 = r3.bind(r4)(r0, r2, r1);
+1443732:                 r1 = r2.then;
+1443733:                 r0 = function(a0) { // Environment: r0
+1443734:                     r0 = a0;
+1443735:                     r0 = r0.freeSecondsLeft;
+1443736:                     return r0;
+1443737:                 };
+1443738:                 r0 = r1.bind(r2)(r0);
+1443739:                 return r0;
+1443740:             };
+1443741:             r0 = r2.bind(r1)(r0);
+1443742:             return r0;
+1443743:         };

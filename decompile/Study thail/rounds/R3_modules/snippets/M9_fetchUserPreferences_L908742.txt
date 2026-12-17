@@ -1,0 +1,11 @@
+// M9 — fetchUserPreferences
+// decompiled.js L908742..L908749 (shown 8 lines)
+
+908742:         r0 = function() { // Original name: fetchUserPreferences, environment: r2
+908743:             r0 = _closure1_slot0;
+908744:             r2 = r0.apiClient;
+908745:             r1 = r2.get;
+908746:             r0 = '/api/user/preferences';
+908747:             r0 = r1.bind(r2)(r0);
+908748:             return r0;
+908749:         };

@@ -1,0 +1,263 @@
+// M8 — LeaderboardPreview
+// decompiled.js L1445261..L1446082 (shown 260 lines)
+
+1445261:         r0 = function(a0) { // Original name: LeaderboardPreview, environment: r2
+1445262:             r0 = a0;
+1445263:             r6 = r0.style;
+1445264:             r0 = _closure1_slot3;
+1445265:             r1 = r0.useTranslation;
+1445266:             r3 = undefined;
+1445267:             r0 = 'dashboard';
+1445268:             r0 = r1.bind(r3)(r0);
+1445269:             r14 = r0.t;
+1445270:             var _closure2_slot0 = r14;
+1445271:             r0 = _closure1_slot10;
+1445272:             r0 = r0.useAppTheme;
+1445273:             r0 = r0.bind(r3)();
+1445274:             r12 = r0.surface;
+1445275:             var _closure2_slot1 = r12;
+1445276:             r0 = _closure1_slot9;
+1445277:             r2 = r0.useApi;
+1445278:             r1 = function() { // Environment: r5
+1445279:                 r1 = _closure1_slot8;
+1445280:                 r2 = r1.apiClient;
+1445281:                 r1 = r2.get;
+1445282:                 r4 = _closure1_slot15;
+1445283:                 r0 = global;
+1445284:                 r0 = r0.HermesInternal;
+1445285:                 r3 = r0.concat;
+1445286:                 r0 = '/api/leaderboard?type=weekly&limit=';
+1445287:                 r0 = r3.bind(r0)(r4);
+1445288:                 r0 = r1.bind(r2)(r0);
+1445289:                 return r0;
+1445290:             };
+1445291:             r0 = new Array(0);
+1445292:             r0 = r2.bind(r3)(r1, r0);
+1445293:             r7 = r0.data;
+1445294:             var _closure2_slot2 = r7;
+1445295:             r1 = r0.isLoading;
+1445296:             var _closure2_slot3 = r1;
+1445297:             r1 = r0.error;
+1445298:             var _closure2_slot4 = r1;
+1445299:             r0 = r0.refetch;
+1445300:             var _closure2_slot5 = r0;
+1445301:             r2 = _closure1_slot0;
+1445302:             r4 = r2.useRef;
+1445303:             r2 = false;
+1445304:             r2 = r4.bind(r3)(r2);
+1445305:             var _closure2_slot6 = r2;
+1445306:             r2 = _closure1_slot0;
+1445307:             r4 = r2.useEffect;
+1445308:             r2 = new Array(2);
+1445309:             r2[0] = r7;
+1445310:             r2[1] = r1;
+1445311:             r1 = function() { // Environment: r5
+1445312:                 _fun57512: for(var _fun57512_ip = 0; ; ) switch(_fun57512_ip) {
+1445313: case 0:
+1445314:                     r1 = _closure2_slot2;
+1445315:                     r2 = null;
+1445316:                     if(!(r1 == r2)) { _fun57512_ip = 21; continue _fun57512 }
+1445317: case 13:
+1445318:                     r1 = _closure2_slot4;
+1445319:                     if(!(r1 != r2)) { _fun57512_ip = 33; continue _fun57512 }
+1445320: case 21:
+1445321:                     r1 = _closure2_slot6;
+1445322:                     r0 = true;
+1445323:                     r1['current'] = r0;
+1445324: case 33:
+1445325:                     r0 = undefined;
+1445326:                     return r0;
+1445327:                 }
+1445328:             };
+1445329:             r1 = r4.bind(r3)(r1, r2);
+1445330:             r1 = _closure1_slot2;
+1445331:             r1 = r1.useFocusEffect;
+1445332:             r2 = _closure1_slot0;
+1445333:             r4 = r2.useCallback;
+1445334:             r2 = new Array(1);
+1445335:             r2[0] = r0;
+1445336:             r0 = function() { // Environment: r5
+1445337:                 _fun57513: for(var _fun57513_ip = 0; ; ) switch(_fun57513_ip) {
+1445338: case 0:
+1445339:                     r0 = _closure2_slot6;
+1445340:                     r2 = r0.current;
+1445341:                     r0 = undefined;
+1445342:                     if(r2) { _fun57513_ip = 19; continue _fun57513 }
+1445343: case 17:
+1445344:                     return r0;
+1445345: case 19:
+1445346:                     r1 = _closure2_slot5;
+1445347:                     r1 = r1.bind(r0)();
+1445348:                     return r0;
+1445349:                 }
+1445350:             };
+1445351:             r0 = r4.bind(r3)(r0, r2);
+1445352:             r0 = r1.bind(r3)(r0);
+1445353:             r0 = function(a0, a1, a2, a3, a4, a5) { // Original name: renderPodiumColumn, environment: r5
+1445354:                 _fun57514: for(var _fun57514_ip = 0; ; ) switch(_fun57514_ip) {
+1445355: case 0:
+1445356:                     r4 = a0;
+1445357:                     r12 = a1;
+1445358:                     r10 = a2;
+1445359:                     r17 = a3;
+1445360:                     r0 = _closure1_slot14;
+1445361:                     r3 = r0.jsxs;
+1445362:                     r0 = _closure1_slot1;
+1445363:                     r2 = r0.View;
+1445364:                     r1 = {};
+1445365:                     r9 = global;
+1445366:                     r0 = r9.HermesInternal;
+1445367:                     r5 = r0.concat;
+1445368:                     r0 = 'leaderboard-preview-row-';
+1445369:                     r0 = r5.bind(r0)(r12);
+1445370:                     r1['testID'] = r0;
+1445371:                     r18 = 1;
+1445372:                     r0 = 0;
+1445373:                     r11 = 'center';
+1445374:                     r5 = {'flex': 1, 'minWidth': 0, 'alignItems': 'center', 'gap': 2};
+1445375:                     r1['style'] = r5;
+1445376:                     r5 = _closure1_slot14;
+1445377:                     r7 = r5.jsx;
+1445378:                     r6 = _closure1_slot19;
+1445379:                     r5 = {};
+1445380:                     r8 = a5;
+1445381:                     r5['uri'] = r8;
+1445382:                     r5['label'] = r10;
+1445383:                     r14 = r4 === r0;
+1445384:                     r0 = 40;
+1445385:                     if(!r14) { _fun57514_ip = 130; continue _fun57514 }
+1445386: case 127:
+1445387:                     r0 = 48;
+1445388: case 130:
+1445389:                     r5['size'] = r0;
+1445390:                     r13 = _closure2_slot1;
+1445391:                     r5['surface'] = r13;
+1445392:                     r0 = undefined;
+1445393:                     r6 = r7.bind(r0)(r6, r5);
+1445394:                     r5 = new Array(4);
+1445395:                     r5[0] = r6;
+1445396:                     r6 = _closure1_slot14;
+1445397:                     r8 = r6.jsx;
+1445398:                     r6 = _closure1_slot4;
+1445399:                     r7 = r6.Text;
+1445400:                     r6 = {};
+1445401:                     r6['numberOfLines'] = r18;
+1445402:                     r18 = {'maxWidth': '100%', 'fontSize': 14, 'fontWeight': '500'};
+1445403:                     r19 = r13.text;
+1445404:                     r18['color'] = r19;
+1445405:                     r6['style'] = r18;
+1445406:                     r6['children'] = r10;
+1445407:                     r6 = r8.bind(r0)(r7, r6);
+1445408:                     r5[1] = r6;
+1445409:                     r6 = _closure1_slot14;
+1445410:                     r8 = r6.jsx;
+1445411:                     r6 = _closure1_slot4;
+1445412:                     r7 = r6.Text;
+1445413:                     r6 = {};
+1445414:                     r10 = {};
+1445415:                     r18 = 12;
+1445416:                     r10['fontSize'] = r18;
+1445417:                     r13 = r13.mutedForeground;
+1445418:                     r10['color'] = r13;
+1445419:                     r6['style'] = r10;
+1445420:                     r13 = r17.toLocaleString;
+1445421:                     r10 = 'en-US';
+1445422:                     r18 = r13.bind(r17)(r10);
+1445423:                     r10 = r9.HermesInternal;
+1445424:                     r17 = r10.concat;
+1445425:                     r13 = '';
+1445426:                     r10 = ' XP';
+1445427:                     r10 = r17.bind(r13)(r18, r10);
+1445428:                     r6['children'] = r10;
+1445429:                     r6 = r8.bind(r0)(r7, r6);
+1445430:                     r5[2] = r6;
+1445431:                     r6 = _closure1_slot14;
+1445432:                     r8 = r6.jsx;
+1445433:                     r6 = _closure1_slot1;
+1445434:                     r7 = r6.View;
+1445435:                     r6 = {};
+1445436:                     r9 = r9.HermesInternal;
+1445437:                     r10 = r9.concat;
+1445438:                     r9 = 'leaderboard-preview-step-';
+1445439:                     r9 = r10.bind(r9)(r12);
+1445440:                     r6['testID'] = r9;
+1445441:                     r9 = {'width': '100%', 'height': null, 'marginTop': 6, 'borderTopLeftRadius': 12, 'borderTopRightRadius': 12, 'borderBottomLeftRadius': 4, 'borderBottomRightRadius': 4};
+1445442:                     r10 = _closure1_slot18;
+1445443:                     r10 = r10[r4];
+1445444:                     r9['height'] = r10;
+1445445:                     r13 = _closure2_slot1;
+1445446:                     if(r14) { _fun57514_ip = 415; continue _fun57514 }
+1445447: case 408:
+1445448:                     r10 = r13.muted;
+1445449:                     _fun57514_ip = 420; continue _fun57514;
+1445450: case 415:
+1445451:                     r10 = r13.text;
+1445452: case 420:
+1445453:                     r9['backgroundColor'] = r10;
+1445454:                     r13 = a4;
+1445455:                     r10 = null;
+1445456:                     if(!r13) { _fun57514_ip = 465; continue _fun57514 }
+1445457: case 432:
+1445458:                     r13 = {};
+1445459:                     r17 = 1.5;
+1445460:                     r13['borderWidth'] = r17;
+1445461:                     r17 = _closure2_slot1;
+1445462:                     r17 = r17.text;
+1445463:                     r13['borderColor'] = r17;
+1445464:                     r10 = r13;
+1445465: case 465:
+1445466:                     r22 = r9;
+1445467:                     r21 = r10;
+1445468:                     r10 = copyDataProperties(r22, r21);
+1445469:                     r10 = 'alignItems';
+1445470:                     r9[10] = r11;
+1445471:                     r10 = 'justifyContent';
+1445472:                     r9[10] = r11;
+1445473:                     r6['style'] = r9;
+1445474:                     r9 = _closure1_slot14;
+1445475:                     r11 = r9.jsx;
+1445476:                     r9 = _closure1_slot4;
+1445477:                     r10 = r9.Text;
+1445478:                     r9 = {};
+1445479:                     r13 = {'fontFamily': null, 'fontSize': 22, 'lineHeight': 24, 'fontWeight': '500'};
+1445480:                     r16 = _closure1_slot12;
+1445481:                     r16 = r16.displayTypography;
+1445482:                     r16 = r16.title;
+1445483:                     r16 = r16.fontFamily;
+1445484:                     r13['fontFamily'] = r16;
+1445485:                     r15 = _closure2_slot1;
+1445486:                     if(r14) { _fun57514_ip = 572; continue _fun57514 }
+1445487: case 565:
+1445488:                     r14 = r15.text;
+1445489:                     _fun57514_ip = 578; continue _fun57514;
+1445490: case 572:
+1445491:                     r14 = r15.appBackground;
+1445492: case 578:
+1445493:                     r13['color'] = r14;
+1445494:                     r9['style'] = r13;
+1445495:                     r9['children'] = r12;
+1445496:                     r9 = r11.bind(r0)(r10, r9);
+1445497:                     r6['children'] = r9;
+1445498:                     r6 = r8.bind(r0)(r7, r6);
+1445499:                     r5[3] = r6;
+1445500:                     r1['children'] = r5;
+1445501:                     r0 = r3.bind(r0)(r2, r1, r4);
+1445502:                     return r0;
+1445503:                 }
+1445504:             };
+1445505:             var _closure2_slot7 = r0;
+1445506:             r0 = function(a0, a1, a2) { // Original name: renderMeRow, environment: r5
+1445507:                 r10 = a1;
+1445508:                 r0 = _closure1_slot14;
+1445509:                 r3 = r0.jsxs;
+1445510:                 r0 = _closure1_slot1;
+1445511:                 r2 = r0.View;
+1445512:                 r1 = {};
+1445513:                 r0 = 'leaderboard-preview-me-row';
+1445514:                 r1['testID'] = r0;
+1445515:                 r16 = 12;
+1445516:                 r0 = {'flexDirection': 'row', 'alignItems': 'center', 'gap': 12};
+1445517:                 r1['style'] = r0;
+1445518:                 r0 = _closure1_slot14;
+1445519:                 r7 = r0.jsx;
+1445520:                 r0 = _closure1_slot13;

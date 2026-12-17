@@ -1,0 +1,32 @@
+// M6 — fetchCapEntries
+// decompiled.js L1451960..L1451988 (shown 29 lines)
+
+1451960:         r0 = function(a0, a1) { // Original name: fetchCapEntries, environment: r2
+1451961:             _fun57700: for(var _fun57700_ip = 0; ; ) switch(_fun57700_ip) {
+1451962: case 0:
+1451963:                 r6 = a1;
+1451964:                 r0 = _closure1_slot0;
+1451965:                 r2 = r0.apiClient;
+1451966:                 r1 = r2.get;
+1451967:                 r5 = '';
+1451968:                 if(!r6) { _fun57700_ip = 65; continue _fun57700 }
+1451969: case 28:
+1451970:                 r0 = global;
+1451971:                 r4 = r0.encodeURIComponent;
+1451972:                 r3 = undefined;
+1451973:                 r4 = r4.bind(r3)(r6);
+1451974:                 r0 = r0.HermesInternal;
+1451975:                 r3 = r0.concat;
+1451976:                 r0 = '&cursor=';
+1451977:                 r5 = r3.bind(r0)(r4);
+1451978: case 65:
+1451979:                 r0 = global;
+1451980:                 r0 = r0.HermesInternal;
+1451981:                 r4 = r0.concat;
+1451982:                 r3 = '/api/cap/entries?limit=';
+1451983:                 r0 = a0;
+1451984:                 r0 = r4.bind(r3)(r0, r5);
+1451985:                 r0 = r1.bind(r2)(r0);
+1451986:                 return r0;
+1451987:             }
+1451988:         };

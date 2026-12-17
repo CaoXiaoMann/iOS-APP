@@ -1,0 +1,32 @@
+// M4 — fetchListenUnits
+// decompiled.js L1443687..L1443715 (shown 29 lines)
+
+1443687:         r0 = function(a0) { // Original name: fetchListenUnits, environment: r2
+1443688:             r1 = a0;
+1443689:             var _closure2_slot0 = r1;
+1443690:             r2 = _closure1_slot9;
+1443691:             r1 = undefined;
+1443692:             r0 = function() { // Environment: r0
+1443693:                 r0 = _closure1_slot6;
+1443694:                 r4 = r0.apiClient;
+1443695:                 r3 = r4.post;
+1443696:                 r2 = {};
+1443697:                 r0 = _closure2_slot0;
+1443698:                 r2['items'] = r0;
+1443699:                 r1 = {};
+1443700:                 r0 = true;
+1443701:                 r1['suppressPaymentRequired'] = r0;
+1443702:                 r0 = '/api/listen/units';
+1443703:                 r2 = r3.bind(r4)(r0, r2, r1);
+1443704:                 r1 = r2.then;
+1443705:                 r0 = function(a0) { // Environment: r0
+1443706:                     r0 = a0;
+1443707:                     r0 = r0.units;
+1443708:                     return r0;
+1443709:                 };
+1443710:                 r0 = r1.bind(r2)(r0);
+1443711:                 return r0;
+1443712:             };
+1443713:             r0 = r2.bind(r1)(r0);
+1443714:             return r0;
+1443715:         };

@@ -1,0 +1,22 @@
+// M9 — updateUserPreferences
+// decompiled.js L908751..L908769 (shown 19 lines)
+
+908751:         r0 = function(a0, a1) { // Original name: updateUserPreferences, environment: r2
+908752:             _fun30076: for(var _fun30076_ip = 0; ; ) switch(_fun30076_ip) {
+908753: case 0:
+908754:                 r5 = a0;
+908755:                 r4 = a1;
+908756:                 r0 = _closure1_slot0;
+908757:                 r3 = r0.apiClient;
+908758:                 r2 = r3.patch;
+908759:                 r1 = '/api/user/preferences';
+908760:                 if(r4) { _fun30076_ip = 40; continue _fun30076 }
+908761: case 32:
+908762:                 r0 = r2.bind(r3)(r1, r5);
+908763:                 _fun30076_ip = 47; continue _fun30076;
+908764: case 40:
+908765:                 r0 = r2.bind(r3)(r1, r5, r4);
+908766: case 47:
+908767:                 return r0;
+908768:             }
+908769:         };

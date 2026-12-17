@@ -1,0 +1,24 @@
+// M4 — scopeQuery
+// decompiled.js L1443428..L1443448 (shown 21 lines)
+
+1443428:         r0 = function(a0) { // Original name: scopeQuery, environment: r2
+1443429:             _fun57462: for(var _fun57462_ip = 0; ; ) switch(_fun57462_ip) {
+1443430: case 0:
+1443431:                 r3 = a0;
+1443432:                 r0 = global;
+1443433:                 r0 = r0.URLSearchParams;
+1443434:                 r1 = r0.prototype;
+1443435:                 r1 = Object.create(r1, {constructor: {value: r0}});
+1443436:                 r6 = r1;
+1443437:                 r0 = new r6[r0](r5);
+1443438:                 r0 = r0 instanceof Object ? r0 : r1;
+1443439:                 if(!r3) { _fun57462_ip = 58; continue _fun57462 }
+1443440: case 34:
+1443441:                 r2 = r0.set;
+1443442:                 r1 = _closure1_slot5;
+1443443:                 r1 = r1.CURRENT_WORD_LIST_PARAM;
+1443444:                 r1 = r2.bind(r0)(r1, r3);
+1443445: case 58:
+1443446:                 return r0;
+1443447:             }
+1443448:         };

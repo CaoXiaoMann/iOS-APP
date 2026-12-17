@@ -59,7 +59,7 @@
 ### 1.3 关键 API
 | 方法 | 路径 | 关键参数 | 响应字段（客户端实际读取） | 行号 |
 |---|---|---|---|---|
-| POST | `/api/dictionary/lookup-v2` | `{word, aiFallback?}`（`aiFallback` 仅 AI 搜索时置 true） | `{outcome:'entry'|'not_found'|'suggestions', data{…, globalWordId}, isPro, isAiResult, savable, inMyWordLists, translateLimitExceeded, aiLockedMessage}` | 908643–908651（路径 908647）；调用 905355–905372；响应处理 905395–905560 |
+| POST | `/api/dictionary/lookup-v2` | `{word, aiFallback?}`（`aiFallback` 仅 AI 搜索时置 true） | `{outcome:'entry'|'not_found'|'suggestions', data{…, globalWordId}, isPro, isAiResult, savable, inMyWordLists, translateLimitExceeded, aiLockedMessage}` | 908643–908651（路径 908647）；调用 905369；响应处理 905393–905560 |
 | POST | `/api/dictionary/reverse-lookup` | `{word, locale, aiFallback}` | `{data: reverseLookupResult, usage}` | 905936；调用 905926–905937；读取 905948–905952 |
 | POST | `/api/dictionary/analysis-stream` | headers `X-Locale`；body `{word, locale, note, senses, metadata}` | 流式（SSE 风格）增量 | 906231；请求构造 906206–906232 |
 | POST | `/api/dictionary/analysis` | 同上（非流式） | — | 906493 |
@@ -87,7 +87,7 @@ HTTP 451（AI 地域/合规）与 403（AI 额度）在 analyze 中被分别处�
  'isAnalyzing':false,'isStreaming':false,'analysisResult':null,'analysisError':null,'analysisUsage':null,
  'isSaving':false,'isSaved':false,'preferences':null,'userPersonalNote':null}
 ```
-- `preferences` 默认 `{'autoAddToWordbook': false, 'autoAnalyze': false}`（905740–905745），来源 `GET /api/user/preferences`（`fetchUserPreferences` 908742）。
+- `preferences` 默认 `{'autoAddToWordbook': false, 'autoAnalyze': false}`（905742），来源 `GET /api/user/preferences`（`fetchUserPreferences` 908742）。
 - `searchMode` 由 `detectSearchMode`（905155）决定：`/[\u0E00-\u0E7F]/`（slot17，905270）命中 → `'thai'`，否则一律 `'chinese'`（`/[\u4e00-\u9fff]/` 只影响分支，两分支都返回 `'chinese'`，905172–905196）。
 - `setSearchQuery(q)` 同时写 `searchQuery` 与 `searchMode`（905744）。
 - `smartSearch(q)`：`searchMode==='thai'` → `store.lookup(q)`，否则 `store.reverseLookup(q)`（905759–905825）。
@@ -95,7 +95,7 @@ HTTP 451（AI 地域/合规）与 403（AI 额度）在 analyze 中被分别处�
 - 搜索历史用 `DictionarySearchBar` 的 chip 列表（`dictionary-search-history`），存储实现未在本模块内（**推测**：来自 uiStore/AsyncStorage，待验证）。
 
 ### 1.5 证据要点
-- `lookupDictionaryWord` = 纯 `apiClient.post('/api/dictionary/lookup-v2', a0)`（908643–908651）→ 客户端不做任何解析排序，只有归一化：过滤 `syllables`/`wordParts` 的合法泰语音节段（`filterValidThaiSyllableSegments` 907260 / `isValidThaiSyllableSegment` 907233），并把 `globalWordId` 注入 `lookupResult`（905480–905490）。
+- `lookupDictionaryWord` = 纯 `apiClient.post('/api/dictionary/lookup-v2', a0)`（908643–908651）→ 客户端不做任何解析排序，只有归一化：过滤 `syllables`/`wordParts` 的合法泰语音节段（`filterValidThaiSyllableSegments` 907260 / `isValidThaiSyllableSegment` 907233），并把 `globalWordId` 注入 `lookupResult`（905478–905484）。
 - `outcome:'suggestions'` → 写 `lookupOutcome:'suggestions'`（905620），`'not_found'` → 写 `lookupOutcome:'not_found'`（905608）——「AI 查」按钮就是在这两种态下出现。
 - 词典的 `isSaved` 完全由服务端 `inMyWordLists` 决定（905546 附近）。
 
@@ -149,7 +149,7 @@ testID：`word-list`、`word-list-header`、`word-list-primary-action`、`word-l
 ### 2.4 本地状态
 - `useCurrentWordListStore`（zustand，934926–935230）：字段 `currentId` + `generation/request` 内部防抖（935052–935118）；**持久化**：`ensureLoaded` 首读 `/api/study/word-lists`（935120–935160）。
 - `useStudyWordLists()`（1985581 引用）→ 包 `/api/study/word-lists` 的 query hook，供 Listen/Study 复用。
-- 「已知」标记：`fetchMyWordLists` 的 detail 内 `progress`（2108540 处读 `entry.progress`），是否终态由 `MasteryGrid` 的 80/50/20 阈值判断（R2_review 已证）。
+- 「已知」标记（**已解**）：词书详情页 `knownToggleFor`（2109706）以 `suspendedAt != null` 判「已知」，开关调用 `suspendWord`/`unsuspendWord`/`suspendWords`/`undoSuspendWords`（绝对行 2106472 / 2106591 / 2106861 / 2107158 / 2107350）→ 打 `/api/study/suspended-words`（见 R2_learn）。列表进度另读 `entry.progress`（2108540 附近）。
 
 ### 2.5 证据要点
 - 「订阅」不是本 App 自己的订阅表，而是打 `/api/word-lists/public`（POST）+ `/api/subscriptions`（DELETE）：订阅/退订走两套路由（1443037 vs 1443086）。
@@ -206,7 +206,7 @@ reading(=null 占位), talk_time, ai_report`（`reading` 注册值为 `null`，1
 | POST | `/api/thai/transcribe` | 课程内泰语转写 | — | 1760764 (`_transcribeCourseV3Thai`) |
 | — | `/api/course/extract` | — | （存在 `CourseV3AccessError` 分支：403 locked / 404 not_found，见 1760937 `courseV3AccessErrorCode`） | 1760937 |
 
-访问控制：`_openCourseV3Unit` 先看 `canAccess`，否 → `accessError(...)` 抛 `ApiError{status:404|403, code:'COURSE_V3_UNIT_NOT_FOUND'|…, reason, requiredUnitId}`（1760260–1760320 / 1760190–1760250）。
+访问控制：`_openCourseV3Unit` 先看 `canAccess`，否 → `accessError`（1760196）(...) 抛 `ApiError{status:404|403, code:'COURSE_V3_UNIT_NOT_FOUND'|…, reason, requiredUnitId}`（1760260–1760320 / 1760196–1760250）。
 
 ### 3.4 本地状态 / 存储
 - **单元内容文件缓存**（非 AsyncStorage）：`expo-file-system` `new Directory(Paths.document, 'course-v3')`（1761526–1761537），
@@ -266,7 +266,7 @@ testID：`listen`、`listen-controls`、`listen-play-pause`、`listen-prev`、`l
 ```
 → 典型的「服务端游标分页队列」：`hasMore/nextAfterWordId/hasPrevious/prevBeforeWordId` 双向翻页（1988127、1990702 调用 `fetchListenQueue`）。
 
-`DEFAULT_LISTEN_SETTINGS`（1994559，持久化 store 1994355 区）：
+`DEFAULT_LISTEN_SETTINGS`（**1994555**，持久化 store 1994355 区）：
 ```
 {'playWord':true,'playMeaning':true,'playExample':true,'playTranslation':true,
  'order':'thaiFirst','repeat':2,'wordRate':1,'exampleRate':0.8,'gap':'medium','loop':false}
@@ -277,7 +277,7 @@ testID：`listen`、`listen-controls`、`listen-play-pause`、`listen-prev`、`l
 ### 4.5 证据要点
 - 队列完全服务端决定：客户端只传 `source/shuffle/afterWordId/beforeWordId`（1443600–1443632），无本地排序/去重算法。
 - 额度是「秒」：`postListenProgress` 返回 `freeSecondsLeft`（1443735），由 `applyFreeSeconds`（1993284）写回 store；额度耗尽由 403 `LISTEN_DAILY_LIMIT` 触发（1992966/1993031）。
-- 上报**采样**：`LISTEN_PROGRESS_SAMPLE_RATE`（793611）——并非每播一秒都发请求（**推测**：累计 N 秒或按采样率触发，待验证）。
+- `LISTEN_PROGRESS_SAMPLE_RATE` 仅见常量导出（793611），**未找到调用点** → 上报采样率在当前 RN 版本很可能未启用（每累计若干秒直接发一次 `postListenProgress`，见 1992844–1992880 的 `report(seconds, …)`）；采样率字段来自 web 端遗留（**推测**）。
 
 ---
 
@@ -293,7 +293,7 @@ testID：`listen`、`listen-controls`、`listen-play-pause`、`listen-prev`、`l
 | `TypingTrainingScreen` | 2092396 | 打字训练（v3 会话） |
 | `isTypingV3Level` / `TYPING_V3_LEVELS` | 2094958 / 2094964 | `TYPING_V3_LEVELS = [1,3,4,5,6,7]` |
 | `training/typing.tsx` 路由组件 | 2094935–2095023 | 路由包装（非 v3 level 走旧实现） |
-| `fetchSyllableSession` | 2092054 | 音节会话（GET，带 `currentWordListPath`，可选 `unitId`） |
+| `fetchSyllableSession` | 2092010（端点 2092054） | 音节会话（GET，带 `currentWordListPath`，可选 `unitId`） |
 | `SyllableSlicer` / `PhoneToneRow`（syllable-quiz） | 2087109 / 2086865 区 | 音节切片 UI、声调行 |
 | `LetterTrainingScreen` / `LetterTrainingProgress` | 2078646 / 2078488 区 | 字母训练 + 进度环 |
 | `LetterTrainingQuestion` | 2080718 区 | 题目渲染 |
@@ -309,7 +309,7 @@ testID：`listen`、`listen-controls`、`listen-play-pause`、`listen-prev`、`l
 | GET | `/api/training/typing/v3/session?level={level}&limit={limit}` | level ∈ {1,3,4,5,6,7}，limit | `.sentences`（句子题） | 2093016（路径 2093016，拼接 2093018–2093022）；`.sentences.length` 判断 2093030 |
 | GET | `/api/training/typing/v3/session?level={level}&limit=0` | limit=0 = 只取统计 | `.stats` | 2092859（2092862–2092864），读 stats 2092888–2092893 |
 | POST | `/api/training/typing/v3/session` | 一组答题结果 | — | 2093336 |
-| GET | `/api/training/syllable/session` | `currentWordListPath` + 可选 `unitId`（URLSearchParams，2092040–2092047） | 音节题 | 2092054（路径 2092058） |
+| GET | `/api/training/syllable/session` | `currentWordListPath` + 可选 `unitId`（URLSearchParams，2092040–2092047） | 音节题 | 函数 2092010 / 路径 2092054 |
 | POST | `/api/training/syllable/session` | `{wordId, isCorrect}`，fire-and-forget（`.catch(()=>{})`） | — | 2085756（构造 2085748–2085758） |
 | POST | `/api/letter-training/result` | `{groupId, totalCards, attempts, …}` | — | 2078977（构造 2078970–2078990） |
 | POST | `/api/course/evaluate` | 见 M3（语音评测共用） | `{score, scoreBasis, recognizedText, feedback}` | 1966827 |
@@ -353,8 +353,8 @@ RN 侧真实调用未定位到（字母/元音/尾辅音题库在本地 `initial
 | 方法 | 路径 | 参数 | 行号 |
 |---|---|---|---|
 | GET | `/api/cap/usage` | — | 949250（fetcher 949235 区） |
-| GET | `/api/cap/entries?limit={n}&cursor={c}` | limit、cursor | 1451982（路径 1451982–1451986） |
-| GET | `/api/cap/entries?entryId={encodeURIComponent(id)}` | entryId | 1452001（encode 1452003） |
+| GET | `/api/cap/entries?limit={n}&cursor={c}` | limit、cursor | 函数 1451960 / 路径 1451982 |
+| GET | `/api/cap/entries?entryId={encodeURIComponent(id)}` | entryId | 函数 1451990 / 路径 1452001（encode 1452003） |
 | POST | `/api/cap/snap` | `{imageBase64, imageFormat}` + config `{timeoutMs}`（超时错误码 `api_timeout`） | 1457731（构造 1457725–1457740） |
 | POST | `/api/cap/collect` | `{…, matchMethod, aspect, mlLabels:[{label, confidence:1}]}` | 1453477（构造 1453440–1453485） |
 | — | `/api/cap/enrich?globalWordId={id}` | 单词补全 | 1456226 |
@@ -423,10 +423,10 @@ AI 功能受「AI 同意书」（`/api/user/ai-consent`）与额度（403 → `a
 ### 8.2 入口页面 / 组件
 | 组件 / 函数 | 行号 | 说明 |
 |---|---|---|
-| `fetchDashboard` | 1408030 | `GET /api/dashboard` |
+| `fetchDashboard` | 1408008（端点 1408030） | `GET /api/dashboard` |
 | 首页/仪表盘路由 `(tabs)/(home)/index.tsx` | 1407994–1408049（R3_map） | 仪表盘 screen |
 | `dashboard-review-block` / `dashboard-review-block` CTA | 1407137 / 1407221 | 复习入口（R2 已证） |
-| `LeaderboardPreview` | 1445286 | 排行榜预览卡（dashboard 内） |
+| `LeaderboardPreview` | 1445261（端点 1445286） | 排行榜预览卡（dashboard 内） |
 | `useUnreadMessagesCount` | 1408111 | 未读消息角标 → `.unreadCount` |
 | `useProfileStats` | 1804727 区 | 个人统计（`GET /api/statistics`） |
 | `ProfileHubScreen` | 1802125 | `/profile` 页（含统计入口） |
@@ -435,9 +435,9 @@ AI 功能受「AI 同意书」（`/api/user/ai-consent`）与额度（403 → `a
 ### 8.3 关键 API
 | 方法 | 路径 | 响应字段（实际读取） | 行号 |
 |---|---|---|---|
-| GET | `/api/dashboard` | 今日区块（`today.learn/review`，文案 key `dashboard:today.review.dueCaption` 2023118 等） | 1408030 |
-| GET | `/api/leaderboard?type=weekly&limit={n}` | 榜单 | 1445286（路径 1445286） |
-| GET | `/api/statistics` | `totalXP, totalLearningDays, learnedToday, reviewedToday, correctRate, correctRateChange, completedUnits, calendarData, wordbookId, wordbookWordCount, vocabMastered` | 1804727（字段 1804750–1805300 区） |
+| GET | `/api/dashboard` | 今日区块（`today.learn/review`，文案 key `dashboard:today.review.dueCaption` 2023118 等） | 函数 1408008 / 路径 1408030 |
+| GET | `/api/leaderboard?type=weekly&limit={n}` | 榜单 | 函数 1445261 / 路径 1445286 |
+| GET | `/api/statistics` | `totalXP, totalLearningDays, learnedToday, reviewedToday, correctRate, correctRateChange, completedUnits, calendarData, wordbookId, wordbookWordCount, vocabMastered` | 1804727（字段读取 1804820–1804850） |
 | GET | `/api/messages/unread-count` | `.unreadCount` | 1408111（读取 1408125–1408135） |
 | GET | `/api/study/due-count` / `daily-usage` | 见 R2 | 2022908 / 949651 |
 
@@ -464,7 +464,7 @@ AI 功能受「AI 同意书」（`/api/user/ai-consent`）与额度（403 → `a
 | `InternalPaywall` / `handlePerformPurchase` / `handlePerformRestore` | 2041367 / 2040868 区 | 付费墙（`/subscription` 路由 2040868–2042854） |
 | `createPurchaseLogicHandlers` / `throwIfNativeModulesNotAvailable` | 2040868 区 | 购买逻辑适配 |
 | `Purchases`（RevenueCat 包装） | 801420 | RNWait：`isConfigured()`/`shouldUseBrowserMode`（807488） |
-| `syncSubscription` | 1408863 | `POST /api/subscription/sync` |
+| `syncSubscription` | 1408859（端点 1408863） | `POST /api/subscription/sync` |
 | `registerAppleAuthorizationCode` | 1370806（`/api/user/apple/authorization-code` 1370830） | Apple 登录授权码上传 |
 | 登录路由 | `(auth)/login.tsx` 1370798、`(auth)/phone-otp.tsx` 1400769、`(auth)/login-otp.tsx` 1366343、`(auth)/register.tsx` 1402899、`(auth)/reset-password-otp.tsx` 1403968 | 各登录/注册流程 |
 | `AuthScreenShell` / `AuthBanner` / `AuthLayout` | fnames | 认证 UI 壳 |
@@ -512,6 +512,17 @@ AI 功能受「AI 同意书」（`/api/user/ai-consent`）与额度（403 → `a
 3. **凭据/资源前缀统一由 apiClient 注入**，201/202 行号可见 `resolveApiUrl`（934615）与 `buildDictionarySaveRequest`（934751）。
 4. **绝大多数模块不本地落库**：只有 (a) 课程单元内容文件缓存 `Directory(document,'course-v3')`（1761533）、(b) 设置类 zustand persist（uiStore/dictionary prefs/listen settings）、(c) 当前词书 id 缓存（`useCurrentWordListStore` 935047）会持久化。
 
+## 产物索引
+
+- `EVIDENCE.md`：96 条证据块（行号 + 原文），由 `make_evidence.py` 生成，覆盖 M1–M9 + i18n 命名佐证。
+- `snippets/`：43 个函数原文（带绝对行号头），索引 `snippets/_INDEX.tsv`（模块	函数	起行	止行	文件）。
+  重要：`M1_detectSearchMode_L905155`、`M1_lookupDictionaryWord_L908643`、`M2_fetchWordLists_L935047`、
+  `M3__fetchCourseV3Bootstrap_L1760105`、`M3__openCourseV3Unit_L1760260`、`M3__saveCourseV3Progress_L1760664`、
+  `M4_fetchListenQueue_L1443580`、`M4_postListenProgress_L1443717`、`M4_applyFreeSeconds_L1993284`、
+  `M5_fetchSyllableSession_L2092010`、`M6_fetchCapEntries_L1451960`、`M7_ConversationChat_L1507601`、
+  `M8_fetchDashboard_L1408008`、`M9_fetchUser_L904675`。
+- 工具：`ctx.py`（--at/--fn/--fnlist/--grep）、`make_evidence.py`、`make_snippets.py`（全部只读 decompiled.js）。
+
 ## 未解 / 待验证清单
 1. `/api/dictionary/translate-text-xs` 在 RN bundle 中不存在（只有 `translate-text`/`translate-explain`）。
 2. `/api/initials`、`/api/vowels`、`/api/finals`、`/api/training/basics` 未在 RN 侧找到真实调用（字母题库本地 `initials.ts`）。
@@ -522,4 +533,4 @@ AI 功能受「AI 同意书」（`/api/user/ai-consent`）与额度（403 → `a
 7. `cap/snap` 图片压缩参数与 cap 词库的本地缓存未证实。
 8. 付费墙 `InternalPaywall` 内部产品 ID / offering 读取细节未展开（RevenueCat `getOfferings` 仅在 `866622` 附近见到错误文案）。
 9. AI 聊天消息是否落本地库未证实（推测不落）。
-10. `word-lists` 详情页的「已知」开关打到哪个端点（推断为 `/api/study/suspended-words` 或 `/api/study/learned` 侧，**待验证**）。
+10. ~~`word-lists` 详情页的「已知」开关端点~~ → **已解**：`knownToggleFor`（2109706）用 `suspendedAt` 判定「已知」（与 R2 的 `isMastered` 一致），开关直接调 `suspendWord/unsuspendWord/suspendWords/undoSuspendWords`（2104639 模块内 +1834/+1953/+2223/+2520/+2712 → 绝对行 2106472 / 2106591 / 2106861 / 2107158 / 2107350），即 `/api/study/suspended-words`。

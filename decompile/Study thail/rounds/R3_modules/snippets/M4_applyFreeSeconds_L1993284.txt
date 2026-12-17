@@ -1,0 +1,23 @@
+// M4 — applyFreeSeconds
+// decompiled.js L1993284..L1993303 (shown 20 lines)
+
+1993284:             r6 = function(a0) { // Original name: applyFreeSeconds, environment: r5
+1993285:                 _fun72593: for(var _fun72593_ip = 0; ; ) switch(_fun72593_ip) {
+1993286: case 0:
+1993287:                     r3 = a0;
+1993288:                     r1 = _closure1_slot20;
+1993289:                     r0 = undefined;
+1993290:                     r2 = r1.bind(r0)();
+1993291:                     r1 = r2.setFreeSecondsLeft;
+1993292:                     r1 = r1.bind(r2)(r3);
+1993293:                     r2 = null;
+1993294:                     if(!(r3 !== r2)) { _fun72593_ip = 43; continue _fun72593 }
+1993295: case 33:
+1993296:                     r1 = 1000;
+1993297:                     r2 = r3 * r1;
+1993298: case 43:
+1993299:                     r1 = this;
+1993300:                     r1['localFreeMs'] = r2;
+1993301:                     return r0;
+1993302:                 }
+1993303:             };

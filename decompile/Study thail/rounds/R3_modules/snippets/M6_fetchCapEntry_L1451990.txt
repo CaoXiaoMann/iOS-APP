@@ -1,0 +1,26 @@
+// M6 — fetchCapEntry
+// decompiled.js L1451990..L1452012 (shown 23 lines)
+
+1451990:         r0 = function(a0) { // Original name: fetchCapEntry, environment: r2
+1451991:             r0 = _closure1_slot0;
+1451992:             r2 = r0.apiClient;
+1451993:             r1 = r2.get;
+1451994:             r0 = global;
+1451995:             r5 = r0.encodeURIComponent;
+1451996:             r4 = undefined;
+1451997:             r3 = a0;
+1451998:             r4 = r5.bind(r4)(r3);
+1451999:             r0 = r0.HermesInternal;
+1452000:             r3 = r0.concat;
+1452001:             r0 = '/api/cap/entries?entryId=';
+1452002:             r0 = r3.bind(r0)(r4);
+1452003:             r2 = r1.bind(r2)(r0);
+1452004:             r1 = r2.then;
+1452005:             r0 = function(a0) { // Environment: r0
+1452006:                 r0 = a0;
+1452007:                 r0 = r0.entry;
+1452008:                 return r0;
+1452009:             };
+1452010:             r0 = r1.bind(r2)(r0);
+1452011:             return r0;
+1452012:         };

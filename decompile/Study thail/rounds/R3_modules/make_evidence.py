@@ -136,6 +136,8 @@ add('M9', 'feature 枚举表（额度 feature）', (1482718, 4))
 
 add('M1', 'i18n 导航命名（modules 命名佐证）：dictionary/cap/statistics/leaderboard/wordLibrary…', (701986, 2))
 
+add('M2', '词书「已知」= suspend：knownToggleFor 用 suspendedAt 判定', (2109706, 22), (2106468, 10), (2106587, 10))
+
 def main():
     out = ['# EVIDENCE.md — B3 路非学习模块证据（逐条摘自 decomp/A/decompiled.js）\n',
            '格式：`行号: 原文`（原文为 hermes-dec 输出，未改写）。区块标题写明该段的结论。\n']

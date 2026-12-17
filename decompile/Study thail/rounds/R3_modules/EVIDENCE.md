@@ -2274,3 +2274,61 @@
 701987:         r0 = {'search': '查词', 'translate': '翻译', 'wordlists': '词书'};
 701988:         r1['dictionaryTabs'] = r0;
 ```
+
+---
+
+## M2
+
+
+### 词书「已知」= suspend：knownToggleFor 用 suspendedAt 判定
+
+```js
+2109707:                     _fun75395: for(var _fun75395_ip = 0; ; ) switch(_fun75395_ip) {
+2109708: case 0:
+2109709:                         r3 = a0;
+2109710:                         var _closure3_slot0 = r3;
+2109711:                         r1 = _closure2_slot59;
+2109712:                         r6 = null;
+2109713:                         r0 = null;
+2109714:                         if(!r1) { _fun75395_ip = 95; continue _fun75395 }
+2109715: case 23:
+2109716:                         r1 = {};
+2109717:                         r7 = r3.progress;
+2109718:                         r8 = r7 == r6;
+2109719:                         r5 = undefined;
+2109720:                         if(r8) { _fun75395_ip = 46; continue _fun75395 }
+2109721: case 40:
+2109722:                         r5 = r7.suspendedAt;
+2109723: case 46:
+2109724:                         r5 = r5 != r6;
+2109725:                         r1['manual'] = r5;
+2109726:                         r5 = _closure2_slot55;
+2109727:                         r4 = r5.has;
+2109728:                         r3 = r3.globalWordId;
+```
+
+```js
+2106469:                                 var _closure5_slot0 = r6;
+2106470: case 24: // try_start_0
+2106471:                                 r3 = _closure1_slot43;
+2106472:                                 r5 = r3.suspendWord;
+2106473:                                 r3 = r1;
+2106474:                                 r3 = r5.bind(r6)(r3);
+2106475:                                 SaveGenerator(address=49);
+2106476: case 47:
+2106477:                                 return r3;
+2106478: case 49:
+```
+
+```js
+2106588:                                 _closure5_slot0 = r6;
+2106589: case 66: // try_start_0
+2106590:                                 r6 = _closure1_slot43;
+2106591:                                 r8 = r6.unsuspendWord;
+2106592:                                 r7 = _closure3_slot0;
+2106593:                                 r6 = {};
+2106594:                                 r9 = true;
+2106595:                                 r6['undo'] = r9;
+2106596:                                 r6 = r8.bind(r1)(r7, r6);
+2106597:                                 SaveGenerator(address=102);
+```

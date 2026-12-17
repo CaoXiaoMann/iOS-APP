@@ -1,0 +1,53 @@
+// M5 — fetchSyllableSession
+// decompiled.js L2092010..L2092059 (shown 50 lines)
+
+2092010:         r0 = function(a0) { // Original name: fetchSyllableSession, environment: r2
+2092011:             _fun74892: for(var _fun74892_ip = 0; ; ) switch(_fun74892_ip) {
+2092012: case 0:
+2092013:                 r0 = a0;
+2092014:                 r6 = undefined;
+2092015:                 r2 = undefined;
+2092016:                 r3 = arguments.length;
+2092017:                 r1 = 1;
+2092018:                 r3 = r3 > r1;
+2092019:                 r5 = null;
+2092020:                 if(!r3) { _fun74892_ip = 36; continue _fun74892 }
+2092021: case 22:
+2092022:                 r3 = arguments[r1];
+2092023:                 r5 = null;
+2092024:                 if(!(r3 !== r6)) { _fun74892_ip = 36; continue _fun74892 }
+2092025: case 32:
+2092026:                 r5 = arguments[r1];
+2092027: case 36:
+2092028:                 r2 = global;
+2092029:                 r3 = r2.URLSearchParams;
+2092030:                 r1 = {};
+2092031:                 r4 = r2.String;
+2092032:                 r2 = r0.limit;
+2092033:                 r2 = r4.bind(r6)(r2);
+2092034:                 r1['limit'] = r2;
+2092035:                 r2 = r3.prototype;
+2092036:                 r2 = Object.create(r2, {constructor: {value: r3}});
+2092037:                 r10 = r2;
+2092038:                 r9 = r1;
+2092039:                 r1 = new r10[r3](r9, r8);
+2092040:                 r4 = r1 instanceof Object ? r1 : r2;
+2092041:                 r1 = r0.unitId;
+2092042:                 if(!r1) { _fun74892_ip = 121; continue _fun74892 }
+2092043: case 100:
+2092044:                 r2 = r4.set;
+2092045:                 r1 = r0.unitId;
+2092046:                 r0 = 'unitId';
+2092047:                 r0 = r2.bind(r4)(r0, r1);
+2092048: case 121:
+2092049:                 r1 = _closure1_slot0;
+2092050:                 r2 = r1.apiClient;
+2092051:                 r1 = r2.get;
+2092052:                 r0 = _closure1_slot1;
+2092053:                 r3 = r0.currentWordListPath;
+2092054:                 r0 = '/api/training/syllable/session';
+2092055:                 r0 = r3.bind(r6)(r0, r4, r5);
+2092056:                 r0 = r1.bind(r2)(r0);
+2092057:                 return r0;
+2092058:             }
+2092059:         };

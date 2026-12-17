@@ -1,0 +1,40 @@
+// M4 — fetchListenPreview
+// decompiled.js L1443649..L1443685 (shown 37 lines)
+
+1443649:         r0 = function(a0) { // Original name: fetchListenPreview, environment: r2
+1443650:             r3 = a0;
+1443651:             r5 = _closure1_slot11;
+1443652:             r4 = r3.currentWordListId;
+1443653:             r2 = undefined;
+1443654:             r6 = r5.bind(r2)(r4);
+1443655:             var _closure2_slot0 = r6;
+1443656:             r5 = r6.set;
+1443657:             r4 = r3.source;
+1443658:             r3 = 'source';
+1443659:             r3 = r5.bind(r6)(r3, r4);
+1443660:             r5 = r6.set;
+1443661:             r4 = 'previewOnly';
+1443662:             r3 = '1';
+1443663:             r3 = r5.bind(r6)(r4, r3);
+1443664:             r1 = _closure1_slot9;
+1443665:             r0 = function() { // Environment: r0
+1443666:                 r0 = _closure1_slot6;
+1443667:                 r3 = r0.apiClient;
+1443668:                 r2 = r3.get;
+1443669:                 r1 = _closure2_slot0;
+1443670:                 r0 = r1.toString;
+1443671:                 r4 = r0.bind(r1)();
+1443672:                 r0 = global;
+1443673:                 r0 = r0.HermesInternal;
+1443674:                 r1 = r0.concat;
+1443675:                 r0 = '/api/listen/queue?';
+1443676:                 r1 = r1.bind(r0)(r4);
+1443677:                 r0 = {};
+1443678:                 r4 = true;
+1443679:                 r0['suppressPaymentRequired'] = r4;
+1443680:                 r0 = r2.bind(r3)(r1, r0);
+1443681:                 return r0;
+1443682:             };
+1443683:             r0 = r1.bind(r2)(r0);
+1443684:             return r0;
+1443685:         };

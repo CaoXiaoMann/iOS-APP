@@ -1,0 +1,10 @@
+// M5 — isTypingV3Level
+// decompiled.js L2094958..L2094964 (shown 7 lines)
+
+2094958:         r0 = function(a0) { // Original name: isTypingV3Level, environment: r1
+2094959:             r2 = _closure1_slot0;
+2094960:             r1 = r2.includes;
+2094961:             r0 = a0;
+2094962:             r0 = r1.bind(r2)(r0);
+2094963:             return r0;
+2094964:         };

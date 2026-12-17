@@ -1,0 +1,31 @@
+// M8 — fetchDashboard
+// decompiled.js L1408008..L1408035 (shown 28 lines)
+
+1408008:         r0 = function() { // Original name: fetchDashboard, environment: r2
+1408009:             _fun56356: for(var _fun56356_ip = 0; ; ) switch(_fun56356_ip) {
+1408010: case 0:
+1408011:                 r5 = undefined;
+1408012:                 r1 = undefined;
+1408013:                 r2 = arguments.length;
+1408014:                 r0 = 0;
+1408015:                 r2 = r2 > r0;
+1408016:                 r4 = null;
+1408017:                 if(!r2) { _fun56356_ip = 32; continue _fun56356 }
+1408018: case 18:
+1408019:                 r2 = arguments[r0];
+1408020:                 r4 = null;
+1408021:                 if(!(r2 !== r5)) { _fun56356_ip = 32; continue _fun56356 }
+1408022: case 28:
+1408023:                 r4 = arguments[r0];
+1408024: case 32:
+1408025:                 r1 = _closure1_slot0;
+1408026:                 r2 = r1.apiClient;
+1408027:                 r1 = r2.get;
+1408028:                 r0 = _closure1_slot1;
+1408029:                 r3 = r0.currentWordListPath;
+1408030:                 r0 = '/api/dashboard';
+1408031:                 r0 = r3.bind(r5)(r0, r5, r4);
+1408032:                 r0 = r1.bind(r2)(r0);
+1408033:                 return r0;
+1408034:             }
+1408035:         };
