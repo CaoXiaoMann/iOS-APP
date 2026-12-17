@@ -140,7 +140,7 @@ python3 rounds/R6_closure/verify_citations.py
 
 ```bash
 cd "decompile/Study thail"
-sha256sum -c SHA256SUMS.txt | tail -5        # 期望：无 FAILED（SHA256SUMS 不含自身/README/ROUNDS/PUBLISH）
+sha256sum -c SHA256SUMS.txt | tail -3        # 期望：全部 OK、无 FAILED（不含自身/README/ROUNDS/PUBLISH；无 # 表头）
 
 # 终版解密包（最终交付物）
 sha256sum decrypted/StudyThai.ai_1.0.16_decrypted.zip

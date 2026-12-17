@@ -1,6 +1,3 @@
-# StudyThai.ai 1.0.16 decompile artifacts SHA256
-# generated: 2026-12-17T07:59:48Z
-# scope: /var/minis/workspace/iOS-APP/decompile/Study thail (repo decompile/Study thail/)
 9c21347716ab5c0d20f4a71ec284ab127c022770ff10b3853092a80fb281c357  ./ERRATA.md
 81d9dbfd65d0a0ccd312d0eefa3c478539ce84c87ac9b09203c502207b468f1f  ./EVIDENCE_CLOSURE.md
 2f1a07013df3bd9cf2ce3b6e074dd7a20a7b7140361d9490b68e3569a7fdcdcf  ./FINAL_DELIVERY.md
@@ -231,6 +228,7 @@ d71faaaa0e0bf11ee5c0536eec2cb6616e13aae9d7d7a500212c594cb2ecc751  ./reports/R5_p
 2e248715d410ee946d32fe049141c71a81b652f9a74c115870ee9a1b0374ad05  ./reports/R5_report.md
 cc0b4535470741af7e4435c4987493e085c5f9bd829822875ba51972cf7f67da  ./reports/R5_sig.md
 47146299552153f4d48c311a5d9c2b31c9fb1f1e46d8c2ce3de91196fcdfef21  ./reports/R6_closure.md
+5f337cb6612e2f8e310b2a7c2bd638e55add98614cdbcca791568d0cb8f44ae1  ./reports/R6_publish.md
 50a5eeaaca5c2204e060a913993f743766ce9f31a71acb73237fbfbc8b719874  ./rounds/R2_contract/EVIDENCE.md
 0cd72dc09a72bbe58881c7c20eb8580acf7e33fd7aef31c72cf85a640059d358  ./rounds/R2_contract/SPEC_CONTRACT.md
 55f316cdf5956f230e26c89ca49f721a44d668407f632c396eacc867c74e0921  ./rounds/R2_contract/probes/01_health.txt
@@ -395,5 +393,6 @@ cb834ece19d290b17ddbbf53cc625645db943c6f88ba67b32975e479c941c199  ./rounds/R5_si
 f01c85da3ba8e5b96f7d1ab1d28dbf4a99dd80406ca836d06d9caa8f1ce9a354  ./rounds/R6_closure/verify_citations.py
 a0b6b81656ec0ced4dbbd24f74d82abc2d01a6721bf12b50120ad0e8e4140220  ./rounds/R6_closure/verify_report.json
 9c21347716ab5c0d20f4a71ec284ab127c022770ff10b3853092a80fb281c357  ./rounds/R6_publish/ERRATA.md
+cb89e70a9fd674f513d79ef20e408f4127e391bbd0366f4c15e16adce8405799  ./rounds/R6_types/QUESTION_TYPES.md
 ad91e7b08b4a6981e9b656abb9c571b72b9d2bc386c91f4a3b10b94c08fa63ca  ./rounds/R6_types/_modq.json.gz
 f5cd200ee91dcd474fdef9294e759a2b6d30da39a9d956ca13b23842eb96ef39  ./rounds/R6_types/modq.py
