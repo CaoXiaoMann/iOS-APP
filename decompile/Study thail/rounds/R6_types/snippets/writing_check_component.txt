@@ -1,0 +1,61 @@
+// SOURCE: decomp/A/decompiled.js  lines 1956243..1956302  (60 lines)
+        r0 = function(a0) { // Original name: WritingCheckQuestion, environment: r2
+            _fun71748: for(var _fun71748_ip = 0; ; ) switch(_fun71748_ip) {
+case 0:
+                r0 = a0;
+                r1 = function(a0, a1) { // Original name: toViewBox, environment: r10
+                    _fun71749: for(var _fun71749_ip = 0; ; ) switch(_fun71749_ip) {
+case 0:
+                        r2 = a0;
+                        r1 = a1;
+                        r0 = _closure2_slot13;
+                        r0 = r0.current;
+                        r4 = r0.width;
+                        r5 = r0.height;
+                        r0 = 0;
+                        if(!(r4 !== r0)) { _fun71749_ip = 112; continue _fun71749 }
+case 34:
+                        if(!(r5 !== r0)) { _fun71749_ip = 112; continue _fun71749 }
+case 38:
+                        r0 = {};
+                        r6 = _closure2_slot28;
+                        r6 = r6.minX;
+                        r7 = r2 / r4;
+                        r4 = _closure2_slot28;
+                        r4 = r4.width;
+                        r4 = r7 * r4;
+                        r4 = r6 + r4;
+                        r0['x'] = r4;
+                        r4 = _closure2_slot28;
+                        r4 = r4.minY;
+                        r5 = r1 / r5;
+                        r3 = _closure2_slot28;
+                        r3 = r3.height;
+                        r3 = r5 * r3;
+                        r3 = r4 + r3;
+                        r0['y'] = r3;
+                        return r0;
+case 112:
+                        r0 = {};
+                        r0['x'] = r2;
+                        r0['y'] = r1;
+                        return r0;
+                    }
+                };
+                var _closure2_slot32 = r1;
+                r1 = function() { // Original name: abortStroke, environment: r10
+                    _fun71750: for(var _fun71750_ip = 0; ; ) switch(_fun71750_ip) {
+case 0:
+                        r2 = _closure2_slot8;
+                        r0 = undefined;
+                        r3 = false;
+                        r2 = r2.bind(r0)(r3);
+                        r2 = _closure2_slot10;
+                        r2 = r2.current;
+                        if(r2) { _fun71750_ip = 30; continue _fun71750 }
+case 28:
+                        return r0;
+case 30:
+                        r2 = _closure2_slot10;
+                        r2['current'] = r3;
+                        r3 = _closure2_slot9;

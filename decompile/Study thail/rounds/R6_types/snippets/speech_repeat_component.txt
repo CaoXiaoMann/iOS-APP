@@ -1,0 +1,91 @@
+// SOURCE: decomp/A/decompiled.js  lines 1952000..1952089  (90 lines)
+                r11['translation'] = r27;
+                r27 = _closure1_slot5;
+                r28 = r27.courseAudioAssetPath;
+                r27 = r28.vocab;
+                r13 = r13.slug;
+                r27 = r27.bind(r28)(r13);
+                r13 = new Array(1);
+                r13[0] = r27;
+                r11['audioPaths'] = r13;
+                r26 = r11;
+                _fun71651_ip = 1041; continue _fun71651;
+case 951:
+                r11 = _closure1_slot9;
+                r13 = r11.resolveTrainerParagraph;
+                r11 = r12.trainerParagraph;
+                r11 = r11.parts;
+                r13 = r13.bind(r3)(r11, r19);
+                r11 = {};
+                r19 = r13.thai;
+                r11['thai'] = r19;
+                r19 = r13.ipa;
+                r11['ipa'] = r19;
+                r19 = r13.parts;
+                r11['parts'] = r19;
+                r27 = r13.parts;
+                r19 = r27.map;
+                r13 = function(a0) { // Environment: r4
+                    _fun71654: for(var _fun71654_ip = 0; ; ) switch(_fun71654_ip) {
+case 0:
+                        r1 = a0;
+                        r2 = r1.source;
+                        r0 = 'trainer';
+                        if(!(r2 !== r0)) { _fun71654_ip = 47; continue _fun71654 }
+case 16:
+                        r0 = _closure1_slot5;
+                        r3 = r0.courseAudioAssetPath;
+                        r2 = r3.inlinePhrase;
+                        r0 = r1.thai;
+                        r0 = r2.bind(r3)(r0);
+                        _fun71654_ip = 76; continue _fun71654;
+case 47:
+                        r2 = _closure1_slot5;
+                        r3 = r2.courseAudioAssetPath;
+                        r2 = r3.trainer;
+                        r1 = r1.thai;
+                        r0 = r2.bind(r3)(r1);
+case 76:
+                        return r0;
+                    }
+                };
+                r13 = r19.bind(r27)(r13);
+                r11['audioPaths'] = r13;
+                r26 = r11;
+case 1041:
+                r11 = _closure1_slot6;
+                r19 = r11.requireEntity;
+                r13 = {};
+                r11 = r12.id;
+                r13['questionId'] = r11;
+                r11 = r12.targetSlug;
+                if(!(r11 == r5)) { _fun71651_ip = 1079; continue _fun71651 }
+case 1073:
+                r11 = r12.phraseId;
+case 1079:
+                if(!(r11 == r5)) { _fun71651_ip = 1089; continue _fun71651 }
+case 1083:
+                r11 = r12.sentenceId;
+case 1089:
+                if(!(r11 == r5)) { _fun71651_ip = 1099; continue _fun71651 }
+case 1093:
+                r11 = '(none)';
+case 1099:
+                r13['ref'] = r11;
+                r11 = 'speech_repeat 引用未命中素材池';
+                r28 = r19.bind(r3)(r26, r11, r13);
+                var _closure2_slot15 = r28;
+                r11 = _closure1_slot2;
+                r13 = r11.useCallback;
+                r11 = new Array(2);
+                r11[0] = r6;
+                r11[1] = r1;
+                r1 = function(a0, a1) { // Environment: r4
+                    _fun71657: for(var _fun71657_ip = 0; ; ) switch(_fun71657_ip) {
+case 0:
+                        r2 = _closure2_slot3;
+                        r0 = undefined;
+                        if(r2) { _fun71657_ip = 40; continue _fun71657 }
+case 12:
+                        r2 = _closure2_slot1;
+                        r1 = a1;

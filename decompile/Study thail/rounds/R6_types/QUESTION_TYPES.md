@@ -276,3 +276,194 @@ s.normalize('NFC')
 4. 各组件 `handleCheck/handleSubmit` 的逐 case 行号（ChoiceQuestion 选 id → isCorrect 已证；Assemble/WordBoundary/Speech 的 `onAttempt(true/false)` 调用点行号待补）。
 5. `SpeechRepeatQuestion` 的 ASR 结果判定阈值（`isSpeechTextMatch` 内部是否仅归一化相等，还是带相似度）——函数体仅 13 行（L1938914–1938927），疑为委托，待读。
 6. 服务端 SRS 与题型分配（每词给哪种题型、是否下发书写/口语）仍全在服务端，客户端无决定逻辑。
+
+---
+
+## 7. 补充确证（第二轮读码，全部带行号）
+
+### 7.1 `onAttempt → onAnswer` 桥（闭合「判分回调」到 study/session）
+
+`QuestionCardV3`（mod 8729）内部 `_fun71398`（≈L1937090–L1937160）：
+```js
+if (!_closure2_slot10.current) {            // 一次作答守卫（hasAttempted）
+  _closure2_slot10.current = true;
+  _closure2_slot8(isCorrect);               // setFirstCorrect / setSolved
+  _closure2_slot1(isCorrect);               // ★ = props.onAnswer  → handleAnswer(isCorrect)
+  if (_closure2_slot2 /* skipCorrectFeedback */ && isCorrect) _closure2_slot0(); // = props.onComplete()
+}
+```
+- `_closure2_slot1` 就是 L1936880-1936881 的 `r1 = r6.onAnswer`。
+- 因此链路为：**组件 `onAttempt(isCorrect, feedback?, payload?)` → QuestionCardV3 一次性守卫 → `onAnswer(isCorrect)` → study/session `handleAnswer(isCorrect)` → 上报**。
+- `skipCorrectFeedback`（study/session 传入 `_closure2_slot55`/learn 时 `_closure2_slot23 ? false : ...`，L2030205 附近）决定答对时是否顺带调 `onComplete`。
+
+### 7.2 `ChoiceQuestion` 内部还有一层按 type 的渲染分派（mod 8740）
+
+`L1946845`–`L1946852`（`_fun71573`）：
+| type | 渲染分支（case 偏移） |
+|---|---|
+| `thai_to_meaning` | +2264（泰文 HeroThai 作题干） |
+| `meaning_to_thai` | +1827 |
+| `audio_to_thai`、`audio_to_tone` | +1436（共用音频题干） |
+| `concept_choice`（`r13`，L1946609） | +1154 |
+| `sentence_to_meaning`（`r2`，L1946746） | +887（`HeroThai size:'sentence'` + `HeroIpa`） |
+| 其它 | `contractViolation('mobile ChoiceQuestion 未覆盖的 choice type', {questionId, questionType})`（L1946848–1946851） |
+
+`handleSelect(optionId)`（L1946796）：`if (_closure2_slot4 /* solved */) return;` 否则 `_closure2_slot7(optionId)` 只记录选中。
+`handleCheck`（L1947486）：`if (solved) return; if (selectedId == null) { onReveal?.(); return; }`
+→ `opt = options.find(o => o.id === selectedId)` → `isCorrect = opt.isCorrect`（**服务端下发，不在端上比文本**）
+→ `_closure2_slot3(isCorrect, deriveFeedbackX(opt, type, …), opt.id)` → `onAttempt`。
+另外按钮文案策略：未揭晓且未答时 `checkLabel = revealAnswer.label`（`learn.reveal`）、`checkTestID = 'study-learn-reveal'`（L1947545–1947552）——**learn 模式先「看答案」再提交**。
+
+### 7.3 `AssembleQuestion`（= syllableAssembly / 音节拼装 / 拼句）判分
+
+- 模块自带 `arraysEqual` 实现（mod 8738 局部 `_closure1_slot22`，L1944796–L1944820）：`a.length === b.length && a.every((v,i)=> v === b[i])`，**与 mod 8731 的 `arraysMatchExact` 等价**（没有复用 8731，因为 8738 不依赖 8731）。
+- `handleSubmit`（L1946037）：
+```js
+if (solved) return;
+if (selectedChips.length === 0) { onReveal?.(); return; }
+texts = selectedChips.map(c => c.text);
+if (arraysEqual(texts, question.pieces /* slot6 */)) { setStatus('idle'); onAttempt(true, undefined, texts); }
+else                                                  { setStatus('wrong'); onAttempt(false, texts.join(' '), texts); }
+```
+→ **按 chip 文本数组严格顺序相等判分**（不是 id 比较）；`assemble_word` 的 expected 即 `pieces.join('')`（见 §3.2）。
+
+### 7.4 `SentenceClozeQuestion`（mod 8744）判分
+
+`handleCheck`（L1950943）：`if (solved) return; if (selected == null) return;`
+```js
+isCorrect = (selectedText === blank.thai)     // _closure2_slot4 === _closure2_slot3.thai
+onAttempt(isCorrect, thaiDisplayForm(selectedText), selectedText)
+```
+→ **选项文本 === 空位泰文原文** 的严格字符串比较。
+
+### 7.5 `DialogueReplyQuestion`（mod 8741）判分
+
+`handleCheck`（L1948129）：`r3 = r1.isCorrect` → 与 ChoiceQuestion 同源：**直接取服务端 `option.isCorrect`**。
+
+### 7.6 `NumberInputQuestion`（mod 8743）判分
+
+`handleSubmit`（L1950212）：`r0 = question.expected; r2 = (typed === expected)` → **严格相等**（字符串/数字，无容差逻辑）→ `onAttempt(bool, …)`。
+
+### 7.7 `MatchingQuestionV3`（mod 8742）判分
+
+`handleSelect(side, itemId)`（L1949034）：维护配对 Map（`_closure2_slot21`，`get(itemId)`）；已解/已锁定/已在集合中则早退；
+配对完成后统一判定，正确性由 `deriveExpectedAnswer` 的 `case 965`（`chromeV3(locale).allMatchedCorrectly`）表达，即**所有配对都命中才算对**；属于 `SINGLE_ATTEMPT_TYPES`。
+
+### 7.8 `SpeechRepeatQuestion`（mod 8745）+ 口语判分链
+
+- `isSpeechTextMatch(spoken, expected)`（mod 8730，L1938914–L1938924）：
+```js
+checkWriteAnswer(normalizeForSpeech(a), normalizeForSpeech(b))   // _closure1_slot3 = mod 8731
+```
+→ **ASR 文本归一化后与 expected 泰文严格相等**（无相似度阈值在客户端；`scoreStroke` 那套相似度只用于手写）。
+- `speechFeedbackText(strings, {passed, textMatched, scoreBasis, feedback})`（L1938927）：
+  `passed` → 通过文案；`textMatched && scoreBasis !== 'accuracy'` → `speechTextRightScoreLow`；`scoreBasis === 'accuracy'` → `speechTextRightAccuracyLow`。
+  说明**「文本对但发音分数低」也算对（只是提示）**，`scoreBasis` ∈ `{'accuracy', …}` 由打分侧传入（`onSpeechResult`）。
+- 组件侧录音入口：`RecordingMai` / `PulseText`（mod 8745，L1951051+），hook `useRecorder`(mod 8223，L1747549) / `useHoldToRecord`(mod 8714，L1927789)。
+- study learn 侧另有 `LearnShadowCard`（mod 8858，`learn-shadowing-record` L2036957、`learn-shadowing-recording-start` L2036218、`...-stop` L2036550），跟读独立于 `speech_repeat`。
+- 权限：`requestPermission`（mod 8858 L2035955 附近）。
+
+### 7.9 `ToneDecisionQuestion`（mod 8750）判分
+
+`pick(...)`（L1955540）：4 步（`buildSteps` 构造：①调号 ②辅音类 ③死活音节 ④元音长短）→ 结果与 `expectedToneV3(...)`（mod 8733）比对；
+题干目标为 `vocab.thai + ' → ' + toneLabels[question.decision.tone]`（§3.2）。属于 `SINGLE_ATTEMPT_TYPES`。
+
+### 7.10 `WritingCheckQuestion`（mod 8751）手写判分
+
+画布手势 `onPanResponderGrant/Move` → `finishStroke`（L1955959+ 内），笔画集交给：
+`mod 8752`（`validateWritingStroke`、`isWritingCharacterComplete`、`sampleWritingCharacter`，L1957706–1957818）、
+`mod 8753`（`sampleStrokes`、`strokeMatch`，L1957819–1958947）、
+`mod 8754`（`resample`、`dtwDistance`、`angleProfileSimilarity`、`curvatureProfileSimilarity`、`coverage`、`scoreStroke`，L1958948–1959977）。
+→ **笔迹重采样 + DTW + 角度/曲率剖面 + 覆盖率 打分**，是唯一「非离散答案比较」的本地判分。属于 `SINGLE_ATTEMPT_TYPES`。
+
+### 7.11 `WordBoundaryQuestionV3`（mod 8746）判分
+
+`toggleSlice`(L1953863) 记录用户在泰文字符簇之间的切分点 → `handleSubmit`(L1954424) 与 `question.boundary.correctSplit` 比对
+（`checkWordBoundary` = `arraysMatchExact`）→ `handleRetry`(L1954539) 允许重试。
+
+### 7.12 `MeaningToWritingQuestion`（mod 8755）判分
+
+`handleSubmit`(L1960281)：输入框值 vs `question.expected` → `checkWriteAnswer`（NFC + 去零宽 + `\u0E4D\u0E32`→`ำ` + 空白折叠 + trim 后**严格相等**）；
+输入法由 `ThaiTypingInput`（mod 8756，虚拟键盘 `ToolPill`/`pressSpace`/`onKey`/`onBackspace`）+ `KeyboardFitProbe`(L1959978) 提供。
+
+---
+
+## 8. snippets/ 索引（每题型 1 个关键函数原文）
+
+| 文件 | 内容 | 源行 |
+|---|---|---|
+| `00_dispatch_registry.txt` | `COURSE_V3_QUESTION_REGISTRY[question.type]` 查表 + `contractViolation('mobile question.type 未注册题型组件')` | 1937228–1937287 |
+| `00_registry_build.txt` | 注册表构建：18 个 type → 组件映射 + `SINGLE_ATTEMPT_TYPES` Set | 1938043–1938102 |
+| `01_grading_pure.txt` | `arraysMatchExact` / `checkSelectionAnswer` / `checkWriteAnswer` / `checkSyllableOrder` / `checkWordBoundary` + `normalizeThaiText` | 1939027–1939156 |
+| `02_deriveExpectedAnswer.txt` | `deriveExpectedAnswer` 前段（type 分支表） | 1938199–1938298 |
+| `02b_deriveExpectedAnswer_tail.txt` | `deriveExpectedAnswer` 尾段（choice/matching/assemble 等 case 实现） | 1938395–1938554 |
+| `choice_handleCheck.txt` | ChoiceQuestion 判分（6 个 choice type 共用） | 1947486–1947560 |
+| `choice_handleSelect.txt` | ChoiceQuestion 选中回调（solved 守卫） | 1946796–1946825 |
+| `assemble_handleSubmit.txt` | AssembleQuestion（assemble_word/音节拼装）提交判分 | 1946037–1946126 |
+| `assemble_local_arraysEqual.txt` | AssembleQuestion 自带 `arraysEqual` | 1944790–1944824 |
+| `wordboundary_handleSubmit.txt` | WordBoundaryQuestionV3 提交判分 | 1954424–1954513 |
+| `meaning_to_writing_handleSubmit.txt` | MeaningToWritingQuestion 提交判分 | 1960281–1960370 |
+| `speech_isSpeechTextMatch.txt` | 口语判分入口 `isSpeechTextMatch` + `speechFeedbackText` | 1938914–1938963 |
+| `dialogue_handleCheck.txt` | DialogueReplyQuestion 判分（`option.isCorrect`） | 1948129–1948198 |
+| `matching_handleSelect.txt` | MatchingQuestionV3 配对状态机 | 1949034–1949103 |
+| `number_handleSubmit.txt` | NumberInputQuestion 与 `question.expected` 严格比 | 1950212–1950281 |
+| `cloze_handleCheck.txt` | SentenceClozeQuestion 文本相等判分 | 1950943–1951012 |
+| `tone_pick.txt` | ToneDecisionQuestion 4 步选择 | 1955540–1955609 |
+
+工具脚本（可复核）：`modq.py`（修正后的 line→module 解析 / 模块名 / 依赖）、`extract.py`（按行号抽原文）、`_modq.json`（索引缓存）。
+
+---
+
+## 9. 一句话总结（给上层）
+
+- **渲染**：study/session（mod 8854）把 `question` 整体塞进 `QuestionCardV3.card.question`，由 **mod 8729 的 `COURSE_V3_QUESTION_REGISTRY[question.type]`** 选组件，共 **18 个 snake_case type → 11 个组件**；未注册 type 走 `contractViolation`（不渲染、不上报）。
+- **判分**：全部在客户端完成，四类判法 ——(a) 选项 `isCorrect` 布尔（choice/dialogue）；(b) 字符串归一化相等（write/cloze/speech）；(c) 数组顺序严格相等（assemble/word_boundary）；(d) 笔迹 DTW 打分（writing_check）。声调用 `expectedToneV3` 查表。
+- **上报**：`onAttempt` → `QuestionCardV3` 一次性守卫 → `onAnswer(isCorrect)` → `handleAnswer(isCorrect)` → ① 复习/日常：`POST /api/study/session` 带 `{sessionId,wordId,questionType,isCorrect,isNewWord,responseTimeMs,mode,appearanceCount,isRetryRound}`；② learn：`{sessionId,globalWordId,isCorrect,timeSpent,isNewWord,senseKey?}`。**`learnKind`（认识/不认识）不上报**（只作为 prop 传到 QuestionCardV3 后未被使用）。
+- **修正**：之前几轮把「6 个 study 题型」当作 `question.type` 值 / 把 `registerQuestionScreen` 当作题型注册表 —— 两者都不成立；前者只是 focus 路由参数与标题文案，后者是 **SessionFooter 底部按钮注册**。
+
+---
+
+## 10. 上报字段逐字段核对（含与新发现的差异）
+
+mod 8854 内 `'/api/study/session'` 字面量只有 2 处（rg 全文件确认）：
+
+| 行 | 上下文 | 线上 body |
+|---|---|---|
+| **2026416** | 非 learn 路径（`_closure2_slot10` 的回调体，Environment r4） | `{sessionId, globalWordId, isCorrect, timeSpent, isNewWord, ...(senseKey?{senseKey}:{})}` |
+| **2026704** | learn 生成器（`_fun73393` case 205–323，`SaveGenerator`/`ResumeGenerator` 异步） | `{sessionId, globalWordId, isCorrect, timeSpent, ...(senseKey?{senseKey}:{})}`；成功后 `_closure2_slot15({sessionId, wordId})` + `invalidateDailyWordCache()` |
+
+**本地 payload（L2026330–L2026360）比线上 body 多 5 个字段**：
+```js
+r5['sessionId']       = sessionId
+r5['wordId']          = questionMeta[qid].wordId
+r5['questionType']    = question.type        // L2026348 ★
+r5['isCorrect']       = isCorrect
+r5['isNewWord']       = questionMeta[qid].isNewWord
+r5['responseTimeMs']  = elapsed              // L2026352
+r5['mode']            = mode ('learn'|'review'|'daily'|'focus')
+r5['appearanceCount'] = questionMeta[qid].appearanceCount
+r5['isRetryRound']    = retryRound > 0       // L2026359
+→ _closure2_slot10(payload)
+```
+⚠️ 在 L2026416 的线上 body 里**只看到** `sessionId / globalWordId / isCorrect / timeSpent / isNewWord / senseKey?`：
+`questionType / responseTimeMs / mode / appearanceCount / isRetryRound` **未出现在该 POST 的 body 对象**中（可能是被 `_closure2_slot10` 内部二次映射，或走了另一条埋点通道 `studyLogger`）。
+→ **待抓包确认**（`POST /api/study/session` 实际 JSON）。R2_REVIEW §297 记录的 body 与本处一致，R2 的「review 带 questionType」说法应视为本地 payload 而非 wire body。
+
+**learn vs 非 learn 分流确证**：
+- `_closure2_slot23 = (mode === 'learn')`（L2023953–2023954：`r0='learn'; r55 = r28 === r0;`）。
+- `handleAnswer` L2026188 case 0：`if (_closure2_slot23) → case 820 → _closure2_slot115(isCorrect, elapsed)`。
+- `_closure2_slot115` 赋值点 L2027114，其函数体起始即 **`handleLearnAnswer` L2027082**：
+  ```js
+  if (learnState.kind === 'test') { learnResult.current = { correct: isCorrect, timeSpentMs: elapsed }; }   // L2027095–2027108
+  ```
+  → learn 模式把每次作答存进 `learnResult.current`，由 `handleLearnTestDone`(L2027752) / `handleLearnStudyDone`(L2030795) / `advanceLearn`(L2027200) 汇总后再走 L2026704 的 POST（**learn 是批量/逐题异步、review 是逐题即时**）。
+- `learnKind`（认识/不认识）：`handleLearnKnown`(L2027625) + `markWordKnown`(L2027417) / `undoMarkWordKnown`(L2027522)；
+  它作为 prop 传给 `QuestionCardV3`（L2030221-2030222）后在 `QuestionCardV3` L1936903 被读入 `r10` 便不再使用；
+  **两处 POST body 均无 learnKind** → **客户端不上报「认识/不认识」**（如需服务端知晓，只能靠词表接口 `PUT /api/study/current-word-list` L1443141）。
+
+### 8.1 追加摘录（口语 / 手写主组件）
+
+| 文件 | 内容 | 源行 |
+|---|---|---|
+| `speech_repeat_component.txt` | `SpeechRepeatQuestion` 素材解析段（含 `speech_repeat 引用未命中素材池` contractViolation） | 1952000–1952089 |
+| `writing_check_component.txt` | `WritingCheckQuestion` 组件入口（画布 / 笔画 / 手势接线） | 1956243–1956302 |
