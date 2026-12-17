@@ -20,7 +20,7 @@
 - [7. ★ 客户端 vs 服务端边界：SRS 算法到底在谁手里](#7--客户端-vs-服务端边界srs-算法到底在谁手里)
 - [8. 未解问题与后续抓包建议](#8-未解问题与后续抓包建议)
 - [9. 产物索引（本地 + GitHub）](#9-产物索引本地--github)
-- [附录 A. 与 R4_audit 的关系与本文自校验记录](#附录-a-与-r4_audit-的关系与本文自校验记录)
+- [附录 A. 与 R4_audit 的对齐记录与本文自校验](#附录-a-与-r4_audit-的对齐记录与本文自校验)
 - [附录 B. 证据强度标记说明](#附录-b-证据强度标记说明)
 
 ---
@@ -206,7 +206,7 @@ tab home(DashboardScreen)
 | 支付 | `/api/iap/apple/{verify,notifications,account-token}`、`/api/stripe/*`、`/api/alipay/webhook`、`/api/wechat/webhook`、`/api/revenuecat/webhook`、`/api/subscription/sync`、`/api/referral/*` |
 | 系统 | `/api/app/config`、`/api/app/version?channel=`、`/api/health`、`/api/updates/manifest`、`/api/signature/bootstrap` |
 
-**跨模块共性**：① 统一额度 feature 枚举（`1482720`，含 `DAILY_WORD_LIMIT`）；② `suppressPaymentRequired:true` = 「付费墙由页面自己弹」；③ 进度/额度一律服务端权威，本地只有 UI 乐观更新；④ 持久化极少（只有设置类 zustand persist + `expo-file-system` 课程缓存 `Directory(Paths.document,'course-v3')`，`1761526–1761537`）。
+**跨模块共性**：① 统一额度 feature 枚举（`1482720`，含 `DAILY_WORD_LIMIT`）；② `suppressPaymentRequired:true` = 「付费墙由页面自己弹」；③ 进度/额度一律服务端权威，本地只有 UI 乐观更新；④ 持久化极少（只有设置类 zustand persist + `expo-file-system` 课程缓存 `Directory(Paths.document,'course-v3')`，`1761535`）。
 
 ### 3.5 本地存储（速查，详表见 §6.6）
 
@@ -231,7 +231,7 @@ tab home(DashboardScreen)
 | L2 | 点「开始学习」 | `goSession('learn')` → `router.push('/study/session', {mode:'learn', wordListId?})` | `2023082` |
 | L3 | 加载骨架 | `StudySessionScreen`(2031375) 解析 params → `resolveStudySessionKind`；remount key 强制重挂 | `2031381–2031436`、`2032241` |
 | L4 | 学卡（泰文 + 音标 + 释义 + 音频） | `loadSession()` → `fetchSession()` → `applyLoaded()` | `2024845`、`2024182`、`2024377` |
-| L5 | 学 2–3 张卡后弹一道测验 | Learn 状态机 `advance` / `withTestBlock` | `2032426`、`2032377` |
+| L5 | 学 2–3 张卡后弹一道测验 | Learn 状态机 `advance` / `withTestBlock` | `2032427`、`2032377` |
 | L6 | 答对 → 下一个；答错 → 该词回炉重学 | `completeLearnTest(state, correct)` | `2032876` |
 | L7 | 组末 → 「本组完成！」 | `LearnCompleteView` | `2031446`、`2031328–2031370` |
 
@@ -294,7 +294,7 @@ drillQueueRef.current = isDrill ? createDrillQueue() : null                     
 **state 形状**（`createLearnFlow(items, rand=Math.random)`，`2032580–2032626`）  
 `items[] · nextNewIndex · current{kind:'study'|'test', itemId} · studied[] · awaitingTest[] · relearn[] · testQueue[] · passed[] · removed[] · wrongCount{} · studiedSinceTest · studyGap`
 
-**`advance(state)`（私有，`2032426`）决策顺序**
+**`advance(state)`（私有，`2032427`）决策顺序**
 
 ```
 1) testQueue 非空            → current = {test, testQueue[0]}，出队          // 2032517–2032535
@@ -407,11 +407,13 @@ handleLearnTestDone()                                      // 生成器体 20276
 | `onBackHome` | `router.dismissTo('/(tabs)/(home)')` | `2031358–2031366` |
 | 文案 | `title:'本组完成！'`、`learnedItemCount:'本组学了 {count} 项'`、`todayProgress:'今日已学 {learned} 项'`、`learnMore:'再学一组'`、`goReview:'去复习'` | `701898` |
 
-### 4.12 挂起（会话内「标为已掌握」）
+### 4.12 挂起（suspend = 「已掌握，不再复习」，会话内也可操作）
 
-- `handleSuspend` → `studyApi.suspendWord(wordId)` → toast `suspend.done` + Undo（`2027287–2027420`）。
-- API：`PUT|DELETE /api/study/suspended-words/{encodeURIComponent(id)}`（DELETE 可带 `?undo=1`）、批量 `POST {action:'suspend'|'undo', globalWordIds[]}`（`1984944–1985124`）；404 `WORD_NOT_SUSPENDED` 特判（`1985016–1985044`）。
-- 客户端「已掌握」定义：`isMastered(word) = suspendedAt != null || mastery >= 80`（`1984883`）——**都是服务端下发的派生值**。
+- **语义**（i18n 中文原文 `697134`）：「已掌握，跳过」/「已掌握，不再复习」/「**这个词会跳过新词学习，也不再安排复习**」/「可以在『我的 → 已学单词』里取消」⇒ suspend = **永久退出新词与复习调度（等价「标为已掌握」），可撤销**，不是临时推迟。
+- **三条入口**：① 已学单词页 `MarkKnownToggle`(`1836761`) / `toggleKnown`(`2106472`)；② 词书详情批量选词（`markKnown.select/selectAll/action/batchDone` `2109854–2110066`、`suspendWords` `2107350`、`undoSuspendWords` `2107158`）；③ **背单词/复习会话内**（`learn-mark-known` `2028980`、`handleSuspendReviewWord` `2027536`、`handleSuspend` `2027287–2027420`，成功 toast `suspend.done` + 加入本地已挂起 Set `_closure2_slot117` `2027326–2027331` 做本地隐藏）。
+- API：`PUT|DELETE /api/study/suspended-words/{encodeURIComponent(id)}`（DELETE 可带 `?undo=1`）、批量 `POST {action:'suspend'|'undo', globalWordIds[]}`（`1984944–1985124`）；404 `WORD_NOT_SUSPENDED` 特判（`1985016–1985044`，`isWordNotSuspended`）。
+- 客户端「已掌握」定义：`isMastered(word) = suspendedAt != null || mastery >= 80`（`1984883`）——**都是服务端下发的派生值**；词书详情的「已知」开关也只看 `suspendedAt`（`knownToggleFor` `2109706`）。
+- 已学列表的「已掌握」筛选只是查询参数：`GET /api/study/learned?filter=&page=&limit=`（`1982097`）、词书详情 `&masteryFilter=`（`2105296`）。
 
 ### 4.13 Learn 证据行号表
 
@@ -419,7 +421,7 @@ handleLearnTestDone()                                      // 生成器体 20276
 |---|---|
 | 常量 `LEARN_*` | `2032995–2033000`（`disasm.hasm` Function #73523） |
 | `createLearnFlow` / `learnFlowIntroducedCount` | `2032580` / `2032628` |
-| `advance` / `withTestBlock` | `2032426` / `2032377` |
+| `advance` / `withTestBlock` | `2032427` / `2032377` |
 | `completeLearnStudy` / `markLearnStudyKnown` / `unmarkLearnStudyKnown` / `completeLearnTest` | `2032662` / `2032748` / `2032830` / `2032876` |
 | `resolveStudySessionKind` / `studySessionTone` | `2032241` / `2032286` |
 | `settingsQuery` / `fetchSession` / URL 前缀 | `2024137` / `2024182` / `2024006–2039`、`2024213` |
@@ -454,7 +456,7 @@ handleLearnTestDone()                                      // 生成器体 20276
 | Dashboard 今日卡 `dashboard-review-block` | `router.push('/study/session?mode=review')` | `1407137`、`1407221` |
 | 词书详情页（带 wordListId 语境） | 同上，附 `wordListId` | `2023026` |
 
-路由组件 `StudySessionScreen`（`2031375`）：params `{questionType, retryNonce, wordListId, mode}`；**remount key = `questionType|wordListId|mode|retryNonce`**（`2031426–2031440`）——这是「重练错题」能靠 `router.replace` 重新拉数据的机制基础。
+路由组件 `StudySessionScreen`（`2031375`）：params `{questionType, retryNonce, wordListId, mode}`；**remount key = `questionType|wordListId|mode|retryNonce`**（`2031437`）——这是「重练错题」能靠 `router.replace` 重新拉数据的机制基础。
 
 ### 5.3 到期数（due count）：两个来源
 
@@ -514,7 +516,7 @@ handleAnswer(isCorrect):                                             // 2026188
   ④ if (!questionMeta[qId]) { warn('questionMeta not found for progress sync'); return }  // 2026298–2026327
   trackStudyAnswerSubmitted({...})                                     // 2026328–2026360
   POST /api/study/session { sessionId, globalWordId, isCorrect,        // 2026380–2026416
-                            timeSpent, isNewWord, senseKey? }          // body 2026395–2026414
+                            timeSpent, isNewWord, senseKey? }          // body 2026395–2026410
     .catch(e => 403 SENSE_CARD_UNAVAILABLE ? toast(userMessage)
               : warn('Per-question progress sync failed'))             // 2026428–2026488
 ```
@@ -588,9 +590,10 @@ if (!q.exhausted && uiStore.reviewMode === 'drill') {
 }
 ```
 
-- `isDrill = mode==='review' && uiStore.reviewMode==='drill'`（`2024470–2024483`）；`drillQueueRef = isDrill ? createDrillQueue() : null`（`2024506–2024515`）。
+- `isDrill = mode==='review' && uiStore.reviewMode==='drill'`（`2024481`）；`drillQueueRef = isDrill ? createDrillQueue() : null`（`2024506–2024515`）。
 - Pro 过期 → `switchDrillToNormal()`（`2024114`），回退 normal + toast `settings.reviewMode.proExpired`。
 - drill 的「重试题」既不进本地计分、也不上报（`2026215–2026253`、`2026295–2026296`）。
+- ⚠️ **`DRILL_MAX_RETRIES = 3`（模块 7883，`1462554`）与本地重练轮上限 `slot46 = 3`（`2024910`）是两个互不相关的常量**（不同模块、不同队列），别混用。
 
 ### 5.10 跳过（skip）
 
@@ -626,21 +629,21 @@ if (!q.exhausted && uiStore.reviewMode === 'drill') {
 | `isMastered(word)` | `suspendedAt != null || mastery >= 80` | `1984883` |
 | `MasteryGrid` / `masteryCellColors` | 按上面分档上色 + 到期小红点 | `2076253`、`2076601` |
 
-> ⚠️ **客户端没有「熟练度 60」阈值**。B 路在 i18n 里看到的「默认义项熟练度到 60 后解锁高频/冷僻义项」是**服务端规则**；客户端只通过响应里的 `senseKey` 或 `403 SENSE_CARD_UNAVAILABLE` 感知（`2026838`）。
+> ⚠️ **客户端没有「熟练度 60」阈值**：全文件检索比较式 `(>=|<=|>|<)\s*60` **0 命中**，`mastery` 的 34 处命中里客户端只做分档（80/50/20）与 `isMastered`（`>=80`）。B 路在 i18n 里看到的「默认义项熟练度到 60 后解锁义项」是**服务端规则**（`696786` 的说明文案甚至没有写数字）；客户端只通过响应里的 `senseKey` 或 `403 SENSE_CARD_UNAVAILABLE` 感知（`2026838`）。
 
 ### 5.14 Review 证据行号表
 
 | 内容 | 行号 |
 |---|---|
 | 入口（落地页卡 / CTA / goSession / Dashboard 卡） | `2023253` / `2023283` / `2023082` / `1407137`、`1407221` |
-| 路由组件 / remount key / `restartSession` / `switchDrillToNormal` | `2031375` / `2031426–2031440` / `2024041–2024113` / `2024114–2024136` |
+| 路由组件 / remount key / `restartSession` / `switchDrillToNormal` | `2031375` / `2031437` / `2024041–2024113` / `2024114–2024136` |
 | `resolveStudySessionKind` | `2032241`（throw `2032261–2032272`） |
 | `settingsQuery`（`reviewWriting=0` / `reviewSize` / `reviewMode` / `learnOrder`） | `2024137`（`2024148` / `2024161` / `2024163` / `2024174`） |
 | `fetchSession` / `session/v3` / `suppressPaymentRequired` / `withCurrentWordList` | `2024182` / `2024213` / `2024217–2024233` / `2024242` |
-| `currentWordListPath` / 参数名 `currentWordListId` | `934928` / `935219` |
+| `currentWordListPath` / 参数名 `currentWordListId` | `934928` / `935224` |
 | `due-count` / `.count` / `dueReviewCount` | `2022908` / `2022924` / `2023026` |
-| `applyLoaded`（`isDrill` / `createDrillQueue`） | `2024377`（`2024470–2024483` / `2024506–2024515`） |
-| `handleAnswer` / 四道闸门 / review POST | `2026188` / `2026288–2026327` / `2026395–2026416` |
+| `applyLoaded`（`isDrill` / `createDrillQueue`） | `2024377`（`2024481` / `2024506–2024515`） |
+| `handleAnswer` / 四道闸门 / review POST | `2026188` / `2026288–2026327` / `2026395–2026410` |
 | `handleNext` | `2027879` |
 | `filterWrongList` / `handleRoundEnd`（slot129）/ 确认重练 / 结束 | `2027256` / `2027771–2027827` / `2027833–2027860` / `2027865–2027877` |
 | `retryRound` 上限 3（`slot46`） | `2024910` |
@@ -662,7 +665,7 @@ if (!q.exhausted && uiStore.reviewMode === 'drill') {
 | 端点 | 方法 | 入参 | 客户端消费的响应字段 | 证据 |
 |---|---|---|---|---|
 | `/api/study/session/v3` | GET | `mode`(learn\|review)、`wordListId?`、`questionType?`(focus)、`locale`、`reviewSize`、`reviewMode`、`reviewWriting=0`、`learnOrder`、`currentWordListId`(自动注入) | `session{id,newWordsCount,reviewWordsCount}`、`questions[{id,type}]`、`questionMeta[qid]`、`wordEntries[wordId]`、`vocabulary`、`audioIndex`、`meta{hasDueReview,learnEmptyReason}`、`message` | `2024006–2040`、`2024213`、`2024377–2024531`、`2029447–2029559` |
-| `/api/study/session` | POST | `{sessionId, globalWordId, isCorrect, timeSpent(ms), isNewWord?, senseKey?}` | **不消费响应体**（只看成功/失败；403 `SENSE_CARD_UNAVAILABLE` 特判） | `2026395–2026416`（review）/ `2026680–2026705`（learn） |
+| `/api/study/session` | POST | `{sessionId, globalWordId, isCorrect, timeSpent(ms), isNewWord?, senseKey?}` | **不消费响应体**（只看成功/失败；403 `SENSE_CARD_UNAVAILABLE` 特判） | `2026395–2026410`（review）/ `2026680–2026705`（learn） |
 | `/api/study/due-count` | GET | 自动 `currentWordListId` | **`count`** | `2022908`、`2022924` |
 | `/api/study/daily-usage` | GET | — | `used / limit / remaining / canStudy / isPro / learnedToday` | `949655`、`950060–950130` |
 | `/api/study/learned` | GET | `filter`、`page`、`limit` | `entries[]`、`stats{}`、`pagination.hasMore` | `1982069–1982101` |
@@ -692,7 +695,7 @@ if (!q.exhausted && uiStore.reviewMode === 'drill') {
 | 调用点 | body | 证据 |
 |---|---|---|
 | Learn 毕业（`syncLearnGraduation`） | `{sessionId, globalWordId, isCorrect, timeSpent, senseKey?}`（**无 `isNewWord`**） | `2026680–2026705` |
-| Review / focus / daily（`handleAnswer`） | `{sessionId, globalWordId, isCorrect, timeSpent, isNewWord, senseKey?}` | `2026395–2026414` |
+| Review / focus / daily（`handleAnswer`） | `{sessionId, globalWordId, isCorrect, timeSpent, isNewWord, senseKey?}` | `2026395–2026410`（POST 调用 `2026416`） |
 
 均为**单题对象**（非数组）；`timeSpent` 单位毫秒；客户端不读响应体。
 
@@ -735,11 +738,11 @@ v1 ⏎ METHOD(大写) ⏎ pathname ⏎ canonicalQuery ⏎ timestampMs ⏎ nonce
 
 `ui-store`(v2，含 `reviewWriting`/`reviewSize`/`reviewMode`/`learnOrder`/`focusShowIpa`/`focusPracticeType`)、`locale-store`、`cn-privacy-consent`、`ai-consent-store`、`auth-store`(v1)、`theme-store`、`thai-font-store`、`dictionary-ui-store`、`edition-banner-dismissed-v1`、`announcement-store`、`conversation-settings`、`custom-theme-favorites`、`dev-store`、`listen-settings-store`(v1)。
 
-**其它键**：`course-v3:trainer-artifacts:<id>`（课程训练器产物，损坏告警 `corrupt trainer artifacts in AsyncStorage`）；文件系统缓存目录 `Directory(Paths.document,'course-v3')`（键带 `contentRevision`，`1761526–1761537`）。
+**其它键**：`course-v3:trainer-artifacts:<id>`（课程训练器产物，损坏告警 `corrupt trainer artifacts in AsyncStorage`）；文件系统缓存目录 `Directory(Paths.document,'course-v3')`（键带 `contentRevision`，`1761535`）。
 
 **SecureStore**：仅 `expo-secure-store`（key 只允许 `alnum . - _`），供 better-auth 存会话令牌；具体 token key 名未在 JS 字面出现。
 
-**不在本地**：学习进度、词汇熟练度（`mastery`）、复习记录、每日额度、learnFlow 状态（`createLearnFlow` 结果只存在内存 state，无 AsyncStorage 落盘 → 会话不可跨进程恢复，**[推测]**）。
+**不在本地**：学习进度、词汇熟练度（`mastery`）、复习记录、每日额度。**已随审计升级为[确证]**：`StudySessionScreenInner` 全区间（`2023751–2031372`）内 `AsyncStorage` **0 命中**；待重试队列（`slot73/slot74`）与会话 state 都在内存，随组件卸载消失 → Learn/Review 会话**不可跨进程恢复**；两个会话列表是 `useState([])` 数组（FIFO，按 `cardKey` 去重），不是 Set。
 
 ---
 
@@ -778,7 +781,11 @@ v1 ⏎ METHOD(大写) ⏎ pathname ⏎ canonicalQuery ⏎ timestampMs ⏎ nonce
 | `nextReview` | 4（**全是读服务端属性 + 判 null**） | `1983114`、`1983392`、`2106604`、`2106871` |
 | `earlyReview` | 3（**全是 i18n 定义**） | `697101`、`699489`、`701878` |
 | `expo-notifications` / `scheduleNotificationAsync` | **0** | 没有本地复习提醒 |
-| `86400000` / `86400` | 5，全部无关（毫秒/timeago 常量 `592946`/`667831`、PostHog `716208`/`734049`、**音频缓存 TTL 24h** `1468816`、倒计时 `1818401`） | 无「一天间隔」计算 |
+| `86400000` / `86400` | **6**，全部无关（毫秒/timeago 常量 `592946`/`667831`、PostHog `716208`/`734049`、**音频缓存 TTL 24h** `1468816`、倒计时 `1818401`） | 无「一天间隔」计算 |
+| `srs`（整词） | **0** | 无 SRS 概念 |
+| `date-fns` / `dayjs` / `differenceInDays` / `startOfDay` / `subDays` / `isToday` / `daysBetween` / `.diff(` | **0** | 客户端**连日期运算库都没有** → 不可能做间隔调度 |
+| `resetAt` / `resetsAt` / `nextReset` / `resetTime` / `dailyReset` | **0** | 每日额度重置时刻是纯服务端概念（客户端既不算也不显示） |
+| 与 `60` 的大小比较表达式 | **0** | 「熟练度 60 解锁义项」无客户端实现 |
 | `dueCount` / `newCount` | 3 处，全部属于**字母/发音训练** `progressStats` | `2074155/2074170`、`2092234/2092239`、`2093782` |
 | `hasDueReview` | 1（仅 drill 续片） | `2028017` |
 
@@ -821,7 +828,10 @@ v1 ⏎ METHOD(大写) ⏎ pathname ⏎ canonicalQuery ⏎ timestampMs ⏎ nonce
 | U10 | `suppressPaymentRequired` 相关付费墙 UI（`study_learn_pro`）实际文案/价格档 | 低 | 真机 + 非 Pro 账号 |
 | U11 | better-auth 的 SecureStore token key 名；`/api/app/version` 参数名 | 低 | 真机 Keychain dump / 试参 |
 | U12 | `Assets.car` 内图片清单（容器无 `assetutil`） | 无（不影响逻辑） | macOS `xcrun assetutil --info` |
-| U13 | learnFlow 是否真的无持久化（本次仅未发现落盘代码 → 推测不可跨进程恢复） | 低 | 真机杀进程复现 |
+| U13 | ~~learnFlow 是否真的无持久化~~ → **已由审计关闭（确证）**：会话区间 `AsyncStorage` 0 命中，会话/待重试队列/learnFlow 全在内存 | — | 无需再查 |
+| U15 | 每日额度**重置时刻与时区**（客户端 0 命中 `resetAt/resetsAt/nextReset`） | 中（涉及"每天几点刷新"的产品行为） | 抓 `daily-usage` 响应看有无时间字段；跨零点黑盒观察 |
+| U16 | 会话内挂起后，服务端是否立即把该词从**本轮已下发队列**剔除（客户端只做本地隐藏） | 低 | 抓同 session 后续响应对比 |
+| U17 | `meta.learnEmptyReason` 的 `quota_reached` 与 403 `DAILY_NEW_WORD_LIMIT_REACHED` 的优先级 | 低 | 额度用尽时重进落地页抓包 |
 | U14 | `/api/study/current-word-list-detail` 的 JS 调用点（字面量未命中） | 低 | 字符串拆分拼装排查 |
 
 ### 8.2 抓包建议（可执行）
@@ -879,7 +889,7 @@ POST /api/study/session  {"sessionId":"…","globalWordId":…,"isCorrect":true,
 | R3 路由/模块/切片 | `decomp/R3_map/APP_MAP.md`、`decomp/R3_modules/MODULES.md`、`decomp/R3_split/{INDEX.tsv,STATS.json,README.md}`（`modules/` 144 MB **不入库**） | `rounds/R3_map/…`、`rounds/R3_modules/…`、`rounds/R3_split/{INDEX.tsv,STATS.json,README.md}` |
 | R4 逻辑重写 | `decomp/R4_logic/{LEARN_REVIEW_LOGIC.md,PSEUDOCODE_LEARN.md,PSEUDOCODE_REVIEW.md,API_SEQUENCE.md}` | `rounds/R4_logic/…` |
 | R4 打包脚本 | `decomp/R4_package/assemble.sh` | `rounds/R4_package/assemble.sh` |
-| R4 审计 | `decomp/R4_audit/`（撰写本文时 `AUDIT.md` **尚未产出**，见附录 A） | `rounds/R4_audit/` |
+| R4 审计 | `decomp/R4_audit/AUDIT.md`（174 行；`checks.tsv`/`results.tsv` 82 条机器批校：59 PASS / 23 FAIL，其中 21 条仅行号位移）+ `at.sh`/`near.sh` | `rounds/R4_audit/` |
 | 交付包内装配视图 | `decrypted/StudyThai.ai_1.0.16_decrypted/decompiled/{reports,logic,artifacts}`（由 `R4_package/assemble.sh` 生成） | `decrypted/…`（zip 内） |
 | 同步脚本 | `sync_to_repo.sh` | 仓库外（工作区脚本） |
 
@@ -889,23 +899,29 @@ POST /api/study/session  {"sessionId":"…","globalWordId":…,"isCorrect":true,
 
 ---
 
-## 附录 A. 与 R4_audit 的关系与本文自校验记录
+## 附录 A. 与 R4_audit 的对齐记录与本文自校验
 
-1. **任务要求"与 R4_audit 冲突处以审计结论为准"**。撰写本文时（2026-12-17 15:00 LCL）`decomp/R4_audit/AUDIT.md` **尚未产出**（该路并行进行中，仅有 `at.sh`、`checks.tsv`、`results.tsv`）。因此本文不能引用 AUDIT.md。
-2. 为避免传播错误，本报告对**每一个将要引用的关键行号**做了独立回读（`rg -n "Original name: X"` + `awk` 取原文片段），对 R4 文档的下列表述做了**精化**（不是推翻，只是把"导出包装行"与"函数体行"分开）：
+1. **审计已产出并已对齐**：`decomp/R4_audit/AUDIT.md`（174 行）在本文定稿前落盘。该路用机器批校（`checks.tsv` 82 条「行号 + 期望子串」断言，awk 单遍扫全文件）给出 **59 PASS / 23 FAIL**，其中 21 条仅需 ±1–12 行位移即命中（语义成立、行号需微调），2 条属表述需修正。**本报告已按审计结论逐条修正**（下表）。
+2. **审计推翻/修正的结论 → 本文已采纳**：
 
-| 项 | R4 文档写法 | 本文回读结果 | 说明 |
-|---|---|---|---|
-| `handleLearnTestDone` | `2027643–2027746` | 生成器体 `2027643–2027746`；`// Original name: handleLearnTestDone` 在 `2027752`（`_closure3_slot0.apply` 包装） | 两者都对外可见，本文并列标注 |
-| `advanceLearn` | `2027115–2027213` | 定义行 `2027200`（`useCallback` 包装）；主体 `2027115–2027213` | 同上 |
-| `handleLearnKnown` | `2027548–2027638` | 定义行 `2027625` | 同上 |
-| `continueDrill` | `2027934–2028250` | `// Original name: continueDrill` 在 `2028237`，生成器体 `2027934–2028250` | 同上 |
-| `handleRoundEnd`（slot129） | `2027774–2027827` | 实际 `2027771–2027827`（`r19 = function(a0)` 起于 `2027771`）；确认重练按钮 `2027833–2027860`；结束按钮 `2027865–2027877` | 偏移 3 行 |
-| `isCorrect` 判定 | `2027682–2027684` | `2027674–2027684`（含 `wrongCount[itemId] ?? 0`） | 本文给更宽区间 |
-| `due-count` 返回字段 | R2_contract `dueCount/newCount` | **`count`**（`2022924`） | R4 已修正，本文采用并复核通过 |
+| # | 审计结论 | 本文处置 |
+|---|---|---|
+| A1 | `ios:v1` 字面量在 bundle **0 命中**，是 `platform + ':v1'` 运行时拼接（`799964–799967`） | §6.5 已改为「运行时拼接」并加 ⚠️ 提示；附录抽样行号去掉 799960 |
+| A2 | `study-learn-blocked` 的 testID 在 `2031059`；`2023678` 只是纯谓词 `isLearnWordListBlocked` | §4.10 同时给出两者，表述已区分「谓词 / 阻断页」 |
+| A3 | `learnEmptyReason` 客户端白名单是 **4 值**且含 **`quota_reached`**（`2091972` 白名单 + `2032006` 映射）；`question_type_unavailable` 是另一分支（`2029559`） | §4.10 已重写该行；另补复习空态白名单 5 值（`2091974`） |
+| A4 | `handleLearnTestDone` 命名行 `2027752`；`2027643` 是无名内层生成器（真正 POST 在其中） | §4.8/§4.13 已并列标注 |
+| A5 | 行号位移清单：`currentWordListId` 935219→**935224**；`dueCaption` 2023118→**2023125**；`advance` 2032426→**2032427**；remount key 2031427→**2031437**；`isDrill` 2024464→**2024481**；`course-v3` 1761526→**1761535**；POST body 2026403→**2026343**（本文用 `2026395–2026410`）；`partialize` 1461868→**1461853** | 全文已批量替换并对齐 |
+| A6 | R2/R4 漏报：会话内也有「已掌握，不再复习」入口 | §4.12 已扩写为「语义 + 三条入口」 |
+| A7 | R4 的 C1–C5 五条修正经审计独立复核**全部成立** | 本报告直接采用（due-count→`count`、`slot0===questionType`、四道闸门、本地重练轮、skip） |
+| A8 | `86400/86400000` 实为 **6** 处（非 5 处），结论不变 | §7.2 表格已改 6 |
+| A9 | 反证更强：`srs` 0 命中、**日期库（date-fns/dayjs/differenceInDays/subDays/…）全 0**、`resetAt` 族 0、代码中无 `>=60` 比较 | §7.2 已新增 4 行反证；§5.13 已补「60 无客户端实现」 |
+| A10 | 会话/待重试队列/learnFlow **不落盘**（会话区间 AsyncStorage 0 命中）；两个会话列表是 `useState([])`**数组**（FIFO），Set 只用于已挂起 id | §6.6 已把「推测」升级为「确证」；§8.1 U13 关闭；§4.12 提及 `slot117` Set |
+| A11 | 本地重练轮上限 `slot46=3` 与 `DRILL_MAX_RETRIES=3` 是**两个独立常量** | §5.9 已加 ⚠️ 说明 |
+| A12 | `onRetryPending` = `_fun73403`（`2027017–2027090`）：**逐张重发同一条 POST**，不批量、不换接口 | §4.11 完成页 `pendingCount` 重试语义已间接覆盖；本文补记此结论于本表 |
 
-3. 本报告直接回读确认过的行号（抽样）：`2032995/2032996/2032998`（三常量）、`2032580`（`createLearnFlow`）、`2032662`、`2032748`、`2032830`、`2032876`、`2032426`、`2032377`、`2024182`、`2024137`、`2024148`、`2024161`、`2024174`、`2024233`、`2026188`、`2026288–2026296`、`2026395–2026416`、`2026416`、`2026643`(区域)、`2026680–2026705`、`2026704`、`2026721`、`2026794`、`2026816`、`2026838`、`2027659–2027684`、`2027752`、`2027771–2027860`、`2027879`、`2028237`、`2028017`、`2022908`、`2022924`、`2023026`、`2023082`、`2023253`、`2023283`、`2024114`、`2024137`、`2024464`(区域)、`2024910`(引用)、`2029390`(区域)、`2029447–2029559`、`2029674`、`2029686`、`2029709`、`2029742`、`2031165`、`2031168`、`2031218`、`2031298`、`2031328`、`2031375`、`2031446`、`2032241`、`1462414–1462554`、`1462431`、`1462440`、`1462489`、`1800865`、`1983114`、`1983392`、`1984883`、`949655`、`950060–950130`、`2050151`、`2049674`、`2077208`、`2077244`、`1406036`、`1407137`、`1407221`、`1506361`、`1761526`、`799267`、`799453`、`799472`、`799960`，以及 §7.2 的全部负向检索。
-4. 凡本文与 R2/R4 摘要不一致处，均以 `decompiled.js` 原文为准，并在正文用 ⚠️ 标出。
+3. **本文独立回读**：在审计落盘前，本文已对每条引用行号做过 `rg -n "Original name: X"` + `awk` 取原文的自校验（抽样见下），与审计结论方向一致；文首 §2.5 第 4 条「`// Original name:` ≠ 定义行」也来自这次自校验。
+   抽样行号：`2032995/2032996/2032998`（三常量）、`2032580`、`2032662`、`2032748`、`2032830`、`2032876`、`2032426→2032427`、`2032377`、`2024182`、`2024137`、`2024148`、`2024161`、`2024174`、`2024233`、`2026188`、`2026288–2026296`、`2026395–2026410`、`2026416`、`2026680–2026705`、`2026704`、`2026721`、`2026794`、`2026816`、`2026838`、`2027659–2027684`、`2027752`、`2027771–2027860`、`2027879`、`2028237`、`2028017`、`2022908`、`2022924`、`2023026`、`2023082`、`2023253`、`2023283`、`2024114`、`2024910`、`2029390`、`2029447–2029559`、`2029674`、`2029686`、`2029709`、`2029742`、`2031165`、`2031168`、`2031218`、`2031298`、`2031328`、`2031375`、`2031446`、`2032241`、`1462414–1462554`、`1462431`、`1462440`、`1462489`、`1800865`、`1983114`、`1983392`、`1984883`、`949655`、`950060–950130`、`2050151`、`2049674`、`2077208`、`2077244`、`1406036`、`1407137`、`1407221`、`1506361`、`1761535`、`799267`、`799453`、`799472`、`799964–799967`，以及 §7.2 的全部负向检索（含本次审计新增的日期库/`srs`/`resetAt`/`60` 探针）。
+4. **冲突处理原则**：若后续任何轮次与本报告不一致，**以最新审计（机器批校）+ `decompiled.js` 原文为准**；本报告所有结论均可按「附录 B 证据标记 + 行号」两步复核。
 
 ## 附录 B. 证据强度标记说明
 

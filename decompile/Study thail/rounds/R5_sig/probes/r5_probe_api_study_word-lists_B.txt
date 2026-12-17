@@ -1,0 +1,35 @@
+URL: https://studythai.ai/api/study/word-lists
+H X-App-Signature: 9c1f41e471f45306d82764610ecb11282e9ffaaa5d14c5958097bdfa6283ce5a
+H X-App-Signature-Version: v1
+H X-App-Timestamp: 1797491854782
+H X-App-Nonce: 501e310efdf069afade7d399
+H X-App-Platform: ios
+H X-Platform: ios
+H X-App-Version: 1.0.16
+H X-App-Build: 258
+H X-Build-Number: 258
+H X-App-Key-Id: ios:v1
+H X-App-Request-Source: ai-fetch
+H X-App-Signer-State: signed
+H X-Locale: zh-CN
+H Accept: application/json
+H User-Agent: StudyThai/1.0.16 (iPhone; iOS 18.0)
+
+--- response headers/status ---
+HTTP/2 401 
+date: Thu, 17 Dec 2026 07:17:35 GMT
+content-type: application/json
+alt-svc: h3=":443"; ma=86400
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=nx2pgzLMsjJFUrao0hX1%2BDu40nJ9%2FOqoEfbDLOnaVoXuiZDoLlOgAatjEfnDZhMPcvkHy1%2FjqC0aSg4eE1JfraJ4vZOHA3O3koKVocSNuvBKx4hVXMRrBBF0CekfVbk%3D"}]}
+server: cloudflare
+cf-ray: a6b4261eaa48592c-NRT
+
+
+__STATUS__401 __TIME__0.796565
+
+--- body ---
+{"error":"请先登录","code":"UNAUTHORIZED"}

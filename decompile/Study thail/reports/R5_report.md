@@ -1,6 +1,6 @@
 # R5 共享摘要 — A5 路：面向用户的最终技术报告（整合）
 
-**交付物**：`/var/minis/workspace/StudyThai/decomp/R5_report/FINAL_REPORT.md`（921 行 / 76 KB，中文，带目录；含 9 章 + 2 附录）
+**交付物**：`/var/minis/workspace/StudyThai/decomp/R5_report/FINAL_REPORT.md`（937 行 / 82 KB，中文，带目录；含 9 章 + 2 附录）
 **本摘要**：`/var/minis/workspace/StudyThai/decomp/shared/R5_report.md`（同步到仓库 `decompile/Study thail/reports/R5_report.md`）
 **报告主题**：StudyThai.ai `ai.studythai.mobile` 1.0.16 (build 258) — 反编译全过程 + 「背单词（学新词）」与「复习」的完整逻辑 + 客户端/服务端边界。
 
@@ -18,7 +18,7 @@
 | 7 | ★ 客户端 vs 服务端边界 | 见下「四」 |
 | 8 | 未解问题 U1–U14 + 可执行抓包方案 | 4 个必抓请求 + 黑盒测算法 4 步 + MITM 会破签的提示 |
 | 9 | 产物索引（本地 + GitHub） | 仓库 `CaoXiaoMann/iOS-APP` 分支 `main`，目录 `decompile/Study thail/` |
-| 附录 A | 与 R4_audit 的关系 + 本文自校验记录 | 写稿时 `R4_audit/AUDIT.md` **尚未产出**，本文对每条引用行号独立回读，并列出对 R4 的 7 处精化 |
+| 附录 A | 与 R4_audit 的对齐记录 + 本文自校验 | 审计 `AUDIT.md`（174 行，82 条机器批校：59 PASS / 23 FAIL，21 条仅行号位移）**已产出并对齐**；本文采纳其 12 条修正/补漏（A1–A12） |
 | 附录 B | 证据强度标记说明 | [确证] / [待验证] / [推测] |
 
 ## 二、背单词（Learn）核心结论（报告 §4）
@@ -53,14 +53,26 @@
 - **在客户端**：Learn 学习节奏状态机、drill carry 队列、本地重练轮(retryRound≤3)、本地计分与 xp、展示型掌握度分档（20/50/80/100——客户端**没有** 60 阈值）。
 - **要拿到 SRS 算法**：只能抓包或服务端。报告 §8.2 给出可执行方案：用 `Info.plist → StudyThaiSignatureSecretIOSV1` + v1 canonical 串离线复现签名（需先定 `sign()` 编码/算法，U3），再抓 4 个必抓请求（`session/v3?mode=review`、`session/v3?mode=learn`、`due-count`+`daily-usage`、`POST /api/study/session`），并给出 4 步黑盒测算法（间隔阶梯、熟练度曲线、配额边界、书写题开关）。⚠️ MITM 改 body 会破签，建议离线签名重放。
 
-## 五、与审计（R4_audit）的关系
+## 五、与审计（R4_audit）的对齐
 
-- 写稿时 `decomp/R4_audit/AUDIT.md` **未产出**（该路并行中，仅有 `at.sh`/`checks.tsv`/`results.tsv`）。因此本文未引用 AUDIT.md，而是对**每条引用行号独立回读**（`rg -n "Original name: X"` + `awk` 取原文），并在**附录 A** 列出对 R4 的 7 处精化：`handleLearnTestDone` 生成器体 2027643–2027746 / 定义包装 2027752；`advanceLearn` 定义 2027200；`handleLearnKnown` 定义 2027625；`continueDrill` 定义 2028237；`handleRoundEnd` 实际 2027771–2027827（R4 写 2027774）；`isCorrect` 判定区间 2027674–2027684；`due-count` 字段 `count` 复核通过。
-- 若后续 AUDIT.md 与本报告冲突，**以 AUDIT.md 为准**（建议父 agent 在审计产出后做一次 `diff` 复核，冲突点集中在行号 ±几十行的定位精度，结论方向不受影响）。
+- **审计已产出**：`decomp/R4_audit/AUDIT.md`（174 行）。该路机器批校 82 条「行号 + 期望子串」断言 → **59 PASS / 23 FAIL**，其中 21 条只需 ±1–12 行位移（语义成立），2 条属表述需修正。本报告已**逐条采纳**其 12 条修正/补漏（报告附录 A 的 A1–A12）：
+  - A1 `ios:v1` 字面量 0 命中（运行时拼接，`799964–799967`）；
+  - A2 `study-learn-blocked` testID 在 `2031059`，`2023678` 只是谓词 `isLearnWordListBlocked`；
+  - A3 `learnEmptyReason` 客户端白名单 **4 值**含 **`quota_reached`**（`2091972` 白名单 + `2032006` 映射），`question_type_unavailable` 是另一分支（`2029559`）；另复习空态白名单 5 值（`2091974`）；
+  - A4 `handleLearnTestDone` 命名行 `2027752`，`2027643` 是匿名内层生成器；
+  - A5 行号位移：`currentWordListId` 935224、`dueCaption` 2023125、`advance` 2032427、remount key 2031437、`isDrill` 2024481、`course-v3` 1761535、POST body 2026343、`partialize` 1461853；
+  - A6 会话内也有「已掌握，不再复习」（suspend）入口（`learn-mark-known` 2028980、`handleSuspendReviewWord` 2027536）；语义＝永久退出新词与复习调度，可撤销（i18n 697134）；
+  - A7 R4 的 C1–C5 五条修正经审计独立复核全部成立；
+  - A8 `86400/86400000` 实为 6 处（结论不变）；
+  - A9 反证更强：`srs` 0、**日期运算库（date-fns/dayjs/differenceInDays/subDays/…）0**、`resetAt` 族 0、代码中无 `>=60` 比较；
+  - A10 会话/待重试队列/learnFlow **不落盘**（会话区间 AsyncStorage 0 命中）；两个会话列表是数组（FIFO），Set 只用于已挂起 id；
+  - A11 本地重练轮 `slot46=3` 与 `DRILL_MAX_RETRIES=3` 是两个独立常量；
+  - A12 `onRetryPending`（`_fun73403` 2027017–2027090）= 逐张重发同一条 POST。
+- **冲突处理原则**：若后续轮次与本报告不一致，以最新审计（机器批校）+ `decompiled.js` 原文为准；本报告每条结论均可用「附录 B 证据标记 + 行号」两步复核。
 
 ## 六、报告长度说明
 
-任务目标约 300–600 行，实际 **921 行**（含 197 空行）。原因是任务同时要求「Learn / Review 各自的**证据行号表**」+ API 契约表 + 签名方案 + 产物索引表，这 4 类表格本身约 300 行；正文叙述已尽量压缩为表格化短句。如需精简版，可只保留 §0、§4、§5、§7 四章（约 330 行）即为「核心问答版」。
+任务目标约 300–600 行，实际 **937 行**（含 197 空行）。原因是任务同时要求「Learn / Review 各自的**证据行号表**」+ API 契约表 + 签名方案 + 产物索引表，这 4 类表格本身约 300 行；正文叙述已尽量压缩为表格化短句。如需精简版，可只保留 §0、§4、§5、§7 四章（约 330 行）即为「核心问答版」。
 
 ## 七、可复用工具
 

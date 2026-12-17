@@ -1,0 +1,36 @@
+URL: https://studythai.ai/api/study/due-count?currentWordListId=test
+H X-App-Signature: C5bX1bObyP7+GVMxllmnrsomTqVt4q9mqSVo2MARoeQ=
+H X-App-Signature-Version: v1
+H X-App-Timestamp: 1797491909712
+H X-App-Nonce: 8a9b4acb6dc4ce476907c771
+H X-App-Platform: ios
+H X-Platform: ios
+H X-App-Version: 1.0.16
+H X-App-Build: 258
+H X-Build-Number: 258
+H X-App-Key-Id: ios:v1
+H X-App-Request-Source: ai-fetch
+H X-App-Signer-State: signed
+H X-Locale: zh-CN
+H Accept: application/json
+H User-Agent: StudyThai/1.0.16 (iPhone; iOS 18.0)
+
+--- response headers/status ---
+HTTP/2 403 
+date: Thu, 17 Dec 2026 07:18:30 GMT
+content-type: application/json
+alt-svc: h3=":443"; ma=86400
+cache-control: private, no-store
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=AKGbXSvnowB4VHm2ah7lj9KJ4XPUiS1lvRZdFU8YulwSkO6O1moavio4%2FQeHX5yYbcoRHxWDOJDuLWbnE1%2F%2FY0qKNtj2lyM%2FHR9Oa5I4XFRW9BGWd7u52VUPDevyBoU%3D"}]}
+server: cloudflare
+cf-ray: a6b42775faaf184c-NRT
+
+
+__STATUS__403 __TIME__0.762308
+
+--- body ---
+{"error":"INVALID_SIGNATURE","code":"INVALID_SIGNATURE"}

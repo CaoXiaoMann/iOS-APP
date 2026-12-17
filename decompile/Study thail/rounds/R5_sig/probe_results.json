@@ -1,0 +1,10 @@
+[
+  {
+    "variant": "C",
+    "status": "403",
+    "code": "INVALID_SIGNATURE",
+    "body": "{\"error\":\"INVALID_SIGNATURE\",\"code\":\"INVALID_SIGNATURE\"}",
+    "signature": "C5bX1bObyP7+GVMxllmnrsomTqVt4q9mqSVo2MARoeQ=",
+    "canonical": "v1\nGET\n/api/study/due-count\ncurrentWordListId=test\n1797491909712\n8a9b4acb6dc4ce476907c771\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nios\n1.0.16\n258\nios:v1"
+  }
+]
