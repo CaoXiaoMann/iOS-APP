@@ -1,6 +1,7 @@
 # StudyThai.ai 1.0.16 decompile artifacts SHA256
-# generated: 2026-12-17T07:53:03Z
+# generated: 2026-12-17T07:59:48Z
 # scope: /var/minis/workspace/iOS-APP/decompile/Study thail (repo decompile/Study thail/)
+9c21347716ab5c0d20f4a71ec284ab127c022770ff10b3853092a80fb281c357  ./ERRATA.md
 81d9dbfd65d0a0ccd312d0eefa3c478539ce84c87ac9b09203c502207b468f1f  ./EVIDENCE_CLOSURE.md
 2f1a07013df3bd9cf2ce3b6e074dd7a20a7b7140361d9490b68e3569a7fdcdcf  ./FINAL_DELIVERY.md
 2a96363b188bec988ce31782ac4fd47519d5407e15ae7fc171cddf9de7d7845b  ./FINAL_REPORT.md
@@ -393,5 +394,6 @@ cb834ece19d290b17ddbbf53cc625645db943c6f88ba67b32975e479c941c199  ./rounds/R5_si
 742d1bd4822dca72ef58c2073936d347705f0dead55167e83a227c5139dce5c7  ./rounds/R6_closure/citations.tsv.gz
 f01c85da3ba8e5b96f7d1ab1d28dbf4a99dd80406ca836d06d9caa8f1ce9a354  ./rounds/R6_closure/verify_citations.py
 a0b6b81656ec0ced4dbbd24f74d82abc2d01a6721bf12b50120ad0e8e4140220  ./rounds/R6_closure/verify_report.json
+9c21347716ab5c0d20f4a71ec284ab127c022770ff10b3853092a80fb281c357  ./rounds/R6_publish/ERRATA.md
 ad91e7b08b4a6981e9b656abb9c571b72b9d2bc386c91f4a3b10b94c08fa63ca  ./rounds/R6_types/_modq.json.gz
-c6be2b4e682c4b7a92f48461cafeade3087e40df03c6201bcc7ad80addc5f7b6  ./rounds/R6_types/modq.py
+f5cd200ee91dcd474fdef9294e759a2b6d30da39a9d956ca13b23842eb96ef39  ./rounds/R6_types/modq.py

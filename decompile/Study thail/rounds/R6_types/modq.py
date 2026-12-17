@@ -69,11 +69,12 @@ def body_range(idx):
 
 
 def mod_at(line):
-    i = bisect.bisect_right(reg_lines, line) - 1
-    if i < 0:
+    # body(mod idx) = (reg[idx-1], reg[idx]]  -> find first registration AFTER line
+    i = bisect.bisect_left(reg_lines, line)
+    if i >= len(regs):
         return None
     s, e = body_range(i)
-    if line < s:
+    if not (s <= line <= e):
         return None
     return regs[i][1], s, e, i
 
