@@ -122,7 +122,7 @@
   - 5 个缺口闭合判据 G1–G5 已列表；最小用户操作 6 步约 15 分钟。
 - **C7 可运行参考实现** → `R7_refimpl/{learnFlow.js,reviewQueue.js,grading.js,test.js,README.md,test_output.txt}`
   - Learn 状态机、drill 队列 + 本轮重练判定 + 四道上报闸门 + filterWrongList、判分纯函数。
-  - `node test.js` → **89 项通过 / 0 失败**（零依赖）；每函数标注 decompiled.js 行号。
+  - `node test.js` → **90 项通过 / 0 失败**（零依赖）；每函数标注 decompiled.js 行号。
 - 同步 commit：`cbf2ad4`。
 
 **证据链最终进度（Round 07 后）**
