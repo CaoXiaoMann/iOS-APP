@@ -1,0 +1,118 @@
+{
+  "CADisableMinimumFrameDurationOnPhone": true,
+  "UIRequiredDeviceCapabilities": [
+    "arm64"
+  ],
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "UIRequiresFullScreen": false,
+  "DTPlatformVersion": "27.2",
+  "NSUserActivityTypes": [
+    "ai.studythai.mobile.expo.index_route"
+  ],
+  "CFBundleName": "StudyThai",
+  "DTSDKName": "iphoneos27.2",
+  "NSPhotoLibraryUsageDescription": "StudyThai 需要读取你相册的照片用于 Cap Snap 识图",
+  "UISupportedInterfaceOrientations~ipad": [
+    "UIInterfaceOrientationPortrait",
+    "UIInterfaceOrientationPortraitUpsideDown",
+    "UIInterfaceOrientationLandscapeLeft",
+    "UIInterfaceOrientationLandscapeRight"
+  ],
+  "UIUserInterfaceStyle": "Automatic",
+  "CFBundleIcons": {
+    "CFBundlePrimaryIcon": {
+      "CFBundleIconFiles": [
+        "AppIcon60x60"
+      ],
+      "CFBundleIconName": "AppIcon"
+    }
+  },
+  "UIStatusBarStyle": "UIStatusBarStyleDefault",
+  "UIViewControllerBasedStatusBarAppearance": false,
+  "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+  "CFBundleDisplayName": "StudyThai",
+  "LSRequiresIPhoneOS": true,
+  "DEV_CLIENT_TRY_TO_LAUNCH_LAST_BUNDLE": false,
+  "UIBackgroundModes": [
+    "audio"
+  ],
+  "DTSDKBuild": "24B8118",
+  "NSCameraUsageDescription": "StudyThai 需要访问相机，以便在 AI 对话中拍摄图片",
+  "CFBundleShortVersionString": "1.0.16",
+  "CFBundleAllowMixedLocalizations": true,
+  "CFBundleSupportedPlatforms": [
+    "iPhoneOS"
+  ],
+  "UISupportedInterfaceOrientations": [
+    "UIInterfaceOrientationPortrait",
+    "UIInterfaceOrientationPortraitUpsideDown"
+  ],
+  "BuildMachineOSBuild": "26B5101f",
+  "DTPlatformBuild": "24B8118",
+  "CFBundlePackageType": "APPL",
+  "MinimumOSVersion": "15.1",
+  "CFBundleDevelopmentRegion": "en",
+  "DTXcodeBuild": "27B52",
+  "CFBundleVersion": "258",
+  "NSPhotoLibraryAddUsageDescription": "StudyThai 需要保存照片到你的相册",
+  "RCTRootViewBackgroundColor": 4294375412,
+  "StudyThaiSignatureSecretIOSV1": "452e039de1eff05bc6252ed42d21df02fb40f9f709846a31c704b11d420b4e1b",
+  "UIDeviceFamily": [
+    1,
+    2
+  ],
+  "UILaunchStoryboardName": "SplashScreen",
+  "NSMicrophoneUsageDescription": "StudyThai needs microphone access to practice Thai pronunciation.",
+  "CFBundleIdentifier": "ai.studythai.mobile",
+  "RCTNewArchEnabled": true,
+  "DTXcode": "2720",
+  "UIApplicationSceneManifest": {
+    "UIApplicationSupportsMultipleScenes": false,
+    "UISceneConfigurations": {
+      "UIWindowSceneSessionRoleApplication": [
+        {
+          "UISceneConfigurationName": "Default Configuration",
+          "UISceneDelegateClassName": "StudyThai.SceneDelegate"
+        }
+      ]
+    }
+  },
+  "NSAppTransportSecurity": {
+    "NSAllowsArbitraryLoads": false,
+    "NSAllowsLocalNetworking": true
+  },
+  "CFBundleExecutable": "StudyThai",
+  "LSMinimumSystemVersion": "12.0",
+  "CFBundleIcons~ipad": {
+    "CFBundlePrimaryIcon": {
+      "CFBundleIconFiles": [
+        "AppIcon60x60",
+        "AppIcon76x76"
+      ],
+      "CFBundleIconName": "AppIcon"
+    }
+  },
+  "NSFaceIDUsageDescription": "Allow StudyThai to access your Face ID biometric data.",
+  "CFBundleSignature": "????",
+  "DTPlatformName": "iphoneos",
+  "ITSAppUsesNonExemptEncryption": false,
+  "CFBundleURLTypes": [
+    {
+      "CFBundleURLSchemes": [
+        "studythai",
+        "ai.studythai.mobile"
+      ]
+    },
+    {
+      "CFBundleURLSchemes": [
+        "com.googleusercontent.apps.789476923490-oc2jjolbjd4imlma6g138r7fdbenrvdu"
+      ]
+    },
+    {
+      "CFBundleURLSchemes": [
+        "exp+studythai"
+      ]
+    }
+  ],
+  "DTAppStoreToolsBuild": "27B52"
+}

@@ -1,0 +1,6 @@
+--ota-boundary
+Content-Disposition: inline; name="directive"
+Content-Type: application/json
+
+{"type":"noUpdateAvailable"}
+--ota-boundary--

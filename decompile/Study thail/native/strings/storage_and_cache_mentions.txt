@@ -1,0 +1,111 @@
+0x1b2d66 [storage] ueSizeNo word reveals left this gamemoizedState loaded from storage couldn't be migrated since no migrate function was provided
+0x1bc4c6 [storage] window.__STUDYTHAI_RECORDING_RESULT__?.(d, 'wav', the given storage is currently unavailable.rcb-modal-loader.svelte-rhstd0 {wi
+0x1c0aee [storage] esented in JSON SchemailAtSignOrDotInvalid parent path " to storageAdapterequest_countdownTitlearn.uploading_page.keep_page_ope
+0x1f2a2f [storage] shToEventListenerIOSearchList02FreeIcons@react-native-async-storage/async-storagePrefix@react-native-community/netinfoLog Out o
+0x1f2a3d [storage] nerIOSearchList02FreeIcons@react-native-async-storage/async-storagePrefix@react-native-community/netinfoLog Out of tries@react-
+0x216664 [storage] swersPricingTableEnterPostalCodeToCalculateFreeIconsettings-storage-cardPricingTableEnterStateOrPostalCodeToCalculateIconormali
+0x21a2a0 [storage] icrophoneIconormalizePlatformatExternalSurveys fetched from storage: CameraNightMode01FreeIconshouldFreezeScreenCameraNightMode
+0x249154 [storage] orrect typeg$currPostHog failed to load persisted data from storage. This is likely because the storage format is. We'll reset 
+0x249178 [storage] oad persisted data from storage. This is likely because the storage format is. We'll reset the storage.JWS Compact Serializatio
+0x24919b [storage] is is likely because the storage format is. We'll reset the storage.JWS Compact Serialization payload must use only ASCII chara
+0x249366 [storage] rayJWS Signatures missing or incorrect typeg$maxFailPostHog storage initialization failed:JWS Unprotected Header incorrect type
+0x277f51 [storage] bscribed wordbooks yeto_splash_hidden_msNo surveys found in storageSectionNo surveys in flags responseEndNo surveys to cache fr
+0x27ea51 [storage] it} quiz first to unlock this content://com.android.externalstorage.documents/tree/primary:Please enter a Thai wordScoregisterR
+0x27f9c0 [storage]  scale 7:usePostHog Debug: Unsupported rating scale:PostHog storage persist failed:PostHog: No storage available. Please instal
+0x27f9e3 [storage] ted rating scale:PostHog storage persist failed:PostHog: No storage available. Please install expo-file-system or react-native-
+0x27fa2c [storage] able. Please install expo-file-system or react-native-async-storage OR implement a custom storage provider.Posting a test store
+0x27fa4a [storage] -system or react-native-async-storage OR implement a custom storage provider.Posting a test store receipt is only available for
+0x2d48c2 [storage] neCurveRNC_AsyncSQLiteDBStoragetRandomNumber must be finite_storagetSessionCookiecy_worklet_2209924843920_init_datanimateAspect
+0x1bdf27 [Storage] avigatorFreeIcons^\s*>=\s*0\.0\.0-0\s*$ZodExactOptionalAsyncStorageAccessFramework.makeDirectoryAsync validation is not support
+0x1be97c [Storage]  rebuilt your app.');return defaultReturnValue;}_getFreeDiskStorageAsyncaretHidden or olderiveBitsBackendPurchaseCannotBeComple
+0x1c7726 [Storage] ion.name#e0ffffluidSpacerequestDateMillisten-play-pauseAsyncStoragetBasePathfinderOutlineFreeIcons#e11d48%#e1467c165daa0bf14ae6
+0x2021a3 [Storage] postJsonToApiGatewayIconvertRouteNodeToScreen__detailUrlocalStoragenerateStateHashadowRadiuseApiIconvertSchemagicLinkClientrans
+0x207595 [Storage] _Pnpm_useAnimatedSensorTs2FactoryBackendInvalidPlatformLocalStorageAccessFramework.readDirectoryAsyncLocalStorageAccessFramewor
+0x2075c3 [Storage] dPlatformLocalStorageAccessFramework.readDirectoryAsyncLocalStorageAccessFramework.createFileAsync schemas not supported in obj
+0x207672 [Storage] BLE_FOR_PURCHASE_ERRORNSBottomTabsScreen [!'()*].parts[AsyncStorage] Expected array of key-value pairs as first argument to mul
+0x20a57a [Storage] mponentWrapperf_heartbeat_corrupt trainer artifacts in AsyncStoragetCachedVirtualCurrenciesV054BadmintonFreeIconstrictUnionsBad
+0x20bca5 [Storage] erTrimIconBeboFreeIconsub_lesson_typerfApi=BeboIconRehydrateStoragetAndroidResourceIdentifieresetTryEntryBedBunkFreeIconsubarra
+0x228a75 [Storage] ngIconproductCurrency code is not a user message.parts[AsyncStorage] Expected function as second argument to multiSet. Did you 
+0x22a1aa [Storage] USER_SELECTEDashboardCircleSettingsIconbuildOptimisiticAsyncStoragetThreadIDashboardSpeed01FreeIcons^\s*[-]{4,}$ZodGUIDashboard
+0x23ccfe [Storage] tFreeIconsFolderExportIconFolderFavouriteFreeIconsFolderFileStorageFreeIconsFolderFileStorageIconFolderGitFreeIconsFolderGitIco
+0x23cd18 [Storage] FolderFavouriteFreeIconsFolderFileStorageFreeIconsFolderFileStorageIconFolderGitFreeIconsFolderGitIconFolderGitTwoFreeIconsFold
+0x24e5e5 [Storage] seFreeIconsThird-Party SDK ListIndentDecreaseIconbuildLegacyStoragetBreadcrumbsolhsubgrid-flow-rootListIndentIncreaseIcon__getL
+0x24fa07 [Storage] ng-goToLogin completed: _worklet_5328703857616_init_datasyncStoragetSessionQuerySchemailOtp.backToLogin failed (network error)h
+0x26eaed [Storage] t_4992389111746_init_datapplyMaskTheater01FreeIconsuseSurveyStoragetBestMaskTheater01IconblankMaskTheater02FreeIconsMaskTheater
+0x27c269 [Storage] inusBackIconcurriculumPathfinderMinusFrontFreeIconsinitAfterStoragetComposedPathfinderOutlineIcon__isLoopingetGrammarVowelAudio
+0x281e9b [Storage] PurchasesOfferingsisPurchasesVirtualCurrenciesPurposecondaryStoragetAppTransactionIOSearchSquareIconPurse01FreeIconsPurse01Icon
+0x28ab38 [Storage] 02FreeIconsget brandingInfontVariationSettingsError02IconhasStorageSettingsErrorFreeIconsUparrow_back_ios_newAnimationSettingsE
+0x28ecf2 [Storage] ngZAIconbeigetSoundcloudIconSoupcomingetTimeZoneIconRNCAsyncStoragetProtocolFromSourceCodeFreeIconsFileSystemReadableStreamSour
+0x290eb0 [Storage] onsStopLossOrderIconStopWatchFreeIconsStopWatchIconPostHogRNStorageAccessFramework.requestDirectoryPermissionsAsync refinement 
+0x291501 [Storage] eetFoodIconpaymentTextStrikethroughFreeIcons_signInAsynclearStoragetVersionString tidak sah: mesti sepadan dengan corak corpse;
+0x2a2063 [Storage] equest-step3NativeToolbarButtonItemStylearn.emptyUsers[AsyncStorage] Using `posthog.capture('$exception')` is unreliable becaus
+0x2a345a [Storage] earn/native-wechatAltool-getActiveVocabulary lookup failedomStorageEnabledVoer het factuuradres in om te berekenenableImmediate
+0x2a92b2 [Storage] evenueCatUI] [A-Z $%*+\-./:]+googleCancelHint.messages[AsyncStorage] Passing null/undefined as value is not supported. If you w
+0x2a933e [Storage]  value, Use .removeItem method instead..Passed value: [AsyncStorage] The value for key " are: [Circular][Dictionary] Failed to 
+0x2d489e [Storage] ble in productiongetLayoutNodetectToneCurveRNC_AsyncSQLiteDBStoragetRandomNumber must be finite_storagetSessionCookiecy_worklet
+0x2d5e2e [Storage] address baria-valuemin cannot be greater than max.createJSONStorageminimalPairToneTablesisNativeDismiss-matchMethodPeriodsYearP
+0x2e1f05 [Storage] buttonNegativeThinSpacexit-confirm-dialogue_trainerArtifactsStorageKeyNegativeVeryThinSpacexit-confirm-iconPlateBorderOnDarkUiP
+0x2e2d35 [Storage] undaryPostHogMaskViewaitedForPrewarmLanesPostHogRNSyncMemoryStorageSectionPosthogUserIduseTextPressabilityDebugViewaitingReadsc
+0x2f2fe7 [Storage] pscustomProcessorenderSyllableSequencecustomRowideSizecustomStoragen_ai.usage.input_tokenscustomTranslationscustomVariablescust
+0x2f5f83 [Storage] erationsflushProgressflushPromiselectedUnitIdflushQueueflushStoragenerateHasha512_hexToUintArrayflushUpdatesflushValueflushedQu
+0x1c1aa2 [persist] valid or unsupported JWK "alg" (Algorithm) Parameter valueTypersistImplayFromBase64: cleanup after write failCountrackConversat
+0x2031b2 [persist] kExpiredHelp & aboutrostartDatePostHog was initialised with persistence set to "memory", capturing native app events (Applicati
+0x23827c [persist] value to 'AbortSignal'.feedback-segment-basic-contentMediaTypersistFailed to execute 'dispatchEvent' on 'EventTarget': The even
+0x23be25 [persist] ction, as audio files are streamed. Contact us if the issue persists.mapExceptFirstAidKitFreeIconsFirstBracketCircleIconflRootF
+0x244032 [persist] s://github.com/hyodotdev/openiap-not-availablevel_nameIf it persists, please contact If not received, please check your spam fo
+0x249140 [persist] protected Header incorrect typeg$currPostHog failed to load persisted data from storage. This is likely because the storage for
+0x279128 [persist] sion.READ_MEDIA_VIDEO PAGA CON TARJETAB_ROOT_TOP_GAPPLEIMA4_persistencexplain.leadingOAuth issuer mismatch. The authorization s
+0x27f9c8 [persist] :usePostHog Debug: Unsupported rating scale:PostHog storage persist failed:PostHog: No storage available. Please install expo-f
+0x288965 [persist] a, entre em contato com o suporte em VOWEL_GROUPSe l'errore persiste, contatta settimanaleaderboardPreview.inTop10VOWEL_PAIRSe 
+0x2889af [persist] atta settimanaleaderboardPreview.inTop10VOWEL_PAIRSe o erro persistir, entre em contato com WEB_IOSe renueva {{frequency}}WHITE
+0x28a8ca [persist] _worklet_10699908501087_init_dataSetting07IconbrandRowebEscapersistQueueChangetCourseV3LevelColorSettingDone01FreeIconsisJwkSet
+0x28cc11 [persist] hutDownIconShutterstockFreeIconsShutterstockIconSi el error persiste, contacta con Si l'erreur persiste, veuillez contacter Si 
+0x28cc34 [persist] tterstockIconSi el error persiste, contacta con Si l'erreur persiste, veuillez contacter Si l'error persisteix, contacta amb Si
+0x28cc5c [persist] cta con Si l'erreur persiste, veuillez contacter Si l'error persisteix, contacta amb Si rinnova {{frequency}}_worklet_130696485
+0x2aa330 [persist] _URL for regional media origin.[better-auth/expo] failed to persist " data-footnote-ref="" aria-describedby="footnote-label">[b
+0x2aae4e [persist] Could not parse the received jsonParserializeCookie[zustand persist middleware] Unable to update item '[|\\{}()[\]^$+*?.]\\" er
+0x2b05ae [persist] eckoutOptionsvfromHexps:preventClose resultTextra=course-v3-persist-retryTextralight-contentContainerClassNamefeedback:types.fe
+0x2f2b51 [persist] ocessAnimationscreated_atouchableHandleLongPresscredentialTypersistedThemeModetectDeviceTyperspective-originalErrorcredential_t
+0x2f2b95 [persist] dThemeModetectDeviceTyperspective-originalErrorcredential_typersistentScrollbarrv3-showcase-ghostwhitesmokeyIndexampleRuusiiota
+0x2f4c1d [persist] stripe_invalid_tax_origin_addresscommon:error_page.if_error_persistscourse-v3-milestone-scope-error_typeg$c20course-v3-talk-err
+0x2fe9fc [persist] onSubtitlecamera.permissionTitlecourse-v3-trainer-artifacts-persistAppVersionbuildGraphmmath_d2540ee8phoneOtp.phoneAlreadyBound
+0x302d51 [persist] ckpoint; inspection station; quarantine stationerycourse-v3-persist-statusRowarn_Pnpm_loggerTs5FactorySkip this step0finish-ste
+0x3047b2 [persist] eteduseQuizProgressStyleuseRNModalOnAndroiduseRawValueToEscapersistHeartbeatuseRealTimersuseRegisterNavigatoruseRouteCourseThem
+0x57ba62 [persist] veJankoccurrenceRangesog:descriptionog:titleog:urloverride (persisted)overrideConfigPropertiesoverridePropertypage-error-retryp
+0x1d1f8d [Persist] FileReader': parameter 1 is not of type 'Blob'keyboardShouldPersistTaps={.*}The final consonant is optional - some syllables ha
+0x1f8403 [Persist] ilentRadiationIconINVALID_CODEFERREDaughter-in-lawngreenablePersistSessionIdAcrossRestart nowebsocketClosedCaptionFreeIconsylla
+0x1fb8d6 [Persist] mbol}{amount}AiLockIconvertPropertyToArrayAiMagicFreeIconsetPersistedPropertySearchIconAiMagicIconvertPurchaseFlowErrorCodeToEr
+0x200702 [Persist] onshowAlthaiFont.proPropagationLagTapAgainlineImagePaddingetPersistedPropertyDeleteIconAmpouleIconvertBinaryInputw-inset-ring-s
+0x20a778 [Persist] m.forgotPasswordForm.backToLogin cancelled: BalanceScaleIconPersistComplete_hideAsynclaimFloatingBalloonsFreeIconstripGroupSegm
+0x241c72 [Persist] ft this game)complete.recommendReading HistoryThumbRowaitForPersistackSymbolsHobbytesWritten must be greater than 0 when callin
+0x28119d [Persist] date01FreeIcons^\[(.+)\]$ZodCheckPropertyAddFreeIconsPostHogPersistedPropertyAddIconcreateRerankingModeletePropertyDeleteFreeIc
+0x2a1544 [Persist] otConnectedIconUsdtFreeIconsUsdtIconRNSVGUse 'keyboardShouldPersistTaps=" and model "Use automated tools to interfere with or a
+0x2deba6 [Persist] ipeInvalidTaxOriginAddressInvalidCredentialsErrorPageIfErrorPersistsEscroll-myRankilogrammarPointsExclamationMarkIconExpoIapCon
+0x2fab1f [Persist] leFamilyisParentrackStudyQuestionSkippedisPausedJSHeapSizeisPersistentrackStudySessionAbandonedisPersonalizedPriceisPlainErroro
+0x1bba03 [hydrat] LE_IAP_ERROR_CODESKTOPPURE PAGA CON CARTAI MAKSA KORTILLA dehydrated suspense component was completed without a hydrated node.
+0x1bba37 [hydrat] TILLA dehydrated suspense component was completed without a hydrated node. This is probably a bug in React./(tabs)/course/_lay
+0x1c732e [hydrat] ruct 'EventCounts': Illegal constructoriginalPriceStringetRehydratedState#daa520 cards drawn across all 7 groups.aiTools.items
+0x1e3218 [hydrat]  // the user's standard/advertising preference before React hydrates..          A frequent cause of the error is that the appl
+0x1f9e74 [hydrat] r full access private methodnota-critical-restartLabelocale-hydratecurrentCentroidYOfTouchesChangedAfter refund approval, fund
+0x20bc9e [hydrat] athfinderTrimIconBeboFreeIconsub_lesson_typerfApi=BeboIconRehydrateStoragetAndroidResourceIdentifieresetTryEntryBedBunkFreeIco
+0x20ca48 [hydrat] rceBetween English b and p, unaspiratedition_banner_store_rehydrateMatchingItemaxStreak: _worklet_1339514092751_init_datagClos
+0x235a83 [hydrat] gation_lagrantSuccess_emitGlobalEvent: settings_thai_font_rehydrate_failedarkgrayhighlightTitlens-word-card-sense-list-itemInn
+0x2389a0 [hydrat] ue is not supportedarkredisDynamicPartrackSettingsThaiFontRehydrateFailed to execute 'observe' on 'PerformanceObserver': An ob
+0x2834f6 [hydrat] FreeIconsRarIconRare meaningscap_snap_aiFetchRaw01FreeIcons_hydrateBaseUrlOverridefinitionDestinationRaw01IconhasCodefaultText
+0x298548 [hydrat]  Please file an issue.The current renderer does not support hydration. This error is likely caused by a bug in React. Please f
+0x29a854 [hydrat] uareIconThis BYOB request has been invalidatedisplayTypographydrationErrorsThis JS animated node type cannot be used as native
+0x29aea9 [hydrat] l error. It's an implementation detail of React's selective hydration feature. If this leaks into userspace, it's a bug in Rea
+0x29bacc [hydrat] ThreeSquareFreeIconsThreeSquareIconThrew in newly mounted dehydrated component. This is likely a bug in React. Please file an 
+0x2a137c [hydrat] onsUpworkIconhighlightIconWrapiUrlarrsimdothai_font_store_rehydrateUsbConnected01IconUsbConnected02FreeIconsUsbConnected02Icon
+0x2aacc8 [hydrat] ore failed:[perf] heartbeat write failed:[runtime-base-url] hydrate failedrawerInactiveTintColorequeueParams[toJSONSchema]: No
+0x2d6652 [hydrat] wo-factor/send-otp_send_unavailableaderboard-preview-retryDehydratedSuspenseBoundarybreakpointeroverrideFeatureFlagErrorPageEr
+0x2f85d4 [hydrat] LhandleProcessNhandleQuotaExhaustedQhandleRecordEndXhandleRehydrateErroresolveSfEffecthandleResultsfhandleSelectHistoryhandleU
+0x2fa49f [hydrat] qualDataddAbortSignalListenerisDefaultPreventedisDefinedisDehydratedisDevelopmentrackSettingsThaiFontPaywallTriggeredisDirecto
+0x57243e [hydrat]  captureId[dev-tools] reload failed[edition-banner-store] rehydrate failed:[expo-image]: Content position "[lens] pipeline fai
+0x57265b [hydrat] index="-1"]):not([disabled])[thai-debug [thai-font-store] rehydrate failed:[typing] fetchStats failed:[word-list] remove entry
+0x57e582 [hydrat] nNamepublishSlots_MaiDotTsx8FactorypushAsyncDispatcherpushDehydratedActivitySuspenseHandlerpushDispatcherpushHostContainerpush
+0x237161 [SecureStore] romExpoRouterNativeLinkPreviewContentView Complete RulesExpoSecureStore01FreeIconsExpoSplashScreen ',.        shell: 'expo',.      
+0x24766c [SecureStore] Month_4e9f3029_s0Invalid item type: Invalid key provided to SecureStore. Keys must not be empty and contain only alphanumeric chara
+0x24804c [SecureStore]  available on non-native platform.Invalid value provided to SecureStore. Values must be strings; consider JSON-encoding your values
+0x1bbbcc [database] , so the cache was skipped. Reduce the cached data or use a database session.answeredCountRequiring unknown module "iat" claim t
+0x1f6b6a [database] ion scoringStyleDisable cookie cache and fetch session from database64-gecodeerde tekstrp_sb_trackEvent: settings_thai_font_payw

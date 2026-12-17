@@ -1,0 +1,13 @@
+{
+  "NSPrivacyCollectedDataTypes": [],
+  "NSPrivacyTracking": false,
+  "NSPrivacyTrackingDomains": [],
+  "NSPrivacyAccessedAPITypes": [
+    {
+      "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+      "NSPrivacyAccessedAPITypeReasons": [
+        "0A2A.1"
+      ]
+    }
+  ]
+}

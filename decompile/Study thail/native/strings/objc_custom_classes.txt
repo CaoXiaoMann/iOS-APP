@@ -1,0 +1,35 @@
+
+== class PodsDummy_CapML @0x1010517b8
+
+== class PodsDummy_NativeAudio @0x10105ded0
+
+== class PodsDummy_NativeRecorder @0x10105e000
+
+== class PodsDummy_StudyThaiSignature @0x10106c7d0
+
+== class _TtC11NativeAudio17NativeAudioModule @0x10109f8b0
+
+== class _TtC14NativeRecorder12WaveformView @0x10105e0d8
+  -- instance methods (6)
+
+== class _TtC14NativeRecorder16WaveformMeterHub @0x10109ff48
+
+== class _TtC14NativeRecorder20NativeRecorderModule @0x10109fb20
+
+== class _TtC14NativeRecorderP33_A52A843CC4E3125ABFB74F9A5A64CD2916DisplayLinkProxy @0x10109fff0
+  -- instance methods (1)
+
+== class _TtC18StudyThaiSignature24StudyThaiSignatureModule @0x1010d1210
+
+== class _TtC5CapML11CapMLModule @0x10106e360
+
+== class _TtC5CapML13CapCameraView @0x101051840
+  -- instance methods (6)
+
+== class _TtC5CapML23CapPhotoCaptureDelegate @0x101051ac8
+  -- instance methods (3)
+
+== class _TtC5CapML25CapFocusConvergenceWaiter @0x10106e030
+
+== class _TtCC11NativeAudio17NativeAudioModuleP33_1137B390EB083580C660A4E507E5FE1D14PlayerDelegate @0x10105df58
+  -- instance methods (4)

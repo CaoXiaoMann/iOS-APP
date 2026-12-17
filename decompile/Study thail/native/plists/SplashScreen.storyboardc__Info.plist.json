@@ -1,0 +1,7 @@
+{
+  "UIViewControllerIdentifiersToNibNames": {
+    "SplashScreenViewController": "SplashScreenViewController"
+  },
+  "UIStoryboardDesignatedEntryPointIdentifier": "SplashScreenViewController",
+  "UIStoryboardVersion": 1
+}

@@ -1,0 +1,30 @@
+{
+  "BuildMachineOSBuild": "26B5101f",
+  "CFBundleDevelopmentRegion": "en",
+  "CFBundleIdentifier": "org.cocoapods.RNSVGFilters",
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "CFBundleName": "RNSVGFilters",
+  "CFBundlePackageType": "BNDL",
+  "CFBundleShortVersionString": "15.15.3",
+  "CFBundleSignature": "????",
+  "CFBundleSupportedPlatforms": [
+    "iPhoneOS"
+  ],
+  "CFBundleVersion": "1",
+  "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+  "DTPlatformBuild": "24B8118",
+  "DTPlatformName": "iphoneos",
+  "DTPlatformVersion": "27.2",
+  "DTSDKBuild": "24B8118",
+  "DTSDKName": "iphoneos27.2",
+  "DTXcode": "2720",
+  "DTXcodeBuild": "27B52",
+  "MinimumOSVersion": "15.1",
+  "UIDeviceFamily": [
+    1,
+    2
+  ],
+  "UIRequiredDeviceCapabilities": [
+    "arm64"
+  ]
+}

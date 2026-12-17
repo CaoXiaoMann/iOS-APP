@@ -1,0 +1,12 @@
+{
+  "NSPrivacyAccessedAPITypes": [
+    {
+      "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+      "NSPrivacyAccessedAPITypeReasons": [
+        "C617.1"
+      ]
+    }
+  ],
+  "NSPrivacyCollectedDataTypes": [],
+  "NSPrivacyTracking": false
+}

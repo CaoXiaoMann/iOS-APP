@@ -1,0 +1,27 @@
+{
+  "BuildMachineOSBuild": "24G720",
+  "CFBundleDevelopmentRegion": "en",
+  "CFBundleIdentifier": "third-party.boost.resources",
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "CFBundleName": "ReactNativeDependencies_boost",
+  "CFBundlePackageType": "BNDL",
+  "CFBundleSupportedPlatforms": [
+    "iPhoneOS"
+  ],
+  "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+  "DTPlatformBuild": "22C146",
+  "DTPlatformName": "iphoneos",
+  "DTPlatformVersion": "18.2",
+  "DTSDKBuild": "22C146",
+  "DTSDKName": "iphoneos18.2",
+  "DTXcode": "1620",
+  "DTXcodeBuild": "16C5032a",
+  "MinimumOSVersion": "12.0",
+  "UIDeviceFamily": [
+    1,
+    2
+  ],
+  "UIRequiredDeviceCapabilities": [
+    "arm64"
+  ]
+}

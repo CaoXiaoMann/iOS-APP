@@ -1,0 +1,10 @@
+{
+  "EXUpdatesCheckOnLaunch": "ALWAYS",
+  "EXUpdatesEnabled": true,
+  "EXUpdatesLaunchWaitMs": 0,
+  "EXUpdatesRequestHeaders": {
+    "expo-channel-name": "production"
+  },
+  "EXUpdatesRuntimeVersion": "file:fingerprint",
+  "EXUpdatesURL": "https://studythai.ai/api/updates/manifest"
+}

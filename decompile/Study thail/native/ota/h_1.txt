@@ -1,0 +1,14 @@
+HTTP/2 200 
+date: Thu, 17 Dec 2026 03:52:30 GMT
+content-type: multipart/mixed; boundary=ota-boundary
+alt-svc: h3=":443"; ma=86400
+cache-control: private, no-store
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+expo-protocol-version: 1
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=bfhqmdgU3XA0YFoyaPpjQTE0PVYBzcy%2BXX2dFmAxJv5buKQ0ZCDTGk8TpxxTyRlQzLXmutr1WnXeJBKGhUp4dtrxnL8l34HMVxD5PlUBAxKaKF3igKvp5BKJ7I%2BcOS4%3D"}]}
+server: cloudflare
+cf-ray: a6b2f9b52c2d7e2f-NRT
+

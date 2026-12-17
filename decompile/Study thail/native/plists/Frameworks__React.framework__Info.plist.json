@@ -1,0 +1,30 @@
+{
+  "BuildMachineOSBuild": "24G720",
+  "CFBundleDevelopmentRegion": "en",
+  "CFBundleExecutable": "React",
+  "CFBundleIdentifier": "react-native.React",
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "CFBundleName": "React",
+  "CFBundlePackageType": "FMWK",
+  "CFBundleShortVersionString": "1.0",
+  "CFBundleSupportedPlatforms": [
+    "iPhoneOS"
+  ],
+  "CFBundleVersion": "1",
+  "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+  "DTPlatformBuild": "22C146",
+  "DTPlatformName": "iphoneos",
+  "DTPlatformVersion": "18.2",
+  "DTSDKBuild": "22C146",
+  "DTSDKName": "iphoneos18.2",
+  "DTXcode": "1620",
+  "DTXcodeBuild": "16C5032a",
+  "MinimumOSVersion": "15.0",
+  "UIDeviceFamily": [
+    1,
+    2
+  ],
+  "UIRequiredDeviceCapabilities": [
+    "arm64"
+  ]
+}

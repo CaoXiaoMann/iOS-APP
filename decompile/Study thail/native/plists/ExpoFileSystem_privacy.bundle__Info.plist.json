@@ -1,0 +1,30 @@
+{
+  "BuildMachineOSBuild": "26B5101f",
+  "CFBundleDevelopmentRegion": "en",
+  "CFBundleIdentifier": "org.cocoapods.ExpoFileSystem-privacy",
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "CFBundleName": "ExpoFileSystem_privacy",
+  "CFBundlePackageType": "BNDL",
+  "CFBundleShortVersionString": "55.0.24",
+  "CFBundleSignature": "????",
+  "CFBundleSupportedPlatforms": [
+    "iPhoneOS"
+  ],
+  "CFBundleVersion": "1",
+  "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+  "DTPlatformBuild": "24B8118",
+  "DTPlatformName": "iphoneos",
+  "DTPlatformVersion": "27.2",
+  "DTSDKBuild": "24B8118",
+  "DTSDKName": "iphoneos27.2",
+  "DTXcode": "2720",
+  "DTXcodeBuild": "27B52",
+  "MinimumOSVersion": "15.1",
+  "UIDeviceFamily": [
+    1,
+    2
+  ],
+  "UIRequiredDeviceCapabilities": [
+    "arm64"
+  ]
+}
