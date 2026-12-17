@@ -9,7 +9,7 @@
 | 章 | 内容 | 关键数字 |
 |---|---|---|
 | 0 | 三分钟结论（10 问 10 答表） | — |
-| 1 | App 概览：版本/build/技术栈/未加密结论/包大小/sha256 | IPA 27,678,533 B，sha256 `66bebaa1…24a192`；App 70,987,522 B / 249 文件；zip 6,700,155 B，sha256 `775d6eb5…ee9d306`；`main.jsbundle` 22,088,219 B；cryptid 全 0；RN 0.83.10 + Expo SDK 55 + expo-router 55 + Hermes v96 |
+| 1 | App 概览：版本/build/技术栈/未加密结论/包大小/sha256 | IPA 27,678,533 B，sha256 `66bebaa1…24a192`；App 70,987,522 B / 249 文件；zip 终版 sha256 见包外 FINAL_DELIVERY.md（初版 6,700,155 B 的 775d6eb5… 已被取代）；`main.jsbundle` 22,088,219 B；cryptid 全 0；RN 0.83.10 + Expo SDK 55 + expo-router 55 + Hermes v96 |
 | 2 | 反编译过程与工具链 | hermes-dec **0.1.8**；`hbc-decompiler` 5m25s EXIT=0、`hbc-disassembler` 2m21s；**75,676 函数 100% 覆盖**（命名 50,356 + 匿名 25,319 + 顶层 `_fun0`）；`decompiled.js` 2,123,259 行 / 80.0 MB；`disasm.hasm` 2,595,303 行 / 161.2 MB；字符串 97,844 条；R3_split 切片 75,675/75,675 成功（129 文件 144.3 MB）；4 个复现坑（UTF-16LE 中文、factory 在注册行之前、不能用括号配平、`// Original name:` ≠ 定义行） |
 | 3 | 架构与模块地图 | 80 个 expo-router 路由文件 / 5 tab；`study/session` = StudySessionScreenInner(2023751)；模块→API 表；本地存储只有 AsyncStorage/SecureStore/FileSystem，无 SQL、无离线词库 |
 | 4 | ★ 背单词（Learn） | 见下「二」 |

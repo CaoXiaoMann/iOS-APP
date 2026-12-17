@@ -291,7 +291,7 @@ if (newQs.length) {
 ### 6.2 客户端唯一「像算法」的东西
 1. **drill 错题队列**（§4.5）——只影响本轮顺序，不产生任何到期时间。
 2. **`masteryLevelOf` 阈值分档 80/50/20**（`2077208`）——训练格子的颜色/小红点。
-3. **`DRILL_MAX_RETRIES=3`**（`1462543` 附近 `r0 = 3` → `_closure1_slot6`，被 `drillAnswerWrong` 用作重试上限）。
+3. **`DRILL_MAX_RETRIES=3`**（**`1462554`** `r0 = 3` → `_closure1_slot6`，被 `drillAnswerWrong` 用作重试上限；R6 闭合校验修正：原写 1462543 实为 `_closure1_slot0` 赋值）。
 
 ### 6.3 数据写回通道（进度上报）
 - `POST /api/study/session`（逐题，`2026416`）—— `{sessionId, globalWordId, isCorrect, timeSpent, isNewWord, senseKey?}`，fire-and-forget。

@@ -259,7 +259,7 @@ function handleSkip(skipSource) {                       // slot132（_fun73452, 
 
 ```js
 // 纯函数模块（1462405-1462561）
-const DRILL_MAX_RETRIES = 3;                              // 1462543 区
+const DRILL_MAX_RETRIES = 3;                              // 1462554（值 r0=3；1462543 为 slot0 赋值）
 const REVIEW_SIZE_OPTIONS = ['10', '15', '20'];           // 1462542 区
 const REVIEW_MODE_OPTIONS = ['normal', 'drill'];
 const LEARN_ORDER_OPTIONS = ['sequential', 'shuffle'];

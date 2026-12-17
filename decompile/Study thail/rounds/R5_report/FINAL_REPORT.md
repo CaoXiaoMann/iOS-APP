@@ -78,7 +78,7 @@
 | 原始 IPA（只读保留） | 27,678,533 B（26.4 MiB） | `66bebaa18f2ceeb90f25666614e3b2c6c90c467bd571def806d821a76c24a192` |
 | 解包后 `StudyThai.app/` | 70,987,522 B（67.7 MiB）/ 249 文件 | 见 `metadata/inventory.csv`（逐文件 sha256） |
 | `main.jsbundle` | 22,088,219 B | 见上述 inventory |
-| 解密交付包 zip | 6,700,155 B（6.39 MiB）/ 283 条目 | `775d6eb5fdf27928ba95f0deb65471350f4d3218bf1447cb0728f6d37ee9d306` |
+| 解密交付包 zip（终版，包外 `decomp/R5_pkg/FINAL_DELIVERY.md` / 仓库 `SHA256SUMS.txt` 为准） | 474 条目 / 解压 27,350,403 B（zip 约 12.2 MiB） | zip 会随包内报告更新而重打包，**sha256 以包外 FINAL_DELIVERY.md 为准**（初版 6,700,155 B 的 `775d6eb5…` 已被取代） |
 
 资产构成（249 文件）：二进制 36.7 MB（54%，含 `StudyThai` 18.9 MiB、`React` 11.8、`hermesvm` 4.7、`RNDeps` 1.2），`main.jsbundle` 21.1 MB（31%），字体 36 个（6.0 MB），图片 47 个（1.7 MB），`Assets.car` 1.59 MiB（BOMStore，容器内无 `assetutil`，**未拆解**，原样保留），22 个 `PrivacyInfo.xcprivacy`，4 个静音 mp3（合计 25 KB）。
 

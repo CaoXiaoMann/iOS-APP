@@ -72,12 +72,13 @@ for d in ["decompiled/reports", "decompiled/logic", "decompiled/logic/snippets",
 keyfiles = [
     ("README.md", "包根总入口（结论 + 目录 + 未解 + 校验）"),
     ("verify.sh", "包内一键自校验脚本"),
-    ("MANIFEST.sha256", "全部文件 sha256（461+ 行，排除自身）"),
+    ("MANIFEST.sha256", "全部文件 sha256（%d 行，排除自身）" % manifest_lines),
     ("decompiled/README.md", "反编译目录怎么读"),
     ("decompiled/reports/FINAL_REPORT.md", "R5 A5 终版技术报告"),
     ("decompiled/reports/R3_APP_MAP.md", "全 App 路由/模块地图"),
     ("decompiled/reports/R3_MODULES.md", "9 个非学习模块"),
     ("decompiled/reports/shared_R4_audit.md", "R4 审计共享摘要"),
+    ("decompiled/reports/R5_SIG_SIGNATURE_NATIVE.md", "R5_sig 原生侧签名复核（arm64 反汇编）"),
     ("decompiled/logic/LEARN_REVIEW_LOGIC.md", "Learn+Review 主逻辑文档"),
     ("decompiled/logic/PSEUDOCODE_LEARN.md", "Learn 伪代码"),
     ("decompiled/logic/PSEUDOCODE_REVIEW.md", "Review 伪代码"),
@@ -120,6 +121,7 @@ A("| 校验脚本 | `decomp/R5_pkg/verify_zip.py` | zip 本体校验（testzip +
 A("| 装配脚本 | `decomp/R5_pkg/assemble_v3.sh` | 幂等重建 `decompiled/` |")
 A("| 打包脚本 | `decrypted/build_zip.sh` | 重算 MANIFEST + 打 zip |")
 A("| 本文件 | `decomp/R5_pkg/FINAL_DELIVERY.md` | 交付清单 + 文件树 + sha256 + 校验命令 + 使用说明 |")
+A("| 本轮脚本 | `decomp/R5_pkg/{assemble_v3.sh,verify_zip.py,gen_delivery.py,fix_readme_counts.py}` | 装配 / zip 校验 / 本文件生成 / README 计数回填（全幂等） |")
 A("| 共享摘要 | `decomp/shared/R5_pkg.md` | 本轮摘要（同步到仓库） |")
 A("")
 A("---")
@@ -165,7 +167,7 @@ A("**decompiled/ 内容地图**")
 A("")
 A("| 子目录 | 文件数 | 内容 |")
 A("|---|---|---|")
-A("| `decompiled/reports/` | %d | `FINAL_REPORT.md`（R5 终版报告）+ A/B/C 报告 + 13 份 `shared_*.md` + 5 份 `EVIDENCE_*` + `R3_APP_MAP.md` + `R3_MODULES.md` |" % dirstat("decompiled/reports")[0])
+A("| `decompiled/reports/` | %d | `FINAL_REPORT.md`（R5 终版报告）+ A/B/C 报告 + 14 份 `shared_*.md` + 5 份 `EVIDENCE_*` + `R3_APP_MAP.md` + `R3_MODULES.md` |" % dirstat("decompiled/reports")[0])
 A("| `decompiled/logic/` | %d | `LEARN_REVIEW_LOGIC.md` `PSEUDOCODE_LEARN.md` `PSEUDOCODE_REVIEW.md` `API_SEQUENCE.md` `SPEC_LEARN.md` `SPEC_REVIEW.md` `SPEC_CONTRACT.md` `AUDIT.md` + `snippets/`（%d 个带行号原文） |" % (dirstat("decompiled/logic")[0] - dirstat("decompiled/logic/snippets")[0], dirstat("decompiled/logic/snippets")[0]))
 A("| `decompiled/artifacts/` | %d | `strings.tsv.gz`(97,844 串) `fnames.txt` `api_endpoints*.txt` `keyword_map.json` `locate_keywords.txt` `route_table.txt` `nav_groups.txt` + `probes/`(%d) + `audit/`(%d) + `scripts/`(%d) |" % (dirstat("decompiled/artifacts")[0], dirstat("decompiled/artifacts/probes")[0], dirstat("decompiled/artifacts/audit")[0], dirstat("decompiled/artifacts/scripts")[0]))
 A("| `decompiled/slices/` | %d | `INDEX.tsv`(75,675 函数) `FUN_ID.tsv` `disasm_funs.tsv` `DUPES.tsv` `modules_INDEX.tsv` `modules_registry.json` `README.md` `NOTE.md` |" % dirstat("decompiled/slices")[0])
@@ -242,7 +244,7 @@ A("1. 新增 `decomp/R5_pkg/assemble_v3.sh`（幂等装配）→ 重建 `decompi
       dirstat("decompiled/reports")[0], dirstat("decompiled/logic/snippets")[0],
       dirstat("decompiled/artifacts/probes")[0], dirstat("decompiled/artifacts/audit")[0],
       dirstat("decompiled/artifacts/scripts")[0], dirstat("decompiled/slices")[0]))
-A("2. `reports/` 收入 **`FINAL_REPORT.md`**（R5 A5 终版技术报告）与 3 份新共享摘要（`shared_R4_audit.md` `shared_R4_package.md` `shared_R5_report.md`）。")
+A("2. `reports/` 收入 **`FINAL_REPORT.md`**（R5 A5 终版技术报告）与 4 份新共享摘要（`shared_R4_audit.md` `shared_R4_package.md` `shared_R5_report.md` `shared_R5_pkg.md`）。")
 A("3. `logic/AUDIT.md` 由「待补占位」换为 R4 审计**实体**（20.7 KB），并把审计数据放进 `artifacts/audit/`（`checks.tsv` `results.tsv` `probe_results.json`）。")
 A("4. `slices/` 增补 `DUPES.tsv`（重名函数消歧）；`slices/NOTE.md`、`artifacts/README.md`、`decompiled/README.md` 同步更新到 v3口径。")
 A("5. 包根 `README.md` **重写**（完整目录树 / 15 行核心结论 / 未解问题 17 条 / 校验方式 3 种），新增包根 **`verify.sh`**。")
@@ -258,8 +260,8 @@ A("## 8. 待补 / 已知缺口")
 A("")
 A("| 项 | 状态 | 说明 |")
 A("|---|---|---|")
-A("| `decomp/R5_sig/`（原生签名符号学 + arm64 反汇编复核） | **进行中（待补）** | 截至封版只有工具与探测：`tools/{macho_symtab,xref,armdis,binds}.py`、`sign_probe.py`、`probes/` 6 个线上探测响应、`probe_results.json` —— 这些已随包放入 `decompiled/artifacts/scripts/R5sig_*.py` 与 `artifacts/probes/r5_probe_*.txt`、`artifacts/audit/probe_results.json`；**尚无报告正文** → 记为待补 |")
-A("| R5_sig 结论文档（`decomp/R5_sig/REPORT.md` / `shared/R5_sig.md`） | 待补 | 产出后：`sh decomp/R5_pkg/assemble_v3.sh && sh decrypted/build_zip.sh` 重封版即可（`assemble_v3.sh` 已支持自动收 `R5_sig/*.py`、`R5_sig/probes/*.txt`、`R5_sig/*.json`、`R5_sig/*.md`、`R5_sig/EVIDENCE.md`） |")
+A("| `decomp/R5_sig/`（原生侧签名复核：符号学 + arm64 反汇编） | **报告已到，只差共享摘要** | `decomp/R5_sig/SIGNATURE_NATIVE.md`（202 行 / 14 KB）已收入 `decompiled/reports/R5_SIG_SIGNATURE_NATIVE.md`；同路 4 工具 + `sign_probe.py` + 6 个探测响应 + `probe_results.json` 也全部入包（`artifacts/scripts/R5sig_*.py`、`artifacts/probes/r5_probe_*.txt`、`artifacts/audit/probe_results.json`） |")
+A("| `decomp/shared/R5_sig.md`（R5_sig 共享摘要） | **待补** | 该路封版时尚未产出共享摘要（不影响包内内容完整性）。产出后重跑 `sh decomp/R5_pkg/assemble_v3.sh && sh decrypted/build_zip.sh` 即自动收入（`assemble_v3.sh` 会自动收 `R5_sig/*.py`、`probes/*.txt`、`*.json`、`*.md`、`EVIDENCE.md`） |")
 A("| 服务端 SRS 算法 / `POST /api/study/session` 响应体 / 6 个 PostHog 事件服务端用途 | 需抓包 | 见包根 `README.md` §5 A 组 1–8 条 |")
 A("| `Assets.car` 逐张拆解 | 需 macOS | iSH 无 `assetutil`；`.car` 已原样保留 |")
 A("")

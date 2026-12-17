@@ -1,5 +1,8 @@
 # C 路共享摘要（解密包组装与资源资产）
 
+> ⚠ 代次说明：本文件记录的是 C 路当时产物（zip 6,700,155 B / 283 条目 / sha256 775d6eb5…），已被后续重打包取代；终版交付包见 `decomp/R5_pkg/FINAL_DELIVERY.md`（zip 474 条目）。
+
+
 - App: StudyThai.ai 1.0.16 / `ai.studythai.mobile` / build 258 / iOS 15.1+ / RN 0.83 + Expo SDK 55 + Hermes v96
 - 报告: `/var/minis/workspace/StudyThai/decomp/C/REPORT.md`
 - 交付包: `/var/minis/workspace/StudyThai/decrypted/StudyThai.ai_1.0.16_decrypted/`（282 文件 + MANIFEST，11.0 MiB）

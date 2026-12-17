@@ -21,7 +21,8 @@ def dirstat(rel):
 s = open(RD, encoding="utf-8").read()
 
 pfiles, pbytes = dirstat("")
-mlines = sum(1 for _ in open(os.path.join(PKG, "MANIFEST.sha256"), encoding="utf-8"))
+# MANIFEST 排除自身：行数 = 包内文件数 - 1（build_zip.sh 生成后必然一致）
+mlines = pfiles - 1
 
 s = re.sub(r"\d+ 文件 / [\d.]+ MiB（含 MANIFEST）",
            "%d 文件 / %.1f MiB（含 MANIFEST）" % (pfiles, pbytes / 1048576), s)

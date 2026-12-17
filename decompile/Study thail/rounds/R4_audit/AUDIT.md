@@ -35,7 +35,7 @@
 | 22 | `roundComplete.endStudy` / `roundComplete.retryWrong` | 2031218 / 2031298 | ✅ | 命中 |
 | 23 | 结算页「重练错题」= `router.replace('/study/session')` + 新 `retryNonce` | 2031218–2031300 | ✅ | 回读：`r19` 生成器拼 `{questionType?,wordListId?,mode,retryNonce}` |
 | 24 | 空到期态 4 个 testID/文案 | 2029674/2029686/2029709/2029742 | ✅ | 全命中 |
-| 25 | `DRILL_MAX_RETRIES`/`REVIEW_SIZE_OPTIONS`/`REVIEW_MODE_OPTIONS` 值 | 1462542/1462546/1462554 | ✅ | `['10','15','20']` / `['normal','drill']` / `3`；**导出名**分别在 1462322/1462344/1462412 |
+| 25 | `DRILL_MAX_RETRIES`/`REVIEW_SIZE_OPTIONS`/`REVIEW_MODE_OPTIONS` 值 | 1462542/1462546/1462554 | ✅ | `['10','15','20']`(1462542 REVIEW_SIZE_OPTIONS) / `['normal','drill']`(1462546 REVIEW_MODE_OPTIONS) / `3`(1462554 DRILL_MAX_RETRIES)；**导出名**分别在 1462322/1462344/1462412 |
 | 26 | drill 纯函数 4 个 | 1462414/1462431/1462440/1462489 | ✅ | `createDrillQueue`/`isDrillRetry`/`drillAnswerWrong`/`drillNextChunk` 全命中 |
 | 27 | `isDrill` 判定 | 2024481 | ✅（+17） | `r2='drill'` 比较 |
 | 28 | `drillQueueRef = isDrill ? createDrillQueue() : null` | 2024512 | ✅ | 行内 `r6.createDrillQueue` |

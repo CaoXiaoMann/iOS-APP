@@ -91,7 +91,7 @@
 
 | # | 事实 | 行号 | 校验 | 原文摘录 |
 |---|---|---|---|---|
-| E7.1 | 选项常量 & 重试上限 | `1462542`–`1462555` | ✅ | `['10','15','20']`、`'10'`、`['normal','drill']`、`'normal'`、`['sequential','shuffle']`、`'sequential'`、`3`（导出名见 `1462322`–`1462393`：`REVIEW_SIZE_OPTIONS`/`DEFAULT_REVIEW_SIZE`/`REVIEW_MODE_OPTIONS`/`DEFAULT_REVIEW_MODE`/`DEFAULT_LEARN_ORDER`/`DRILL_MAX_RETRIES`） |
+| E7.1 | 选项常量 & 重试上限（区间起点 1462542=REVIEW_SIZE_OPTIONS；DRILL_MAX_RETRIES=1462554） | `1462542`–`1462555` | ✅ | `['10','15','20']`、`'10'`、`['normal','drill']`、`'normal'`、`['sequential','shuffle']`、`'sequential'`、`3`（导出名见 `1462322`–`1462393`：`REVIEW_SIZE_OPTIONS`/`DEFAULT_REVIEW_SIZE`/`REVIEW_MODE_OPTIONS`/`DEFAULT_REVIEW_MODE`/`DEFAULT_LEARN_ORDER`/`DRILL_MAX_RETRIES`） |
 | E7.2 | `createDrillQueue` | `1462414`–`1462429` | ✅ | `{carry:[], retries:new Map(), exhausted:false}` |
 | E7.3 | `isDrillRetry` | `1462431`–`1462437` | ✅ | `q.retries.has(id)` |
 | E7.4 | `drillAnswerWrong` | `1462440`–`1462488` | ✅ | `n = retries.get(id) ?? 0; if (n >= DRILL_MAX_RETRIES) return q;` 否则 `retries.set(id, n+1)` + `carry: [...q.carry, id]` |
