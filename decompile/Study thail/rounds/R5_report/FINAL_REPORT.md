@@ -669,7 +669,7 @@ if (!q.exhausted && uiStore.reviewMode === 'drill') {
 | `/api/study/due-count` | GET | 自动 `currentWordListId` | **`count`** | `2022908`、`2022924` |
 | `/api/study/daily-usage` | GET | — | `used / limit / remaining / canStudy / isPro / learnedToday` | `949655`、`950060–950130` |
 | `/api/study/learned` | GET | `filter`、`page`、`limit` | `entries[]`、`stats{}`、`pagination.hasMore` | `1982069–1982101` |
-| `/api/study/word-lists` | GET | — | `currentId` + 词书数组 | `1982069` 区 |
+| `/api/study/word-lists` | GET | — | `currentId` + 词书数组 | `935063`–`935076`（`fetchWordLists`；路径 @`935063`、`currentId` @`935076`） |
 | `/api/study/current-word-list` | PUT | `{wordListId}` | —（本地 `setCurrentId`） | `1443141` |
 | `/api/study/suspended-words/{id}` | PUT / DELETE | DELETE 可带 `?undo=1` | —（404 `WORD_NOT_SUSPENDED` 特判） | `1984944–1984986` |
 | `/api/study/suspended-words` | POST | `{action:'suspend'\|'undo', globalWordIds[]}` | — | `1984988–1985014` |

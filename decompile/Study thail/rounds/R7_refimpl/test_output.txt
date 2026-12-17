@@ -1,0 +1,130 @@
+
+learnFlow — 常量（decompiled.js L2032995–L2033000）
+  ok   LEARN_STUDY_BEFORE_TEST = {min:2,max:3}
+  ok   LEARN_TEST_BLOCK = {min:1,max:2}
+  ok   LEARN_MAX_WRONG = 3
+
+learnFlow — randomInt / sample（L2032320 / L2032335）
+  ok   randomInt 覆盖闭区间上下界（rand=0 → min，rand≈1 → max）
+  ok   randomInt 恰好消耗 1 次 rand()
+  ok   sample 抽出不重复元素，且不改动入参数组
+  ok   sample 的 k 大于数组长度时只返回全部元素（不补不报错）
+
+learnFlow — createLearnFlow（L2032580）
+  ok   初始 state 形状与空数组字段完全一致
+  ok   createLearnFlow 已归一化：current 立刻是第一张 study 卡，nextNewIndex=1
+  ok   studyGap 由 randomInt(LEARN_STUDY_BEFORE_TEST) 决定：rand=0 → 2，rand≈1 → 3
+  ok   items 为空时 createLearnFlow 返回 current === null（flow 立刻结束）
+  ok   createLearnFlow 只消耗 1 次 rand()（studyGap 那次）
+
+learnFlow — advance 分支优先级（L2032426–L2032537）
+  ok   分支1：testQueue 非空时先出 testQueue 里的题（压过 relearn / 新卡）
+  ok   分支2：studiedSinceTest >= studyGap 且有 awaitingTest → withTestBlock
+  ok   分支2 条件不足（studiedSinceTest < studyGap）时不弹测验，继续走 relearn/新卡
+  ok   分支3：relearn 优先于新卡
+  ok   分支4：无 relearn 时取下一张新卡
+  ok   分支5：新卡耗尽但 awaitingTest 未空 → 继续弹测验块
+  ok   分支6：一切都空 → current = null（flow 结束）
+
+learnFlow — withTestBlock（L2032377–L2032425）
+  ok   块大小 1：current=block[0]，testQueue 空，awaitingTest 去掉该题，计数与 gap 重置
+  ok   块大小 2：block[0] 立即出题，block[1] 进 testQueue，两题都出池
+  ok   池里只剩 1 题而块大小=2 时：只出 1 题，testQueue 为空
+  ok   withTestBlock 的 rand 调用次数：1(块大小) + 抽样数 + 1(下一个 gap)
+
+learnFlow — completeLearnStudy（L2032662）
+  ok   学 2 张卡后（studyGap=2）立刻进入测验：池内 2 题被抽 1 题
+  ok   学 3 张卡后（studyGap=3）才进入测验
+  ok   studied 去重（重复学同一词不重复计入）
+  ok   awaitingTest 是「无条件追加」——同一个 id 可以重复进池（原文不去重）
+  ok   current 不是 study 卡时抛错（文案与 L2032740 逐字一致）
+
+learnFlow — markLearnStudyKnown / unmarkLearnStudyKnown（L2032748 / L2032830）
+  ok   「认识」= studied 去重追加 + removed 追加 + **不动 studiedSinceTest**
+  ok   「认识」不会被弹成测验题（即使 awaitingTest 为空也会跳过测验）
+  ok   「认识」断言：current 非 study 时抛错（L2032822）
+  ok   Undo：current 非空且 removed 含该 id → 从 removed 移除并压入 relearn（不 advance）
+  ok   Undo 之后 relearn 会在下一次 advance 被当成 study 卡发出来
+  ok   Undo 无效条件①：flow 已结束（current === null）时原样返回同一对象
+  ok   Undo 无效条件②：removed 里没有该 id 时原样返回同一对象
+
+learnFlow — completeLearnTest（L2032876）
+  ok   答对 → passed 追加，wrongCount 保持（不清零）
+  ok   答错（第 1 次）→ wrongCount=1，进 relearn，不入 passed/removed
+  ok   答错第 2 次 → wrongCount=2，仍进 relearn（不 removed）
+  ok   答错第 3 次 → removed 追加（放弃该词，不再进 relearn）
+  ok   wrongCount 是按 itemId 独立计数
+  ok   current 非 test 时抛错（文案 L2032987）
+
+learnFlow — learnFlowIntroducedCount（L2032628）
+  ok   当前 study 卡还没被 studied 时 +1
+  ok   当前卡已 studied / 当前是 test 卡 / current 为 null 时不加
+  ok   学完 2 张、current 指向第 3 张未学卡时计数为 3
+
+learnFlow — 整轮模拟 & 纯函数性
+  ok   全部答对：每个 items 都进 passed，最终 current = null
+  ok   答错 3 次的词最终进 removed 而不是 passed（一次通过的进入 passed）
+  ok   每个迁移函数都不修改入参 state（浅冻结校验）
+
+reviewQueue — drill 队列（module 7883，L1462414–L1462541）
+  ok   DRILL_MAX_RETRIES = 3，REVIEW_* 选项字面量（L1462542–L1462554）
+  ok   默认值 + 选项合法性判定（L1462357 / L1462365 / L1462395）
+  ok   createDrillQueue → {carry:[], retries:Map, exhausted:false}
+  ok   isDrillRetry 只在 retries 命中时为 true
+  ok   drillAnswerWrong：retries 计数 +1、carry 追加，且不改动原对象
+  ok   重试上限 3：第 4 次答错时不入 carry，并原样返回同一个对象
+  ok   不同题各自独立计数（B 从 0 开始）
+  ok   drillNextChunk（拉不到新片）：exhausted=true，只补 carry，carry 清空
+  ok   drillNextChunk（有新片）：新题在前、错题穿插在后；exhausted 保持 false
+  ok   drillNextChunk 不改动入参队列；连续两片时 carry 逐片清空
+
+reviewQueue — 本地重练轮 retryRound<3（L2027774–L2027877）
+  ok   无错题 → 直接结算
+  ok   retryRound=0 且有错题 → 弹「重练错题」确认框（不直接开新轮）
+  ok   retryRound=1/2 且有错题 → 本地开新一轮，retryRound+1
+  ok   retryRound=3（到上限）→ 结算，不再开新轮
+  ok   从 retryRound=0 起连续「有错题」：1 次提示 + 2 次自动重练，retryRound=3 时结算（共 4 轮呈现）
+  ok   localRetryState：questions=错题集、index=0、answered=false、retryRound+1、wrongList 清空
+  ok   endStudy：关闭弹窗 + 结算
+
+reviewQueue — 上报四道闸门（L2026288–L2026327）
+  ok   ① 当前题不存在 → 不上报
+  ok   ② 本地重练轮（retryRound !== 0）→ 不上报
+  ok   ③ drill 重试题 → 不上报
+  ok   ④ questionMeta 缺失 → 不上报（原文此处 warn "questionMeta not found for progress sync"）
+  ok   四道闸门全过 → payload 字段与 L2026395–L2026414 一致
+  ok   meta 带 senseKey 时 payload 追加 senseKey
+  ok   本地计分：drill 重试题不计分，普通题计分（L2026240）
+  ok   filterWrongList：按 questionMeta.wordId + seen 集合过滤（slot118 语义 ASSUMPTION）
+
+grading — arraysMatchExact（L1939030）
+  ok   长度不同 → false
+  ok   顺序不同 → false
+  ok   严格相等（"1" !== 1），相同则 true
+
+grading — checkSelectionAnswer（L1939065）
+  ok   选中正确项 → isCorrect true，并返回 correctOption
+  ok   选中错误项 → isCorrect false，仍返回 correctOption
+  ok   selectedId 不在选项里 → isCorrect false（不是 undefined），correctOption 仍可用
+  ok   选项存在但没有 isCorrect 字段 → 归为 false；无正确选项时 correctOption 为 undefined
+  ok   完全信服务端 isCorrect（文本相同也不影响判定）
+
+grading — normalizeThaiText（L1939160）
+  ok   NFC 归一：NFD 形态与 NFC 形态归一到同一结果
+  ok   SARA AM 归一：◌ํ + า（U+0E4D U+0E32）→ ำ（U+0E33）
+  ok   去零宽字符（U+200B–U+200F、U+2060、U+FEFF）
+  ok   空白折叠 + trim
+  ok   不改变内容本身（不删声调符号、不改大小写）
+
+grading — checkWriteAnswer（L1939105）
+  ok   归一化后相等 → true（含 SARA AM / 零宽 / 多余空格差异）
+  ok   内容不同 → false；严格相等不做模糊匹配
+
+grading — checkSyllableOrder / checkWordBoundary（L1939119 / L1939128）
+  ok   checkSyllableOrder：chip 文本数组与 pieces 严格顺序相等
+  ok   checkSyllableOrder 不做归一化（与 checkWriteAnswer 的区别）
+  ok   checkWordBoundary：切分点数组严格顺序相等
+
+────────────────────────────────────────
+通过 90 项，失败 0 项
+全部通过 ✔
