@@ -1,5 +1,5 @@
 # StudyThai.ai 1.0.16 decompile artifacts SHA256
-# generated: 2026-12-17T06:34:59Z
+# generated: 2026-12-17T06:44:51Z
 2e16c4ff92e988ada833a387f29920ad856d2f9b2ad5c4d87eb7904bdabc1250  ./artifacts/api_endpoints.txt
 40405fafd8de65f9160bf868aff87f2e85455a2d49692c95680183419d6f749f  ./artifacts/decompile.log
 0ab67e98d6639f799e4a32fe102403e172c934c675315adfc3d6ab353e762399  ./artifacts/decompiled.js.gz
@@ -215,7 +215,8 @@ f887c2835f3f074dfcdedc62e668cead87b6c7487b08edb6382c8110bafc7bd9  ./reports/R2_c
 3d7cb284c866abb828cb94e1a203f115e55a43b797afd9c88f3318e346934cf6  ./reports/R2_review.md
 f488a2efdcb69b6b80331c1d87d6f1bc0a7fa30390e0ae70fd3a05d98216ec6e  ./reports/R3_map.md
 3f40957f7f321fcb374b9ab4b38b7474a3a0207e50f6d0ff01686ed6ba0672be  ./reports/R3_modules.md
-866cdadf6f6806e1424aaa110884e8f233661b41efd312c57467a5018225ed3d  ./reports/R3_split.md
+704bd8f0daffa04eb6d05d962a46fe8a9ff206bed89686fe40c79427b074dcc2  ./reports/R3_split.md
+e048929aef34852469859aac02d4b5f835adc0d88263426e440236fe5fa20f5c  ./reports/R4_logic.md
 50a5eeaaca5c2204e060a913993f743766ce9f31a71acb73237fbfbc8b719874  ./rounds/R2_contract/EVIDENCE.md
 0cd72dc09a72bbe58881c7c20eb8580acf7e33fd7aef31c72cf85a640059d358  ./rounds/R2_contract/SPEC_CONTRACT.md
 55f316cdf5956f230e26c89ca49f721a44d668407f632c396eacc867c74e0921  ./rounds/R2_contract/probes/01_health.txt
@@ -339,11 +340,15 @@ dd4d751adc3c1c37a0d31860fae229e04b629b876b532c09bd7253195585b2b1  ./rounds/R3_mo
 fe6b685d05a1a366ea5d655d2d59a78c787eff2c3d83fc1b697213e2327f2562  ./rounds/R3_modules/snippets/_INDEX.tsv
 6ad9d1b3dc9839a48ed3a26cd60ee11ebf5c28083061a423a9c0f8e3f3733f9c  ./rounds/R3_split/DUPES.tsv
 26321ac286fcf02a1d2e297f8af93038477203735c054f5e8bad3731dc102bd9  ./rounds/R3_split/FUN_ID.tsv
-8435dfafc83f0000e31030d91597bca53a9e3e2ada91339c1479210a7f42d2a9  ./rounds/R3_split/INDEX.tsv
-3e7b967e1fae0031c0b323d0ac3e5b2c8f23cce2a496cde7ecd838da14eb2653  ./rounds/R3_split/INDEX.tsv.gz
+304a6b4aa09a35c019499bf03b4d849dc6310088975ccfbb3104e76a84780e06  ./rounds/R3_split/INDEX.tsv
+4d9386fff76a1e3d13fa4129f61a5c4427cbde8afc189f68e1d3a4cd60034b2d  ./rounds/R3_split/INDEX.tsv.gz
 d4bd646ce175c134b762983dc555d250809711efc76f11dd4d9830b59b05b90e  ./rounds/R3_split/STATS.json
 2a10588e12f334d18e575d6876a195635f76ec553b8d2c1b1f27aa1be0d63a47  ./rounds/R3_split/_funcs.json.gz
 ecaf75a634ad0934f47657d7d595e8f14b88def27488974148c11ed7f63120c2  ./rounds/R3_split/_strings.json.gz
 25d1fa5840a3043030a3f354a4179acaebf22b98522261674ba78c046ed14f5d  ./rounds/R3_split/disasm_funs.tsv
-5b9246e4388d0e508e8167ae75dc1af8a556adfe6b02688fe341e4fe37bc13d1  ./rounds/R3_split/split_decompiled.py
-601da585abb90ce316eb46ffe5092e7a57cd742273b1a1433f02f1486556aab1  ./rounds/R4_logic/LEARN_REVIEW_LOGIC.md
+1bffcfb38d8619c3dcdcf7ec9486d613f82a789658f27359a96b08c679886877  ./rounds/R3_split/split_decompiled.py
+7489f27897ff83e281753450a928bb6a533ee8627114a36b064785c2502db262  ./rounds/R4_audit/at.sh
+0d4bd6e519f2598ce640ac680de789c11f7c51a3591a5a51286fd27027027437  ./rounds/R4_logic/API_SEQUENCE.md
+39f5592baf1bcf410e0fa8769eeaa3e554fec33c896cf6ea8c0607cae9d91f30  ./rounds/R4_logic/LEARN_REVIEW_LOGIC.md
+f3c425bf9500002c8a29d6bcf7c59ab67f4c44ef18168da5628aa34b100a4811  ./rounds/R4_logic/PSEUDOCODE_LEARN.md
+55c63dd7415ca1f4ec53ea3bc5d92e470b5157ef1c2b32f70e0d3fd19dd6f7b0  ./rounds/R4_logic/PSEUDOCODE_REVIEW.md

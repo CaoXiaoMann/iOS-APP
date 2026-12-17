@@ -41,3 +41,19 @@
 - [ ] 全 App 模块地图与其余模块（R3 进行中）
 - [ ] 逻辑可读化重写 + 证据审计 + 终版解密包（R4 排队中）
 - [ ] 服务端 SRS 参数（需抓包，客户端不含）
+
+## Round 03 — 2026-12-17 14:36 (+08:00)
+
+**三路子代理完成，产物在 `rounds/R3_map` `rounds/R3_modules` `rounds/R3_split`**
+- **A3 全 App 路由/模块地图**：`APP_MAP.md`（36.9KB）+ `EVIDENCE.md`；expo-router 路由表 = `require.context('./app')` 80 个路由文件（5 tab：home/course/dictionary/explore/profile）、8,999 个 Metro 模块全部还原组件原名；各模块入口/API/行号；澄清 `/v1/*` 是 Vercel AI Gateway 内部端点、`/course/[id]/learn/...` 是 Web→原生路由翻译表。
+- **B3 非学习模块**：`MODULES.md`（536 行 M1–M9：词典、词书/生词本、课程 v3、听力、训练、Cap Snap、AI 对话/Tutor、统计/排行、账户/订阅/消息）+ `EVIDENCE.md` + 42 函数 snippets；统一额度枚举 `DICTIONARY_LOOKUP/DICTIONARY_ANALYSIS/.../DAILY_WORD_LIMIT/CAP_SNAP_AI/LISTEN_SECONDS`。
+- **C3 切片索引**：`INDEX.tsv`（7.3MB，全函数原名→行号范围→所属分类）、`modules/`（按模块切片的函数原文 173MB，不入库）、`STATS.json`、`split_decompiled.py`、`README.md`。
+- 共享摘要：`reports/R3_map.md` `R3_modules.md` `R3_split.md`。
+- 同步 commit：`5423970`（增量）→ `f3e1b55`（完整）。
+
+**证据链进度**
+- [x] 全 App 模块地图 / 路由 / 其余模块
+- [x] 全 App 函数切片索引
+- [ ] R4：逻辑可读化重写 / 证据审计 / 终版解密包（进行中）
+- [ ] R5：最终报告 / 原生签名逆向 / 解密包 v3（排队）
+- [ ] R6：证据链闭合校验 / 题型判分闭环 / 仓库最终发布（排队）

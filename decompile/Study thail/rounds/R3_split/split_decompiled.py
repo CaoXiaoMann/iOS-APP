@@ -614,12 +614,14 @@ def write_slices(funcs, rows_extra, tokmap):
                 ent = [fi, [], 0, f['s'], f['e'], rows_extra[fi]['cat']]
                 open_stack.append(ent)
             for ent in open_stack:
-                if lineno - ent[3] < HEAD_ELIDE or ent[4] - lineno < TAIL_ELIDE:
+                span = ent[4] - ent[3] + 1
+                if span <= MAX_FULL or lineno - ent[3] < HEAD_ELIDE \
+                        or ent[4] - lineno < TAIL_ELIDE:
                     ent[1].append(line)
                 else:
                     if ent[2] == 0:
                         ent[1].append('\n# ... %d lines elided (decompiled.js lines %d-%d) ...\n'
-                                      % (ent[4] - ent[3] + 1 - HEAD_ELIDE - TAIL_ELIDE,
+                                      % (span - HEAD_ELIDE - TAIL_ELIDE,
                                          ent[3] + HEAD_ELIDE, ent[4] - TAIL_ELIDE))
                     ent[2] += 1
             e = ends.get(lineno)
