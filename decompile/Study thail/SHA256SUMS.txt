@@ -1,5 +1,5 @@
 # StudyThai.ai 1.0.16 decompile artifacts SHA256
-# generated: 2026-12-17T04:26:12Z
+# generated: 2026-12-17T04:43:38Z
 2e16c4ff92e988ada833a387f29920ad856d2f9b2ad5c4d87eb7904bdabc1250  ./artifacts/api_endpoints.txt
 40405fafd8de65f9160bf868aff87f2e85455a2d49692c95680183419d6f749f  ./artifacts/decompile.log
 0ab67e98d6639f799e4a32fe102403e172c934c675315adfc3d6ab353e762399  ./artifacts/decompiled.js.gz
@@ -204,7 +204,8 @@ bb3ceab07d7c01292574288e615ae4fdf00bca52d2c8868237b332e49f428209  ./native/strin
 fdaa295d6669b00d9ec42bcafc7f62507bc646f8ddc378b551bb74c64d91de13  ./native/strings/objc_custom_classes.txt
 1eaa25918a002075af327a25c0206a76a3868b89f19c678e216e95839ba115c8  ./native/strings/storage_and_cache_mentions.txt
 8e5e60a6500a2516ab3c916472571619476e7e60353b741eff7c813f07cc0ab2  ./native/strings/swift5_reflstr.txt
-515b35323f3ccc2f1c1801034f35405bc07984e643c87b9fb15aa405e6b09533  ./reports/A_REPORT.md
+d40b15713a48a567827305e41f105c5b6b6d8c2887f70f30e6d120838710abaf  ./reports/A_REPORT.md
+0a618654d582829763cb5b60b8ee81c2263040520339b76a10b7852d177f4701  ./reports/A_summary.md
 a1d84a230a38111c358e523b1d2ebc70c6ee40bd61c7c315772e4b8754990ad8  ./reports/B_REPORT.md
 76c2972798a742950f4bcaea1a47f98b48d2282db29ddd402a90d40a8ed4f01c  ./reports/B_summary.md
 f0dd2de2035e7d55500bd2ebfb752db40b1e7ae32abc46fa6f71f7fa00f2d05f  ./reports/C_REPORT.md

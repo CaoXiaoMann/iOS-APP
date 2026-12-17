@@ -206,17 +206,17 @@ i18n 模块的文件结构（`decompiled.js` 行区间 → 文案域）：
 
 | decompiled.js 行 | 函数 / 内容 |
 |---|---|
-| 205,015,151 (2,050,151) | `gradeAnswer(answer, answerId)` —— 答题判分（`return a0.answerId === a1`），属于 drill 计分，**不是** SRS 调度 |
-| 205,015,205 | `createDrillScore()` → `{answers:{}, skipped:[]}` |
+| 2,050,151 | `gradeAnswer(answer, answerId)` —— 答题判分（`return a0.answerId === a1`），属于 drill 计分，**不是** SRS 调度 |
+| 2,050,155 | `createDrillScore()` → `{answers:{}, skipped:[]}` |
 | 2,024,039 / 2,024,213 | `/api/study/session/v3` 请求封装（`mode === 'learn'|'review'` 决定 `suppressPaymentRequired`） |
 | 2,022,908 | `/api/study/due-count`（"待复习数量"） |
 | 2,026,416 / 2,026,704 | `/api/study/session`（老版会话） |
 | 2,032,241 | `resolveStudySessionKind` |
-| 1,976–1,980 区 | `LearnedWordsScreen` / `LearnedWordItem` / `LearnedWordDetail` / `LearnedPaneRow`（已学单词页） |
+| 1,981,830 | `LearnedWordsScreen`（已学单词页）；同区 `LearnedWordItem` 1,980,726 / `LearnedPaneRow` 1,981,137 / `LearnedWordDetail` 1,981,498 |
 | 2,049,674 | `fillKindsFor`（义项填充，"认识/不认识" 出现在此） |
-| 2,057,773 | 拼写（spelling）相关 |
-| 2,107,? | `MasteryGrid` 掌握度网格组件 |
-| 2,113,? | `LearnShadowCard` / `LearnWordDetail` / `VocabBuilderCard` 等学习卡片组件 |
+| 2,053,773 | 拼写（spelling）相关（`get` 内 2,053,841 / 2,053,851 出现"拼写"） |
+| 2,076,253 | `MasteryGrid` 掌握度网格组件 |
+| 2,037,062 | `LearnShadowCard`（同区还有 `LearnWordDetail` / `VocabBuilderCard` / `LearnQuotaLines` 等学习卡片组件） |
 
 ### 7.4 🔑 SRS 算法是**服务端**的（重要结论）
 - 客户端**没有** SM-2 / FSRS 之类的调度实现：`ease` / `interval` / `stability` / `difficulty` / `easeFactor` 均**不是**调度状态字段；
