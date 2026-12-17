@@ -1,0 +1,173 @@
+{
+ "android": {
+  "adaptiveIcon": {
+   "backgroundColor": "#1ED760",
+   "backgroundImage": "./assets/images/android-icon-background.png",
+   "foregroundImage": "./assets/images/android-icon-foreground.png",
+   "monochromeImage": "./assets/images/android-icon-monochrome.png"
+  },
+  "blockedPermissions": [
+   "android.permission.SYSTEM_ALERT_WINDOW",
+   "android.permission.READ_MEDIA_VIDEO",
+   "android.permission.READ_MEDIA_IMAGES"
+  ],
+  "package": "ai.studythai.mobile",
+  "permissions": [
+   "android.permission.RECORD_AUDIO",
+   "android.permission.MODIFY_AUDIO_SETTINGS",
+   "android.permission.READ_EXTERNAL_STORAGE",
+   "android.permission.WRITE_EXTERNAL_STORAGE",
+   "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+   "android.permission.FOREGROUND_SERVICE",
+   "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+  ]
+ },
+ "backgroundColor": "#F6F7F4",
+ "experiments": {
+  "typedRoutes": true
+ },
+ "extra": {
+  "apiUrl": "https://studythai.ai",
+  "appRegion": "global",
+  "appScheme": "studythai",
+  "baseUrl": "https://studythai.ai",
+  "capUseCustomGallery": false,
+  "eas": {
+   "projectId": "3b535e14-50d1-4a4d-a631-50349a8452f4"
+  },
+  "googleIosClientId": "789476923490-oc2jjolbjd4imlma6g138r7fdbenrvdu.apps.googleusercontent.com",
+  "googleWebClientId": "789476923490-odun1ie12hr3q423lsagcovb5i4canll.apps.googleusercontent.com",
+  "releaseChannel": "production",
+  "router": {},
+  "useIAP": true,
+  "webUrl": "https://studythai.ai"
+ },
+ "icon": "./assets/images/icon.png",
+ "ios": {
+  "appleTeamId": "C3NL524YS6",
+  "bundleIdentifier": "ai.studythai.mobile",
+  "infoPlist": {
+   "ITSAppUsesNonExemptEncryption": false
+  },
+  "supportsTablet": true,
+  "usesAppleSignIn": true
+ },
+ "name": "StudyThai",
+ "orientation": "portrait",
+ "owner": "sanvibyfish",
+ "platforms": [
+  "ios",
+  "android",
+  "web"
+ ],
+ "plugins": [
+  "expo-apple-authentication",
+  [
+   "expo-dev-client",
+   {
+    "launchMode": "launcher"
+   }
+  ],
+  "expo-updates",
+  [
+   "expo-build-properties",
+   {
+    "android": {
+     "minSdkVersion": 26,
+     "reactNativeArchitectures": [
+      "arm64-v8a"
+     ],
+     "softwareKeyboardLayoutMode": "pan"
+    },
+    "ios": {
+     "deploymentTarget": "15.1"
+    }
+   }
+  ],
+  "./plugins/withAndroidSigningConfig",
+  "./plugins/withIosSigningConfig",
+  "./plugins/withIosMinimumDeploymentTarget",
+  "./plugins/withRevenueCatXcode27Fix",
+  "./plugins/withXcodeEnvLocal",
+  "./plugins/withUiSceneLifecycle",
+  "./plugins/withRequestSigningSecrets",
+  "./plugins/withGradleOptimizations",
+  "./plugins/withStoreKitConfig",
+  "expo-router",
+  "expo-secure-store",
+  [
+   "expo-media-library",
+   {
+    "granularPermissions": [],
+    "isAccessMediaLocationEnabled": false,
+    "photosPermission": "StudyThai 需要读取你相册的照片用于 Cap Snap 识图",
+    "savePhotosPermission": "StudyThai 需要保存照片到你的相册"
+   }
+  ],
+  [
+   "expo-image-picker",
+   {
+    "cameraPermission": "StudyThai 需要访问相机，以便在 AI 对话中拍摄图片",
+    "photosPermission": "StudyThai 需要访问相册，以便在 AI 对话中附加图片"
+   }
+  ],
+  "expo-document-picker",
+  "expo-font",
+  "expo-image",
+  "expo-web-browser",
+  [
+   "expo-audio",
+   {
+    "enableBackgroundPlayback": true,
+    "microphonePermission": "StudyThai needs microphone access to practice Thai pronunciation."
+   }
+  ],
+  [
+   "expo-splash-screen",
+   {
+    "backgroundColor": "#080808",
+    "image": "./assets/images/splash-mark.png",
+    "imageWidth": 112,
+    "resizeMode": "contain"
+   }
+  ],
+  [
+   "@react-native-google-signin/google-signin",
+   {
+    "iosUrlScheme": "com.googleusercontent.apps.789476923490-oc2jjolbjd4imlma6g138r7fdbenrvdu"
+   }
+  ],
+  [
+   "./plugins/withAutolinkingExclude",
+   {
+    "android": [
+     "@thai-learn/native-wechat",
+     "@jayming/expo-alipay",
+     "expo-iap"
+    ],
+    "ios": [
+     "@thai-learn/native-wechat",
+     "@jayming/expo-alipay",
+     "expo-iap"
+    ]
+   }
+  ]
+ ],
+ "runtimeVersion": {
+  "policy": "fingerprint"
+ },
+ "scheme": "studythai",
+ "sdkVersion": "55.0.0",
+ "slug": "studythai",
+ "updates": {
+  "checkAutomatically": "ON_LOAD",
+  "enabled": true,
+  "fallbackToCacheTimeout": 0,
+  "requestHeaders": {
+   "expo-channel-name": "production"
+  },
+  "url": "https://studythai.ai/api/updates/manifest"
+ },
+ "userInterfaceStyle": "automatic",
+ "version": "1.0.16"
+}

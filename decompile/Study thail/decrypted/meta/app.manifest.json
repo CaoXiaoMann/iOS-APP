@@ -1,0 +1,744 @@
+{
+ "assets": [
+  {
+   "name": "back-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "back-icon",
+   "packagerHash": "7d40544b395c5949f4646f5e150fe020",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "back-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "back-icon@2x",
+   "packagerHash": "a132ecc4ba5c1517ff83c0fb321bc7fc",
+   "scale": 2,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "back-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "back-icon@3x",
+   "packagerHash": "0ea69b5077e7c4696db85dbcba75b0e1",
+   "scale": 3,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "back-icon-mask",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "back-icon-mask",
+   "packagerHash": "0a328cd9c1afd0afe8e3b1ec5165b1b4",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "clear-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "clear-icon",
+   "packagerHash": "3cd68ccdb8938e3711da2e8831b85493",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "clear-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "clear-icon",
+   "packagerHash": "61ca7e64b7d605716c57706cef640b9a",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "clear-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "clear-icon@2x",
+   "packagerHash": "aff2c65b39a296d4f7e96d0f58169170",
+   "scale": 2,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "clear-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "clear-icon@3x",
+   "packagerHash": "d8e7601e3df962f83c62371ac14964d8",
+   "scale": 3,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "close-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "close-icon",
+   "packagerHash": "0747a1317bbe9c6fc340b889ef8ab3ae",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "close-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "close-icon",
+   "packagerHash": "d84e297c3b3e49a614248143d53e40ca",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "close-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "close-icon@2x",
+   "packagerHash": "1190ab078c57159f4245a328118fcd9a",
+   "scale": 2,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "close-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "close-icon@3x",
+   "packagerHash": "78c625386b4d0690b421eb0fc78f7b9c",
+   "scale": 3,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "search-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "search-icon",
+   "packagerHash": "dad2fa9f4394a630f0f9a0d6dabd44bc",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "search-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "search-icon@2x",
+   "packagerHash": "f3a81967828232c893d547162e922764",
+   "scale": 2,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "search-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "nsBundleFilename": "search-icon@3x",
+   "packagerHash": "d62ddc38b69aff346c20a28774933d6a",
+   "scale": 3,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+elements@2.9.36_@react-navigation+native@7.3.14_react-native@0.83.10_@babel_ln3hzoxsqlbplxww5qchhsg3xy/node_modules/@react-navigation/elements/lib/module/assets",
+   "type": "png"
+  },
+  {
+   "name": "error",
+   "nsBundleDir": "assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "nsBundleFilename": "error",
+   "packagerHash": "d1ea1496f9057eb392d5bbf3732a61b7",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "type": "png"
+  },
+  {
+   "name": "file",
+   "nsBundleDir": "assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "nsBundleFilename": "file",
+   "packagerHash": "19eeb73b9593a38f8e9f418337fc7d10",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "type": "png"
+  },
+  {
+   "name": "pkg",
+   "nsBundleDir": "assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "nsBundleFilename": "pkg",
+   "packagerHash": "ab19f4cbc543357183a20571f68380a3",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "type": "png"
+  },
+  {
+   "name": "forward",
+   "nsBundleDir": "assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "nsBundleFilename": "forward",
+   "packagerHash": "d8b800c443b8972542883e0b9de2bdc6",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "type": "png"
+  },
+  {
+   "name": "sitemap",
+   "nsBundleDir": "assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "nsBundleFilename": "sitemap",
+   "packagerHash": "412dd9275b6b48ad28f5e3d81bb1f626",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "type": "png"
+  },
+  {
+   "name": "arrow_down",
+   "nsBundleDir": "assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "nsBundleFilename": "arrow_down",
+   "packagerHash": "017bc6ba3fc25503e5eb5e53826d48a8",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "type": "png"
+  },
+  {
+   "name": "unmatched",
+   "nsBundleDir": "assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "nsBundleFilename": "unmatched",
+   "packagerHash": "20e71bdf79e3a97bf55fd9e164041578",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/expo-router@55.0.17_patch_hash=r44nveleqwygu7ujcdcixvcnke_@expo+log-box@55.0.13_@expo+metro-r_vonvcmhts64sktzp3pzlfpdwkq/node_modules/expo-router/assets",
+   "type": "png"
+  },
+  {
+   "name": "splash-mark",
+   "nsBundleDir": "assets/assets/images",
+   "nsBundleFilename": "splash-mark",
+   "packagerHash": "673f7131275aa482583751f56deeb7e4",
+   "scale": 1,
+   "subdirectory": "/assets/assets/images",
+   "type": "png"
+  },
+  {
+   "name": "home",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "home",
+   "packagerHash": "82e99d1116fea3606ba024ba5528a635",
+   "scale": 1,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "home",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "home@2x",
+   "packagerHash": "c56a9212e80841118d82c9deafaaab9b",
+   "scale": 2,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "home",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "home@3x",
+   "packagerHash": "f7ba6bdd3bf577e7ce7710a1088b273d",
+   "scale": 3,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "course",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "course",
+   "packagerHash": "56b0e880be034ba0fb5b8e46f1efbacb",
+   "scale": 1,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "course",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "course@2x",
+   "packagerHash": "5b428fb066b619b7a2b770dc443db8d4",
+   "scale": 2,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "course",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "course@3x",
+   "packagerHash": "92b85146e42224b5118dd8e64f84ced7",
+   "scale": 3,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "dictionary",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "dictionary",
+   "packagerHash": "e6642e1965b9046b9c1641049a91e9e8",
+   "scale": 1,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "dictionary",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "dictionary@2x",
+   "packagerHash": "845e80045340972626370cf14d9d9003",
+   "scale": 2,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "dictionary",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "dictionary@3x",
+   "packagerHash": "3b11fc632ef0193e5fca4eaf4fbbd940",
+   "scale": 3,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "explore",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "explore",
+   "packagerHash": "aa675b252cd83dd12b4a46b7c53245db",
+   "scale": 1,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "explore",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "explore@2x",
+   "packagerHash": "ec0bc6b978c0314a53123c68c3d17448",
+   "scale": 2,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "explore",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "explore@3x",
+   "packagerHash": "7b89b339c709f9a30f28add945c75d2d",
+   "scale": 3,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "profile",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "profile",
+   "packagerHash": "17cbb67abe7f2eeb5ae3ae8981c0446e",
+   "scale": 1,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "profile",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "profile@2x",
+   "packagerHash": "64b77f875643826cf290508933b9e332",
+   "scale": 2,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "profile",
+   "nsBundleDir": "assets/assets/tab-icons",
+   "nsBundleFilename": "profile@3x",
+   "packagerHash": "bc0b6afdbd7bfb1f0dc8bbaa4ce07f26",
+   "scale": 3,
+   "subdirectory": "/assets/assets/tab-icons",
+   "type": "png"
+  },
+  {
+   "name": "splash-background",
+   "nsBundleDir": "assets/assets/images",
+   "nsBundleFilename": "splash-background",
+   "packagerHash": "ad8ef3f32f5078e44d6b95ddde7e99e4",
+   "scale": 1,
+   "subdirectory": "/assets/assets/images",
+   "type": "png"
+  },
+  {
+   "name": "paywall-illustration",
+   "nsBundleDir": "assets/assets/images",
+   "nsBundleFilename": "paywall-illustration",
+   "packagerHash": "4f855cc3d5847f2654a59086de0838ad",
+   "scale": 1,
+   "subdirectory": "/assets/assets/images",
+   "type": "webp"
+  },
+  {
+   "name": "InterTight_400Regular-subset",
+   "nsBundleDir": "assets/assets/fonts/subset",
+   "nsBundleFilename": "InterTight_400Regular-subset",
+   "packagerHash": "e20c0b0627d3b0c9819eea563128645d",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts/subset",
+   "type": "ttf"
+  },
+  {
+   "name": "InterTight_500Medium-subset",
+   "nsBundleDir": "assets/assets/fonts/subset",
+   "nsBundleFilename": "InterTight_500Medium-subset",
+   "packagerHash": "60330721c4d7391eb9baf5a32e052ae7",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts/subset",
+   "type": "ttf"
+  },
+  {
+   "name": "NotoSansThai-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "NotoSansThai-Regular",
+   "packagerHash": "427671697e1a490b1e0015e2d7eb4653",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "NotoSansThai-Medium",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "NotoSansThai-Medium",
+   "packagerHash": "dc62b96602d321b9a1b6a00e084b1b76",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "NotoSansThai-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "NotoSansThai-Bold",
+   "packagerHash": "41916065aee5eae670ae746bea86426f",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "NotoSansThaiLooped-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "NotoSansThaiLooped-Regular",
+   "packagerHash": "d64e65439cec6d302b8723df89fe0b80",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "NotoSansThaiLooped-Medium",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "NotoSansThaiLooped-Medium",
+   "packagerHash": "6b16669791dcf09816cc96c1dc5c7d3d",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "NotoSansThaiLooped-SemiBold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "NotoSansThaiLooped-SemiBold",
+   "packagerHash": "94830d1b9e1b62a3d23e492f7986eb65",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "NotoSansThaiLooped-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "NotoSansThaiLooped-Bold",
+   "packagerHash": "47d08737cdc2c3fd2b116c8aa0aa5564",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Sarabun-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Sarabun-Regular",
+   "packagerHash": "943f4762fbba430e32573418aedbfe9a",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Sarabun-Medium",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Sarabun-Medium",
+   "packagerHash": "46095e37cda01da34d829acffc7b81f0",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Sarabun-SemiBold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Sarabun-SemiBold",
+   "packagerHash": "3877ab44e38cc41946013bf47dba08e9",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Sarabun-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Sarabun-Bold",
+   "packagerHash": "69b0b84bbe657fa10f4b324b93f5f62b",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Pridi-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Pridi-Regular",
+   "packagerHash": "5b84338bfc480a95a298c9bf1582c23d",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Pridi-Medium",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Pridi-Medium",
+   "packagerHash": "af7d0ec733902f33d1adcd4ca66108ef",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Pridi-SemiBold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Pridi-SemiBold",
+   "packagerHash": "3f73da16f9bbc1a4e6fef7794962efe6",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Pridi-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Pridi-Bold",
+   "packagerHash": "68763fcda5ad518570da804f34fd89d5",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Niramit-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Niramit-Regular",
+   "packagerHash": "5029111c8b106e78e0267e6360ae821f",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Niramit-Medium",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Niramit-Medium",
+   "packagerHash": "d2292b13faec3daa3fb54b0e760c01fc",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Niramit-SemiBold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Niramit-SemiBold",
+   "packagerHash": "57a3c9929ea6a2e6b703e713a2a48450",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Niramit-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Niramit-Bold",
+   "packagerHash": "866ea111ee817e8ee192031023289de7",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Kanit-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Kanit-Regular",
+   "packagerHash": "181fd628bfcc989f32f2ae15c7001073",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Kanit-Medium",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Kanit-Medium",
+   "packagerHash": "3a5dd2d60791be11eb93899fbebb2363",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Kanit-SemiBold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Kanit-SemiBold",
+   "packagerHash": "9ea09eb5ee37a79e61335710be48fb8d",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Kanit-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Kanit-Bold",
+   "packagerHash": "5e47d7fa1b13f5d623a0cedabcc62433",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Prompt-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Prompt-Regular",
+   "packagerHash": "b863c5f643db4ff31f49b76954579dc9",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Prompt-Medium",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Prompt-Medium",
+   "packagerHash": "1c4d5363bf87e54ec39c42a82867f30d",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Prompt-SemiBold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Prompt-SemiBold",
+   "packagerHash": "0e5049b0ab035c8e92104452c3f56ff3",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Prompt-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Prompt-Bold",
+   "packagerHash": "50006469c4225a1a1e4174f161dd3390",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Mitr-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Mitr-Regular",
+   "packagerHash": "95b11ea2e83cc0d86b1132a2dfb78c56",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Mitr-Medium",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Mitr-Medium",
+   "packagerHash": "81c778ada465df16a6a06216b1bbbf96",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Mitr-SemiBold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Mitr-SemiBold",
+   "packagerHash": "23de1041908730cb7043e0f4838b80a2",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "Mitr-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "Mitr-Bold",
+   "packagerHash": "675f110a52a89450d9d8358f5a06d822",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "GentiumPlus-Regular",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "GentiumPlus-Regular",
+   "packagerHash": "4b520861a460b12a1c7e14d3d9ce2f03",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "GentiumPlus-Bold",
+   "nsBundleDir": "assets/assets/fonts",
+   "nsBundleFilename": "GentiumPlus-Bold",
+   "packagerHash": "278170c6a19ef1ac2f985bd14c787e6e",
+   "scale": 1,
+   "subdirectory": "/assets/assets/fonts",
+   "type": "ttf"
+  },
+  {
+   "name": "silence-600",
+   "nsBundleDir": "assets/assets/audio",
+   "nsBundleFilename": "silence-600",
+   "packagerHash": "683200cc982b1d2f164ed12ddf64254e",
+   "scale": 1,
+   "subdirectory": "/assets/assets/audio",
+   "type": "mp3"
+  },
+  {
+   "name": "silence-800",
+   "nsBundleDir": "assets/assets/audio",
+   "nsBundleFilename": "silence-800",
+   "packagerHash": "19bb280343daaf8fc07deb3d32bda7c9",
+   "scale": 1,
+   "subdirectory": "/assets/assets/audio",
+   "type": "mp3"
+  },
+  {
+   "name": "silence-1500",
+   "nsBundleDir": "assets/assets/audio",
+   "nsBundleFilename": "silence-1500",
+   "packagerHash": "b5f8de9f1d74a0f920cc6d6435095c66",
+   "scale": 1,
+   "subdirectory": "/assets/assets/audio",
+   "type": "mp3"
+  },
+  {
+   "name": "silence-3000",
+   "nsBundleDir": "assets/assets/audio",
+   "nsBundleFilename": "silence-3000",
+   "packagerHash": "07c63ffe9f1d6ea64b6e03d00c74a32f",
+   "scale": 1,
+   "subdirectory": "/assets/assets/audio",
+   "type": "mp3"
+  },
+  {
+   "name": "toggle-drawer-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+drawer@7.9.4_@react-navigation+native@7.3.14_react-native@0.83.10_@babel+co_l3cb5wueedwpbwnvaseptpdydi/node_modules/@react-navigation/drawer/lib/module/views/assets",
+   "nsBundleFilename": "toggle-drawer-icon",
+   "packagerHash": "a4e0725c66112486cc6f4ab4e0025528",
+   "scale": 1,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+drawer@7.9.4_@react-navigation+native@7.3.14_react-native@0.83.10_@babel+co_l3cb5wueedwpbwnvaseptpdydi/node_modules/@react-navigation/drawer/lib/module/views/assets",
+   "type": "png"
+  },
+  {
+   "name": "toggle-drawer-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+drawer@7.9.4_@react-navigation+native@7.3.14_react-native@0.83.10_@babel+co_l3cb5wueedwpbwnvaseptpdydi/node_modules/@react-navigation/drawer/lib/module/views/assets",
+   "nsBundleFilename": "toggle-drawer-icon@2x",
+   "packagerHash": "92342ace2ac52e29a7fce51b89c2cbd0",
+   "scale": 2,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+drawer@7.9.4_@react-navigation+native@7.3.14_react-native@0.83.10_@babel+co_l3cb5wueedwpbwnvaseptpdydi/node_modules/@react-navigation/drawer/lib/module/views/assets",
+   "type": "png"
+  },
+  {
+   "name": "toggle-drawer-icon",
+   "nsBundleDir": "assets/__node_modules/.pnpm/@react-navigation+drawer@7.9.4_@react-navigation+native@7.3.14_react-native@0.83.10_@babel+co_l3cb5wueedwpbwnvaseptpdydi/node_modules/@react-navigation/drawer/lib/module/views/assets",
+   "nsBundleFilename": "toggle-drawer-icon@3x",
+   "packagerHash": "7c519c6f00d65602c16b98bdffddc6f4",
+   "scale": 3,
+   "subdirectory": "/assets/__node_modules/.pnpm/@react-navigation+drawer@7.9.4_@react-navigation+native@7.3.14_react-native@0.83.10_@babel+co_l3cb5wueedwpbwnvaseptpdydi/node_modules/@react-navigation/drawer/lib/module/views/assets",
+   "type": "png"
+  }
+ ],
+ "commitTime": 1794760734477,
+ "id": "d29d398c-5389-4130-9867-67c4908f3a27"
+}
