@@ -1,0 +1,71 @@
+// SOURCE: decomp/A/decompiled.js  lines 1948129..1948198  (70 lines)
+                    r6 = function() { // Original name: handleCheck, environment: r6
+                        _fun71596: for(var _fun71596_ip = 0; ; ) switch(_fun71596_ip) {
+case 0:
+                            r1 = _closure2_slot4;
+                            if(r1) { _fun71596_ip = 80; continue _fun71596 }
+case 10:
+                            r1 = _closure2_slot5;
+                            if(!r1) { _fun71596_ip = 80; continue _fun71596 }
+case 17:
+                            r4 = _closure2_slot3;
+                            r1 = _closure2_slot5;
+                            r3 = r1.isCorrect;
+                            r7 = _closure1_slot19;
+                            r10 = _closure2_slot1;
+                            r9 = _closure2_slot2;
+                            r0 = _closure2_slot0;
+                            r8 = r0.id;
+                            r0 = undefined;
+                            r12 = undefined;
+                            r11 = r1;
+                            r2 = r12[r7](r11, r10, r9, r8, r7);
+                            r1 = r1.id;
+                            r1 = r4.bind(r0)(r3, r2, r1);
+                            return r0;
+case 80:
+                            r0 = undefined;
+                            return r0;
+                        }
+                    };
+                    r0['onCheck'] = r6;
+                    r5 = !r5;
+                    r0['checkDisabled'] = r5;
+                    r0['isChecked'] = r4;
+                    r0 = r2.bind(r3)(r1, r0);
+                    return r0;
+                }
+            };
+            r1['DialogueReplyQuestion'] = r0;
+            r0 = 0;
+            r1 = r4[r0];
+            r0 = undefined;
+            r6 = r3.bind(r0)(r1);
+            if(!r6) { _fun71588_ip = 127; continue _fun71588 }
+case 116:
+            r5 = r6.__esModule;
+            r1 = r6;
+            if(r5) { _fun71588_ip = 136; continue _fun71588 }
+case 127:
+            r5 = {};
+            r5['default'] = r6;
+            r1 = r5;
+case 136:
+            var _closure1_slot0 = r1;
+            r1 = 1;
+            r1 = r4[r1];
+            r1 = r3.bind(r0)(r1);
+            var _closure1_slot1 = r1;
+            r1 = 2;
+            r1 = r4[r1];
+            r1 = r3.bind(r0)(r1);
+            var _closure1_slot2 = r1;
+            r1 = 3;
+            r1 = r4[r1];
+            r1 = r3.bind(r0)(r1);
+            var _closure1_slot3 = r1;
+            r1 = 4;
+            r1 = r4[r1];
+            r1 = r3.bind(r0)(r1);
+            var _closure1_slot4 = r1;
+            r1 = 5;

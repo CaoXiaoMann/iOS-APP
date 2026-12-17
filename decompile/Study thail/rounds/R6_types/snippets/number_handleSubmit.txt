@@ -1,0 +1,71 @@
+// SOURCE: decomp/A/decompiled.js  lines 1950212..1950281  (70 lines)
+                    r16 = function() { // Original name: handleSubmit, environment: r26
+                        _fun71632: for(var _fun71632_ip = 0; ; ) switch(_fun71632_ip) {
+case 0:
+                            r2 = _closure2_slot3;
+                            r0 = r2.trim;
+                            r3 = r0.bind(r2)();
+                            r0 = _closure2_slot2;
+                            if(r0) { _fun71632_ip = 85; continue _fun71632 }
+case 23:
+                            r2 = r3.length;
+                            r0 = 0;
+                            if(!(r2 !== r0)) { _fun71632_ip = 85; continue _fun71632 }
+case 34:
+                            r0 = _closure2_slot0;
+                            r0 = r0.expected;
+                            r2 = r3 === r0;
+                            r5 = _closure2_slot5;
+                            r0 = undefined;
+                            r4 = !r2;
+                            r4 = r5.bind(r0)(r4);
+                            if(r2) { _fun71632_ip = 72; continue _fun71632 }
+case 64:
+                            r4 = _closure2_slot7;
+                            r4 = r4.bind(r0)();
+case 72:
+                            r1 = _closure2_slot1;
+                            r1 = r1.bind(r0)(r2, r3, r3);
+                            return r0;
+case 85:
+                            r0 = undefined;
+                            return r0;
+                        }
+                    };
+                    r0 = r27.trim;
+                    r0 = r0.bind(r27)();
+                    r14 = r0.length;
+                    r0 = _closure1_slot12;
+                    r2 = r0.jsxs;
+                    r0 = _closure1_slot11;
+                    r1 = r0.QuestionBody;
+                    r0 = {};
+                    r4 = _closure1_slot12;
+                    r6 = r4.jsx;
+                    r4 = _closure1_slot11;
+                    r5 = r4.QuestionHero;
+                    r4 = {};
+                    r4['question'] = r29;
+                    r4['locale'] = r20;
+                    r19 = true;
+                    r4['audioOnly'] = r19;
+                    r7 = _closure1_slot12;
+                    r18 = r7.jsx;
+                    r7 = _closure1_slot11;
+                    r17 = r7.HeroAudio;
+                    r7 = {};
+                    r30 = _closure1_slot4;
+                    r31 = r30.courseAudioAssetPath;
+                    r30 = r31.vocab;
+                    r29 = r29.targetSlug;
+                    r29 = r30.bind(r31)(r29);
+                    r7['path'] = r29;
+                    r7['locale'] = r20;
+                    r7['autoPlay'] = r19;
+                    r7 = r18.bind(r3)(r17, r7);
+                    r4['children'] = r7;
+                    r4 = r6.bind(r3)(r5, r4);
+                    r0['hero'] = r4;
+                    r4 = _closure1_slot12;
+                    r6 = r4.jsxs;
+                    r4 = _closure1_slot2;

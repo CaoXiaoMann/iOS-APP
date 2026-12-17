@@ -14,8 +14,10 @@
 | 前序（同轮其它路） | `31cb394` | 第6轮：证据链闭合校验 `EVIDENCE_CLOSURE` + 行号修正 + `rounds/R6_types/` |
 | **本次（C6 产物批）** | **`ef20624`** | 第6轮(C6) 仓库一致性发布：README/ROUNDS/ERRATA 重写 + 全量产物重同步 + 终版 zip 复核（402 文件 / 65.9 MB；收尾后 404 文件） |
 | 本次（PUBLISH 批 1） | `404fa65` | 追加 `PUBLISH.md` + `reports/R6_publish.md` + `SHA256SUMS.txt` 去注释表头 |
-| 本次（PUBLISH 批 2，**当前 main HEAD**） | `512c39e` | `rounds/R6_publish/` 去重（只留 `PUBLISH.md`）+ `SHA256SUMS.txt` 重算 |
-| 本次（收尾批） | 见 `git log` 顶部 | 仅改 `PUBLISH.md`/`README.md` 的统计数字（不改变文件集与校验值） |
+| 本次（PUBLISH 批 2） | `512c39e` | `rounds/R6_publish/` 去重（只留 `PUBLISH.md`）+ `SHA256SUMS.txt` 重算 |
+| 本次（收尾批 1） | `d7e19a1` | 统计数字收尾（B6 `R6_types/snippets/` 11 个片段入库） |
+| 本次（收尾批 2） | `08b7922` | 最终快照数字：415 文件 / `SHA256SUMS.txt` 409 行 |
+| 本次（本文件批，**`main` HEAD**） | 见 `git log` 顶部 | 只更新 `PUBLISH.md` 内的 commit 列表与 README/ROUNDS 校验值 |
 
 > 每个 commit 的完整 hash：`git log --format='%H %s' -6`。推送方式：`sync_to_repo.sh` 的 credential helper（`x-access-token` + `$GITHUB_TOKEN`），HTTP/1.1 + `postBuffer=512MB`，失败最多重试 5 次；本次 1 次成功，**token 未出现在任何输出中**。
 
@@ -50,7 +52,7 @@
 | `FINAL_REPORT.md`（= `rounds/R5_report/FINAL_REPORT.md`） | `2a96363b188bec988ce31782ac4fd47519d5407e15ae7fc171cddf9de7d7845b` | 81,801 |
 | `EVIDENCE_CLOSURE.md`（= `rounds/R6_closure/EVIDENCE_CLOSURE.md`） | `81d9dbfd65d0a0ccd312d0eefa3c478539ce84c87ac9b09203c502207b468f1f` | 43,959 |
 | `FINAL_DELIVERY.md`（= `rounds/R5_pkg/FINAL_DELIVERY.md`） | `2f1a07013df3bd9cf2ce3b6e074dd7a20a7b7140361d9490b68e3569a7fdcdcf` | 13,989 |
-| `README.md` | `04ecaf183addea9a373222ff3926a8f3e696c453a6bdfad1be47d4ca941aa6af` | 12,190 |
+| `README.md` | `d3f353de1217412ce7ab9abb3ecd6dd856bc667a0ba4c446dbc3c59340957df5` | 12,340 |
 | `ROUNDS.md` | `acf02b7d127895dd63842a6ff576aed18cd1856a6551b77f757144b86bb6f541` | 14,178 |
 | `ERRATA.md` | `9c21347716ab5c0d20f4a71ec284ab127c022770ff10b3853092a80fb281c357` | 5,428 |
 | `artifacts/decompiled.js.gz` | `0ab67e98d6639f799e4a32fe102403e172c934c675315adfc3d6ab353e762399` | 10,932,937 |

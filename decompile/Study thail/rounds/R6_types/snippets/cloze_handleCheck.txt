@@ -1,0 +1,71 @@
+// SOURCE: decomp/A/decompiled.js  lines 1950943..1951012  (70 lines)
+                    r7 = function() { // Original name: handleCheck, environment: r7
+                        _fun71642: for(var _fun71642_ip = 0; ; ) switch(_fun71642_ip) {
+case 0:
+                            r0 = _closure2_slot2;
+                            if(r0) { _fun71642_ip = 78; continue _fun71642 }
+case 10:
+                            r1 = _closure2_slot4;
+                            r0 = null;
+                            if(!(r1 !== r0)) { _fun71642_ip = 78; continue _fun71642 }
+case 20:
+                            r4 = _closure2_slot1;
+                            r5 = _closure2_slot4;
+                            r0 = _closure2_slot3;
+                            r1 = r0.thai;
+                            r0 = _closure1_slot6;
+                            r6 = r0.thaiDisplayForm;
+                            r3 = _closure2_slot4;
+                            r0 = undefined;
+                            r3 = r6.bind(r0)(r3);
+                            r2 = _closure2_slot4;
+                            r1 = r5 === r1;
+                            r1 = r4.bind(r0)(r1, r3, r2);
+                            return r0;
+case 78:
+                            r0 = undefined;
+                            return r0;
+                        }
+                    };
+                    r0['onCheck'] = r7;
+                    r5 = r5 === r6;
+                    r0['checkDisabled'] = r5;
+                    r0['isChecked'] = r4;
+                    r0 = r2.bind(r3)(r1, r0);
+                    return r0;
+                }
+            };
+            r1['SentenceClozeQuestion'] = r0;
+            r0 = 0;
+            r1 = r4[r0];
+            r0 = undefined;
+            r6 = r3.bind(r0)(r1);
+            if(!r6) { _fun71634_ip = 105; continue _fun71634 }
+case 94:
+            r5 = r6.__esModule;
+            r1 = r6;
+            if(r5) { _fun71634_ip = 114; continue _fun71634 }
+case 105:
+            r5 = {};
+            r5['default'] = r6;
+            r1 = r5;
+case 114:
+            var _closure1_slot0 = r1;
+            r1 = 1;
+            r1 = r4[r1];
+            r1 = r3.bind(r0)(r1);
+            var _closure1_slot1 = r1;
+            r1 = 2;
+            r1 = r4[r1];
+            r1 = r3.bind(r0)(r1);
+            var _closure1_slot2 = r1;
+            r1 = 3;
+            r1 = r4[r1];
+            r1 = r3.bind(r0)(r1);
+            var _closure1_slot3 = r1;
+            r1 = 4;
+            r1 = r4[r1];
+            r1 = r3.bind(r0)(r1);
+            var _closure1_slot4 = r1;
+            r1 = 5;
+            r1 = r4[r1];

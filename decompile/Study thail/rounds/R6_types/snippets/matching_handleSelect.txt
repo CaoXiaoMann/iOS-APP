@@ -1,0 +1,71 @@
+// SOURCE: decomp/A/decompiled.js  lines 1949034..1949103  (70 lines)
+                    r1 = function(a0, a1) { // Original name: handleSelect, environment: r7
+                        _fun71620: for(var _fun71620_ip = 0; ; ) switch(_fun71620_ip) {
+case 0:
+                            r5 = a0;
+                            r4 = a1;
+                            r0 = _closure2_slot3;
+                            if(r0) { _fun71620_ip = 646; continue _fun71620 }
+case 19:
+                            r1 = _closure2_slot12;
+                            r0 = r1.has;
+                            r0 = r0.bind(r1)(r4);
+                            if(r0) { _fun71620_ip = 646; continue _fun71620 }
+case 39:
+                            r0 = _closure2_slot16;
+                            if(r0) { _fun71620_ip = 646; continue _fun71620 }
+case 49:
+                            r1 = _closure2_slot21;
+                            r0 = r1.get;
+                            r1 = r0.bind(r1)(r4);
+                            if(r1) { _fun71620_ip = 70; continue _fun71620 }
+case 66:
+                            r0 = undefined;
+                            return r0;
+case 70:
+                            r0 = 'thai';
+                            r9 = r5 === r0;
+                            if(!r9) { _fun71620_ip = 92; continue _fun71620 }
+case 81:
+                            r2 = _closure2_slot22;
+                            r0 = undefined;
+                            r0 = r2.bind(r0)(r1);
+case 92:
+                            r0 = _closure2_slot14;
+                            if(!r0) { _fun71620_ip = 579; continue _fun71620 }
+case 102:
+                            r0 = _closure2_slot14;
+                            r0 = r0.side;
+                            if(!(r0 !== r5)) { _fun71620_ip = 579; continue _fun71620 }
+case 119:
+                            r6 = _closure2_slot18;
+                            r0 = undefined;
+                            r2 = true;
+                            r6 = r6.bind(r0)(r2);
+                            r6 = _closure2_slot14;
+                            r6 = r6.id;
+                            if(!(r6 !== r4)) { _fun71620_ip = 466; continue _fun71620 }
+case 148:
+                            r8 = _closure2_slot21;
+                            r7 = r8.get;
+                            r6 = _closure2_slot14;
+                            r6 = r6.id;
+                            r7 = r7.bind(r8)(r6);
+                            if(r9) { _fun71620_ip = 200; continue _fun71620 }
+case 174:
+                            r6 = null;
+                            r8 = r7 == r6;
+                            r13 = undefined;
+                            if(r8) { _fun71620_ip = 190; continue _fun71620 }
+case 185:
+                            r13 = r7.thai;
+case 190:
+                            if(!(r13 == r6)) { _fun71620_ip = 198; continue _fun71620 }
+case 194:
+                            r13 = '';
+case 198:
+                            _fun71620_ip = 205; continue _fun71620;
+case 200:
+                            r13 = r1.thai;
+case 205:
+                            r6 = 'meaning';
