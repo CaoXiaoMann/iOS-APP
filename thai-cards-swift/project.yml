@@ -29,6 +29,10 @@ targets:
         optional: true
     info:
       path: ThaiCards/Resources/Info.plist
+      properties:
+        CFBundleShortVersionString: "2.0.0"
+        CFBundleVersion: "56"
+        CFBundleIconName: AppIcon
     settings:
       base:
         MARKETING_VERSION: "2.0.0"
