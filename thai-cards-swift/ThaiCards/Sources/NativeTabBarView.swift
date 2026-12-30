@@ -42,8 +42,8 @@ struct NativeTabBarView: View {
                                     tabIcon(tab: tab, isSelected: isSelected, token: token, compact: compact)
                                     if tab == .book && appState.bookBadgeCount > 0 {
                                         Text(appState.bookBadgeCount > 99 ? "99+" : "\(appState.bookBadgeCount)")
-                                            .font(.system(size: 10, weight: .bold))
-                                            .foregroundStyle(.white)
+                                            .font(.system(size: 11, weight: .bold))
+                                            .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
                                             .padding(.horizontal, 5)
                                             .padding(.vertical, 1)
                                             .background(Capsule().fill(Color.primary))
@@ -51,7 +51,7 @@ struct NativeTabBarView: View {
                                     }
                                 }
                                 Text(tab.title)
-                                    .font(.system(size: compact ? 10 : 11, weight: isSelected ? .semibold : .regular))
+                                    .font(.system(size: compact ? 11 : 12, weight: isSelected ? .semibold : .regular))
                                     .foregroundStyle(isSelected ? accentColor : .primary.opacity(0.72))
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.85)

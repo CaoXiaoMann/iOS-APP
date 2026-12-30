@@ -13,7 +13,10 @@ REQUIRED_KEYS=(
   "CFBundleDisplayName"
   "CFBundleShortVersionString"
   "CFBundleVersion"
+  "CFBundleIdentifier"
+  "CFBundleIconName"
   "UILaunchScreen"
+  "UILaunchScreen:UIColorName"
   "UISupportedInterfaceOrientations"
   "UIApplicationSceneManifest"
 )
@@ -45,6 +48,19 @@ for key in "${FORBIDDEN_KEYS[@]}"; do
     echo "OK   absent $key"
   fi
 done
+
+# 构建产物（.app 内）额外断言最低系统 16.0；源码 plist 无此键（Xcode 构建时注入）
+case "$PLIST" in
+  *.app/Info.plist)
+    MINOS="$("$PB" -c "Print :MinimumOSVersion" "$PLIST" 2>/dev/null || true)"
+    if [[ "$MINOS" == "16.0" ]]; then
+      echo "OK   MinimumOSVersion = 16.0"
+    else
+      echo "FAIL MinimumOSVersion expected 16.0, got: ${MINOS:-<missing>}" >&2
+      MISSING=1
+    fi
+    ;;
+esac
 
 if [[ "$MISSING" -ne 0 ]]; then
   echo "ERROR: Built Info.plist verification failed." >&2

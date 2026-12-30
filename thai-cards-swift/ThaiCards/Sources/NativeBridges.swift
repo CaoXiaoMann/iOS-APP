@@ -3,7 +3,7 @@ import UIKit
 
 /// 原生三桥：
 /// - taiyuAudio: 静音键下正常播放泰语发音（AVAudioSession .playback）
-/// - taiyuHaptic: 触觉反馈不丢失
+/// - taiyuHaptic: 仅练字键盘（source=typing）触觉反馈；Tab 点击不震动（2.0.2 用户定）
 /// - taiyuAudioDiag: 返回真实 AVAudioSession 诊断状态供排查
 /// - 新增中断恢复监听，来电/系统打断结束后自动重新激活音频会话。
 enum NativeBridges {
@@ -42,6 +42,9 @@ enum NativeBridges {
 
     @MainActor
     static func handleHaptic(_ body: [String: Any]) {
+        // Tab 不震动：无 source 的消息（含旧网页 Tab 栏字符串 "light" 被 Coordinator
+        // 转成的空字典）一律忽略；只有练字键盘显式带 source=typing 才震。
+        guard (body["source"] as? String) == "typing" else { return }
         let kind = (body["type"] as? String) ?? (body["style"] as? String) ?? "light"
         switch kind {
         case "selection":

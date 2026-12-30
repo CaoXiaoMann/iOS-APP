@@ -48,6 +48,10 @@ final class KeyboardObserver: ObservableObject {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
                     self?.reconcileWithCurrentResponder()
                 }
+                // 截图预览/标注返回较慢时再补一档复核，Tab 不残留隐藏
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+                    self?.reconcileWithCurrentResponder()
+                }
             }
             .store(in: &cancellables)
 

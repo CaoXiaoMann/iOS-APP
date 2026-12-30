@@ -4,15 +4,25 @@
 set -euo pipefail
 BASE="https://taiyu-cards.pages.dev"
 DEST="ThaiCards/Resources/www"
+rm -rf "$DEST"
 mkdir -p "$DEST"
-curl -fsSL "$BASE/app-content/manifest.json" -o /tmp/taiyu-manifest.json
+curl -fsSL --retry 3 --retry-delay 2 "$BASE/app-content/manifest.json" -o /tmp/taiyu-manifest.json
 python3 - "$BASE" "$DEST" <<'PY'
 import json, hashlib, pathlib, sys, urllib.request
 base, dest = sys.argv[1], pathlib.Path(sys.argv[2])
 m = json.load(open("/tmp/taiyu-manifest.json"))
 ver = m["contentVersion"]; files = m["files"]
 print(f"contentVersion={ver} files={len(files)}")
+def safe_rel(raw):
+    assert raw and not raw.startswith("/") and "\\" not in raw and ":" not in raw, f"bad path: {raw}"
+    parts = raw.split("/")
+    assert all(part not in ("", ".", "..") for part in parts), f"unsafe path segment: {raw}"
+    return raw
+paths = [safe_rel(f["path"]) for f in files]
+assert files and "index.html" in paths, "manifest missing index.html"
+assert len(set(paths)) == len(paths), "manifest duplicate paths"
 for f in files:
+    assert int(f["size"]) >= 0, f"negative size: {f['path']}"
     p = dest / f["path"]; p.parent.mkdir(parents=True, exist_ok=True)
     url = f"{base}/app-content/{ver}/{f['path']}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"})

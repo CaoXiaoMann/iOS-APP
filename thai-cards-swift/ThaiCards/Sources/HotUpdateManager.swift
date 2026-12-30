@@ -26,7 +26,7 @@ final class HotUpdateManager: ObservableObject {
 
     private let baseURL = URL(string: "https://taiyu-cards.pages.dev/app-content/")!
     private let manifestURL = URL(string: "https://taiyu-cards.pages.dev/app-content/manifest.json")!
-    private let shellVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0.1"
+    private let shellVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0.2"
     private let maxSingleBytes: Int64 = 32 * 1024 * 1024
     private let maxTotalBytes: Int64 = 128 * 1024 * 1024
     private let fm = FileManager.default
@@ -122,7 +122,8 @@ final class HotUpdateManager: ObservableObject {
             return
         }
         let idx = versionsDir.appendingPathComponent(pending).appendingPathComponent("index.html")
-        if fm.fileExists(atPath: idx.path) {
+        let idxSize = (try? fm.attributesOfItem(atPath: idx.path)[.size] as? NSNumber)?.int64Value ?? 0
+        if fm.fileExists(atPath: idx.path), idxSize > 0 {
             st.previousVersion = st.currentVersion
             st.currentVersion = pending
             st.pendingVersion = nil
@@ -186,8 +187,21 @@ final class HotUpdateManager: ObservableObject {
 
         do {
             let manifest = try await fetchManifestWithRetry(attempts: 2)
-            guard isSafeVersion(manifest.contentVersion), !manifest.files.isEmpty else {
+            let sanitizedPaths = manifest.files.compactMap { sanitizeRelPath($0.path) }
+            guard isSafeVersion(manifest.contentVersion), !manifest.files.isEmpty,
+                  sanitizedPaths.count == manifest.files.count,
+                  manifest.files.allSatisfy({ $0.size >= 0 }),
+                  sanitizedPaths.contains("index.html"),
+                  Set(sanitizedPaths).count == sanitizedPaths.count else {
                 emitFailed(stage: "check", reason: "版本清单无效")
+                return
+            }
+            // 已下载好待下次冷启应用的同版本：不重复整包下载，直接报 readyToApply
+            if loadState()?.pendingVersion == manifest.contentVersion,
+               fm.fileExists(atPath: versionsDir.appendingPathComponent(manifest.contentVersion)
+                   .appendingPathComponent("index.html").path) {
+                markChecked()
+                emitStatus("readyToApply", progress: 1)
                 return
             }
             if let minShell = manifest.minShellVersion,
@@ -252,7 +266,10 @@ final class HotUpdateManager: ObservableObject {
                         try fm.copyItem(at: cached, to: dest)
                     }
                 } else {
-                    let url = baseURL.appendingPathComponent(manifest.contentVersion).appendingPathComponent(rel)
+                    var url = baseURL.appendingPathComponent(manifest.contentVersion)
+                    for part in rel.split(separator: "/") {
+                        url = url.appendingPathComponent(String(part))
+                    }
                     guard url.scheme == "https", url.host == "taiyu-cards.pages.dev" else {
                         emitFailed(stage: "check", reason: "更新地址不安全")
                         return
@@ -267,6 +284,10 @@ final class HotUpdateManager: ObservableObject {
             let finalDir = versionsDir.appendingPathComponent(manifest.contentVersion, isDirectory: true)
             try? fm.removeItem(at: finalDir)
             try fm.moveItem(at: targetStaging, to: finalDir)
+            guard fm.fileExists(atPath: finalDir.appendingPathComponent("index.html").path) else {
+                emitFailed(stage: "verify", reason: "应用前缺少 index.html")
+                return
+            }
             var st = loadState() ?? PersistedState()
             st.pendingVersion = manifest.contentVersion
             st.lastCheck = Date()
@@ -329,7 +350,8 @@ final class HotUpdateManager: ObservableObject {
                 let (data, resp) = try await URLSession.shared.data(for: req)
                 let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
                 guard (200...299).contains(code) else { throw UpdateError.httpStatus(code, relPath) }
-                if !relPath.hasSuffix(".html") && !relPath.hasSuffix(".htm") {
+                let lowerRel = relPath.lowercased()
+                if !lowerRel.hasSuffix(".html") && !lowerRel.hasSuffix(".htm") {
                     let prefix = String(data: data.prefix(256), encoding: .utf8)?
                         .trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ?? ""
                     if prefix.hasPrefix("<!doctype html") || prefix.hasPrefix("<html") {
@@ -357,8 +379,9 @@ final class HotUpdateManager: ObservableObject {
         let u = root.appendingPathComponent(rel)
         let key = u.path
         if let hit = cache[key] { return hit == file.sha256.lowercased() }
-        guard let data = try? Data(contentsOf: u), Int64(data.count) == file.size else { return false }
-        let digest = sha256Hex(data)
+        guard let attrSize = (try? fm.attributesOfItem(atPath: u.path)[.size] as? NSNumber)?.int64Value,
+              attrSize == file.size,
+              let digest = sha256Hex(fileURL: u) else { return false }
         cache[key] = digest
         return digest == file.sha256.lowercased()
     }
@@ -389,6 +412,24 @@ final class HotUpdateManager: ObservableObject {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
+    /// 流式分块计算文件 SHA-256（64KB 缓冲），避免大文件整包载入内存。
+    private func sha256Hex(fileURL: URL) -> String? {
+        guard let stream = InputStream(url: fileURL) else { return nil }
+        stream.open()
+        defer { stream.close() }
+        var hasher = SHA256()
+        let bufferSize = 64 * 1024
+        let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: bufferSize)
+        defer { buffer.deallocate() }
+        while stream.hasBytesAvailable {
+            let read = stream.read(buffer, maxLength: bufferSize)
+            if read < 0 { return nil }
+            if read == 0 { break }
+            hasher.update(bufferPointer: UnsafeRawBufferPointer(start: buffer, count: read))
+        }
+        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+    }
+
     private func isExpensiveNetwork() async -> Bool {
         final class Gate: @unchecked Sendable {
             private let lock = NSLock(); private var done = false
@@ -403,6 +444,12 @@ final class HotUpdateManager: ObservableObject {
                 cont.resume(returning: path.isExpensive || path.isConstrained)
             }
             mon.start(queue: DispatchQueue(label: "taiyu.net-check"))
+            // 监视器异常不回调时 3 秒兜底放行，检查不无限挂起
+            DispatchQueue.global().asyncAfter(deadline: .now() + 3) {
+                guard gate.claim() else { return }
+                mon.pathUpdateHandler = nil; mon.cancel()
+                cont.resume(returning: false)
+            }
         }
     }
 
@@ -434,8 +481,13 @@ final class HotUpdateManager: ObservableObject {
 
     private func pruneOldVersions(state: PersistedState) {
         let keep = Set([state.currentVersion, state.previousVersion, state.pendingVersion].compactMap { $0 })
-        guard let dirs = try? fm.contentsOfDirectory(at: versionsDir, includingPropertiesForKeys: nil) else { return }
-        for d in dirs where !keep.contains(d.lastPathComponent) { try? fm.removeItem(at: d) }
+        if let dirs = try? fm.contentsOfDirectory(at: versionsDir, includingPropertiesForKeys: nil) {
+            for d in dirs where !keep.contains(d.lastPathComponent) { try? fm.removeItem(at: d) }
+        }
+        // staging 只保留待应用/当前版的断点续传目录，旧版残留一并清，避免占空间
+        if let dirs = try? fm.contentsOfDirectory(at: stagingDir, includingPropertiesForKeys: nil) {
+            for d in dirs where !keep.contains(d.lastPathComponent) { try? fm.removeItem(at: d) }
+        }
     }
 
     private func loadState() -> PersistedState? {
