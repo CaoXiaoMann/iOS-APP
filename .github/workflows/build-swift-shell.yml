@@ -51,22 +51,22 @@ jobs:
           ls -la "$APP/Assets.car"
           test -f "$APP/www/index.html"
           cat "$APP/www/content-version.txt"
-          test "$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")" = "2.0.3"
-          test "$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist")" = "59"
+          test "$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")" = "2.0.4"
+          test "$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist")" = "60"
           test "$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist")" = "com.xiaoman.taiyu.cards"
           test "$(/usr/libexec/PlistBuddy -c "Print :MinimumOSVersion" "$APP/Info.plist")" = "16.0"
           test "$(/usr/libexec/PlistBuddy -c "Print :UILaunchScreen:UIColorName" "$APP/Info.plist")" = "LaunchBackground"
       - name: Package Unsigned IPA
         run: |
-          rm -rf build/Payload build/ThaiCards-2.0.3-unsigned.ipa
+          rm -rf build/Payload build/ThaiCards-2.0.4-unsigned.ipa
           mkdir -p build/Payload
           cp -R build/DerivedData/Build/Products/Release-iphoneos/ThaiCards.app build/Payload/
-          cd build && zip -qr ThaiCards-2.0.3-unsigned.ipa Payload
-          shasum -a 256 ThaiCards-2.0.3-unsigned.ipa | tee ThaiCards-2.0.3-unsigned.ipa.sha256
+          cd build && zip -qr ThaiCards-2.0.4-unsigned.ipa Payload
+          shasum -a 256 ThaiCards-2.0.4-unsigned.ipa | tee ThaiCards-2.0.4-unsigned.ipa.sha256
       - name: Upload Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: ThaiCards-2.0.3-59-unsigned-ipa
+          name: ThaiCards-2.0.4-60-unsigned-ipa
           path: |
-            thai-cards-swift/build/ThaiCards-2.0.3-unsigned.ipa
-            thai-cards-swift/build/ThaiCards-2.0.3-unsigned.ipa.sha256
+            thai-cards-swift/build/ThaiCards-2.0.4-unsigned.ipa
+            thai-cards-swift/build/ThaiCards-2.0.4-unsigned.ipa.sha256
