@@ -62,15 +62,17 @@ final class KeyboardObserver: ObservableObject {
     }
 
     private var activeWindow: UIWindow? {
-        UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .filter { $0.activationState == .foregroundActive || $0.activationState == .foregroundInactive }
-            .flatMap(\.windows)
-            .first { $0.isKeyWindow }
-            ?? UIApplication.shared.connectedScenes
-                .compactMap { $0 as? UIWindowScene }
-                .flatMap(\.windows)
-                .first
+        var fallback: UIWindow? = nil
+        for scene in UIApplication.shared.connectedScenes {
+            guard let windowScene: UIWindowScene = scene as? UIWindowScene else { continue }
+            let isForeground: Bool = windowScene.activationState == .foregroundActive
+                || windowScene.activationState == .foregroundInactive
+            for window: UIWindow in windowScene.windows {
+                if fallback == nil { fallback = window }
+                if isForeground && window.isKeyWindow { return window }
+            }
+        }
+        return fallback
     }
 
     private func keyboardHeight(from note: Notification) -> CGFloat? {
