@@ -10,6 +10,7 @@ struct NativeTabBarView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Namespace private var gliderNS
+    @State private var isDragging = false
 
     /// 用户已拍板：系统蓝 #007AFF
     private let accentColor = Color(red: 0.000, green: 0.478, blue: 1.000)
@@ -34,6 +35,7 @@ struct NativeTabBarView: View {
                                     .shadow(color: .black.opacity(colorScheme == .dark ? 0.25 : 0.08),
                                             radius: 6, y: 2)
                                     .matchedGeometryEffect(id: "tabGlider", in: gliderNS)
+                                    .scaleEffect(isDragging ? 1.06 : 1.0)
                                     .padding(.horizontal, compact ? 2 : 4)
                                     .padding(.vertical, 5)
                             }
@@ -79,8 +81,24 @@ struct NativeTabBarView: View {
                                 lineWidth: 0.75
                             )
                     )
+                    .overlay(
+                        Capsule(style: .continuous)
+                            .fill(LinearGradient(colors: [Color.white.opacity(colorScheme == .dark ? 0.16 : 0.38), Color.white.opacity(0.02), Color.white.opacity(colorScheme == .dark ? 0.08 : 0.16)], startPoint: .top, endPoint: .bottom))
+                    )
                     .shadow(color: .black.opacity(colorScheme == .dark ? 0.35 : 0.08), radius: 14, y: 6)
             }
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 6)
+                    .onChanged { value in
+                        isDragging = true
+                        let width = max(geo.size.width - (compact ? 20 : 32), 1)
+                        let x = min(max(value.location.x - (compact ? 10 : 16), 0), width - 1)
+                        let idx = min(max(Int(x / (width / CGFloat(AppTab.allCases.count))), 0), AppTab.allCases.count - 1)
+                        let tab = AppTab.allCases[idx]
+                        if tab != appState.selectedTab { appState.handleUserTabTap(tab) }
+                    }
+                    .onEnded { _ in isDragging = false }
+            )
             .padding(.horizontal, compact ? 10 : 16)
             .frame(maxHeight: .infinity, alignment: .bottom)
             .animation(.spring(response: 0.28, dampingFraction: 0.86), value: appState.selectedTab)
