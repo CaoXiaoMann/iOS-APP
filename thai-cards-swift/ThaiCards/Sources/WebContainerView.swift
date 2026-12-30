@@ -36,7 +36,7 @@ struct WebContainerView: UIViewRepresentable {
         // 文档开始注入原生标志：网页 head 首帧即加 native-app 类（页面底色 var(--bg)
         // 与原生 chrome 同色、无环境光异色带），并据此走 App 内音频/接口口径。
         // 2.0.1 未注入，网页一直按普通浏览器口径运行。
-        let shellVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0.2"
+        let shellVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0.3"
         ucc.addUserScript(WKUserScript(
             source: "window.__taiyuNativeApp = true; window.__taiyuShellVersion = '\(shellVersion)';",
             injectionTime: .atDocumentStart,

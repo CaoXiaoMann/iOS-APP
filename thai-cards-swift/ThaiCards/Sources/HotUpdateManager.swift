@@ -26,7 +26,7 @@ final class HotUpdateManager: ObservableObject {
 
     private let baseURL = URL(string: "https://taiyu-cards.pages.dev/app-content/")!
     private let manifestURL = URL(string: "https://taiyu-cards.pages.dev/app-content/manifest.json")!
-    private let shellVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0.2"
+    private let shellVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0.3"
     private let maxSingleBytes: Int64 = 32 * 1024 * 1024
     private let maxTotalBytes: Int64 = 128 * 1024 * 1024
     private let fm = FileManager.default
