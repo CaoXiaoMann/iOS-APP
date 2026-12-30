@@ -1,26 +1,23 @@
 import SwiftUI
 
-/// 原生液态玻璃 Tab 栏（兼容 iOS 16.0+、320/360/390/393/430 五档宽度、深浅色、横竖屏、安全区与灵动岛）
-/// 防双播铁律：
-///   - 图标动画只绑定 appState.tapTokens[tab]（仅用户点击递增），绝不绑 selectedTab；
-///   - 外部 sync 切换 selectedTab 时无动画、不弹跳；
-///   - 滑块胶囊使用单一 matchedGeometryEffect 过渡，不叠加多层关键帧动画。
+/// 原生液态玻璃 Tab 栏（适配 iOS 27 Liquid Glass 与 iOS 16+，覆盖 320/360/390/393/402/420/430/440 宽度、深浅色、横竖屏、安全区与灵动岛）
+/// - 选中色已按用户决定固定为系统蓝 #007AFF（深浅色一致，移除旧品牌橙开关）；
+/// - 防双播铁律：图标动画只绑定 appState.tapTokens[tab]（仅用户点击递增），绝不绑 selectedTab；
+/// - 兼容 iOS 27 降低透明度滑块：读取 accessibilityReduceTransparency 提供高对比实底兜底；
+/// - 限制极端辅助功能字号，防止 5 Tab 胶囊文案截断或溢出。
 struct NativeTabBarView: View {
     @EnvironmentObject private var appState: AppState
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Namespace private var gliderNS
 
-    /// 用户看图批准前预置品牌橙 #F97316（改为 false 可一键回退系统蓝 #007AFF）
-    static let useBrandOrange = true
-    private var accentColor: Color {
-        Self.useBrandOrange
-            ? Color(red: 0.976, green: 0.451, blue: 0.086) // #F97316
-            : Color(red: 0.000, green: 0.478, blue: 1.000) // #007AFF
-    }
+    /// 用户已拍板：系统蓝 #007AFF
+    private let accentColor = Color(red: 0.000, green: 0.478, blue: 1.000)
 
     var body: some View {
         GeometryReader { geo in
             let compact = geo.size.width <= 340 // 320pt 小屏紧凑排布
+            let barHeight: CGFloat = compact ? 58 : 62
             HStack(spacing: 0) {
                 ForEach(AppTab.allCases) { tab in
                     let isSelected = (appState.selectedTab == tab)
@@ -32,8 +29,8 @@ struct NativeTabBarView: View {
                             if isSelected {
                                 Capsule(style: .continuous)
                                     .fill(colorScheme == .dark
-                                          ? Color.white.opacity(0.14)
-                                          : Color.white.opacity(0.88))
+                                          ? Color.white.opacity(reduceTransparency ? 0.24 : 0.14)
+                                          : Color.white.opacity(reduceTransparency ? 1.0 : 0.90))
                                     .shadow(color: .black.opacity(colorScheme == .dark ? 0.25 : 0.08),
                                             radius: 6, y: 2)
                                     .matchedGeometryEffect(id: "tabGlider", in: gliderNS)
@@ -69,10 +66,12 @@ struct NativeTabBarView: View {
                 }
             }
             .padding(.horizontal, compact ? 4 : 6)
-            .frame(height: compact ? 58 : 62)
+            .frame(height: barHeight)
             .background {
                 Capsule(style: .continuous)
-                    .fill(.ultraThinMaterial)
+                    .fill(reduceTransparency
+                          ? AnyShapeStyle(Color(uiColor: .secondarySystemGroupedBackground))
+                          : AnyShapeStyle(.ultraThinMaterial))
                     .overlay(
                         Capsule(style: .continuous)
                             .strokeBorder(
@@ -83,9 +82,11 @@ struct NativeTabBarView: View {
                     .shadow(color: .black.opacity(colorScheme == .dark ? 0.35 : 0.08), radius: 14, y: 6)
             }
             .padding(.horizontal, compact ? 10 : 16)
+            .frame(maxHeight: .infinity, alignment: .bottom)
             .animation(.spring(response: 0.28, dampingFraction: 0.86), value: appState.selectedTab)
         }
         .frame(height: 62)
+        .dynamicTypeSize(.small ... .xxLarge)
     }
 
     @ViewBuilder

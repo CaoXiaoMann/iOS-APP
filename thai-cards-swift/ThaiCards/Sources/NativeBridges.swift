@@ -1,18 +1,35 @@
 import AVFoundation
 import UIKit
 
-/// 补齐旧壳已有的三座原生桥：
+/// 原生三桥：
 /// - taiyuAudio: 静音键下正常播放泰语发音（AVAudioSession .playback）
 /// - taiyuHaptic: 触觉反馈不丢失
 /// - taiyuAudioDiag: 返回真实 AVAudioSession 诊断状态供排查
+/// - 新增中断恢复监听，来电/系统打断结束后自动重新激活音频会话。
 enum NativeBridges {
+    private static var interruptionToken: NSObjectProtocol?
+
     static func configureAudioSession() {
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(.playback, mode: .spokenAudio, options: [.mixWithOthers])
             try session.setActive(true)
         } catch {
-            // 诊断接口可回传当前状态，不崩溃
+            NSLog("[ThaiCards] AVAudioSession configure failed: %@", error.localizedDescription)
+        }
+    }
+
+    static func registerInterruptionObserver() {
+        guard interruptionToken == nil else { return }
+        interruptionToken = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.interruptionNotification,
+            object: AVAudioSession.sharedInstance(),
+            queue: .main
+        ) { note in
+            guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  let type = AVAudioSession.InterruptionType(rawValue: raw),
+                  type == .ended else { return }
+            configureAudioSession()
         }
     }
 

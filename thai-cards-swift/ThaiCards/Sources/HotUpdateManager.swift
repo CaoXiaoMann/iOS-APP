@@ -3,16 +3,18 @@ import Foundation
 import Network
 
 /// Z210+ 正式版热更新引擎：
-/// 1) 内置版本号从 Resources/www/content-version.txt 动态读取（绝不硬编 Z210）；
-/// 2) 清单重试 2 次，单文件重试 3 次带退避；
-/// 3) 失败保留 staging/<version>/，单轮内缓存 SHA-256（避免 needBytes 与循环重复全量哈希）；
-/// 4) 非 HTML 文件检测首页 HTML 回退（htmlFallback），立即报 fail 不浪费重试；
-/// 5) 完整接线 selftest + 25s 看门狗：自检失败自动回退 previousVersion 并调用 markFailed 写入 failed-versions.json；
-/// 6) failed-versions.json 仅暂停自动重试，用户手动检查时清除标记；
-/// 7) pruneOldVersions 只保留 current/previous/pending。
+/// 1) 内置版本号从 Resources/www/content-version.txt 动态读取（绝不硬编）；
+/// 2) **P0 修复**：state.json 中旧的 currentVersion 若 <= 内置版本（或非法），必须以内置为准并清理过期目录，
+///    严禁旧版 750 内容目录覆盖包内 Z210 3000 主书！
+/// 3) 清单重试 2 次，单文件重试 3 次带退避；
+/// 4) 失败保留 staging/<version>/，单轮内缓存 SHA-256；
+/// 5) 非 HTML 文件检测首页 HTML 回退（htmlFallback），立即报 fail 不浪费重试；
+/// 6) 完整接线 selftest + 25s 看门狗：自检失败自动回退 previousVersion 并写入 failed-versions.json；
+/// 7) 下载中（如 31%）绝不替换当前运行内容，仅写 pendingVersion 下次冷启应用。
 @MainActor
 final class HotUpdateManager: ObservableObject {
     @Published private(set) var currentVersion: String = "00000000-0"
+    @Published private(set) var isUsingBundledContent: Bool = true
     @Published private(set) var stateName: String = "idle"
     @Published private(set) var progress: Double = 0
     @Published private(set) var lastStage: String?
@@ -24,7 +26,7 @@ final class HotUpdateManager: ObservableObject {
 
     private let baseURL = URL(string: "https://taiyu-cards.pages.dev/app-content/")!
     private let manifestURL = URL(string: "https://taiyu-cards.pages.dev/app-content/manifest.json")!
-    private let shellVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0.0"
+    private let shellVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.0.1"
     private let maxSingleBytes: Int64 = 32 * 1024 * 1024
     private let maxTotalBytes: Int64 = 128 * 1024 * 1024
     private let fm = FileManager.default
@@ -72,23 +74,53 @@ final class HotUpdateManager: ObservableObject {
     init() {
         try? fm.createDirectory(at: versionsDir, withIntermediateDirectories: true)
         try? fm.createDirectory(at: stagingDir, withIntermediateDirectories: true)
-        currentVersion = Self.readBundledVersion()
-        if let st = loadState() {
-            if let cur = st.currentVersion, !cur.isEmpty { currentVersion = cur }
+        let bundled = Self.readBundledVersion()
+        currentVersion = bundled
+        isUsingBundledContent = true
+        if var st = loadState() {
             lastCheckDate = st.lastCheck
             if let d = st.lastCheck { lastCheckISO = iso.string(from: d) }
+            if let cur = st.currentVersion, !cur.isEmpty {
+                if isSafeVersion(cur) && isSafeVersion(bundled) && compareContentVersion(cur, bundled) > 0 {
+                    currentVersion = cur
+                    isUsingBundledContent = false
+                } else {
+                    // 旧壳遗留或低于内置版本：强制回退内置版并清理过期目录，防止 750 覆盖 3000
+                    st.currentVersion = nil
+                    st.previousVersion = nil
+                    if let p = st.pendingVersion, !isSafeVersion(p) || (isSafeVersion(bundled) && compareContentVersion(p, bundled) <= 0) {
+                        st.pendingVersion = nil
+                    }
+                    st.candidateToVerify = nil
+                    saveState(st)
+                    pruneOldVersions(state: st)
+                }
+            }
         }
     }
 
     func activeContentDir() -> URL? {
-        let dir = versionsDir.appendingPathComponent(currentVersion, isDirectory: true)
-        let idx = dir.appendingPathComponent("index.html")
-        if fm.fileExists(atPath: idx.path) { return dir }
+        let bundled = Self.readBundledVersion()
+        if !isUsingBundledContent,
+           isSafeVersion(currentVersion),
+           (!isSafeVersion(bundled) || compareContentVersion(currentVersion, bundled) > 0) {
+            let dir = versionsDir.appendingPathComponent(currentVersion, isDirectory: true)
+            let idx = dir.appendingPathComponent("index.html")
+            if fm.fileExists(atPath: idx.path) { return dir }
+        }
+        isUsingBundledContent = true
         return Bundle.main.resourceURL?.appendingPathComponent("www")
     }
 
     func applyPendingVersionAtLaunch() {
         guard var st = loadState(), let pending = st.pendingVersion else { return }
+        let bundled = Self.readBundledVersion()
+        if isSafeVersion(bundled) && (!isSafeVersion(pending) || compareContentVersion(pending, bundled) <= 0) {
+            st.pendingVersion = nil
+            saveState(st)
+            pruneOldVersions(state: st)
+            return
+        }
         let idx = versionsDir.appendingPathComponent(pending).appendingPathComponent("index.html")
         if fm.fileExists(atPath: idx.path) {
             st.previousVersion = st.currentVersion
@@ -96,6 +128,7 @@ final class HotUpdateManager: ObservableObject {
             st.pendingVersion = nil
             st.candidateToVerify = pending
             currentVersion = pending
+            isUsingBundledContent = false
             saveState(st)
         } else {
             st.pendingVersion = nil
@@ -118,9 +151,19 @@ final class HotUpdateManager: ObservableObject {
         let passed = !fatalError && wordPoolCount > 0 && engineReady
         st.candidateToVerify = nil
         if !passed {
-            st.currentVersion = st.previousVersion
+            let bundled = Self.readBundledVersion()
+            if let prev = st.previousVersion,
+               isSafeVersion(prev),
+               (!isSafeVersion(bundled) || compareContentVersion(prev, bundled) > 0) {
+                st.currentVersion = prev
+                currentVersion = prev
+                isUsingBundledContent = false
+            } else {
+                st.currentVersion = nil
+                currentVersion = bundled
+                isUsingBundledContent = true
+            }
             st.previousVersion = nil
-            currentVersion = st.currentVersion ?? Self.readBundledVersion()
             markFailedVersion(candidate)
             saveState(st)
             pruneOldVersions(state: st)

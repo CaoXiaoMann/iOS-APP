@@ -1,9 +1,10 @@
 import Combine
 import UIKit
 
-/// 原生键盘状态监听（替代易锁死的 visualViewport 猜测）：
-/// 使用当前活跃 UIWindow 坐标计算键盘高度（修复横屏/分屏下 UIScreen.bounds 不准问题），
-/// 并在 willEnterForeground / didBecomeActive 复核第一响应者，确保截图预览返回不残留错位。
+/// 原生键盘状态监听（适配 iOS 27 自由缩放，已彻底移除 UIScreen.main 引用）：
+/// 使用当前活跃 UIWindow 坐标计算键盘重叠高度；
+/// 在 willEnterForeground / didBecomeActive（含 120ms 延迟复核）及设备旋转时复核第一响应者，
+/// 确保截图预览返回与横竖屏切换后 Tab 栏不残留错位。
 @MainActor
 final class KeyboardObserver: ObservableObject {
     @Published private(set) var isVisible: Bool = false
@@ -41,23 +42,41 @@ final class KeyboardObserver: ObservableObject {
 
         nc.publisher(for: UIApplication.didBecomeActiveNotification)
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.reconcileWithCurrentResponder() }
+            .sink { [weak self] _ in
+                self?.reconcileWithCurrentResponder()
+                // 截图标注/预览关闭后键盘收起可能稍晚一帧，补做 120ms 复核
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
+                    self?.reconcileWithCurrentResponder()
+                }
+            }
+            .store(in: &cancellables)
+
+        nc.publisher(for: UIDevice.orientationDidChangeNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
+                    self?.reconcileWithCurrentResponder()
+                }
+            }
             .store(in: &cancellables)
     }
 
     private var activeWindow: UIWindow? {
         UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive || $0.activationState == .foregroundInactive }
             .flatMap(\.windows)
             .first { $0.isKeyWindow }
+            ?? UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .flatMap(\.windows)
+                .first
     }
 
     private func keyboardHeight(from note: Notification) -> CGFloat? {
-        guard let screenRect = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else {
+        guard let screenRect = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect,
+              let window = activeWindow else {
             return nil
-        }
-        guard let window = activeWindow else {
-            return max(0, UIScreen.main.bounds.height - screenRect.minY)
         }
         let converted = window.convert(screenRect, from: nil)
         let overlap = max(0, window.bounds.maxY - converted.minY)

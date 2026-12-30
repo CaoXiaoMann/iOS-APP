@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.10"
-    MARKETING_VERSION: "2.0.0"
-    CURRENT_PROJECT_VERSION: "56"
+    MARKETING_VERSION: "2.0.1"
+    CURRENT_PROJECT_VERSION: "57"
     PRODUCT_BUNDLE_IDENTIFIER: com.xiaoman.taiyu.cards
     PRODUCT_NAME: ThaiCards
     CF_DISPLAY_NAME: Thai Cards
@@ -27,16 +27,12 @@ targets:
         type: folder
         buildPhase: resources
         optional: true
-    info:
-      path: ThaiCards/Resources/Info.plist
-      properties:
-        CFBundleShortVersionString: "2.0.0"
-        CFBundleVersion: "56"
-        CFBundleIconName: AppIcon
+    # 不要声明 info: 节点：XcodeGen 会用空 properties 重写 Info.plist，
+    # 清掉 UILaunchScreen 等键，触发放大兼容黑边（2.0.0 真机根因）。
     settings:
       base:
-        MARKETING_VERSION: "2.0.0"
-        CURRENT_PROJECT_VERSION: "56"
+        MARKETING_VERSION: "2.0.1"
+        CURRENT_PROJECT_VERSION: "57"
         PRODUCT_BUNDLE_IDENTIFIER: com.xiaoman.taiyu.cards
         TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_FILE: ThaiCards/Resources/Info.plist
