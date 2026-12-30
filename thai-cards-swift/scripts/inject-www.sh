@@ -15,7 +15,14 @@ print(f"contentVersion={ver} files={len(files)}")
 for f in files:
     p = dest / f["path"]; p.parent.mkdir(parents=True, exist_ok=True)
     url = f"{base}/app-content/{ver}/{f['path']}"
-    data = urllib.request.urlopen(url, timeout=60).read()
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"})
+    data = None
+    for attempt in range(3):
+        try:
+            data = urllib.request.urlopen(req, timeout=60).read(); break
+        except Exception:
+            if attempt == 2: raise
+            import time; time.sleep(3)
     assert len(data) == f["size"], (f["path"], len(data), f["size"])
     assert hashlib.sha256(data).hexdigest() == f["sha256"], f["path"]
     p.write_bytes(data)
