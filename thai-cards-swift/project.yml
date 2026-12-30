@@ -1,0 +1,39 @@
+name: ThaiCards
+options:
+  bundleIdPrefix: com.xiaoman.taiyu
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "56"
+    PRODUCT_BUNDLE_IDENTIFIER: com.xiaoman.taiyu.cards
+    PRODUCT_NAME: ThaiCards
+    CF_DISPLAY_NAME: Thai Cards
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  ThaiCards:
+    type: application
+    platform: iOS
+    sources:
+      - path: ThaiCards/Sources
+      - path: ThaiCards/Resources/Assets.xcassets
+        buildPhase: resources
+      - path: ThaiCards/Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: ThaiCards/Resources/www
+        type: folder
+        buildPhase: resources
+        optional: true
+    info:
+      path: ThaiCards/Resources/Info.plist
+    settings:
+      base:
+        INFOPLIST_FILE: ThaiCards/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        GENERATE_INFOPLIST_FILE: NO
